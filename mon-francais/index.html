@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, exact, encouraging
+   IDEA a Québec school cahier: Seyès-ruled sentence strips with a red margin, written in blue ink, corrected in red
+   PICTURE the live sentence strip of the grammar lab, every piece that changed inked red
+   COLOUR white paper, Québec-flag blue band, French blue / Spanish green / phonetic purple / correction red
+   TYPE Fraunces for titles + Atkinson Hyperlegible for everything a learner must read
+   LAYOUT laptop: controls left, strip and explanations right; phone: strip pinned on top, controls, then details */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1222);--ink:light-dark(#121a2c,#e8eef9);--mut:light-dark(#566176,#9eaac0);
+--card:light-dark(#f3f6fb,#121b30);--line:light-dark(#d9e2ef,#283753);
+--qc:#0a3d9c;--qc2:#072d75;
+--fr:light-dark(#0b47b8,#92b8ff);--es:light-dark(#17733d,#72d69e);--ph:light-dark(#7637b5,#cfaaff);--chg:light-dark(#cf1e2e,#ff7478);
+--paper:light-dark(#ffffff,#0f1930);--rule:light-dark(#dbe6f7,#1c2a46);--rule2:light-dark(#adc3e8,#2d4169);--margin:light-dark(#f2a1a9,#7c3442);
+--warn:light-dark(#9a5300,#ffc56b);--okbg:light-dark(#e7f5ec,#10291c);--badbg:light-dark(#fdecee,#2c1218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:19px}
+p{margin:.4em 0}
+a{color:var(--fr)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px}
+.fr{color:var(--fr)}.es{color:var(--es)}.ph{color:var(--ph)}.chg,.fr b,.sent b{color:var(--chg)}
+.mut{color:var(--mut)}
+.hide{display:none!important}
+.top{background:var(--qc);color:#fff}
+.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px max(3vw,16px) 8px}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:600 clamp(26px,3.2vw,34px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.brand small{display:block;font-size:14px;opacity:.88}
+.srch{position:relative;flex:1 1 260px;max-width:420px}
+.srch input{width:100%;min-height:44px;border-radius:12px;border:0;padding:10px 14px;background:#fff;color:#121a2c;font-size:16px}
+.sres{position:absolute;z-index:30;left:0;right:0;top:50px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:60vh;overflow:auto;padding:6px}
+.sres button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:8px;cursor:pointer}
+.sres button:hover,.sres button:focus-visible{background:var(--card)}
+.sres small{display:block;color:var(--mut)}
+.nav{max-width:1240px;margin:auto;display:flex;gap:2px;overflow-x:auto;padding:4px max(3vw,16px) 0}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:11px 16px;border-radius:12px 12px 0 0;font-weight:700;opacity:.86}
+.nav a:hover{opacity:1;background:var(--qc2)}
+.nav a.on{background:var(--bg);color:var(--fr);opacity:1}
+main{max-width:1240px;margin:auto;padding:24px max(3vw,16px) 40px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor;vertical-align:0}
+.cahier{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 46px,var(--margin) 46px 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule2) 31px 32px),repeating-linear-gradient(180deg,transparent 0 7px,var(--rule) 7px 8px);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px}
+.sent{font-weight:700;font-size:clamp(26px,3.8vw,42px);line-height:1.35;color:var(--fr);overflow-wrap:anywhere}
+.sent .tk.chg{color:var(--chg);text-decoration:underline 2px;text-underline-offset:6px}
+.sent .tk.end{text-decoration:none}
+.sent.md{font-size:clamp(21px,2.6vw,28px)}
+.sent.es{color:var(--es)}
+.tr{font-size:19px;margin-top:8px}
+.prn{font-size:17px;font-style:italic}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--fr)}
+.btn.pri{background:var(--fr);border-color:var(--fr);color:var(--bg)}
+.btn.sm{min-height:36px;padding:5px 11px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--fr);text-decoration:underline;cursor:pointer;padding:4px;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;color:var(--ink)}
+.chip.fr{color:var(--fr)}
+.chip[aria-pressed=true]{background:var(--fr);border-color:var(--fr);color:var(--bg)}
+.chip:disabled{opacity:.38;cursor:not-allowed}
+.scrollx{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.scrollx .chip{flex:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grp{margin-bottom:14px}
+.grp>label,.lbl{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.note{font-size:14px;color:var(--warn);margin-top:4px}
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"ctl strip" "ctl rest";gap:20px 28px;align-items:start}
+.lab .strip{grid-area:strip}.lab .ctl{grid-area:ctl}.lab .rest{grid-area:rest}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.tag b{color:var(--mut);font-weight:700;margin-right:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp .cahier{padding-left:58px}
+.cmp .cahier .lbl{margin-bottom:2px}
+.why{margin:0;padding-left:20px}
+.why li{margin:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mut)}
+.tbl tr.hl td{background:color-mix(in srgb,var(--fr) 12%,transparent)}
+.sec{margin-top:28px}
+.sec>h2,.sec>h3{margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:12px}
+details.card>summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:inside}
+details.card[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.card>div{padding-bottom:14px}
+.formula{display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fbox{border:2px solid var(--fr);color:var(--fr);border-radius:10px;padding:6px 12px;font-weight:700;background:var(--paper)}
+.fbox.c{border-color:var(--chg);color:var(--chg)}
+.fop{font-weight:700;color:var(--mut)}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mod h3 small{display:block;font:15px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--es);margin-top:4px;letter-spacing:0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fr);border-radius:99px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.trow a{text-decoration:none;font-weight:700}
+.trow small{display:block;color:var(--es)}
+select.st{min-height:40px;border-radius:999px;padding:6px 12px;border:1px solid var(--line);font-weight:700;font-size:14px;background:var(--bg)}
+select.st[data-v=est]{color:var(--fr)}select.st[data-v=apr]{color:var(--warn)}select.st[data-v=dom]{color:var(--es)}select.st[data-v=pen],select.st[data-v=conf]{color:var(--mut)}select.st[data-v=pend],select.st[data-v=ref]{color:var(--warn)}
+.ex{display:flex;flex-direction:column;gap:14px}
+.instr{font-size:18px;font-weight:700}
+.reveal p{margin:4px 0}
+.hint{color:var(--warn)}
+.exin{width:100%;min-height:52px;font-size:19px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--fr)}
+.exin:focus{border-color:var(--fr);outline:none}
+.keys{display:flex;flex-wrap:wrap;gap:4px}
+.keys button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px;color:var(--fr)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--fr);background:color-mix(in srgb,var(--fr) 10%,var(--bg))}
+.opt.good{border-color:var(--es)}.opt.badc{border-color:var(--chg)}
+.build{min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fb{border-radius:14px;padding:14px 16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.mid{background:color-mix(in srgb,var(--warn) 14%,var(--bg))}
+.fb h3{margin-bottom:6px}
+.fb ul{margin:6px 0;padding-left:20px}
+.fb li{margin:4px 0}
+.fb .g::marker{content:"✓  ";color:var(--es)}
+.fb .b::marker{content:"✗  ";color:var(--chg)}
+.score{font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:600 clamp(28px,3.4vw,38px)/1.1 Fraunces,Georgia,serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.hrow{display:grid;grid-template-columns:minmax(9em,1.2fr) minmax(0,2fr) 3.5em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.hrow .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bubble{max-width:560px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.bubble.me{margin-left:auto;background:color-mix(in srgb,var(--fr) 10%,var(--bg))}
+.chat{display:flex;flex-direction:column;gap:10px}
+.card3d{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.card3d .sent{font-size:clamp(24px,3.4vw,36px)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#121a2c;color:#fff;padding:12px 18px;border-radius:12px;max-width:min(92vw,520px);z-index:50;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:16px max(3vw,16px);max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:6px 12px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fr);color:var(--bg)}
+textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--paper)}
+.copybox{white-space:pre-line;font-size:17px;line-height:32px;color:var(--fr)}
+.read{white-space:pre-line;font-size:17px;line-height:32px;color:var(--fr)}
+@media(prefers-reduced-motion:no-preference){.sent .tk.chg{animation:ink .45s ease-out}@keyframes ink{from{color:var(--fr)}}}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "ctl" "rest"}.lab .strip{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:6px}.lab .strip .sent{font-size:clamp(22px,6vw,30px)}.mods,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.cahier{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 36px,var(--margin) 36px 38px,transparent 38px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule2) 31px 32px),repeating-linear-gradient(180deg,transparent 0 7px,var(--rule) 7px 8px)}table{font-size:14px}.tbl th,.tbl td{padding:6px 5px}.hrow{grid-template-columns:minmax(0,1fr) 3.2em}.hrow .bar{grid-column:1/-1;grid-row:2}.lab .strip .tr,.lab .strip .prn{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hd">
+    <a class="brand" href="#labo" aria-label="Mon Français, inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><path d="M12 1.5c2.6 3 2.7 7.4 0 11.5-2.7-4.1-2.6-8.5 0-11.5z"/><path d="M11.2 13.2C8 13.4 3.8 12.3 3.3 8.6c-.2-1.6 1.6-2.4 2.7-1.2-1 1-.1 2.7 1.5 2.7 1.7 0 3.2 1.1 3.7 3.1z"/><path d="M12.8 13.2c3.2.2 7.4-.9 7.9-4.6.2-1.6-1.6-2.4-2.7-1.2 1 1 .1 2.7-1.5 2.7-1.7 0-3.2 1.1-3.7 3.1z"/><rect x="6.8" y="13.4" width="10.4" height="2" rx=".7"/><path d="M10.7 15.6h2.6c.3 2.2 1.6 3.7 3.6 4.6-2 .7-3.8.1-4.9-1.5-1.1 1.6-2.9 2.2-4.9 1.5 2-.9 3.3-2.4 3.6-4.6z"/></g></svg>
+      <span><b>Mon Français</b><small>Mon parcours de francisation au Québec</small></span>
+    </a>
+    <div class="srch"><input id="q" type="search" placeholder="Buscar tema, verbo o regla…" autocomplete="off" aria-label="Buscar"><div id="sres" class="sres" hidden></div></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a href="#labo">Laboratorio</a><a href="#temario">Temario</a><a href="#practica">Práctica</a><a href="#progreso">Progreso</a><a href="#futuro">Más adelante</a>
+  </nav>
+</header>
+<main id="view"><p class="mut">Cargando Mon Français…</p></main>
+<footer>
+  <div class="legend"><span class="fr">Francés</span><span class="es">Traducción</span><span class="ph">Pronunciación</span><span class="chg">Cambio gramatical</span></div>
+  <div class="row">Audio: <span class="seg" id="speed"><button data-s="n">Normal</button><button data-s="s">Lento</button></span></div>
+  <div id="sync">Progreso guardado en este navegador.</div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rint=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=h=>String(h).replace(/<[^>]+>/g,'');
+const nrm=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').replace(/\s*'\s*/g,"'").replace(/\s*([?!.,;:])/g,'$1').trim();
+const np=s=>nrm(s).replace(/[?!.,;:¿¡«»"]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const na=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const words=s=>np(s).replace(/'/g,"' ").split(' ').filter(Boolean);
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
+
+/* ============ verbos ============ */
+const PRS=['je','tu','il','elle','on','nous','vous','ils','elles'];
+const PI={je:0,tu:1,il:2,elle:2,on:2,nous:3,vous:4,ils:5,elles:5};
+const IMPI={tu:0,nous:1,vous:2};
+const PP={je:'zhë',tu:'tü',il:'il',elle:'el',on:'õ',nous:'nu',vous:'vu',ils:'il',elles:'el'};
+const ESS={je:'',tu:'',il:'él',elle:'ella',on:'',nous:'',vous:'',ils:'ellos',elles:'ellas'};
+const ESI={je:0,tu:1,il:2,elle:2,on:3,nous:3,vous:4,ils:5,elles:5};
+const ESPR={je:'yo',tu:'tú',il:'él',elle:'ella',on:'nosotros',nous:'nosotros',vous:'vosotros',ils:'ellos',elles:'ellas'};
+const PERS=['je','tu','il / elle / on','nous','vous','ils / elles'];
+const V={
+parler:{inf:'parler',es:'hablar',g:1,p:'parlé',pres:'parle parles parle parlons parlez parlent',pp:'parl parl parl parlõ parlé parl',cond:'parlerais parlerais parlerait parlerions parleriez parleraient',cp:'parlëré parlëré parlëré parlëriõ parlërié parlëré',imp:'parle parlons parlez',ip:'parl parlõ parlé',esP:'hablo hablas habla hablamos habláis hablan',esC:'hablar',esI:'habla hablemos hablad',esN:'hables hablemos habléis',esU:'hable hablen',
+ comps:[["français","francés","frãsé"],["anglais","inglés","ãglé"],["avec le professeur","con el profesor","avék lë profesör"]]},
+manger:{inf:'manger',es:'comer',g:1,p:'mãzhé',pres:'mange manges mange mangeons mangez mangent',pp:'mãzh mãzh mãzh mãzhõ mãzhé mãzh',cond:'mangerais mangerais mangerait mangerions mangeriez mangeraient',cp:'mãzhëré mãzhëré mãzhëré mãzhëriõ mãzhërié mãzhëré',imp:'mange mangeons mangez',ip:'mãzh mãzhõ mãzhé',esP:'como comes come comemos coméis comen',esC:'comer',esI:'come comamos comed',esN:'comas comamos comáis',esU:'coma coman',
+ comps:[["une pomme","una manzana","ün pom","de pomme","dë pom"],["du pain","pan","dü pẽ","de pain","dë pẽ"],["de la soupe","sopa","dë la sup","de soupe","dë sup"]]},
+habiter:{inf:'habiter',es:'vivir',g:1,p:'abité',pres:'habite habites habite habitons habitez habitent',pp:'abit abit abit abitõ abité abit',cond:'habiterais habiterais habiterait habiterions habiteriez habiteraient',cp:'abitëré abitëré abitëré abitëriõ abitërié abitëré',imp:'habite habitons habitez',ip:'abit abitõ abité',esP:'vivo vives vive vivimos vivís viven',esC:'vivir',esI:'vive vivamos vivid',esN:'vivas vivamos viváis',esU:'viva vivan',
+ comps:[["à Montréal","en Montreal","a mõreal"],["à Québec","en Quebec","a kebék"],["au Canada","en Canadá","o kanadá"]]},
+commencer:{inf:'commencer',es:'empezar',g:1,p:'komãsé',pres:'commence commences commence commençons commencez commencent',pp:'komãs komãs komãs komãsõ komãsé komãs',cond:'commencerais commencerais commencerait commencerions commenceriez commenceraient',cp:'komãsëré komãsëré komãsëré komãsëriõ komãsërié komãsëré',imp:'commence commençons commencez',ip:'komãs komãsõ komãsé',esP:'empiezo empiezas empieza empezamos empezáis empiezan',esC:'empezar',esI:'empieza empecemos empezad',esN:'empieces empecemos empecéis',esU:'empiece empiecen',
+ comps:[["le cours","la clase","lë kur"],["le travail","el trabajo","lë travay"]]},
+finir:{inf:'finir',es:'terminar',g:2,p:'finir',pres:'finis finis finit finissons finissez finissent',pp:'fini fini fini finisõ finisé finis',cond:'finirais finirais finirait finirions finiriez finiraient',cp:'finiré finiré finiré finiriõ finirié finiré',imp:'finis finissons finissez',ip:'fini finisõ finisé',esP:'termino terminas termina terminamos termináis terminan',esC:'terminar',esI:'termina terminemos terminad',esN:'termines terminemos terminéis',esU:'termine terminen',
+ comps:[["l'exercice","el ejercicio","légzersis"],["le travail","el trabajo","lë travay"]]},
+etre:{inf:'être',es:'estar',g:3,irr:1,p:'étr',pres:'suis es est sommes êtes sont',pp:'sui é é som ét sõ',cond:'serais serais serait serions seriez seraient',cp:'sëré sëré sëré sëriõ sërié sëré',imp:'sois soyons soyez',ip:'sua suayõ suayé',esP:'estoy estás está estamos estáis están',esC:'estar',esI:'está estemos estad',esN:'estés estemos estéis',esU:'esté estén',
+ comps:[["à l'école","en la escuela","a lekol"],["à la maison","en casa","a la mesõ"],["au travail","en el trabajo","o travay"]]},
+avoir:{inf:'avoir',es:'tener',g:3,irr:1,noimp:1,p:'avuar',pres:'ai as a avons avez ont',pp:'é a a avõ avé õ',cond:'aurais aurais aurait aurions auriez auraient',cp:'oré oré oré oriõ orié oré',esP:'tengo tienes tiene tenemos tenéis tienen',esC:'tendr',
+ comps:[["un livre","un libro","ẽ livr","de livre","dë livr"],["un rendez-vous","una cita","ẽ rãdevu","de rendez-vous","dë rãdevu"],["des questions","preguntas","dé kestiõ","de questions","dë kestiõ"]]},
+aller:{inf:'aller',es:'ir',g:3,irr:1,p:'alé',pres:'vais vas va allons allez vont',pp:'vé va va alõ alé võ',cond:'irais irais irait irions iriez iraient',cp:'iré iré iré iriõ irié iré',imp:'va allons allez',ip:'va alõ alé',esP:'voy vas va vamos vais van',esC:'ir',esI:'ve vamos id',esN:'vayas vayamos vayáis',esU:'vaya vayan',
+ comps:[["à la bibliothèque","a la biblioteca","a la bibliotek"],["à l'école","a la escuela","a lekol"],["au dépanneur","a la tienda de la esquina","o depanör"]]},
+faire:{inf:'faire',es:'hacer',g:3,irr:1,p:'fer',pres:'fais fais fait faisons faites font',pp:'fé fé fé fësõ fet fõ',cond:'ferais ferais ferait ferions feriez feraient',cp:'fëré fëré fëré fëriõ fërié fëré',imp:'fais faisons faites',ip:'fé fësõ fet',esP:'hago haces hace hacemos hacéis hacen',esC:'har',esI:'haz hagamos haced',esN:'hagas hagamos hagáis',esU:'haga hagan',
+ comps:[["les devoirs","los deberes","lé dëvuar"],["l'épicerie","la compra","lepisri"]]},
+prendre:{inf:'prendre',es:'tomar',g:3,p:'prãdr',pres:'prends prends prend prenons prenez prennent',pp:'prã prã prã prënõ prëné pren',cond:'prendrais prendrais prendrait prendrions prendriez prendraient',cp:'prãdré prãdré prãdré prãdriõ prãdrié prãdré',imp:'prends prenons prenez',ip:'prã prënõ prëné',esP:'tomo tomas toma tomamos tomáis toman',esC:'tomar',esI:'toma tomemos tomad',esN:'tomes tomemos toméis',esU:'tome tomen',
+ comps:[["l'autobus","el autobús","lotobüs"],["un café","un café","ẽ kafé","de café","dë kafé"],["le métro","el metro","lë metró"]]},
+vouloir:{inf:'vouloir',es:'querer',g:3,noimp:1,p:'vuluar',pres:'veux veux veut voulons voulez veulent',pp:'vö vö vö vulõ vulé völ',cond:'voudrais voudrais voudrait voudrions voudriez voudraient',cp:'vudré vudré vudré vudriõ vudrié vudré',esP:'quiero quieres quiere queremos queréis quieren',esC:'querr',
+ comps:[["un café","un café","ẽ kafé","de café","dë kafé"],["de l'eau","agua","dë lo","d'eau","do"],["un rendez-vous","una cita","ẽ rãdevu","de rendez-vous","dë rãdevu"]]},
+venir:{inf:'venir',es:'venir',g:3,p:'vënir',pres:'viens viens vient venons venez viennent',pp:'viẽ viẽ viẽ vënõ vëné vien',cond:'viendrais viendrais viendrait viendrions viendriez viendraient',cp:'viẽdré viẽdré viẽdré viẽdriõ viẽdrié viẽdré',imp:'viens venons venez',ip:'viẽ vënõ vëné',esP:'vengo vienes viene venimos venís vienen',esC:'vendr',esI:'ven vengamos venid',esN:'vengas vengamos vengáis',esU:'venga vengan',
+ comps:[["à l'école","a la escuela","a lekol"],["au cours","a clase","o kur"],["avec moi","conmigo","avék mua"]]},
+pouvoir:{inf:'pouvoir',es:'poder',g:3,modal:1,noimp:1,p:'puvuar',pres:'peux peux peut pouvons pouvez peuvent',pp:'pö pö pö puvõ puvé pöv',cond:'pourrais pourrais pourrait pourrions pourriez pourraient',cp:'puré puré puré puriõ purié puré',esP:'puedo puedes puede podemos podéis pueden',esC:'podr',comps:[]},
+devoir:{inf:'devoir',es:'deber',g:3,modal:1,noimp:1,p:'dëvuar',pres:'dois dois doit devons devez doivent',pp:'dua dua dua dëvõ dëvé duav',cond:'devrais devrais devrait devrions devriez devraient',cp:'dëvré dëvré dëvré dëvriõ dëvrié dëvré',esP:'debo debes debe debemos debéis deben',esC:'deber',comps:[]}
+};
+for(const k in V){const v=V[k];v.key=k;['pres','pp','cond','cp','imp','ip','esP','esI','esN','esU'].forEach(f=>{if(typeof v[f]==='string')v[f]=v[f].split(' ')});v.esCo=['ía','ías','ía','íamos','íais','ían'].map(e=>v.esC+e)}
+const VERBS=['parler','manger','habiter','commencer','finir','etre','avoir','aller','faire','prendre','vouloir','venir'];
+const MODALS={pouvoir:'poder (capacidad o permiso)',vouloir:'querer (deseo)',devoir:'deber / tener que (obligación)'};
+const STEMS={pouvoir:{pres:'peu- (je, tu, il) · pouv- (nous, vous) · peuv- (ils)',cond:'pourr-'},vouloir:{pres:'veu- (je, tu, il) · voul- (nous, vous) · veul- (ils)',cond:'voudr-'},devoir:{pres:'doi- (je, tu, il) · dev- (nous, vous) · doiv- (ils)',cond:'devr-'}};
+const TN={pres:'présent',cond:'conditionnel',imp:'impératif'};
+const TES={pres:'presente',cond:'condicional',imp:'imperativo'};
+const TFR={pres:'au présent',cond:'au conditionnel',imp:"à l'impératif"};
+const vname=k=>k==='faut'?'falloir (il faut)':V[k].inf;
+
+function splitEnd(w,ck,tense){
+  if(ck==='faut'||(V[ck]&&V[ck].irr&&tense!=='cond'))return null;
+  const L=tense==='cond'?['aient','ais','ait','ions','iez']:['ons','ez','ent','es','e','s','x','t'];
+  for(const e of L)if(w.endsWith(e)&&w.length-e.length>=2)return[w.slice(0,-e.length),e];
+  return null;
+}
+function formHtml(w,ck,tense,changed){
+  if(!changed)return esc(w);
+  const s=splitEnd(w,ck,tense);
+  return s?esc(s[0])+'<b>'+esc(s[1])+'</b>':'<b>'+esc(w)+'</b>';
+}
+
+/* ============ motor de oraciones ============ */
+function build(o){
+  const v=V[o.verb],c=v.comps[o.ci]||v.comps[0],T=[],tn=o.tense;
+  const add=(w,r,p,x)=>T.push(Object.assign({w,w0:w,r,p},x||{}));
+  let conj,cp,ck;
+  if(o.modal==='faut'){conj=tn==='cond'?'faudrait':'faut';cp=tn==='cond'?'fodré':'fo';ck='faut'}
+  else if(tn==='imp'){const i=IMPI[o.pron];conj=v.imp[i];cp=v.ip[i];ck=o.verb}
+  else{const m=o.modal?V[o.modal]:v,i=PI[o.pron];conj=m[tn][i];cp=m[tn==='pres'?'pp':'cp'][i];ck=o.modal||o.verb}
+  const subj=o.modal==='faut'?'il':tn==='imp'?null:o.pron;
+  const inv=o.q==='inv'&&subj;
+  if(o.q==='ec')add('est-ce que','q','ésk');
+  if(subj&&!inv)add(subj,'subj',PP[subj]);
+  if(o.neg)add('ne','neg','në');
+  if(inv){const t=/^(il|elle|on)$/.test(subj)&&/[ea]$/.test(conj);const suf=(t?'-t-':'-')+subj;add(conj+suf,'conj',cp+(t?' t':'')+' '+PP[subj],{base:conj,suf})}
+  else add(conj,'conj',cp,{base:conj});
+  if(o.neg)add('pas','neg','pa');
+  if(o.modal)add(v.inf,'inf',v.p);
+  const ng=o.neg&&c[3];add(ng?c[3]:c[0],'comp',ng?c[4]:c[2]);
+  for(let i=0;i<T.length-1;i++){const a=T[i],b=T[i+1];if(/^(je|ne|est-ce que)$/.test(a.w)&&/^[aeiouyhéèêâ]/i.test(b.w)){a.w=a.w.slice(0,-1)+"'";a.el=true;a.p={je:'zh',ne:'n','est-ce que':'ésk'}[a.w0]}}
+  const end=o.q?' ?':tn==='imp'?' !':'.';
+  let s='';T.forEach(t=>{s+=t.w+(t.el?'':' ')});
+  let pr='';T.forEach((t,i)=>{let p=t.p;const pv=T[i-1];if(pv&&pv.r==='subj'&&/^(nous|vous|ils|elles|on)$/.test(pv.w0)&&/^[aeiouéèêõãẽöü]/.test(p))p=(pv.w0==='on'?'n':'z')+p;pr+=p+(t.el?'':' ')});
+  return{o,T,fr:cap(s.trim())+end,conj,ck,end,pron:pr.trim(),es:esOf(o),comp:c};
+}
+function esOf(o){
+  const v=V[o.verb],c=v.comps[o.ci]||v.comps[0],cmp=c[1],out=[];
+  const wrap=s=>o.q?'¿'+cap(s)+'?':o.tense==='imp'?'¡'+cap(s)+'!':cap(s)+'.';
+  if(o.modal==='faut'){
+    out.push((o.neg?(o.tense==='cond'?'no se debería':'no se debe'):(o.tense==='cond'?'habría que':'hay que'))+' '+v.es+' '+cmp);
+    if(o.neg)out.push((o.tense==='cond'?'no habría que':'no hay que')+' '+v.es+' '+cmp);
+  }else if(o.tense==='imp'){
+    const i=IMPI[o.pron];out.push((o.neg?'no '+v.esN[i]:v.esI[i])+' '+cmp);
+    if(o.pron==='vous')out.push((o.neg?'no ':'')+v.esU[1]+' '+cmp,(o.neg?'no ':'')+v.esU[0]+' '+cmp);
+  }else{
+    const mk=(i,sj)=>{const f=o.tense==='pres'?'esP':'esCo';const vv=o.modal?V[o.modal][f][i]+' '+v.es:v[f][i];return[sj,o.neg?'no':'',vv,cmp].filter(Boolean).join(' ')};
+    out.push(mk(ESI[o.pron],ESS[o.pron]));
+    if(o.pron==='vous')out.push(mk(5,'ustedes'),mk(2,'usted'));
+  }
+  return out.map(wrap);
+}
+const esShow=b=>b.o.pron==='vous'&&b.es.length>2?b.es[0]+' / '+b.es[2]:b.es[0];
+function frAlts(o,wide){
+  const L=[build(o).fr];
+  if(o.q){['ec','int','inv'].forEach(q=>{if(q!==o.q&&!(q==='inv'&&o.pron==='je'&&o.modal!=='faut'))L.push(build({...o,q}).fr)})}
+  if(wide&&o.pron==='nous'&&o.tense!=='imp'&&o.modal!=='faut')frAlts({...o,pron:'on'}).forEach(s=>L.push(s));
+  return L;
+}
+function fixO(o){
+  const v=V[o.verb];
+  if(o.tense==='imp'){if(v.noimp)o.tense='pres';else{o.modal='';o.q=null;if(!(o.pron in IMPI))o.pron='tu'}}
+  if(o.verb==='vouloir'&&o.modal&&o.modal!=='faut')o.modal='';
+  if(o.q==='inv'&&o.pron==='je'&&o.modal!=='faut')o.q='ec';
+  if(!v.comps[o.ci])o.ci=0;
+  return o;
+}
+function tokHtml(b){
+  const o=b.o,base=build({verb:o.verb,ci:o.ci,pron:'je',modal:'',tense:'pres',neg:false,q:null});
+  const bcomp=base.T[base.T.length-1].w0;
+  const parts=b.T.map((t,i)=>{
+    let w=i===0?cap(t.w):t.w,ch=false,inner;
+    if(t.r==='q'||t.r==='neg'||t.r==='inf')ch=true;
+    else if(t.r==='subj')ch=t.w0!=='je';
+    else if(t.r==='comp')ch=t.w0!==bcomp;
+    if(t.r==='conj'){
+      const changed=t.base!==base.conj;
+      let bw=i===0?cap(t.base):t.base;
+      inner=formHtml(bw,b.ck,o.tense,changed)+(t.suf?'<b>'+esc(t.suf)+'</b>':'');
+      return '<span class="tk">'+inner+'</span>'+(t.el?'':' ');
+    }
+    return '<span class="tk'+(ch?' chg':'')+'">'+esc(w)+'</span>'+(t.el?'':' ');
+  }).join('').trim();
+  return parts+'<span class="tk'+(o.q||o.tense==='imp'?' chg end':'')+'">'+esc(b.end)+'</span>';
+}
+
+/* ============ temario ============ */
+const MODS=[[1,'Les bases','Fundamentos'],[2,'Les articles','Artículos'],[3,'Les verbes','Verbos'],[4,'Les temps et les modes','Tiempos y modos'],[5,'Les verbes modaux','Verbos modales'],[6,'La négation','Negación'],[7,"L'interrogation",'Preguntas'],[8,'Les possessifs','Posesivos'],[9,'Les formes impersonnelles','Formas impersonales'],[10,'Les prépositions','Preposiciones'],[11,'Indiquer un itinéraire','Direcciones'],[12,'Le temps et les nombres','Tiempo y números'],[13,'La communication quotidienne','Comunicación cotidiana'],[14,'La vie au Québec','La vida en Quebec']];
+const READ="Bonjour Ana,\nLe cours de francisation commence le lundi 12 janvier à 8 h 30, au local 204. Apportez un cahier, un crayon et votre carte d'identité. La pause est à 10 h. Il n'y a pas de cours le vendredi.\nBonne journée !\nMarc, secrétariat";
+const TOPICS=[
+{id:'t01',m:1,st:'est',fr:"Les pronoms personnels et la structure de la phrase",es:"Pronombres personales y estructura de la oración",
+d:"Los pronombres sujeto dicen <b>quién</b> hace la acción. En francés son <b>obligatorios</b>: en español decimos «hablo», en francés siempre «je parle».",
+u:"Para saber quién actúa y elegir la terminación correcta del verbo.",
+w:"En toda oración con verbo conjugado. La única excepción es el imperativo (Parle !).",
+r:"Es la palabra justo antes del verbo (o antes de ne): <span class=fr>je, tu, il, elle, on, nous, vous, ils, elles</span>.",
+f:"Sujeto + !verbo conjugado + complemento",
+tb:{h:['Pronombre','Español','Nota'],k:['fr','es',''],r:[["je (j')","yo","j' delante de vocal o h muda: j'ai, j'habite"],["tu","tú","informal: amigos, familia, niños"],["il / elle","él / ella",""],["on","nosotros (informal) / se","se conjuga como il: on parle"],["nous","nosotros","más formal o escrito"],["vous","vosotros / usted / ustedes","formal o plural"],["ils","ellos","también para un grupo mixto"],["elles","ellas","solo grupo femenino"]]},
+ex:[["Nous parlons français.","Hablamos francés.","nu parlõ frãsé"],["Elle ne parle pas anglais.","Ella no habla inglés.","el në parl pa ãglé"],["Est-ce que vous parlez espagnol ?","¿Habla usted español? / ¿Habláis español?","ésk vu parlé espanyol"]],
+c:[["on","On parle français.","Hablamos francés. / Se habla francés."],["nous","Nous parlons français.","Hablamos francés."],["tu ↔ vous","Tu parles… / Vous parlez…","tú (amigo) ↔ usted (profesor, desconocido)"]],
+e:[["Parle français.","Je parle français.","Sin sujeto parece una orden. El sujeto es obligatorio."],["On parlons français.","On parle français.","on significa «nosotros», pero se conjuga como il / elle."],["Je ai un livre.","J'ai un livre.","je → j' delante de vocal o h muda."]],
+x:["En Québec, en la conversación casi siempre se usa <span class=fr>on</span> en lugar de <span class=fr>nous</span>.","<span class=fr>ils</span> se usa para un grupo mixto, aunque haya un solo hombre.","<span class=fr>vous</span> puede ser una persona (usted) o varias (vosotros / ustedes)."],
+s:"Sujeto + verbo + complemento.\nEl sujeto es obligatorio (excepto en el imperativo).\non = nosotros, pero se conjuga como il : on parle.\nje → j' delante de vocal : j'ai, j'habite.",
+q:[{q:"___ parlons français.",o:["Je","Nous","On","Vous"],a:1,w:"La terminación -ons solo va con nous."},{q:"On ___ au cinéma ce soir. (aller)",o:["allons","va","vont"],a:1,w:"on se conjuga como il: on va."},{t:'in',iF:"Traduisez en français.",iE:"Traduce al francés.",q:"Ellas hablan inglés.",c:'es',a:["Elles parlent anglais."],w:"Ellas (solo mujeres) → elles; la terminación -ent no se pronuncia."}],
+pr:'on',lab:{pron:'on'}},
+{id:'t02',m:1,st:'est',fr:"Être et avoir",es:"Être y avoir",
+d:"Son los dos verbos más importantes del francés. <b>être</b> = ser / estar. <b>avoir</b> = tener.",
+u:"Para presentarte, describir, decir dónde estás, tu edad y lo que tienes. Más adelante también sirven para formar el pasado (passé composé).",
+w:"être: identidad, nacionalidad, profesión, estado, lugar. avoir: posesión, edad y sensaciones (avoir faim, soif, froid, chaud, peur, sommeil, besoin de).",
+r:"Formas de être: <span class=fr>suis, es, est, sommes, êtes, sont</span>. Formas de avoir: <span class=fr>ai, as, a, avons, avez, ont</span>.",
+f:"Sujeto + !être + adjetivo o lugar || Sujeto + !avoir + sustantivo",
+tb:{h:['Pronombre','être','avoir'],k:['fr','fr','fr'],r:[["je","suis","ai (j'ai)"],["tu","es","as"],["il / elle / on","est","a"],["nous","sommes","avons"],["vous","êtes","avez"],["ils / elles","sont","ont"]]},
+ex:[["J'ai vingt-cinq ans.","Tengo veinticinco años.","zhé vẽtsẽk ã"],["Je ne suis pas fatiguée.","No estoy cansada.","zhë në sui pa fatigué"],["Est-ce que tu as faim ?","¿Tienes hambre?","ésk tü a fẽ"]],
+c:[["Edad","J'ai 30 ans.","Tengo 30 años (nunca «je suis 30 ans»)."],["Sensaciones","J'ai faim, j'ai froid, j'ai peur.","Tengo hambre, frío, miedo."],["Estado","Je suis fatigué(e), content(e).","Estoy cansado(a), contento(a)."],["Sonido","ils sont (il sõ) ≠ ils ont (il zõ)","son / están ≠ tienen"]],
+e:[["Je suis 25 ans.","J'ai 25 ans.","La edad va con avoir."],["Je suis faim.","J'ai faim.","Hambre, sed, frío, calor, miedo y sueño van con avoir."],["Il et content.","Il est content.","et = y (conjunción); est = es / está (verbo)."]],
+x:["Los dos son irregulares: memoriza la tabla completa.","Profesión sin artículo: <span class=fr>Je suis infirmière.</span>","<span class=fr>avoir besoin de</span> = necesitar: <span class=fr>J'ai besoin d'aide.</span>"],
+s:"être = ser / estar : je suis, tu es, il est, nous sommes, vous êtes, ils sont.\navoir = tener : j'ai, tu as, il a, nous avons, vous avez, ils ont.\nEdad, hambre, frío, miedo → avoir.",
+q:[{q:"Nous ___ étudiants. (être)",o:["sommes","avons","êtes"],a:0,w:"être con nous: sommes."},{q:"J'___ froid.",o:["suis","ai","es"],a:1,w:"El frío se «tiene»: j'ai froid."},{t:'in',iF:"Conjuguez « avoir » au présent.",iE:"Conjuga avoir en presente.",q:"Ils ___ deux enfants.",a:["ont"],w:"ils ont (con liaison: il zõ)."}],
+pr:'etre-avoir',lab:{verb:'etre'}},
+{id:'t03',m:1,st:'est',fr:"Le genre, le nombre et l'accord",es:"Género, número y concordancia",
+d:"Cada sustantivo es masculino o femenino, singular o plural. Los artículos y los adjetivos <b>cambian</b> para acompañarlo: eso es la concordancia (l'accord).",
+u:"Para describir personas y cosas sin errores.",
+w:"Siempre que uses un artículo o un adjetivo.",
+r:"Femenino: normalmente + e (grand → grande). Plural: + s (grands, grandes). La s del plural no se pronuncia: se oye en el artículo (le / la → les).",
+f:"adjetivo + !e = femenino || adjetivo + !s = plural || adjetivo + !es = femenino plural",
+tb:{h:['Masc. sing.','Fem. sing.','Masc. plural','Fem. plural'],k:['fr','fr','fr','fr'],r:[["grand","grand<b>e</b>","grand<b>s</b>","grand<b>es</b>"],["content","content<b>e</b>","content<b>s</b>","content<b>es</b>"],["français","français<b>e</b>","français","français<b>es</b>"],["espagnol","espagnol<b>e</b>","espagnol<b>s</b>","espagnol<b>es</b>"],["canadien","canadien<b>ne</b>","canadien<b>s</b>","canadien<b>nes</b>"],["sérieux","sérieu<b>se</b>","sérieux","sérieu<b>ses</b>"],["jeune","jeune","jeune<b>s</b>","jeune<b>s</b>"]]},
+ex:[["Elle est contente.","Ella está contenta.","el é kõtãt"],["Ils ne sont pas grands.","No son altos.","il në sõ pa grã"],["Est-ce qu'elle est canadienne ?","¿Ella es canadiense?","ésk el é kanadién"]],
+c:[["Pronunciación","grand (grã) → grande (grãd)","En femenino se oye la consonante final."],["Género distinto","le lait, la mer, la voiture","la leche, el mar, el coche"]],
+e:[["Elle est content.","Elle est contente.","El adjetivo concuerda con elle (femenino)."],["Les livre","Les livres","En plural, + s también en el sustantivo."],["Elle est mexicain.","Elle est mexicaine.","Nacionalidad en femenino: + e."]],
+x:["Los adjetivos terminados en -e no cambian: jeune, facile, rapide.","-eux → -euse; -ien → -ienne; -if → -ive (sportif → sportive).","Género distinto del español: le lait, le sel, la mer, la voiture."],
+s:"Femenino : + e (grand → grande).\nPlural : + s (grands, grandes). La s no se pronuncia.\n-ien → -ienne ; -eux → -euse.\nAdjetivos en -e no cambian en femenino.",
+q:[{q:"Marie est ___.",o:["français","française","françaises"],a:1,w:"Marie = femenino singular: française."},{q:"Les étudiants sont ___.",o:["content","contente","contents"],a:2,w:"Masculino plural: + s."},{t:'in',iF:"Mettez au féminin.",iE:"Pon en femenino.",q:"Il est canadien. → Elle est ___.",a:["canadienne"],w:"-ien → -ienne."}]},
+{id:'t04',m:2,st:'est',fr:"Les articles : définis, indéfinis, partitifs et contractés",es:"Artículos definidos, indefinidos, partitivos y contractos",
+d:"El artículo va delante del sustantivo. Indica el género, el número y si hablamos de algo conocido, de algo nuevo o de una cantidad que no se cuenta.",
+u:"Casi ningún sustantivo francés va sin artículo.",
+w:"Definido: algo conocido o en general (J'aime le café). Indefinido: uno, algo nuevo (Je veux un café). Partitivo: una cantidad que no se cuenta (Je bois du café). Contracto: à o de + le / les.",
+r:"Mira la palabra delante del sustantivo: <span class=fr>le, la, l', les / un, une, des / du, de la, de l' / au, aux</span>.",
+f:"à + le = !au || à + les = !aux || de + le = !du || de + les = !des",
+tb:{h:['Tipo','Masculino','Femenino','Vocal','Plural'],k:['','fr','fr','fr','fr'],r:[["Definido","le","la","l'","les"],["Indefinido","un","une","un / une","des"],["Partitivo","du","de la","de l'","des"],["à + artículo","au","à la","à l'","aux"],["de + artículo","du","de la","de l'","des"]]},
+ex:[["Je vais au dépanneur.","Voy a la tienda de la esquina.","zhë vé o depanör"],["Je ne mange pas de pain.","No como pan.","zhë në mãzh pa dë pẽ"],["Est-ce que tu veux du café ?","¿Quieres café?","ésk tü vö dü kafé"]],
+c:[["En general","J'aime le café.","Me gusta el café."],["Una unidad","Je veux un café.","Quiero un café."],["Una cantidad","Je bois du café.","Tomo café."]],
+e:[["Je vais à le cinéma.","Je vais au cinéma.","à + le se contrae: au."],["J'aime du chocolat.","J'aime le chocolat.","Después de aimer, adorer, détester → artículo definido."],["Je mange pain.","Je mange du pain.","En francés el sustantivo casi nunca va solo."]],
+x:["Con cantidades: beaucoup de, un peu de, un kilo de → solo de: beaucoup de café.","En negativo, un / une / des / du / de la → de (ver Negación).","à la y à l' no se contraen."],
+s:"le / la / l' / les : conocido o en general.\nun / une / des : uno, algo nuevo.\ndu / de la / de l' : cantidad no contable.\nà + le = au ; à + les = aux ; de + le = du ; de + les = des.",
+q:[{q:"Je vais ___ cinéma.",o:["au","à le","à la"],a:0,w:"à + le = au."},{q:"Je vais ___ bibliothèque.",o:["au","à la","aux"],a:1,w:"bibliothèque es femenino: à la."},{q:"Le matin, je mange ___ pain.",o:["le","du","un"],a:1,w:"Cantidad no contable → partitivo du."},{q:"J'aime ___ musique.",o:["de la","la","une"],a:1,w:"Gustos → artículo definido."}]},
+{id:'t05',m:3,st:'est',fr:"Les verbes des 1er, 2e et 3e groupes",es:"Verbos del primer, segundo y tercer grupo",
+d:"Los verbos se clasifican en tres grupos según su infinitivo. El grupo te dice qué terminaciones usar.",
+u:"Para conjugar verbos nuevos sin memorizar cada uno.",
+w:"Cada vez que encuentras un verbo nuevo: mira su infinitivo y su forma con nous.",
+r:"1er grupo: infinitivo en -er (parler). 2º grupo: -ir con nous -issons (finir → finissons). 3er grupo: todos los demás (venir, prendre, faire, pouvoir) y aller.",
+f:"-er → !1er grupo || -ir + nous -issons → !2º grupo || el resto → !3er grupo",
+tb:{h:['Grupo','Ejemplos','je','nous','Nota'],k:['','fr','fr','fr',''],r:[["1er (-er)","parler, manger, habiter","parle","parlons","Regulares (≈ 90 % de los verbos)"],["2º (-ir, -issons)","finir, choisir, réussir","finis","finissons","Regulares"],["3er","être, avoir, aller, faire, prendre, venir, pouvoir","prends","prenons","Irregulares: hay que memorizarlos"]]},
+ex:[["Nous finissons le cours à midi.","Terminamos la clase a mediodía.","nu finisõ lë kur a midi"],["Je ne prends pas l'autobus.","No tomo el autobús.","zhë në prã pa lotobüs"],["Est-ce que vous habitez à Laval ?","¿Vive usted en Laval?","ésk vu zabité a laval"]],
+c:[["1er","parler → nous parlons","sin -iss-"],["2º","finir → nous finissons","con -iss-"],["3er, en -ir","venir → nous venons","parece del 2º, pero no lleva -iss-"]],
+e:[["Nous finons.","Nous finissons.","2º grupo: -iss- en el plural."],["Je vas.","Je vais.","aller termina en -er pero es irregular (3er grupo)."],["Je venis.","Je viens.","venir es del 3er grupo."]],
+x:["aller es la única excepción importante en -er: je vais, tu vas, il va…","Algunos -ir son del 3er grupo: venir, partir, dormir, sortir."],
+s:"1er grupo : -er (parler) → e, es, e, ons, ez, ent.\n2º grupo : -ir con -issons (finir).\n3er grupo : irregulares + aller.",
+q:[{q:"« choisir » pertenece al…",o:["1er grupo","2º grupo","3er grupo"],a:1,w:"nous choisissons → 2º grupo.",c:'es'},{q:"« aller » pertenece al…",o:["1er grupo","2º grupo","3er grupo"],a:2,w:"Termina en -er pero es irregular.",c:'es'},{t:'in',iF:"Conjuguez « finir » au présent.",iE:"Conjuga finir en presente.",q:"Nous ___ l'exercice.",a:["finissons"],w:"2º grupo: fin + issons."}],
+pr:'pres',lab:{verb:'finir'}},
+{id:'t06',m:3,st:'est',fr:"Les radicaux et les terminaisons",es:"Raíces y terminaciones verbales",
+d:"Un verbo conjugado tiene dos partes: la <b>raíz</b> (da el significado) y la <b>terminación</b> (indica la persona y el tiempo): parl + <b>ons</b>.",
+u:"Para conjugar cualquier verbo y para reconocer el tiempo de una oración en un examen.",
+w:"Al conjugar y al leer: la terminación te dice quién hace la acción y cuándo.",
+r:"Separa el final: -e, -es, -ons, -ez, -ent (presente -er) / -ais, -ait, -ions, -iez, -aient (condicional). Los irregulares cambian también la raíz.",
+f:"raíz + !terminación || parl + !ons → parlons || pourr + !ais → pourrais",
+tb:{h:['','pouvoir','vouloir','devoir'],k:['','fr','fr','fr'],r:[["je, tu, il","<b>peu</b>x, <b>peu</b>t","<b>veu</b>x, <b>veu</b>t","<b>doi</b>s, <b>doi</b>t"],["nous, vous","<b>pouv</b>ons, <b>pouv</b>ez","<b>voul</b>ons, <b>voul</b>ez","<b>dev</b>ons, <b>dev</b>ez"],["ils, elles","<b>peuv</b>ent","<b>veul</b>ent","<b>doiv</b>ent"],["condicional","<b>pourr</b>ais…","<b>voudr</b>ais…","<b>devr</b>ais…"]]},
+ex:[["Ils peuvent venir demain.","Pueden venir mañana.","il pöv vënir dëmẽ"],["Vous ne voulez pas de café ?","¿No quiere café?","vu në vulé pa dë kafé"],["Est-ce que nous devons payer ?","¿Tenemos que pagar?","ésk nu dëvõ peyé"]],
+c:[["Suenan igual","parle, parles, parlent","parl"],["Suenan distinto","parlons, parlez","parlõ, parlé"],["peux / peut","je peux, il peut","pö, pö: suenan igual, se escriben distinto"]],
+e:[["Ils pouvent.","Ils peuvent.","Con ils la raíz es peuv-."],["Nous peuvons.","Nous pouvons.","Con nous la raíz es pouv-."],["Je peut.","Je peux.","je y tu terminan en -x; il en -t."]],
+x:["Las terminaciones -e, -es y -ent del verbo NO se pronuncian.","Pero la -ent de otras palabras sí suena: souvent (suvã), le parent."],
+s:"Verbo = raíz + terminación.\npouvoir : peu- (je, tu, il) / pouv- (nous, vous) / peuv- (ils) / pourr- (condicional).\nvouloir : veu- / voul- / veul- / voudr-.\n-e, -es, -ent del verbo son mudas.",
+q:[{q:"Ils ___ parler français. (pouvoir)",o:["peut","peuvent","pouvent"],a:1,w:"ils → raíz peuv- + ent."},{q:"Vous ___ un café ? (vouloir)",o:["voulez","veulez","veux"],a:0,w:"vous → raíz voul- + ez."},{q:"¿Qué terminación indica condicional?",o:["-ons","-rait","-ez"],a:1,w:"r + -ait = condicional.",c:'es'}],
+pr:'modal',lab:{modal:'pouvoir'}},
+{id:'t07',m:3,st:'est',fr:"Les verbes en -cer et en -ger",es:"Verbos terminados en -CER y -GER",
+d:"Son verbos regulares del 1er grupo con un pequeño cambio de escritura en <b>nous</b>, para conservar el sonido.",
+u:"Para escribir bien commencer, manger, voyager, nager, changer, placer…",
+w:"Con nous en presente (y más adelante en otros tiempos, delante de a y o).",
+r:"Si el infinitivo termina en -cer o -ger, revisa la forma con nous.",
+f:"-cer: c → !ç delante de o (commençons) || -ger: g → !ge delante de o (mangeons)",
+tb:{h:['Pronombre','manger','commencer'],k:['fr','fr','fr'],r:[["je","mange","commence"],["tu","manges","commences"],["il / elle / on","mange","commence"],["nous","man<b>ge</b>ons","commen<b>ç</b>ons"],["vous","mangez","commencez"],["ils / elles","mangent","commencent"]]},
+ex:[["Nous mangeons à midi.","Comemos a mediodía.","nu mãzhõ a midi"],["Nous ne commençons pas à 8 h.","No empezamos a las 8.","nu në komãsõ pa a üit ör"],["Est-ce que nous voyageons en train ?","¿Viajamos en tren?","ésk nu vuayazhõ ã trẽ"]],
+c:[["Sin cambio","nous parlons","parl + ons"],["-ger","nous mangeons","se conserva el sonido «zh»"],["-cer","nous commençons","se conserva el sonido «s»"]],
+e:[["Nous mangons.","Nous mangeons.","g + o sonaría como «g» dura: hace falta la e."],["Nous commencons.","Nous commençons.","c + o sonaría «k»: hace falta la ç."]],
+x:["Otros -ger: voyager, nager, changer, partager, ranger.","Otros -cer: placer, avancer, lancer, annoncer."],
+s:"-ger : nous mangeons (ge + o).\n-cer : nous commençons (ç + o).\nSolo cambia nous ; el resto es regular.",
+q:[{t:'in',iF:"Conjuguez au présent.",iE:"Conjuga en presente.",q:"Nous ___ (voyager) beaucoup.",a:["voyageons"],w:"-ger → nous …geons."},{t:'in',iF:"Conjuguez au présent.",iE:"Conjuga en presente.",q:"Nous ___ (commencer) le cours.",a:["commençons"],w:"-cer → nous …çons."},{q:"Vous ___ (manger) ici ?",o:["mangez","mangeez","mangeons"],a:0,w:"Con vous no hay cambio: mangez."}],
+pr:'cer-ger',lab:{verb:'manger',pron:'nous'}},
+{id:'t08',m:4,st:'est',fr:"Le présent de l'indicatif",es:"Presente del indicativo",
+d:"Es el tiempo de lo que pasa ahora, de los hábitos y de los hechos. «Indicativo» es el modo de los hechos reales.",
+u:"Para hablar de ti, de tu rutina y de lo que pasa en este momento.",
+w:"Ahora (Je parle avec le professeur), hábitos (Je travaille le samedi), hechos (Montréal est au Québec) y planes con fecha (Demain, je commence).",
+r:"No hay <b>-r-</b> antes de la terminación. Terminaciones -e, -es, -e, -ons, -ez, -ent (verbos -er) o -s, -s, -t (otros).",
+f:"Sujeto + raíz + !terminación del presente",
+tb:{v:'parler',t:'pres'},
+ex:[["Je parle français.","Hablo francés.","zhë parl frãsé"],["Je ne parle pas français.","No hablo francés.","zhë në parl pa frãsé"],["Est-ce que je parle français ?","¿Hablo francés?","ésk zhë parl frãsé"]],
+c:[["Presente","Je peux parler.","Puedo hablar."],["Condicional","Je pourrais parler.","Podría hablar."],["«Estoy hablando»","Je parle.","El presente francés también expresa la acción en curso."]],
+e:[["Je suis parlant.","Je parle.","No se usa être + gerundio: el presente basta."],["Je parles.","Je parle.","Con je, la terminación -er es -e."],["Ils parlont.","Ils parlent.","Con ils, -ent (muda)."]],
+x:["Irregulares frecuentes: être, avoir, aller, faire, pouvoir, vouloir, devoir, prendre, venir…","Para insistir en «estoy haciéndolo ahora»: être en train de (ver Más adelante)."],
+s:"Presente = ahora, hábitos, hechos.\n-er : e, es, e, ons, ez, ent.\nOtros : s, s, t, ons, ez, ent.\nSin r antes de la terminación (≠ condicional).",
+q:[{q:"Tu ___ (habiter) à Montréal ?",o:["habite","habites","habitez"],a:1,w:"tu → -es."},{q:"¿Qué oración está en presente?",o:["Je voudrais un café.","Je veux un café.","Je pourrais venir."],a:1,w:"veux no tiene -r- antes de la terminación.",c:'es'},{t:'in',iF:"Conjuguez au présent.",iE:"Conjuga en presente.",q:"Elles ___ (prendre) le métro.",a:["prennent"],w:"prendre: ils / elles prennent (doble n)."}],
+pr:'pres',lab:{tense:'pres'}},
+{id:'t09',m:4,st:'apr',fr:"Le conditionnel présent",es:"Condicional presente",
+d:"Es el «-ría» del español: <b>podría, querría, debería, hablaría</b>.",
+u:"Para pedir con cortesía (Je voudrais un café), aconsejar (Tu devrais dormir) e imaginar o desear (J'aimerais voyager).",
+w:"En tiendas, cafés, oficinas, con el profesor: es la forma educada de pedir.",
+r:"Siempre hay una <b>r</b> + -ais, -ais, -ait, -ions, -iez, -aient: <span class=fr>pour<b>rais</b>, voud<b>rait</b>, parle<b>rions</b></span>.",
+f:"raíz del futuro + !-ais, -ais, -ait, -ions, -iez, -aient || verbos -er / -ir: infinitivo + !ais (parlerais) || irregulares: !pourr-, voudr-, devr-, ser-, aur-, ir-, fer-",
+tb:{v:'pouvoir',t:'cond'},
+ex:[["Je pourrais parler français.","Podría hablar francés.","zhë puré parlé frãsé"],["Je ne pourrais pas parler français.","No podría hablar francés.","zhë në puré pa parlé frãsé"],["Est-ce que je pourrais parler français ?","¿Podría hablar francés?","ésk zhë puré parlé frãsé"]],
+c:[["pouvoir","je peux → je pourrais","puedo → podría"],["vouloir","je veux → je voudrais","quiero → querría / quisiera"],["devoir","je dois → je devrais","debo → debería"],["nous","nous pouvons → nous pourrions","podemos → podríamos"]],
+e:[["Je voudrai un café.","Je voudrais un café.","Sin -s es futuro simple (querré)."],["Je pouvrais.","Je pourrais.","La raíz del condicional de pouvoir es pourr- (dos r)."],["Nous pourrons.","Nous pourrions.","-rons es futuro; el condicional es -rions."]],
+x:["je voudrais y je voudrai suenan casi igual: por escrito, la -s marca el condicional.","Raíces irregulares: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-."],
+s:"Condicional = -ría.\nRaíz con r + ais, ais, ait, ions, iez, aient.\npourr- / voudr- / devr-.\nJe voudrais… = forma educada de pedir.",
+q:[{q:"Nous ___ venir demain. (pouvoir, condicional)",o:["pourrions","pouvons","pourrons"],a:0,w:"nous + condicional: -rions."},{q:"Elle ___ un thé. (vouloir, condicional)",o:["voudrais","voudrait","veut"],a:1,w:"elle → -ait: voudrait."},{q:"¿Qué expresa « Tu devrais dormir » ?",o:["Una orden","Un consejo","Un hecho"],a:1,w:"devoir en condicional = consejo.",c:'es'}],
+pr:'cond',lab:{modal:'pouvoir',tense:'cond'}},
+{id:'t10',m:4,st:'est',fr:"L'impératif présent",es:"Imperativo presente",
+d:"Sirve para dar órdenes, instrucciones o consejos. <b>No lleva sujeto</b> y solo existe con tu, nous y vous.",
+u:"Para entender las instrucciones del profesor (Écoutez ! Répétez !), las indicaciones (Tournez à gauche) y las recetas.",
+w:"Instrucciones, direcciones, invitaciones (Allons au café !).",
+r:"La oración empieza directamente por el verbo, sin pronombre, y suele terminar en ! o en punto.",
+f:"!(sin sujeto) + verbo en presente (tu / nous / vous) || tu + verbo en -er: !sin -s (tu parles → Parle !)",
+tb:{v:'parler',t:'imp'},
+ex:[["Parlez plus lentement, s'il vous plaît.","Hable más despacio, por favor.","parlé plü lãtmã sil vu plé"],["Ne parle pas anglais en classe !","¡No hables inglés en clase!","në parl pa ãglé ã klas"],["Pouvez-vous répéter, s'il vous plaît ?","¿Puede repetir, por favor?","puvé vu repeté sil vu plé"]],
+c:[["Presente","Tu parles français.","Hablas francés."],["Imperativo","Parle français !","¡Habla francés!"],["Pedido cortés","Pourriez-vous parler français ?","¿Podría hablar francés? (más educado que el imperativo)"]],
+e:[["Parles français !","Parle français !","Con tu, los verbos en -er pierden la s."],["Tu écoute !","Écoute !","El imperativo no lleva sujeto."],["Vas à droite !","Va à droite !","aller también pierde la s: va."]],
+x:["être: sois, soyons, soyez. avoir: aie, ayons, ayez.","Delante de y o en vuelve la s: Vas-y ! Manges-en !","Negativo: ne + verbo + pas: Ne parle pas !","El imperativo no tiene forma interrogativa: para preguntar con cortesía se usa pouvoir (ejemplo 3)."],
+s:"Sin sujeto. Solo tu, nous, vous.\ntu + -er : sin s (Parle ! Va !).\nNegativo : Ne parle pas !\nêtre : sois, soyons, soyez.",
+q:[{q:"(tu, écouter) ___ le professeur !",o:["Écoutes","Écoute","Tu écoutes"],a:1,w:"tu + -er: sin s y sin sujeto."},{q:"(vous, prendre) ___ la deuxième rue.",o:["Prenez","Prendez","Vous prenez"],a:0,w:"Imperativo de vous = forma del presente sin sujeto."},{t:'in',iF:"Mettez à la forme négative.",iE:"Pon en negativo.",q:"Mange ici !",a:["Ne mange pas ici !"],w:"ne + verbo + pas."}],
+pr:'imp',lab:{tense:'imp',pron:'tu'}},
+{id:'t11',m:5,st:'apr',fr:"Les verbes modaux : pouvoir, vouloir, devoir",es:"Verbos modales: pouvoir, vouloir y devoir",
+d:"Se combinan con otro verbo en <b>infinitivo</b>. pouvoir = poder (capacidad o permiso), vouloir = querer (deseo), devoir = deber / tener que (obligación).",
+u:"Para pedir permiso, expresar deseos y obligaciones y hacer pedidos educados.",
+w:"Cada vez que en español dirías «puedo / quiero / debo + verbo».",
+r:"Un verbo conjugado (peux, veux, dois…) seguido de un verbo sin conjugar, terminado en -er, -ir, -re o -oir.",
+f:"Sujeto + !modal conjugado + !infinitivo + complemento || ¡Sin «de» entre los dos verbos!",
+tb:{h:['Pronombre','pouvoir','vouloir','devoir'],k:['fr','fr','fr','fr'],r:[["je","peu<b>x</b>","veu<b>x</b>","doi<b>s</b>"],["tu","peu<b>x</b>","veu<b>x</b>","doi<b>s</b>"],["il / elle / on","peu<b>t</b>","veu<b>t</b>","doi<b>t</b>"],["nous","pouv<b>ons</b>","voul<b>ons</b>","dev<b>ons</b>"],["vous","pouv<b>ez</b>","voul<b>ez</b>","dev<b>ez</b>"],["ils / elles","peuv<b>ent</b>","veul<b>ent</b>","doiv<b>ent</b>"],["condicional (je)","pourr<b>ais</b>","voudr<b>ais</b>","devr<b>ais</b>"]]},
+ex:[["Je peux parler français.","Puedo hablar francés.","zhë pö parlé frãsé"],["Je ne peux pas parler français.","No puedo hablar francés.","zhë në pö pa parlé frãsé"],["Est-ce que je peux parler français ?","¿Puedo hablar francés?","ésk zhë pö parlé frãsé"]],
+c:[["Directo","Je veux un café.","Quiero un café."],["Cortés","Je voudrais un café.","Quisiera un café."],["Obligación","Tu dois étudier.","Debes estudiar."],["Consejo","Tu devrais étudier.","Deberías estudiar."],["Capacidad","Je peux venir.","Puedo venir."],["Posibilidad","Je pourrais venir.","Podría venir."]],
+e:[["Je peux de parler.","Je peux parler.","Nunca «de» entre el modal y el infinitivo."],["Je ne peux parler pas.","Je ne peux pas parler.","ne… pas rodean al modal conjugado."],["Il peux.","Il peut.","il / elle / on → -t."],["Je veux parle.","Je veux parler.","El segundo verbo va en infinitivo."]],
+x:["vouloir puede ir solo con un sustantivo: Je veux un café.","peux / peut y veux / veut suenan igual (pö, vö): la diferencia es escrita.","devoir + dinero = deber: Je dois 20 $."],
+s:"Modal conjugado + infinitivo. Sin « de ».\npeux, peux, peut, pouvons, pouvez, peuvent.\nveux, veux, veut, voulons, voulez, veulent.\ndois, dois, doit, devons, devez, doivent.\nNegativo : Je ne peux pas parler.",
+q:[{q:"Je ___ partir à 17 h. (devoir)",o:["dois","doit","devons"],a:0,w:"je → dois."},{q:"Elle veut ___ le métro.",o:["prend","prendre","de prendre"],a:1,w:"Después del modal: infinitivo, sin de."},{q:"On ___ entrer ? (pouvoir)",o:["peut","pouvons","peux"],a:0,w:"on se conjuga como il: peut."}],
+pr:'modal',lab:{modal:'pouvoir'}},
+{id:'t12',m:6,st:'apr',fr:"La négation et le changement des articles",es:"Negación y cambio de artículos",
+d:"Para negar se usan <b>dos palabras</b>: <b>ne</b> antes del verbo conjugado y <b>pas</b> justo después. Además, un / une / des / du / de la se convierten en <b>de</b>.",
+u:"Para decir que algo no es así, que no tienes algo o que no puedes hacer algo.",
+w:"En toda oración negativa.",
+r:"Busca ne (o n') y pas: el verbo conjugado está entre los dos.",
+f:"Sujeto + !ne + verbo conjugado + !pas + (infinitivo) + complemento || un / une / des / du / de la → !de (d')",
+tb:{h:['Afirmativa','Negativa','Qué cambia'],k:['fr','fr',''],r:[["Je mange une pomme.","Je ne mange pas <b>de</b> pomme.","une → de"],["J'ai un livre.","Je <b>n'</b>ai pas <b>de</b> livre.","ne → n' delante de vocal; un → de"],["Je veux de l'eau.","Je ne veux pas <b>d'</b>eau.","de l' → d'"],["Je peux parler.","Je ne peux pas parler.","ne… pas alrededor de peux"],["Je suis à l'école.","Je ne suis pas à l'école.","el artículo no cambia"],["J'aime le café.","Je n'aime pas le café.","le no cambia"]]},
+ex:[["Je ne mange pas de pomme.","No como manzana.","zhë në mãzh pa dë pom"],["Je n'ai pas de livre.","No tengo libro.","zhë né pa dë livr"],["Est-ce que tu ne veux pas de café ?","¿No quieres café?","ésk tü në vö pa dë kafé"]],
+c:[["Con un verbo","Je ne parle pas.","ne + parle + pas"],["Con modal","Je ne peux pas parler.","ne + peux + pas + infinitivo"],["Con être","Ce n'est pas un problème.","Con être el artículo no cambia."]],
+e:[["Je ne mange pas une pomme.","Je ne mange pas de pomme.","En negativo, une → de."],["Je n'ai pas des amis.","Je n'ai pas d'amis.","des → de, y d' delante de vocal."],["Je ne peux parler pas.","Je ne peux pas parler.","pas va justo después del verbo conjugado."],["Je parle pas.","Je ne parle pas.","Oralmente (sobre todo en Québec) se omite ne, pero por escrito es obligatorio."]],
+x:["Los artículos definidos (le, la, les) no cambian.","Con être tampoco cambia: C'est un livre → Ce n'est pas un livre.","Otras negaciones: ne… jamais, ne… plus, ne… rien (ver Más adelante)."],
+s:"ne + verbo conjugado + pas.\nne → n' delante de vocal.\nun, une, des, du, de la → de (d').\nle, la, les no cambian. Con être, nada cambia.",
+q:[{q:"Je n'ai pas ___ voiture.",o:["une","de","la"],a:1,w:"un / une → de en negativo."},{q:"Elige la negación correcta.",o:["Je ne veux pas partir.","Je ne veux partir pas.","Je ne pas veux partir."],a:0,w:"pas va después del verbo conjugado.",c:'es'},{t:'in',iF:"Mettez à la forme négative.",iE:"Pon en negativo.",q:"Il mange du pain.",a:["Il ne mange pas de pain."],w:"ne… pas + du → de."}],
+pr:'neg',lab:{neg:true,verb:'manger'}},
+{id:'t13',m:7,st:'apr',fr:"Les formes interrogatives",es:"Formas interrogativas",
+d:"Hay tres maneras de hacer una pregunta de sí / no. La más fácil y segura es <b>est-ce que</b>.",
+u:"Para pedir información o permiso y para confirmar algo.",
+w:"Entonación: oral, informal. Est-ce que: oral y escrito, neutral. Inversión: escrito, formal.",
+r:"Signo ? al final; est-ce que al principio; o un verbo unido al sujeto con guion (parlez-vous).",
+f:"!Est-ce que + oración normal + ? || Oración normal + !? (entonación) || !Verbo-sujeto + complemento + ? (inversión)",
+tb:{h:['Forma','Ejemplo','Registro'],k:['','fr',''],r:[["Entonación","Tu parles français ?","Oral, informal"],["Est-ce que","Est-ce que tu parles français ?","Neutral (la más útil)"],["Inversión","Parles-tu français ?","Formal, escrito"],["Est-ce que + vocal","Est-ce qu'il parle français ?","que → qu'"],["Inversión con -t-","Parle-t-il français ?","-t- entre dos vocales"]]},
+ex:[["Est-ce que tu parles français ?","¿Hablas francés?","ésk tü parl frãsé"],["Est-ce que tu ne parles pas français ?","¿No hablas francés?","ésk tü në parl pa frãsé"],["Parlez-vous français ?","¿Habla usted francés?","parlé vu frãsé"]],
+c:[["Afirmativa","Il parle français.","Habla francés."],["Pregunta","Est-ce qu'il parle français ?","¿Habla francés?"],["Inversión","Parle-t-il français ?","¿Habla francés? (formal)"]],
+e:[["Est-ce que il parle ?","Est-ce qu'il parle ?","que → qu' delante de vocal."],["Est-ce que parles-tu ?","Est-ce que tu parles ?","No mezcles est-ce que con la inversión."],["Parle-il ?","Parle-t-il ?","Entre dos vocales se añade -t-."]],
+x:["Inversión con je: casi solo Puis-je… ? y Suis-je… ?","En Québec, oralmente: « Tu parles-tu français ? » (el -tu marca la pregunta). Reconócelo, pero no lo escribas en un examen.","Para contestar «sí» a una pregunta negativa se dice si: Tu ne viens pas ? — Si !"],
+s:"Est-ce que + oración normal + ?\nEst-ce que + il / elle / on → est-ce qu'…\nInversión : Parlez-vous… ? / Parle-t-il… ?\nNo mezclar est-ce que + inversión.",
+q:[{q:"___ elle habite ici ?",o:["Est-ce que","Est-ce qu'","Est-ce"],a:1,w:"que + elle → qu'elle."},{q:"Elige la inversión correcta.",o:["Va-il au cours ?","Va-t-il au cours ?","Il va-t-il au cours ?"],a:1,w:"va termina en vocal: -t-.",c:'es'},{t:'in',iF:"Transformez en question avec « est-ce que ».",iE:"Haz una pregunta con est-ce que.",q:"Vous avez un rendez-vous.",a:["Est-ce que vous avez un rendez-vous ?"],w:"Est-ce que + la oración sin cambios + ?"}],
+pr:'q',lab:{q:'ec'}},
+{id:'t14',m:7,st:'apr',fr:"Les mots interrogatifs",es:"Palabras interrogativas",
+d:"Sirven para las preguntas abiertas (las que no se responden con sí / no): quién, qué, dónde, cuándo, cómo, cuánto, por qué, cuál.",
+u:"Para pedir información concreta: dirección, hora, precio, nombre.",
+w:"En la vida diaria y en entrevistas: Où habitez-vous ? Quel est votre nom ?",
+r:"Suele ir al principio (o al final en el oral: Tu habites où ?).",
+f:"!Palabra interrogativa + est-ce que + sujeto + verbo ? || Sujeto + verbo + !palabra ? (oral) || !Palabra + verbo-sujeto ? (formal)",
+tb:{h:['Palabra','Español','Ejemplo'],k:['fr','es','fr'],r:[["qui","quién","Qui est-ce ?"],["qu'est-ce que / quoi","qué","Qu'est-ce que tu veux ? / Tu veux quoi ?"],["où","dónde / adónde","Où est-ce que tu habites ?"],["quand","cuándo","Quand est-ce que le cours commence ?"],["comment","cómo","Comment tu t'appelles ?"],["combien (de)","cuánto(s)","Combien ça coûte ?"],["pourquoi","por qué","Pourquoi est-ce que tu apprends le français ?"],["quel / quelle / quels / quelles","cuál / qué + sustantivo","Quelle heure est-il ?"]]},
+ex:[["Où est-ce que tu habites ?","¿Dónde vives?","u ésk tü abit"],["Pourquoi est-ce que tu ne viens pas ?","¿Por qué no vienes?","purkua ésk tü në viẽ pa"],["Comment vous appelez-vous ?","¿Cómo se llama usted?","komã vu zaplé vu"]],
+c:[["Sí / no","Est-ce que tu habites ici ?","¿Vives aquí?"],["Abierta","Où est-ce que tu habites ?","¿Dónde vives?"],["Oral","Tu habites où ?","¿Dónde vives? (informal)"]],
+e:[["Où tu est-ce que habites ?","Où est-ce que tu habites ?","Palabra + est-ce que + sujeto + verbo."],["Quoi tu veux ?","Qu'est-ce que tu veux ? / Tu veux quoi ?","quoi no va al principio; al final sí (oral)."],["Quelle âge as-tu ?","Quel âge as-tu ?","âge es masculino: quel."]],
+x:["quel concuerda: quel âge, quelle heure, quels cours, quelles langues.","Pourquoi ? → Parce que…","combien de + sustantivo sin artículo: combien d'enfants ?"],
+s:"qui, quoi / qu'est-ce que, où, quand, comment, combien, pourquoi, quel(le)(s).\nPalabra + est-ce que + sujeto + verbo ?\nquel concuerda con el sustantivo.",
+q:[{q:"___ est-ce que tu habites ? — À Laval.",o:["Quand","Où","Qui"],a:1,w:"La respuesta es un lugar: où."},{q:"___ heure est-il ?",o:["Quel","Quelle","Quels"],a:1,w:"heure es femenino singular."},{q:"___ est-ce que tu apprends le français ? — Parce que je travaille ici.",o:["Comment","Pourquoi","Combien"],a:1,w:"parce que responde a pourquoi."}],
+voc:[["qui","quién","ki"],["quoi","qué","kua"],["où","dónde","u"],["quand","cuándo","kã"],["comment","cómo","komã"],["combien","cuánto","kõbiẽ"],["pourquoi","por qué","purkua"],["quel / quelle","cuál / qué","kel"]],
+pr:'qword'},
+{id:'t15',m:8,st:'est',fr:"Les adjectifs possessifs",es:"Adjetivos posesivos",
+d:"Indican de quién es algo: mi, tu, su, nuestro… Concuerdan con la <b>cosa poseída</b>, no con el poseedor.",
+u:"Para hablar de tu familia, de tus cosas y de tus datos (mon nom, ma date de naissance).",
+w:"Delante del sustantivo, en lugar del artículo.",
+r:"<span class=fr>mon, ton, son, ma, ta, sa, mes, tes, ses, notre, votre, leur, nos, vos, leurs</span>.",
+f:"cosa masculina → !mon / ton / son || cosa femenina → !ma / ta / sa || plural → !mes / tes / ses",
+tb:{h:['Poseedor','Masculino','Femenino','Plural'],k:['','fr','fr','fr'],r:[["je","mon","ma (mon + vocal)","mes"],["tu","ton","ta (ton + vocal)","tes"],["il / elle / on","son","sa (son + vocal)","ses"],["nous","notre","notre","nos"],["vous","votre","votre","vos"],["ils / elles","leur","leur","leurs"]]},
+ex:[["Mon école est grande.","Mi escuela es grande.","mõ nekol é grãd"],["Ce n'est pas mon livre.","No es mi libro.","së né pa mõ livr"],["Est-ce que c'est ta mère ?","¿Es tu madre?","ésk sé ta mer"]],
+c:[["son frère","su hermano (de él o de ella)","frère es masculino → son"],["sa mère","su madre (de él o de ella)","mère es femenino → sa"],["mon amie","mi amiga","ma → mon delante de vocal"]],
+e:[["sa amie","son amie","ma / ta / sa → mon / ton / son delante de vocal."],["son mère (de Pierre)","sa mère","Concuerda con mère (femenino), no con Pierre."],["leurs livre","leur livre / leurs livres","leurs solo con plural."]],
+x:["mon école, mon adresse, mon université: femeninos con vocal → mon.","Con partes del cuerpo se usa el artículo: J'ai mal à la tête."],
+s:"mon / ma / mes ; ton / ta / tes ; son / sa / ses.\nnotre / nos ; votre / vos ; leur / leurs.\nConcuerda con la cosa, no con el dueño.\nma → mon delante de vocal (mon amie).",
+q:[{q:"C'est ___ adresse. (je)",o:["ma","mon","mes"],a:1,w:"adresse empieza por vocal: mon."},{q:"Paul aime ___ sœur.",o:["son","sa","ses"],a:1,w:"sœur es femenino: sa."},{q:"Nous aimons ___ professeurs.",o:["notre","nos","leurs"],a:1,w:"nous + plural: nos."}]},
+{id:'t16',m:9,st:'est',fr:"Les formes impersonnelles",es:"Formas impersonales",
+d:"Expresiones con un <b>il</b> que no es nadie, como «hay», «hace frío» o «llueve» en español.",
+u:"Para hablar del clima, de la hora, de lo que hay y de lo que hay que hacer.",
+w:"Clima (il fait froid), existencia (il y a), hora (il est 8 h), necesidad (il faut).",
+r:"il + verbo siempre en 3.ª persona del singular, y no se refiere a ninguna persona.",
+f:"!Il + verbo en 3.ª persona (no cambia) || Il faut + !infinitivo",
+tb:{h:['Expresión','Español','Ejemplo'],k:['fr','es','fr'],r:[["il y a","hay","Il y a vingt étudiants."],["il faut + infinitivo","hay que","Il faut parler français."],["il fait beau / froid / chaud","hace buen tiempo / frío / calor","Il fait -20 °C."],["il pleut / il neige","llueve / nieva","Il neige beaucoup en janvier."],["il est + hora","son las…","Il est 8 h 30."],["c'est","es","C'est facile."],["il est interdit de","está prohibido","Il est interdit de fumer."],["il est possible de","es posible","Il est possible de payer par carte."]]},
+ex:[["Il fait très froid en janvier.","Hace mucho frío en enero.","il fé tré fruá ã zhãvié"],["Il n'y a pas de cours demain.","No hay clase mañana.","il nia pa dë kur dëmẽ"],["Est-ce qu'il neige ?","¿Está nevando?","éskil nézh"]],
+c:[["il y a","Il y a un problème.","Hay un problema."],["il y a + tiempo","il y a deux semaines","hace dos semanas"],["il fait","Il fait froid.","Hace frío."]],
+e:[["Il est froid. (el clima)","Il fait froid.","El clima va con faire."],["Il a des étudiants. (= hay)","Il y a des étudiants.","«Hay» = il y a."],["Ils faut partir.","Il faut partir.","Siempre il, nunca ils."]],
+x:["il y a + tiempo = hace: Je suis arrivée il y a deux mois.","En Québec, oralmente: « il fait frette » = hace mucho frío.","Negativo: Il n'y a pas de… / Il ne faut pas…"],
+s:"il y a = hay. il faut + infinitivo = hay que.\nil fait froid / chaud / beau. il pleut, il neige.\nil est 8 h. Siempre il (singular).",
+q:[{q:"___ beaucoup de neige à Québec.",o:["Il est","Il y a","Il fait"],a:1,w:"«Hay» = il y a."},{q:"Aujourd'hui, ___ chaud.",o:["il fait","il est","il y a"],a:0,w:"Clima: il fait."},{t:'in',iF:"Mettez à la forme négative.",iE:"Pon en negativo.",q:"Il y a du lait.",a:["Il n'y a pas de lait."],w:"il n'y a pas de…"}],
+voc:[["il y a","hay","il ia"],["il faut","hay que","il fo"],["il fait froid","hace frío","il fé fruá"],["il fait chaud","hace calor","il fé sho"],["il fait beau","hace buen tiempo","il fé bo"],["il pleut","llueve","il plö"],["il neige","nieva","il nézh"]],
+pr:'faut',lab:{modal:'faut'}},
+{id:'t17',m:9,st:'est',fr:"Les obligations, les permissions et les interdictions",es:"Obligaciones, permisos y prohibiciones",
+d:"Formas de decir lo que hay que hacer, lo que se puede hacer y lo que está prohibido.",
+u:"Para entender reglas, carteles, formularios e instrucciones en la escuela o en el trabajo.",
+w:"Reglamentos, carteles, oficinas, clases.",
+r:"Obligación: il faut, devoir, être obligé de. Permiso: pouvoir, avoir le droit de. Prohibición: il est interdit de, il ne faut pas, ne pas + infinitivo.",
+f:"Obligación: !il faut / devoir + infinitivo || Permiso: !pouvoir / avoir le droit de + infinitivo || Prohibición: !il est interdit de / il ne faut pas + infinitivo",
+tb:{h:['Expresión','Español','Ejemplo'],k:['fr','es','fr'],r:[["il faut","hay que","Il faut arriver à l'heure."],["devoir","deber / tener que","Vous devez remplir le formulaire."],["être obligé(e) de","estar obligado a","Je suis obligée de travailler."],["pouvoir","poder","Vous pouvez entrer."],["avoir le droit de","tener derecho a / poder","On a le droit de manger ici ?"],["il est interdit de","está prohibido","Il est interdit de fumer."],["il ne faut pas","no se debe","Il ne faut pas parler pendant l'examen."],["ne pas + infinitivo","no (en carteles)","Ne pas stationner."]]},
+ex:[["Vous devez remplir le formulaire.","Usted debe llenar el formulario.","vu dëvé ãplir lë formüler"],["Il ne faut pas fumer ici.","No se debe fumar aquí.","il në fo pa fümé isi"],["Est-ce que je peux entrer ?","¿Puedo entrar?","ésk zhë pö ãtré"]],
+c:[["il ne faut pas","Il ne faut pas fumer.","No se debe fumar (prohibición)."],["pas besoin de","Pas besoin de payer.","No hace falta pagar (Québec, oral)."],["ce n'est pas nécessaire de","Ce n'est pas nécessaire de payer.","No es necesario pagar."]],
+e:[["Il ne faut pas = no es necesario","Il ne faut pas = no se debe","Es una prohibición, no la ausencia de obligación."],["Il est interdit fumer.","Il est interdit de fumer.","interdit de + infinitivo."],["Vous devez de payer.","Vous devez payer.","Sin de después de devoir."]],
+x:["Carteles en Québec: « Défense de fumer », « Interdit de stationner ».","« Pas besoin » = no hace falta (muy usado en Québec)."],
+s:"Obligación : il faut / devoir + infinitivo.\nPermiso : pouvoir / avoir le droit de.\nProhibición : il est interdit de / il ne faut pas.\nil ne faut pas = no se debe (no significa «no es necesario»).",
+q:[{q:"« Il ne faut pas manger en classe » significa…",o:["No es necesario comer en clase.","No se debe comer en clase.","Hay que comer en clase."],a:1,w:"il ne faut pas = prohibición.",c:'es'},{q:"Il est interdit ___ téléphoner.",o:["de","à","(nada)"],a:0,w:"interdit de + infinitivo."},{q:"Vous ___ présenter une pièce d'identité. (obligación)",o:["pouvez","devez","voulez"],a:1,w:"Obligación: devoir."}],
+pr:'faut',lab:{modal:'faut',neg:true}},
+{id:'t18',m:10,st:'est',fr:"Les prépositions de lieu",es:"Preposiciones de lugar",
+d:"Indican dónde está algo o alguien: encima, debajo, delante, al lado…",
+u:"Para describir tu casa y tu barrio, y para entender indicaciones.",
+w:"Con el verbo être (La banque est à côté de la pharmacie) o con verbos de movimiento.",
+r:"<span class=fr>sur, sous, dans, devant, derrière, entre, à côté de, en face de, près de, loin de, chez…</span>",
+f:"Objeto + être + !preposición + lugar || à côté de + le = à côté !du",
+tb:{h:['Francés','Español'],k:['fr','es'],r:[["sur","sobre, encima de"],["sous","debajo de"],["dans","dentro de, en"],["devant","delante de"],["derrière","detrás de"],["entre","entre"],["à côté de","al lado de"],["en face de","enfrente de"],["près de","cerca de"],["loin de","lejos de"],["à gauche de / à droite de","a la izquierda / derecha de"],["au coin de","en la esquina de"],["chez","en casa de / en (con personas)"]]},
+ex:[["La bibliothèque est à côté de l'école.","La biblioteca está al lado de la escuela.","la bibliotek é a koté dë lekol"],["Le café n'est pas loin du métro.","El café no está lejos del metro.","lë kafé né pa luẽ dü metró"],["Est-ce que la pharmacie est en face de la banque ?","¿La farmacia está enfrente del banco?","ésk la farmasi é ã fas dë la bãk"]],
+c:[["près de + le","près du parc","cerca del parque"],["près de + les","près des magasins","cerca de las tiendas"],["chez","chez moi, chez le médecin","en mi casa, en el médico"]],
+e:[["à côté de le parc","à côté du parc","de + le = du."],["Le livre est en la table.","Le livre est sur la table.","Encima = sur."],["Je vais au médecin.","Je vais chez le médecin.","Con personas: chez."]],
+x:["Ciudades: à Montréal. Países femeninos: en France. Masculinos: au Canada. Plural: aux États-Unis.","Transporte: dans l'autobus; en Québec también se oye « en autobus »."],
+s:"sur / sous / dans / devant / derrière / entre.\nà côté de, en face de, près de, loin de (+ le = du, + les = des).\nchez + persona.",
+q:[{q:"Le chat est ___ la table. (debajo)",o:["sur","sous","dans"],a:1,w:"sous = debajo."},{q:"La banque est à côté ___ parc.",o:["de le","du","de"],a:1,w:"de + le = du."},{q:"Je vais ___ le dentiste.",o:["à","chez","au"],a:1,w:"Con personas: chez."}]},
+{id:'t19',m:11,st:'est',fr:"Indiquer un itinéraire",es:"Indicaciones y recorridos",
+d:"Frases para preguntar y explicar cómo llegar a un lugar. Se usan sobre todo el <b>imperativo</b> (con vous) y las preposiciones.",
+u:"Para moverte por la ciudad y ayudar a otra persona.",
+w:"En la calle, por teléfono, en un mensaje.",
+r:"Verbos de movimiento en imperativo: <span class=fr>allez, tournez, prenez, continuez, traversez</span>.",
+f:"!Imperativo + dirección + lugar || Tournez !à droite au feu.",
+tb:{h:['Francés','Español'],k:['fr','es'],r:[["Allez tout droit.","Siga todo recto."],["Tournez à gauche / à droite.","Gire a la izquierda / a la derecha."],["Prenez la première rue à droite.","Tome la primera calle a la derecha."],["Continuez jusqu'au coin.","Siga hasta la esquina."],["Traversez la rue.","Cruce la calle."],["au feu (rouge)","en el semáforo"],["au bout de la rue","al final de la calle"],["la station de métro","la estación de metro"],["l'arrêt d'autobus","la parada de autobús"],["C'est à cinq minutes à pied.","Está a cinco minutos a pie."]]},
+ex:[["Allez tout droit, puis tournez à gauche.","Siga recto y luego gire a la izquierda.","alé tu druá pui turné a gosh"],["Ne traversez pas ici.","No cruce aquí.","në travérsé pa isi"],["Excusez-moi, où est la station de métro ?","Disculpe, ¿dónde está la estación de metro?","ékskü zé mua u é la stasiõ dë metró"]],
+c:[["vous","Tournez à droite.","Gire a la derecha."],["tu","Tourne à droite.","Gira a la derecha (sin s)."],["nous","Tournons à droite.","Giremos a la derecha."]],
+e:[["Tournez en droite.","Tournez à droite.","«a la derecha» = à droite."],["Allez tout direct.","Allez tout droit.","«recto» = tout droit."],["Vous tournez à gauche ! (como orden)","Tournez à gauche !","El imperativo no lleva sujeto."]],
+x:["En Québec: le dépanneur (tienda de barrio) y « le coin de la rue X et de la rue Y » (la esquina).","Para preguntar con cortesía: Pourriez-vous m'indiquer la gare, s'il vous plaît ?"],
+s:"Allez tout droit. Tournez à gauche / à droite.\nPrenez la première rue. Traversez la rue.\nau feu, au coin, au bout de la rue.",
+q:[{q:"« Siga recto » se dice…",o:["Allez tout droit.","Tournez à droite.","Traversez."],a:0,w:"tout droit = recto.",c:'es'},{t:'in',iF:"Écrivez l'impératif (vous).",iE:"Escribe el imperativo con vous.",q:"(prendre) ___ la deuxième rue à gauche.",a:["Prenez"],w:"vous prenez → Prenez."},{q:"Le métro est ___ de la rue.",o:["au bout","à bout","en bout"],a:0,w:"au bout de = al final de."}],
+pr:'imp',lab:{tense:'imp',pron:'vous',verb:'aller'}},
+{id:'t20',m:12,st:'est',fr:"Les nombres, les dates, les jours, les mois, les saisons et l'heure",es:"Números, fechas, días, meses, estaciones y horarios",
+d:"Lo necesario para decir tu teléfono, tu fecha de nacimiento, los horarios de clase y las citas.",
+u:"Formularios, citas médicas, horarios, precios.",
+w:"Constantemente: Il est quelle heure ? Le cours est le lundi à 8 h 30.",
+r:"Días y meses en minúscula. La hora se escribe 8 h 30. Fecha: le + número + mes.",
+f:"Fecha: !le + número + mes + año (le 5 décembre 2026) || Hora: !Il est + número + h + minutos (Il est 14 h 30)",
+tb:{h:['Nº','Francés','Nº','Francés'],k:['','fr','','fr'],r:[["1","un","20","vingt"],["2","deux","21","vingt et un"],["3","trois","30","trente"],["4","quatre","40","quarante"],["5","cinq","50","cinquante"],["6","six","60","soixante"],["7","sept","70","soixante-dix"],["8","huit","71","soixante et onze"],["9","neuf","80","quatre-vingts"],["10","dix","81","quatre-vingt-un"],["11","onze","90","quatre-vingt-dix"],["12","douze","99","quatre-vingt-dix-neuf"],["15","quinze","100","cent"],["16","seize","1 000","mille"]]},
+ex:[["Mon cours commence à 8 h 30.","Mi clase empieza a las 8:30.","mõ kur komãs a üit ör trãt"],["Je ne travaille pas le dimanche.","No trabajo los domingos.","zhë në travay pa lë dimãsh"],["Quelle heure est-il ?","¿Qué hora es?","kel ör é til"]],
+c:[["le lundi","Je travaille le lundi.","Trabajo los lunes (siempre)."],["lundi","Je travaille lundi.","Trabajo este lunes."],["Québec","déjeuner / dîner / souper","desayuno / almuerzo / cena"]],
+e:[["Le Lundi, en Janvier","le lundi, en janvier","Días y meses en minúscula."],["Le un janvier","Le premier janvier","El día 1 = le premier."],["Il est 8 heures y 30.","Il est 8 h 30. / Il est huit heures et demie.","«y» = et."],["quatre-vingt (80)","quatre-vingts","80 lleva s; 81 no: quatre-vingt-un."]],
+x:["En Québec y en Francia: soixante-dix (70), quatre-vingt-dix (90). En Bélgica y Suiza: septante, nonante.","Estaciones: au printemps, en été, en automne, en hiver.","Horario oficial de 24 h: 14 h 30. Oral: deux heures et demie."],
+s:"lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.\nFecha : le 5 décembre ; le premier janvier.\nHora : Il est 8 h 30.\n70 soixante-dix ; 80 quatre-vingts ; 90 quatre-vingt-dix.",
+q:[{q:"75 =",o:["soixante-quinze","septante-cinq","soixante-dix-cinq"],a:0,w:"60 + 15."},{q:"¿Qué día va después de mercredi?",o:["mardi","jeudi","vendredi"],a:1,w:"mercredi (miércoles) → jeudi (jueves).",c:'es'},{t:'in',iF:"Écrivez la date en lettres.",iE:"Escribe en francés: el 1 de enero.",q:"El 1 de enero",c:'es',a:["le premier janvier"],w:"El día 1 es le premier."},{q:"Escucha y elige el número.",say:"quatre-vingt-dix-sept",hide:1,o:["77","97","87"],a:1,w:"quatre-vingt-dix-sept = 80 + 17 = 97.",c:'es'}],
+voc:[["lundi","lunes","lëndi"],["mardi","martes","mardi"],["mercredi","miércoles","merkrëdi"],["jeudi","jueves","zhödi"],["vendredi","viernes","vãdrëdi"],["samedi","sábado","samdi"],["dimanche","domingo","dimãsh"],["janvier","enero","zhãvié"],["février","febrero","fevrié"],["mars","marzo","mars"],["avril","abril","avril"],["mai","mayo","mé"],["juin","junio","zhuẽ"],["juillet","julio","zhüié"],["août","agosto","ut"],["septembre","septiembre","septãbr"],["octobre","octubre","oktobr"],["novembre","noviembre","novãbr"],["décembre","diciembre","desãbr"],["le printemps","la primavera","lë prẽtã"],["l'été","el verano","leté"],["l'automne","el otoño","loton"],["l'hiver","el invierno","livér"],["soixante-dix","setenta","suasãt dis"],["quatre-vingts","ochenta","katrë vẽ"],["quatre-vingt-dix","noventa","katrë vẽ dis"]]},
+{id:'t21',m:13,st:'est',fr:"Les émotions et les besoins",es:"Emociones y necesidades",
+d:"Expresiones para decir cómo te sientes y qué necesitas.",
+u:"Para pedir ayuda, ir al médico o hablar de tu estado de ánimo.",
+w:"Con être (estados) o con avoir (sensaciones y necesidades).",
+r:"Je suis + adjetivo / J'ai + sustantivo / J'ai besoin de…",
+f:"!Je suis + emoción (content, triste) || !J'ai + sensación (faim, froid, peur) || !J'ai besoin de + cosa o infinitivo",
+tb:{h:['Francés','Español'],k:['fr','es'],r:[["Je suis content(e).","Estoy contento(a)."],["Je suis triste.","Estoy triste."],["Je suis fatigué(e).","Estoy cansado(a)."],["Je suis stressé(e).","Estoy estresado(a)."],["Je suis malade.","Estoy enfermo(a)."],["J'ai faim / soif.","Tengo hambre / sed."],["J'ai froid / chaud.","Tengo frío / calor."],["J'ai peur.","Tengo miedo."],["J'ai sommeil.","Tengo sueño."],["J'ai mal à la tête.","Me duele la cabeza."],["J'ai besoin d'aide.","Necesito ayuda."]]},
+ex:[["J'ai besoin d'aide.","Necesito ayuda.","zhé bëzuẽ déd"],["Je ne suis pas malade, je suis fatiguée.","No estoy enferma, estoy cansada.","zhë në sui pa malad zhë sui fatigué"],["Est-ce que tu as froid ?","¿Tienes frío?","ésk tü a fruá"]],
+c:[["être","Je suis fatigué.","Un estado."],["avoir","J'ai faim.","Una sensación física."],["avoir mal à","J'ai mal au dos.","Me duele la espalda (à + le = au)."]],
+e:[["Je suis faim.","J'ai faim.","Las sensaciones van con avoir."],["J'ai besoin un médecin.","J'ai besoin d'un médecin.","avoir besoin de."],["Je suis mal à la tête.","J'ai mal à la tête.","El dolor va con avoir mal à."]],
+x:["En Québec: « Je suis tanné(e) » = estoy harto(a) (coloquial).","Ça va ? — Pas pire ! (Québec: «bastante bien»)."],
+s:"Je suis + emoción. J'ai + faim / soif / froid / peur.\nJ'ai besoin de…\nJ'ai mal à la tête / au dos.",
+q:[{q:"J'___ soif.",o:["suis","ai","as"],a:1,w:"La sed va con avoir."},{q:"J'ai mal ___ dos.",o:["à le","au","du"],a:1,w:"à + le = au."},{t:'in',iF:"Traduisez.",iE:"Traduce al francés.",q:"Necesito ayuda.",c:'es',a:["J'ai besoin d'aide."],w:"avoir besoin de + aide → d'aide."}],
+pr:'etre-avoir'},
+{id:'t22',m:13,st:'est',fr:"Se présenter",es:"Presentación personal",
+d:"Frases para hablar de ti: nombre, edad, origen, dirección, profesión e idiomas.",
+u:"El primer día de clase, en una entrevista, en una oficina.",
+w:"Cuando conoces a alguien o llenas un formulario oralmente.",
+r:"Je m'appelle… J'ai… ans. Je viens de… J'habite à… Je suis + profesión.",
+f:"!Je m'appelle + nombre || !Je viens de / du / d' + país || !Je suis + profesión (sin artículo)",
+tb:{h:['Francés','Español'],k:['fr','es'],r:[["Je m'appelle Ana.","Me llamo Ana."],["J'ai 32 ans.","Tengo 32 años."],["Je viens du Mexique / de Colombie / d'Espagne.","Vengo de México / de Colombia / de España."],["Je suis mexicaine.","Soy mexicana."],["J'habite à Montréal, dans le quartier Rosemont.","Vivo en Montreal, en el barrio Rosemont."],["Je suis infirmière.","Soy enfermera."],["Je parle espagnol et un peu français.","Hablo español y un poco de francés."],["Je suis au Québec depuis deux mois.","Estoy en Quebec desde hace dos meses."]]},
+ex:[["Je m'appelle Ana et je viens du Mexique.","Me llamo Ana y vengo de México.","zhë mapel ana é zhë viẽ dü méksik"],["Je ne parle pas bien français.","No hablo bien francés.","zhë në parl pa biẽ frãsé"],["Comment vous appelez-vous ?","¿Cómo se llama?","komã vu zaplé vu"]],
+c:[["País masculino","Je viens du Pérou.","de + le = du"],["País femenino","Je viens de Colombie.","de sin artículo"],["País con vocal","Je viens d'Argentine.","d'"]],
+e:[["Je suis une infirmière.","Je suis infirmière.","La profesión va sin artículo."],["Je suis de Mexique.","Je viens du Mexique.","le Mexique → du Mexique."],["J'ai trente années.","J'ai trente ans.","Edad: ans."]],
+x:["depuis = desde hace: Je suis ici depuis trois semaines.","En Québec se feminizan las profesiones: la professeure, l'ingénieure, l'autrice."],
+s:"Je m'appelle… J'ai … ans.\nJe viens du / de / d'… J'habite à…\nJe suis + profesión (sin artículo).\nJe suis au Québec depuis…",
+q:[{q:"Je viens ___ Pérou.",o:["de","du","d'"],a:1,w:"le Pérou → du."},{q:"Je suis ___ ingénieur.",o:["un","(nada)","l'"],a:1,w:"La profesión va sin artículo: Je suis ingénieur."},{t:'in',iF:"Traduisez.",iE:"Traduce al francés.",q:"Me llamo Carlos.",c:'es',a:["Je m'appelle Carlos."],w:"s'appeler: je m'appelle."}]},
+{id:'t23',m:13,st:'est',fr:"Les conversations quotidiennes",es:"Conversaciones cotidianas",
+d:"Las frases que más vas a oír y decir cada día: saludar, agradecer, pedir que repitan, despedirse.",
+u:"Para desenvolverte en cualquier conversación aunque no lo entiendas todo.",
+w:"Tiendas, cafés, oficinas, vecinos, clase.",
+r:"Son fórmulas fijas: se aprenden como un bloque.",
+f:"Saludo + !pedido + s'il vous plaît + despedida",
+tb:{h:['Francés','Español','Nota'],k:['fr','es',''],r:[["Bonjour / Bonsoir","Buenos días / Buenas tardes o noches",""],["Salut","Hola / Chao","informal"],["Allô !","¡Hola!","Québec: saludo y teléfono"],["Merci. — Bienvenue !","Gracias. — ¡De nada!","Québec: bienvenue = de nada"],["Excusez-moi / Pardon","Disculpe / Perdón",""],["Pouvez-vous répéter ?","¿Puede repetir?",""],["Je ne comprends pas.","No entiendo.",""],["Plus lentement, s'il vous plaît.","Más despacio, por favor.",""],["Comment ça va ? — Ça va bien.","¿Qué tal? — Bien.",""],["Bonne journée ! / Bonne soirée !","¡Buen día! / ¡Buena tarde!",""],["Bonne fin de semaine !","¡Buen fin de semana!","Québec (Francia: bon week-end)"]]},
+ex:[["Bonne fin de semaine !","¡Buen fin de semana!","bon fẽ dë smen"],["Je ne comprends pas.","No entiendo.","zhë në kõprã pa"],["Pouvez-vous parler plus lentement ?","¿Puede hablar más despacio?","puvé vu parlé plü lãtmã"]],
+c:[["tu","Salut ! Ça va ?","Amigos, compañeros."],["vous","Bonjour, comment allez-vous ?","Desconocidos, oficinas."],["Québec","Allô ! Ça va bien ?","Saludo muy común."]],
+e:[["Bonne nuit (al llegar de noche)","Bonsoir","Bonne nuit solo se dice al irse a dormir."],["Salut, madame. (en una oficina)","Bonjour, madame.","Salut es informal."],["Je ne comprende pas.","Je ne comprends pas.","comprendre: je comprends."]],
+x:["En Québec mucha gente tutea rápido: si te tutean, puedes tutear.","« Bienvenue » como respuesta a « merci » es típico de Québec."],
+s:"Bonjour / Bonsoir / Salut. Merci — Bienvenue (Québec).\nPouvez-vous répéter ? Je ne comprends pas.\nBonne journée ! Bonne fin de semaine !",
+q:[{q:"Alguien te dice « Merci ! ». En Québec respondes:",o:["Bienvenue !","Bonne nuit !","Salut !"],a:0,w:"En Québec bienvenue = de nada.",c:'es'},{q:"No entiendes al profesor. Dices:",o:["Pouvez-vous répéter, s'il vous plaît ?","Répète !","Je comprends."],a:0,w:"Pedido cortés con pouvoir.",c:'es'},{q:"Escucha y elige el significado.",say:"Bonne fin de semaine !",hide:1,o:["¡Buen fin de semana!","¡Buenas noches!","¡Hasta mañana!"],a:0,w:"fin de semaine = fin de semana (Québec).",c:'es'}]},
+{id:'t24',m:13,st:'est',fr:"Le vocabulaire scolaire et les établissements",es:"Vocabulario escolar y establecimientos",
+d:"Palabras de la clase y de los lugares de la ciudad.",
+u:"Para seguir la clase y hacer trámites.",
+w:"En la escuela y en la ciudad.",
+r:"Aprende cada sustantivo con su artículo: le cahier, la banque.",
+f:"!Artículo + sustantivo (siempre juntos)",
+tb:{h:['Clase','Español','Ciudad','Español'],k:['fr','es','fr','es'],r:[["le cahier","el cuaderno","la banque","el banco"],["le crayon","el lápiz","la pharmacie","la farmacia"],["le stylo","el bolígrafo","l'épicerie","el supermercado"],["l'efface (Québec)","la goma de borrar","le dépanneur","la tienda de barrio"],["le livre","el libro","l'hôpital","el hospital"],["le dictionnaire","el diccionario","la clinique","la clínica"],["le devoir","la tarea","le CLSC","el centro local de salud"],["l'examen","el examen","la bibliothèque","la biblioteca"],["la pause","el descanso","le bureau de poste","la oficina de correos"],["le local","el aula (Québec)","la caisse populaire","la cooperativa de ahorro"]]},
+ex:[["J'ai mon cahier et mon crayon.","Tengo mi cuaderno y mi lápiz.","zhé mõ kayé é mõ kreyõ"],["Je n'ai pas de stylo.","No tengo bolígrafo.","zhë né pa dë stiló"],["Est-ce que la bibliothèque est ouverte ?","¿Está abierta la biblioteca?","ésk la bibliotek é tuvért"]],
+c:[["Québec","l'efface","la gomme (Francia)"],["Québec","le local 204","la salle 204 (Francia)"],["Québec","le dépanneur","la supérette (Francia)"]],
+e:[["la livre (el libro)","le livre","livre es masculino (la livre = la libra)."],["la stylo","le stylo","stylo es masculino."],["J'ai pas de crayon. (escrito)","Je n'ai pas de crayon.","Por escrito, ne es obligatorio."]],
+x:["CLSC: centre local de services communautaires (salud y servicios sociales en Québec).","Aprende siempre la palabra con su artículo."],
+s:"le cahier, le crayon, le stylo, l'efface, le livre.\nla banque, la pharmacie, l'épicerie, le dépanneur, la bibliothèque, le CLSC.",
+q:[{q:"« La goma de borrar » en Québec:",o:["l'efface","le crayon","le cahier"],a:0,w:"Québec: l'efface.",c:'es'},{q:"Compro medicamentos en…",o:["la pharmacie","la bibliothèque","la banque"],a:0,w:"pharmacie = farmacia.",c:'es'},{q:"___ cahier est bleu.",o:["La","Le","L'"],a:1,w:"cahier es masculino."}]},
+{id:'t25',m:14,st:'est',fr:"La culture et la vie quotidienne au Québec",es:"Cultura y vida cotidiana en Quebec",
+d:"Costumbres, fechas y palabras propias de Québec que vas a oír todos los días.",
+u:"Para entender a tus vecinos, a tus compañeros y los documentos.",
+w:"En la vida diaria.",
+r:"Muchas palabras quebequenses son distintas de las del francés de Francia.",
+f:"Francés de Québec + francés de Francia = !mismo idioma, algunas palabras distintas",
+tb:{h:['Québec','Francia','Español'],k:['fr','fr','es'],r:[["la fin de semaine","le week-end","el fin de semana"],["magasiner","faire du shopping","ir de compras"],["le courriel","l'e-mail","el correo electrónico"],["le déjeuner","le petit-déjeuner","el desayuno"],["le dîner","le déjeuner","el almuerzo"],["le souper","le dîner","la cena"],["le cellulaire","le portable","el móvil"],["la tuque","le bonnet","el gorro de lana"],["les mitaines","les moufles","las manoplas"],["le char (oral)","la voiture","el coche"],["Bienvenue !","De rien !","¡De nada!"],["présentement","actuellement","actualmente"]]},
+ex:[["Je magasine au centre commercial.","Voy de compras al centro comercial.","zhë magazin o sãtr komersial"],["Il ne fait pas chaud en hiver.","No hace calor en invierno.","il në fé pa sho ã nivér"],["Est-ce que tu vas à la cabane à sucre ?","¿Vas a la cabaña de azúcar?","ésk tü va a la kaban a sükr"]],
+c:[["Lengua","Le français est la langue officielle du Québec.","Charte de la langue française (loi 101)"],["Lema","« Je me souviens »","Aparece en las matrículas de los coches."],["Fête nationale","le 24 juin","Saint-Jean-Baptiste"],["1er juillet","Fête du Canada","y también el gran día de las mudanzas en Québec"]],
+e:[["Je vais dîner à 19 h. (cena)","Je vais souper à 19 h.","En Québec, dîner = almuerzo; la cena es le souper."],["Merci ! — De nada !","Merci ! — Bienvenue !","Respuesta típica de Québec."],["le week-end (no es un error, pero…)","la fin de semaine","En Québec se prefiere fin de semaine."]],
+x:["La cabane à sucre (primavera): comida tradicional con sirop d'érable (jarabe de arce).","En invierno se habla de la tempête (tormenta de nieve) y del déneigement (retirada de la nieve)."],
+s:"fin de semaine, magasiner, courriel, cellulaire.\ndéjeuner (desayuno), dîner (almuerzo), souper (cena).\nBienvenue = de nada. Je me souviens. 24 juin.",
+q:[{q:"En Québec, « le souper » es…",o:["el desayuno","el almuerzo","la cena"],a:2,w:"souper = cena.",c:'es'},{q:"« magasiner » significa…",o:["ir de compras","trabajar en una tienda","guardar"],a:0,w:"magasiner = ir de compras.",c:'es'},{q:"La fête nationale du Québec es…",o:["le 1er juillet","le 24 juin","le 14 juillet"],a:1,w:"24 de junio (Saint-Jean-Baptiste).",c:'es'}]},
+{id:'t26',m:14,st:'apr',fr:"La compréhension orale et écrite",es:"Comprensión oral y escrita",
+d:"Estrategias para entender textos y audios aunque no conozcas todas las palabras, y para entender <b>qué te pide cada instrucción</b> (la consigne).",
+u:"Para los exámenes de Francisation Québec y para la vida diaria (avisos, correos, mensajes de voz).",
+w:"Antes de responder cualquier ejercicio.",
+r:"1) Lee la instrucción y subraya el verbo (Complétez, Cochez…). 2) Mira qué tipo de documento es. 3) Busca números, horas, lugares y nombres. 4) No traduzcas palabra por palabra.",
+f:"!Instrucción → qué tengo que hacer || !Documento → de qué trata || !Palabras clave → la respuesta",
+tb:{h:['Instrucción','Qué te piden'],k:['fr','es'],r:[["Complétez.","Completa los espacios."],["Conjuguez le verbe.","Conjuga el verbo."],["Cochez la bonne réponse.","Marca la respuesta correcta."],["Choisissez.","Elige."],["Reliez.","Une con flechas."],["Soulignez.","Subraya."],["Mettez au négatif.","Pon en negativo."],["Transformez.","Transforma (cambia la forma)."],["Mettez dans l'ordre.","Ordena."],["Répondez aux questions.","Responde las preguntas."],["Vrai ou faux ?","¿Verdadero o falso?"],["Écoutez et répétez.","Escucha y repite."]]},
+ex:[["Lisez le texte et répondez aux questions.","Lee el texto y responde las preguntas.","lizé lë tekst é repõdé o kestiõ"],["Ne traduisez pas mot à mot.","No traduzcas palabra por palabra.","në traduizé pa mo a mo"],["Est-ce que vous avez compris la consigne ?","¿Ha entendido la instrucción?","ésk vu zavé kõpri la kõsiny"]],
+c:[["Leer","un courriel, une affiche, un horaire","Primero identifica el tipo de documento."],["Escuchar","première écoute : l'idée générale","En la segunda escucha, los detalles."],["Palabras transparentes","téléphone, université, important","Se parecen al español."]],
+e:[["Responder sin leer la instrucción","Lire la consigne d'abord","«Mettez au négatif» no es «Répondez»."],["Traducir cada palabra","Chercher l'idée générale","Primero el sentido global."],["Confundir « Cochez » y « Complétez »","Cochez = marcar ✓ ; Complétez = escribir","Fíjate en el verbo de la instrucción."]],
+x:["La consigne = la instrucción del ejercicio.","En los audios, escribe los números en cifras mientras escuchas."],
+s:"Leo la consigne → subrayo el verbo.\nIdentifico el documento.\nBusco números, horas, lugares.\nPrimero la idea general, después los detalles.",
+q:[{txt:READ,q:"¿Cuándo empieza el curso?",o:["El viernes 12 de enero","El lunes 12 de enero a las 8:30","El lunes a las 10:00"],a:1,w:"le lundi 12 janvier à 8 h 30.",c:'es'},{txt:READ,q:"¿Qué hay que llevar?",o:["Un cuaderno, un lápiz y un documento de identidad","Un diccionario","Nada"],a:0,w:"Apportez un cahier, un crayon et votre carte d'identité.",c:'es'},{txt:READ,q:"Vrai ou faux : Il y a des cours le vendredi.",o:["Vrai","Faux"],a:1,w:"Il n'y a pas de cours le vendredi."},{q:"« Cochez la bonne réponse » significa…",o:["Escribe la respuesta","Marca la respuesta correcta","Une las respuestas"],a:1,w:"cocher = marcar.",c:'es'}]},
+{id:'t27',m:14,st:'apr',fr:"La production orale et écrite",es:"Producción oral y escrita",
+d:"Cómo construir un mensaje corto y claro, hablado o escrito, con las estructuras que ya conoces.",
+u:"Para escribir un correo a la escuela, dejar un mensaje, presentarte o explicar un problema.",
+w:"Exámenes de expresión, correos, conversaciones.",
+r:"Un buen mensaje de nivel A1 tiene: saludo, presentación, motivo, detalle y despedida.",
+f:"!Saludo + presentación + motivo (parce que…) + pedido + !despedida",
+tb:{h:['Conector','Español','Ejemplo'],k:['fr','es','fr'],r:[["et","y","Je parle espagnol et français."],["mais","pero","Je comprends, mais je ne parle pas bien."],["parce que","porque","Je suis absente parce que je suis malade."],["donc","entonces, por lo tanto","Je suis malade, donc je reste à la maison."],["puis / ensuite","luego / después","Je mange, puis je vais au cours."],["alors","entonces","Alors, je peux venir demain ?"]]},
+ex:[["Bonjour Madame, je ne peux pas venir au cours demain parce que je suis malade.","Buenos días, señora: no puedo venir a clase mañana porque estoy enferma.","bõzhur madam zhë në pö pa vënir o kur dëmẽ parskë zhë sui malad"],["Je ne comprends pas l'exercice, mais je veux apprendre.","No entiendo el ejercicio, pero quiero aprender.","zhë në kõprã pa légzersis mé zhë vö aprãdr"],["Est-ce que je pourrais avoir un rendez-vous ?","¿Podría tener una cita?","ésk zhë puré avuar ẽ rãdevu"]],
+c:[["Informal","Salut Marc ! … À bientôt !","Amigos."],["Formal","Bonjour Madame, … Cordialement,","Escuela, oficina, trabajo."],["Puntuación","Tu viens ? Oui !","En francés: espacio antes de ? ! : ;"]],
+e:[["Hola Madame","Bonjour Madame,","Saludo en francés y coma."],["Je suis absente porque je suis malade.","Je suis absente parce que je suis malade.","«porque» = parce que."],["Tu viens?","Tu viens ?","En francés se deja un espacio antes de ?."]],
+x:["Revisa siempre: sujeto, concordancia, ne… pas, acentos y puntuación.","Para pedir con cortesía usa el condicional: Je voudrais… Pourriez-vous… ?"],
+s:"Saludo → presentación → motivo → pedido → despedida.\nConectores : et, mais, parce que, donc, puis.\nCortesía : je voudrais, pourriez-vous.\nEspacio antes de ? ! : ;",
+q:[{q:"Je reste à la maison ___ je suis malade.",o:["mais","parce que","donc"],a:1,w:"Causa: parce que."},{q:"¿Qué despedida es formal?",o:["Cordialement,","Bisous !","Salut !"],a:0,w:"Cordialement = atentamente.",c:'es'},{t:'in',iF:"Écrivez la phrase au conditionnel (politesse).",iE:"Escribe la frase en condicional (cortesía).",q:"Je veux un rendez-vous.",a:["Je voudrais un rendez-vous."],w:"vouloir → je voudrais."}]}
+];
+TOPICS.forEach(t=>{if(!t.voc&&t.tb&&t.tb.r&&t.tb.k&&t.tb.k[0]==='fr'&&t.tb.k[1]==='es')t.voc=t.tb.r.map(r=>[strip(r[0]),strip(r[1])]);
+  if(t.id==='t24')t.voc=t.tb.r.flatMap(r=>[[r[0],r[1]],[r[2],r[3]]]);if(t.id==='t25')t.voc=t.tb.r.map(r=>[r[0],r[2]])});
+const TBY=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const STS=[['est','Estudiado'],['apr','En aprendizaje'],['pen','Pendiente'],['dom','Dominado']];
+const FUT=[
+['Futur proche','Je vais parler.','Voy a hablar.','aller conjugado + infinitivo. Para planes cercanos.','pend'],
+['Passé récent','Je viens de parler.','Acabo de hablar.','venir de + infinitivo. Algo que acaba de pasar.','conf'],
+['Présent progressif','Je suis en train de parler.','Estoy hablando.','être en train de + infinitivo. Acción en curso.','conf'],
+['Passé composé',"J'ai parlé.",'Hablé / He hablado.','avoir o être + participio pasado.','pend'],
+['Auxiliaires au passé composé',"Je suis allée. / J'ai mangé.",'Fui. / Comí.','être con verbos de movimiento y pronominales; avoir con el resto.','pend'],
+['Participes passés','parlé, fini, pris','hablado, terminado, tomado','-er → -é; -ir → -i; irregulares: pris, fait, eu, été.','pend'],
+['Adjectifs démonstratifs','ce livre, cet ami, cette école, ces cours','este libro, este amigo, esta escuela, estas clases','ce (masc.), cet (masc. + vocal), cette (fem.), ces (plural).','conf'],
+['Pronoms COD','Je le vois. / Je la mange.','Lo veo. / La como.','me, te, le, la, nous, vous, les: van antes del verbo.','conf'],
+['Pronoms COI','Je lui parle. / Je leur téléphone.','Le hablo. / Les llamo.','lui (a él / ella), leur (a ellos / ellas).','conf'],
+['Prépositions géographiques','au Canada, en France, aux États-Unis, à Montréal','en Canadá, en Francia, en Estados Unidos, en Montreal','ciudad: à; país femenino: en; masculino: au; plural: aux.','conf'],
+['Comparatifs','plus grand que, moins cher que, aussi rapide que','más grande que, menos caro que, tan rápido como','plus / moins / aussi + adjetivo + que.','conf'],
+['Adverbes de fréquence','toujours, souvent, parfois, jamais','siempre, a menudo, a veces, nunca','Van después del verbo conjugado: Je parle souvent français.','conf'],
+['Autres négations',"Je ne fume jamais. / Je n'habite plus ici.",'Nunca fumo. / Ya no vivo aquí.','ne… jamais, ne… plus, ne… rien, ne… personne.','conf'],
+['Conjonctions','mais, parce que, donc, et, ou','pero, porque, entonces, y, o','Unen ideas: Je reste parce que je suis malade.','ref'],
+['Verbes pronominaux',"Je me lève. / Je m'habille.",'Me levanto. / Me visto.','Pronombre reflexivo (me, te, se, nous, vous, se) + verbo.','ref'],
+['Phonétique','les‿amis, bon, pain, ils parlent','—','Liaison, vocales nasales y letras finales mudas.','ref']];
+const FST=[['pend','Pendiente'],['conf','Por confirmar'],['ref','Reforzar'],['est','Estudiado']];
+const TAGS={'modal-de':["No añadir «de» entre el modal y el infinitivo",'t11','modal'],'inf':['Infinitivo después del modal','t11','modal'],'neg-place':['Colocar ne… pas alrededor del verbo conjugado','t12','neg'],'neg-de':['un / une / du → de en negativo','t12','neg'],'pres-cond':['Distinguir presente y condicional','t09','cond'],'conj':['Conjugar con la persona correcta','t06','modal'],'on':['on se conjuga como il','t01','on'],'ec':['Preguntas con est-ce que','t13','q'],'elision':["Elisión: j', n', qu'",'t01','q'],'imp':['Imperativo (sin sujeto, tu sin -s)','t10','imp'],'order':['Orden de las palabras','t01','all'],'tense-id':['Reconocer el tiempo o el modo','t09','cond'],'form-id':['Reconocer afirmativa / negativa / interrogativa','t13','q'],'cer-ger':['Verbos en -cer / -ger','t07','cer-ger'],'qword':['Palabras interrogativas','t14','qword'],'trad':['Traducción al español','t27','all'],'vocab':['Vocabulario','t24','all'],'accent':['Acentos','t27','all'],'faut':['il faut / il ne faut pas','t17','faut']};
+
+const FTAG={modal:'conj',cond:'pres-cond',neg:'neg-place',q:'ec',qword:'qword',on:'on',imp:'imp',faut:'faut','etre-avoir':'conj','cer-ger':'cer-ger',pres:'conj'};
+const tagInfo=k=>TAGS[k]||(/^lec-t\d\d$/.test(k)&&TBY[k.slice(4)]?['Lección: '+TBY[k.slice(4)].es,k.slice(4),'all']:null);
+/* ============ estado ============ */
+const KEY='monfrancais-v1';
+const S0=()=>({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:false},savedAt:0});
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)return Object.assign(S0(),j)}catch(e){}return S0()}
+let st=load();
+let rdoc=null,rTimer=null,rBusy=false,rDirty=false;
+function save(){st.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(rdoc){clearTimeout(rTimer);rTimer=setTimeout(pushRemote,2000)}}
+async function pushRemote(){if(!rdoc)return;if(rBusy){rDirty=true;return}rBusy=true;try{await rdoc.set({state:JSON.parse(JSON.stringify(st))})}catch(e){if(e&&e.code!=='unavailable'){rdoc=null;setSync('Progreso guardado solo en este navegador.')}}rBusy=false;if(rDirty){rDirty=false;pushRemote()}}
+function setSync(m){$('#sync').textContent=m}
+const topicSt=id=>st.status[id]||TBY[id].st;
+
+/* ============ audio ============ */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
+if('speechSynthesis' in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+const frVoice=()=>voices.find(v=>/fr[-_]CA/i.test(v.lang))||voices.find(v=>/^fr/i.test(v.lang));
+let warnedVoice=false;
+function speak(t){
+  if(!('speechSynthesis' in window)){toast('Este navegador no permite reproducir audio aquí.');return}
+  loadVoices();const v=frVoice();
+  if(!v&&voices.length){toast('No hay ninguna voz francesa instalada en este dispositivo: el audio no puede reproducirse.');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'fr-CA';if(v)u.voice=v;u.rate=st.prefs.slow?.6:.95;speechSynthesis.speak(u)}catch(e){toast('No se pudo reproducir el audio.')}
+  if(v&&!/CA/i.test(v.lang)&&!warnedVoice){warnedVoice=true;toast('Voz francesa disponible, pero no canadiense ('+v.lang+').')}
+}
+const sayBtn=(t,lbl='Escuchar')=>`<button class="btn sm" data-say="${esc(t)}">${lbl}</button>`;
+
+/* ============ componentes ============ */
+function formulaHtml(f){return '<div class="formula">'+f.split('||').map(r=>'<div class="frow">'+r.trim().split(' + ').map((p,i)=>(i?'<span class="fop">+</span>':'')+(p.startsWith('!')?'<span class="fbox c">'+p.slice(1)+'</span>':'<span class="fbox">'+p+'</span>')).join('')+'</div>').join('')+'</div>'}
+function conjTable(ck,tense,hp){
+  let rows;
+  if(ck==='faut')rows=[['il','faut','fo','hay que'],['il','faudrait','fodré','habría que']].map(r=>`<tr class="${(tense==='cond')===(r[1]==='faudrait')?'hl':''}"><td class="fr">${r[0]}</td><td class="fr"><b>${r[1]}</b></td><td class="ph">il ${r[2]}</td><td class="es">${r[3]}</td></tr>`);
+  else if(tense==='imp'){const v=V[ck];rows=['tu','nous','vous'].map((p,i)=>`<tr class="${p===hp?'hl':''}"><td class="mut">(${p})</td><td class="fr">${formHtml(v.imp[i],ck,'imp',true)} !</td><td class="ph">${v.ip[i]}</td><td class="es">¡${v.esI[i]}!</td></tr>`)}
+  else{const v=V[ck];rows=PRS.map(p=>{const i=PI[p],f=v[tense][i],vow=/^[aeiouyhé]/.test(f);const pp=v[tense==='pres'?'pp':'cp'][i];const lia=/^(nous|vous|ils|elles|on)$/.test(p)&&/^[aeiouéèêõãẽöü]/.test(pp)?(p==='on'?'n':'z'):'';
+    return `<tr class="${p===hp?'hl':''}"><td class="fr">${p==='je'&&vow?"j'":p}</td><td class="fr">${formHtml(f,ck,tense,true)}</td><td class="ph">${p==='je'&&vow?'zh'+pp:PP[p]+' '+lia+pp}</td><td class="es">${ESPR[p]} ${v[tense==='pres'?'esP':'esCo'][ESI[p]]}</td></tr>`})}
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Pronombre</th><th>Francés</th><th>Pronunciación</th><th>Español</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+function stSelect(id,val,list,attr='data-st'){return `<select class="st" ${attr}="${id}" data-v="${val}" aria-label="Estado">${list.map(([k,l])=>`<option value="${k}"${k===val?' selected':''}>${l}</option>`).join('')}</select>`}
+const KEYS=['é','è','ê','à','â','ç','ù','û','ô','î','ï','ë','œ','«','»'];
+const keysHtml=()=>'<div class="keys" aria-label="Teclado de acentos">'+KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')+'</div>';
+
+/* ============ laboratorio ============ */
+const PRESETS=[['parler',0,'Je parle français.'],['manger',0,'Je mange une pomme.'],['vouloir',0,'Je veux un café.'],['etre',0,"Je suis à l'école."],['avoir',0,"J'ai un livre."],['aller',0,'Je vais à la bibliothèque.']];
+let lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});
+const labO=()=>fixO({pron:lab.pron,verb:lab.verb,modal:lab.modal,tense:lab.tense,neg:lab.neg,q:lab.q?lab.qt:null,ci:lab.ci});
+function explain(o,b){
+  const L=[],v=V[o.verb],c=b.comp,sp=splitEnd(b.conj,b.ck,o.tense);
+  if(o.modal==='faut'){L.push('<b>Il faut</b> es impersonal: el <span class=fr>il</span> no es nadie y no cambia con la persona. Después va siempre un infinitivo: <span class=fr>il faut '+v.inf+'</span>.');if(o.tense==='cond')L.push('<span class=fr>Il faudrait</span> es el condicional de il faut: suaviza la obligación («habría que»).');if(o.neg)L.push('<span class=fr>Il ne faut pas</span> = <b>no se debe</b> (prohibición), no «no es necesario».')}
+  else if(o.tense==='imp'){L.push('<b>Imperativo</b>: no hay pronombre sujeto. Solo existe con tu, nous y vous.');if(o.pron==='tu'&&(v.g===1||o.verb==='aller'))L.push('Con tu, los verbos en -er (y aller) pierden la -s: <span class=fr>tu '+v.pres[1]+'</span> → <span class=fr>'+cap(v.imp[0])+' !</span>')}
+  else{
+    if(o.pron!=='je')L.push('Sujeto <span class=fr>'+o.pron+'</span>: el verbo conjugado cambia de persona → <span class=fr>'+formHtml(b.conj,b.ck,o.tense,true)+'</span>.'+(o.pron==='on'?' Aunque on significa «nosotros», se conjuga como il / elle.':''));
+    if(o.modal)L.push('Añadiste <span class=fr>'+o.modal+'</span> = '+MODALS[o.modal]+'. Solo se conjuga '+o.modal+' (<span class=fr>'+b.conj+'</span>); <span class=fr>'+v.inf+'</span> se queda en infinitivo. Nunca pongas «de» entre los dos verbos.');
+    if(o.tense==='cond')L.push('<b>Condicional</b>: raíz <span class=fr>'+(sp?sp[0]:b.conj)+'-</span> + terminación <span class=fr><b>-'+(sp?sp[1]:'')+'</b></span>. Fíjate en la <b>r</b> antes de la terminación. Sirve para la cortesía, los consejos y las hipótesis.');
+  }
+  if(o.neg){const el=b.T.some(t=>t.w0==='ne'&&t.el);L.push('<b>Negación</b>: <span class=fr>'+(el?"n'":'ne')+'</span> va antes del verbo conjugado (<span class=fr>'+b.conj+'</span>) y <span class=fr>pas</span> justo después.'+(el?" (ne → n' delante de vocal)":'')+(o.modal?' El infinitivo <span class=fr>'+v.inf+'</span> queda después de pas.':''));
+    if(c[3])L.push('En negativo, <span class=fr>'+c[0]+'</span> → <span class=fr><b>'+c[3]+'</b></span> (un, une, des, du, de la → de).');else L.push('El complemento <span class=fr>'+c[0]+'</span> no cambia: solo cambian un, une, des, du, de la y de l\'.')}
+  if(o.q==='ec')L.push('<b>Pregunta con est-ce que</b>: se coloca delante de la oración y el orden no cambia.'+(b.T[0].el?" que → qu' delante de vocal.":''));
+  if(o.q==='int')L.push('<b>Pregunta por entonación</b>: la misma oración con ? y la voz sube al final. Es la forma más oral.');
+  if(o.q==='inv')L.push('<b>Inversión</b>: el verbo conjugado y el sujeto cambian de lugar y se unen con guion'+(b.T.some(t=>t.suf&&t.suf.startsWith('-t-'))?'; entre dos vocales se añade <span class=fr>-t-</span>':'')+'. Es la forma más formal.');
+  if(b.T.some(t=>t.w0==='je'&&t.el))L.push("<span class=fr>je</span> → <span class=fr>j'</span> delante de vocal o h muda.");
+  if(!L.length)L.push('Esta es la <b>oración base</b>: sujeto + verbo en presente + complemento. Cambia una opción a la izquierda para ver qué se transforma.');
+  return L;
+}
+function labTags(o,b){
+  const v=V[o.verb],T=[];
+  T.push(['Tiempo',o.tense==='imp'?'présent (de l\'impératif)':o.tense==='cond'?'présent (du conditionnel)':'présent']);
+  T.push(['Modo',o.tense==='imp'?'impératif':o.tense==='cond'?'conditionnel':'indicatif']);
+  T.push(['Forma',o.neg?'négative':'affirmative']);
+  T.push(['Tipo',o.q?'interrogative ('+{ec:'est-ce que',int:'entonación',inv:'inversión'}[o.q]+')':o.tense==='imp'?'injonctive (orden)':'déclarative']);
+  T.push(['Verbo',v.inf+' · '+(v.g===1?'1er grupo (-er)':v.g===2?'2º grupo (-ir)':'3er grupo (irregular)')]);
+  if(o.modal)T.push(['Modal',o.modal==='faut'?'il faut (impersonal)':o.modal]);
+  return T.map(t=>`<span class="tag"><b>${t[0]}</b>${esc(t[1])}</span>`).join('');
+}
+function renderLab(){
+  const o=labO(),b=build(o),base=build({verb:o.verb,ci:o.ci,pron:'je',modal:'',tense:'pres',neg:false,q:null}),v=V[o.verb];
+  lab.pron=o.pron;lab.modal=o.modal;lab.tense=o.tense;lab.ci=o.ci;if(lab.q&&o.q)lab.qt=o.q;
+  const ch=(grp,val,lbl,cur,dis,cls='')=>`<button class="chip ${cls}" data-g="${grp}" data-v="${val}" aria-pressed="${cur}" ${dis?'disabled title="'+esc(dis)+'"':''}>${lbl}</button>`;
+  const imp=o.tense==='imp',faut=o.modal==='faut';
+  const notes=[];
+  if(imp)notes.push('Imperativo: solo tu, nous, vous; sin modal ni pregunta.');
+  if(faut)notes.push('Con il faut el sujeto es siempre il.');
+  if(lab.verb==='vouloir')notes.push('vouloir es aquí el verbo principal: no se combina con otro modal.');
+  if(v.noimp)notes.push(v.inf+' casi no se usa en imperativo.');
+  const tab=o.modal==='faut'?conjTable('faut',o.tense):conjTable(b.ck,o.tense,o.pron);
+  $('#view').innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h1>Laboratoire de grammaire</h1><div class="legend"><span class="fr">Francés</span><span class="es">Traducción</span><span class="ph">Pronunciación</span><span class="chg">Lo que cambia</span></div></div>
+  <div class="lab">
+   <section class="strip" aria-live="polite">
+    <div class="cahier">
+     <div class="sent" id="lsent">${tokHtml(b)}</div>
+     <p class="tr es">${esc(esShow(b))}</p>
+     <p class="prn ph">${esc(b.pron)}</p>
+    </div>
+    <div class="row" style="margin-top:10px">${sayBtn(b.fr)}<button class="btn sm" id="lreset">Volver a la oración base</button><button class="btn sm" id="lpract">Practicar esta estructura</button></div>
+   </section>
+   <section class="ctl panel" aria-label="Opciones">
+    <div class="grp"><label>Oraciones base</label><div class="chips">${PRESETS.map(p=>`<button class="chip fr" data-preset="${p[0]}|${p[1]}" aria-pressed="${lab.verb===p[0]&&lab.ci===p[1]}">${esc(p[2])}</button>`).join('')}</div></div>
+    <div class="grp"><label>Pronombre</label><div class="chips">${PRS.map(p=>ch('pron',p,p,o.pron===p&&!faut,faut?'Con il faut el sujeto es il':imp&&!(p in IMPI)?'El imperativo solo existe con tu, nous, vous':'','fr')).join('')}</div></div>
+    <div class="grp"><label>Verbo</label><div class="chips">${VERBS.map(k=>ch('verb',k,V[k].inf,lab.verb===k,'','fr')).join('')}</div></div>
+    <div class="grp"><label>Verbo modal</label><div class="chips">${[['','ninguno'],['pouvoir','pouvoir'],['vouloir','vouloir'],['devoir','devoir'],['faut','il faut']].map(([k,l])=>ch('modal',k,l,o.modal===k,imp&&k?'No hay modal en imperativo':(lab.verb==='vouloir'&&k&&k!=='faut')?'vouloir ya es el verbo principal':'',k?'fr':'')).join('')}</div></div>
+    <div class="grp"><label>Tiempo / modo</label><div class="chips">${[['pres','Présent'],['cond','Conditionnel'],['imp','Impératif']].map(([k,l])=>ch('tense',k,l,o.tense===k,k==='imp'&&(v.noimp||faut)?'No se usa en imperativo':'')).join('')}</div></div>
+    <div class="grp"><label>Forma</label><div class="chips">${ch('neg',0,'Afirmativa',!o.neg)}${ch('neg',1,'Negativa',o.neg)}</div></div>
+    <div class="grp"><label>Tipo de oración</label><div class="chips">${ch('q',0,'Declarativa',!o.q,imp?'':'')}${ch('q',1,'Interrogativa',!!o.q,imp?'El imperativo no tiene forma interrogativa':'')}</div>
+     ${o.q?`<div class="chips" style="margin-top:6px">${[['ec','Est-ce que'],['int','Entonación'],['inv','Inversión']].map(([k,l])=>ch('qt',k,l,o.q===k,k==='inv'&&o.pron==='je'&&!faut?'Con je casi no se usa la inversión':'')).join('')}</div>`:''}</div>
+    <div class="grp"><label>Complemento</label><div class="chips">${v.comps.map((c,i)=>ch('ci',i,c[0],o.ci===i,'','fr')).join('')}</div></div>
+    ${notes.length?`<p class="note">${notes.map(esc).join('<br>')}</p>`:''}
+   </section>
+   <section class="rest">
+    <div class="tags">${labTags(o,b)}</div>
+    <div class="sec"><h2>Original y transformada</h2>
+     <div class="cmp" style="margin-top:10px">
+      <div class="cahier"><span class="lbl">Original</span><div class="sent md">${esc(base.fr)}</div><p class="es">${esc(base.es[0])}</p><p class="ph prn">${esc(base.pron)}</p></div>
+      <div class="cahier"><span class="lbl">Transformada</span><div class="sent md">${tokHtml(b)}</div><p class="es">${esc(esShow(b))}</p><p class="ph prn">${esc(b.pron)}</p></div>
+     </div></div>
+    <div class="sec"><h2>¿Qué cambió y por qué?</h2><ul class="why">${explain(o,b).map(l=>'<li>'+l+'</li>').join('')}</ul></div>
+    <div class="sec"><h2>Tabla de conjugación: ${esc(vname(b.ck))} · ${TN[o.tense]}</h2>${o.modal&&o.modal!=='faut'?'<p class="mut">Se conjuga el modal. '+esc(v.inf)+' queda en infinitivo.</p>':''}${tab}</div>
+    <details class="card"><summary>Guía de pronunciación para hispanohablantes</summary><div>
+     <ul class="why">
+      <li><b class="ph">zh</b> = la «j» francesa, como la «ll» rioplatense: <span class=fr>je</span> (zhë).</li>
+      <li><b class="ph">ë</b> = «e» muy breve y relajada: <span class=fr>le, ne, de</span>.</li>
+      <li><b class="ph">ü</b> = di «i» con los labios en forma de «u»: <span class=fr>tu</span> (tü).</li>
+      <li><b class="ph">ö</b> = di «e» con los labios redondeados: <span class=fr>peux, veux, deux</span>.</li>
+      <li><b class="ph">õ, ã, ẽ</b> = vocales nasales: el aire sale también por la nariz y la «n» no se pronuncia: <span class=fr>on, an / en, in / ain</span>.</li>
+      <li><b>Letras mudas</b>: la -e, -es, -ent final de los verbos, la -s del plural y casi todas las consonantes finales (parlent = parl).</li>
+      <li><b>Liaison</b>: una consonante muda se une con la vocal siguiente: <span class=fr>nous‿avons</span> (nu zavõ), <span class=fr>ils‿ont</span> (il zõ) ≠ <span class=fr>ils sont</span> (il sõ).</li>
+      <li><b>Terminaciones</b>: parle / parles / parlent suenan igual; parlons (-õ) y parlez (-é) sí se oyen. En condicional, -rais / -rait = «ré».</li>
+     </ul><p class="mut">La pronunciación escrita es aproximada: usa siempre el botón Escuchar como referencia.</p></div></details>
+   </section>
+  </div>`;
+}
+function labClick(e){
+  const p=e.target.closest('[data-preset]');if(p){const[vb,ci]=p.dataset.preset.split('|');lab.verb=vb;lab.ci=+ci;lab.modal='';lab.tense='pres';lab.neg=false;lab.q=false;lab.pron='je';return labUpd()}
+  const c=e.target.closest('.chip[data-g]');if(!c||c.disabled)return;
+  const g=c.dataset.g,val=c.dataset.v;
+  if(g==='pron')lab.pron=val;else if(g==='verb'){lab.verb=val;lab.ci=0;if(val==='vouloir'&&lab.modal!=='faut')lab.modal=''}else if(g==='modal')lab.modal=val;else if(g==='tense')lab.tense=val;else if(g==='neg')lab.neg=val==='1';else if(g==='q')lab.q=val==='1';else if(g==='qt')lab.qt=val;else if(g==='ci')lab.ci=+val;
+  labUpd();
+}
+function labUpd(){const y=window.scrollY;st.prefs.lab=lab;save();renderLab();window.scrollTo(0,y)}
+
+/* ============ temario y lecciones ============ */
+let tFilter='all';
+function renderTemario(){
+  const cnt=k=>TOPICS.filter(t=>topicSt(t.id)===k).length;
+  $('#view').innerHTML=`<div class="row" style="justify-content:space-between;gap:12px"><div><h1>Temario</h1><p class="mut">27 temas en 14 módulos, según lo estudiado hasta el 12-04-2026. Haber visto un tema no significa dominarlo: cambia el estado cuando tú lo decidas.</p></div></div>
+  <div class="chips" style="margin:12px 0 18px">${[['all','Todos ('+TOPICS.length+')'],...STS.map(([k,l])=>[k,l+' ('+cnt(k)+')'])].map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${tFilter===k}">${l}</button>`).join('')}</div>
+  <div class="mods">${MODS.map(([n,fr,es])=>{const ts=TOPICS.filter(t=>t.m===n&&(tFilter==='all'||topicSt(t.id)===tFilter));if(!ts.length)return'';const all=TOPICS.filter(t=>t.m===n);const dom=all.filter(t=>topicSt(t.id)==='dom').length;
+   return `<section class="mod"><h3>${esc(fr)}<small>Módulo ${n} · ${esc(es)} · ${dom}/${all.length} dominados</small></h3><div class="bar" style="margin:10px 0 4px"><i style="width:${Math.round(100*dom/all.length)}%"></i></div>
+   ${ts.map(t=>{const s=st.stats.topics[t.id];return `<div class="trow"><a href="#tema-${t.id}" class="fr">${esc(t.fr)}<small>${esc(t.es)}${s&&s.n?' · '+Math.round(100*s.ok/s.n)+' % de aciertos ('+s.n+')':''}</small></a>${stSelect(t.id,topicSt(t.id),STS)}</div>`}).join('')}</section>`}).join('')}</div>
+  <p class="mut" style="margin-top:20px">Los contenidos que aún no has estudiado están en <a href="#futuro">Más adelante</a> y no se mezclan con tus ejercicios.</p>`;
+}
+let quizState={};
+function renderTopic(id){
+  const t=TBY[id];if(!t){location.hash='temario';return}
+  const s=st.stats.topics[id],acc=s&&s.n?Math.round(100*s.ok/s.n):null;
+  const ready=s&&s.n>=15&&acc>=85&&topicSt(id)!=='dom';
+  const tb=t.tb.v?conjTable(t.tb.v,t.tb.t,'je'):`<div class="scroll"><table class="tbl"><thead><tr>${t.tb.h.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${t.tb.r.map(r=>'<tr>'+r.map((c,i)=>`<td class="${t.tb.k[i]||''}">${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;
+  const ex=(e,l)=>`<div class="cahier" style="margin-top:10px"><span class="lbl">${l}</span><div class="sent md">${esc(e[0])}</div><p class="es">${esc(e[1])}</p><p class="ph prn">${esc(e[2])}</p>${sayBtn(e[0])}</div>`;
+  const i=TOPICS.indexOf(t),prev=TOPICS[i-1],next=TOPICS[i+1];
+  $('#view').innerHTML=`<p><a href="#temario">← Temario</a> · Módulo ${t.m}: ${esc(MODS[t.m-1][1])}</p>
+  <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div style="flex:1 1 420px"><h1 class="fr">${esc(t.fr)}</h1><p class="es" style="font-size:19px;margin-top:6px">${esc(t.es)}</p></div>
+   <div class="panel" style="flex:0 1 300px"><span class="lbl">Estado</span>${stSelect(t.id,topicSt(t.id),STS)}<p class="mut" style="font-size:14px">${acc===null?'Aún sin ejercicios registrados.':acc+' % de aciertos en '+s.n+' ejercicios.'}</p>${ready?'<p class="es" style="font-size:14px">Con tus resultados, podrías marcarlo como dominado.</p>':''}
+   <div class="row">${t.pr?`<button class="btn sm pri" data-practice="${t.pr}">Practicar este tema</button>`:''}${t.lab?`<button class="btn sm" data-tolab="${t.id}">Abrir en el laboratorio</button>`:''}</div></div></div>
+  <div class="grid2 sec">
+   <div class="panel"><h3>Qué es</h3><p>${t.d}</p><h3 style="margin-top:14px">Para qué sirve</h3><p>${t.u}</p></div>
+   <div class="panel"><h3>Cuándo se usa</h3><p>${t.w}</p><h3 style="margin-top:14px">Cómo reconocerlo</h3><p>${t.r}</p></div>
+  </div>
+  <div class="sec"><h2>La regla en una fórmula</h2>${formulaHtml(t.f)}</div>
+  <div class="sec"><h2>${t.tb.v?'Tabla de conjugación: '+esc(vname(t.tb.v))+' · '+TN[t.tb.t]:'Tabla'}</h2>${tb}</div>
+  <div class="sec"><h2>Ejemplos</h2><div class="grid3">${ex(t.ex[0],'Afirmativa')}${ex(t.ex[1],'Negativa')}${ex(t.ex[2],t.id==='t10'?'Pregunta cortés':'Interrogativa')}</div></div>
+  <details class="card" open><summary>Comparación con estructuras parecidas</summary><div><div class="scroll"><table class="tbl"><tbody>${t.c.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="fr">${esc(r[1])}</td><td class="es">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></div></details>
+  <details class="card" open><summary>Errores frecuentes</summary><div><div class="scroll"><table class="tbl"><thead><tr><th>Incorrecto</th><th>Correcto</th><th>Por qué</th></tr></thead><tbody>${t.e.map(r=>`<tr><td class="chg"><s>${esc(r[0])}</s></td><td class="fr">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></div></details>
+  <details class="card"><summary>Excepciones y detalles importantes</summary><div><ul class="why">${t.x.map(x=>'<li>'+x+'</li>').join('')}</ul></div></details>
+  <div class="sec"><h2>Ejercicios</h2><div class="panel" id="tquiz"></div></div>
+  <div class="sec"><h2>Resumen para tu libreta</h2><div class="cahier"><div class="copybox" id="sumtxt">${esc(t.fr)}\n${esc(t.s)}</div></div><div class="row" style="margin-top:8px"><button class="btn sm" id="copysum">Copiar resumen</button></div></div>
+  <p class="row" style="justify-content:space-between;margin-top:26px">${prev?`<a href="#tema-${prev.id}">← ${esc(prev.es)}</a>`:'<span></span>'}${next?`<a href="#tema-${next.id}">${esc(next.es)} →</a>`:''}</p>`;
+  quizState={id,i:0};runQuiz();
+}
+function quizItem(t,q){
+  const fr=q.c!=='es';const blank=/___/.test(q.q);
+  return{mode:'lec',kind:q.o?'mc':'in',iFr:q.iF||(q.o?'Choisissez la bonne réponse.':'Écrivez la réponse.'),iEs:q.iE||(q.o?'Elige la respuesta correcta.':'Escribe la respuesta.'),
+   pre:q.txt?`<div class="cahier" style="margin-bottom:8px"><div class="read">${esc(q.txt)}</div></div>`:'',
+   show:q.hide?'<span class="mut">Pulsa «Escuchar» y elige.</span>':esc(q.q).replace(/___/g,'<span class="chg">____</span>'),showCls:fr?'fr':'es',
+   say:q.say||(fr&&!blank?q.q:null),tr:null,pron:null,hint:'Repasa la tabla y la fórmula de esta lección.',opts:q.o,ans:q.o?q.a:q.a[0],acc:q.a,why:q.w,topics:[t.id],tags:[q.tag||FTAG[t.pr]||'lec-'+t.id],verb:null,isFr:!!q.t};
+}
+function runQuiz(){const t=TBY[quizState.id],box=$('#tquiz');if(!box)return;const n=t.q.length,i=quizState.i%n;
+  box.innerHTML=`<p class="mut" style="margin-top:0">Pregunta ${i+1} de ${n}</p><div id="tqi"></div>`;
+  renderEx($('#tqi'),quizItem(t,t.q[i]),{onNext:()=>{quizState.i++;runQuiz()}});
+}
+
+/* ============ evaluación ============ */
+const futOf=w=>w.replace(/aient$/,'ont').replace(/ais$/,'ai').replace(/ait$/,'a').replace(/ions$/,'ons').replace(/iez$/,'ez');
+function formsOf(ck){if(!V[ck])return[];const v=V[ck],L=[];['pres','cond'].forEach(tn=>v[tn].forEach((w,i)=>L.push({w,tn,i})));(v.imp||[]).forEach((w,i)=>L.push({w,tn:'imp',i}));return L}
+function diagFr(user,it){
+  const o=it.o,b=build(o),v=V[o.verb],U=words(user),nu=np(user),good=[],bad=[];let conf=null;
+  const has=w=>U.includes(w);
+  const subj=o.modal==='faut'?'il':o.tense==='imp'?null:o.pron;
+  if(subj){if(has(subj)||(subj==='je'&&has("j'")))good.push('Sujeto correcto: <span class=fr>'+subj+'</span>');else bad.push({m:'Falta el sujeto <span class=fr>'+subj+'</span> o cambiaste la persona.',tag:'order'})}
+  else if(o.tense==='imp'&&PRS.some(p=>U[0]===p||(U[0]==="n'"||U[0]==='ne')&&U[1]===p))bad.push({m:'El imperativo no lleva sujeto.',tag:'imp'});
+  const cw=b.conj;
+  if(has(cw))good.push('Verbo conjugado correcto: <span class=fr>'+cw+'</span>');
+  else{
+    const F=formsOf(b.ck),d=F.find(f=>has(f.w)&&f.w!==cw);
+    if(o.tense==='imp'&&has(cw+'s'))bad.push({m:'Con tu, los verbos en -er (y aller) pierden la -s en imperativo: <span class=fr>'+cw+'</span>.',tag:'imp'});
+    else if(d&&d.tn!==o.tense){const same=d.i===(o.tense==='imp'?-1:PI[o.pron]);bad.push({m:'Escribiste <span class=fr>'+d.w+'</span> ('+TES[d.tn]+'), pero aquí va el '+TES[o.tense]+': <span class=fr>'+cw+'</span>.',tag:(d.tn==='cond'||o.tense==='cond')?'pres-cond':'imp'});conf=d.w+' → '+cw}
+    else if(d){const on=o.pron==='on'&&d.i===3;bad.push({m:'<span class=fr>'+d.w+'</span> corresponde a '+PERS[d.i]+'; con <span class=fr>'+(subj||o.pron)+'</span> es <span class=fr>'+cw+'</span>.'+(on?' on se conjuga como il.':''),tag:on?'on':'conj'});conf=d.w+' → '+cw}
+    else if(o.tense==='cond'&&has(futOf(cw)))bad.push({m:'<span class=fr>'+futOf(cw)+'</span> es futuro simple; el condicional lleva -ais, -ait, -ions, -iez, -aient: <span class=fr>'+cw+'</span>.',tag:'pres-cond'});
+    else bad.push({m:'El verbo conjugado debe ser <span class=fr>'+cw+'</span>.',tag:b.ck==='faut'?'faut':'conj'});
+  }
+  if(o.modal&&o.modal!=='faut'){
+    const iC=U.findIndex(w=>formsOf(o.modal).some(f=>f.w===w));
+    if(iC>=0&&(U[iC+1]==='de'||U[iC+1]==="d'"||(U[iC+1]==='pas'&&(U[iC+2]==='de'||U[iC+2]==="d'"))&&U[iC+3]===v.inf))bad.push({m:'No pongas «de» entre <span class=fr>'+o.modal+'</span> y el infinitivo.',tag:'modal-de'});
+    if(has(v.inf))good.push('Infinitivo correcto después del modal: <span class=fr>'+v.inf+'</span>');
+    else bad.push({m:'Después de <span class=fr>'+o.modal+'</span> el verbo va en infinitivo: <span class=fr>'+v.inf+'</span>.',tag:'inf'});
+  }
+  const iNe=U.findIndex(w=>w==='ne'||w==="n'"),iPas=U.indexOf('pas'),iC2=U.findIndex(w=>w===cw||w.startsWith(cw));
+  if(o.neg){
+    if(iNe<0||iPas<0)bad.push({m:'La negación necesita las dos partes: <span class=fr>ne (n\') … pas</span>.',tag:'neg-place'});
+    else if(iC2>=0&&!(iNe<iC2&&iC2<iPas))bad.push({m:'<span class=fr>ne</span> va antes del verbo conjugado y <span class=fr>pas</span> justo después.',tag:'neg-place'});
+    else if(o.modal&&o.modal!=='faut'&&U.indexOf(v.inf)>=0&&U.indexOf(v.inf)<iPas)bad.push({m:'El infinitivo va después de <span class=fr>pas</span>: ne + '+cw+' + pas + '+v.inf+'.',tag:'neg-place'});
+    else good.push('Negación bien colocada');
+    const c=b.comp;if(c[3]){const art=c[0].split(' ')[0];if(iPas>=0&&U.slice(iPas+1).includes(art)&&art!=='de')bad.push({m:'En negativo, <span class=fr>'+c[0]+'</span> → <span class=fr>'+c[3]+'</span>.',tag:'neg-de'});else if(nu.includes(np(c[3])))good.push('Cambio de artículo correcto: <span class=fr>'+c[3]+'</span>')}
+  }else if(iNe>=0||iPas>=0)bad.push({m:'Esta oración no es negativa: quita <span class=fr>ne… pas</span>.',tag:'neg-place'});
+  if(o.q==='ec'){if(!nu.startsWith('est ce qu'))bad.push({m:'La pregunta debe empezar por <span class=fr>Est-ce que</span>.',tag:'ec'});else if(/est ce que (il|elle|on|ils|elles)\b/.test(nu))bad.push({m:"que → qu' delante de vocal: <span class=fr>Est-ce qu'"+subj+"</span>.",tag:'elision'});else good.push('Pregunta con est-ce que bien formada')}
+  if(/\b(je|ne) (a|e|é|è|ê|i|o|u|h)/.test(nu))bad.push({m:"je / ne → j' / n' delante de vocal o h muda.",tag:'elision'});
+  const cc=o.neg&&b.comp[3]?b.comp[3]:b.comp[0];if(nu.includes(np(cc)))good.push('Complemento correcto: <span class=fr>'+cc+'</span>');
+  if(!bad.length)bad.push({m:'Hay una diferencia en el orden o en una palabra: compárala con la respuesta correcta.',tag:'order'});
+  return{good,bad,conf};
+}
+function checkText(user,it){
+  if(!nrm(user))return{empty:1};
+  const acc=it.acc||[it.ans];const N=nrm(user),P=np(user);
+  if(acc.some(a=>nrm(a)===N))return{ok:1};
+  if(acc.some(a=>np(a)===P))return{ok:1,warn:'La gramática es correcta; solo revisa la puntuación o los guiones (en francés: espacio antes de ? y !, punto final, guion en est-ce que).'};
+  if(acc.some(a=>na(np(a))===na(P)))return{ok:0,mid:1,bad:[{m:'Solo fallan los acentos: compara letra por letra.',tag:'accent'}],good:['Gramática y orden correctos']};
+  if(it.o&&it.isFr!==false){const d=diagFr(user,it);return{ok:0,...d}}
+  return{ok:0,good:[],bad:[{m:it.why||'Revisa la respuesta correcta.',tag:(it.tags||['vocab'])[0]}]};
+}
+const stripEsPron=s=>na(np(s)).replace(/^(yo|tu|el|ella|nosotros|nosotras|vosotros|vosotras|usted|ustedes|ellos|ellas) /,'');
+function checkEs(user,it){
+  if(!nrm(user))return{empty:1};
+  const accs=it.acc;
+  if(accs.some(a=>np(a).replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|usted|ustedes|ellos|ellas) /,'')===np(user).replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|usted|ustedes|ellos|ellas) /,'')))return{ok:1};
+  if(accs.some(a=>stripEsPron(a)===stripEsPron(user)))return{ok:1,warn:'Correcto. Revisa solo las tildes del español.'};
+  const o=it.o,bad=[],good=[],u=stripEsPron(user),e=stripEsPron(accs[0]);
+  if(o.tense==='cond'&&!/ia(s|mos|is|n)?\b/.test(u))bad.push({m:'En francés -rais / -rait / -rions = condicional → en español «-ría».',tag:'pres-cond'});
+  if(o.tense==='pres'&&/ria(s|mos|is|n)?\b/.test(u)&&!/ria/.test(e))bad.push({m:'La oración está en presente, no en condicional.',tag:'pres-cond'});
+  if(o.neg&&!/\bno\b/.test(u))bad.push({m:'La oración francesa es negativa (ne… pas) → «no».',tag:'neg-place'});
+  if(!o.neg&&/\bno\b/.test(u))bad.push({m:'La oración no es negativa.',tag:'neg-place'});
+  if(!bad.length)bad.push({m:'Compara tu traducción con la propuesta: puede haber una palabra o una persona distinta.',tag:'trad'});
+  return{ok:0,good,bad};
+}
+
+/* ============ generadores de ejercicios ============ */
+function errW(k){const s=st.stats.verbs[k];return s&&s.n?1+4*(1-s.ok/s.n):1}
+function wpick(arr,wf){const ws=arr.map(wf);let s=ws.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<arr.length;i++){s-=ws[i];if(s<=0)return arr[i]}return arr[arr.length-1]}
+const DIFF=['modal','cond','neg','q','on'];
+function autoFocus(){const tg=Object.entries(st.stats.tags).filter(([k])=>TAGS[k]&&TAGS[k][2]!=='all'&&TAGS[k][2]!=='qword');if(tg.length&&Math.random()<.7)return TAGS[wpick(tg,x=>x[1])[0]][2];return Math.random()<.75?pick(DIFF):null}
+function randO(f){
+  if(f==='auto')f=autoFocus();if(f==='all'||f==='qword')f=null;
+  const o={verb:wpick(VERBS,errW),pron:pick(PRS),modal:'',tense:'pres',neg:false,q:null,ci:0};const r=Math.random();
+  o.tense=f==='cond'?(Math.random()<.6?'cond':'pres'):f==='imp'?'imp':f==='pres'?'pres':(r<.48?'pres':r<.85?'cond':'imp');
+  if(f==='modal'||(f==='cond'&&Math.random()<.7)||(!f&&Math.random()<.5)||(f==='on'&&Math.random()<.5))o.modal=wpick(['pouvoir','vouloir','devoir'],errW);
+  if(f==='faut'){o.modal='faut';if(o.tense==='imp')o.tense='pres'}
+  if(f==='neg'||(f!=='q'&&f!=='neg'&&Math.random()<.33))o.neg=true;
+  if(f==='q'||(!['neg','imp','q'].includes(f)&&Math.random()<.28))o.q=Math.random()<.7?'ec':Math.random()<.5?'int':'inv';
+  if(f==='on')o.pron='on';
+  if(f==='etre-avoir'){o.verb=pick(['etre','avoir']);o.modal=Math.random()<.3?pick(['pouvoir','devoir']):''}
+  if(f==='cer-ger'){o.verb=pick(['manger','commencer']);o.pron=Math.random()<.65?'nous':pick(PRS);o.modal='';o.tense='pres'}
+  if(o.tense==='imp'){if(V[o.verb].noimp||o.verb==='etre'||o.verb==='habiter')o.verb=pick(['parler','manger','aller','prendre','venir','finir','faire','commencer']);o.pron=pick(['tu','nous','vous']);o.modal='';o.q=null}
+  if(o.verb==='vouloir')o.modal='';
+  o.ci=rint(V[o.verb].comps.length);
+  return fixO(o);
+}
+function topicsOf(o,extra){const t=[o.tense==='pres'?'t08':o.tense==='cond'?'t09':'t10'];if(o.modal&&o.modal!=='faut')t.push('t11');if(o.modal==='faut')t.push('t16','t17');if(o.neg)t.push('t12');if(o.q)t.push('t13');if(o.verb==='etre'||o.verb==='avoir')t.push('t02');if((o.verb==='manger'||o.verb==='commencer')&&o.pron==='nous'&&!o.modal)t.push('t07');if(o.pron==='on')t.push('t01');if(extra)t.push(...extra);return[...new Set(t)]}
+const mk=(o,b,x)=>Object.assign({o,verb:b.ck==='faut'?null:b.ck,topics:topicsOf(o),tags:[]},x);
+const TRH={cond:'Cambia solo el verbo conjugado: raíz con r + -ais, -ait, -ions, -iez, -aient.',pres:'Quita la r del condicional y usa la terminación del presente.',neg:'ne antes del verbo conjugado, pas justo después. ¿Hay un / une / du / de la? → de.',aff:'Quita ne… pas. Si había de, vuelve el artículo original.',q:'Est-ce que + la misma oración + ?',decl:'Quita est-ce que (o deshaz la inversión) y termina con punto.',mod:'Conjuga el modal y deja el otro verbo en infinitivo, sin de.',pron:'Cambia el sujeto y adapta la terminación del verbo.',imp:'Quita el sujeto. Con tu, los verbos en -er pierden la s.'};
+function genTransform(f){
+  for(let k=0;k<40;k++){
+    const o=randO(f),opts=[];
+    if(o.tense==='pres')opts.push(['cond',3]);if(o.tense==='cond')opts.push(['pres',2]);
+    if(!o.neg)opts.push(['neg',f==='neg'?6:3]);else opts.push(['aff',1]);
+    if(o.tense!=='imp'&&!o.q)opts.push(['q',f==='q'?6:2]);if(o.q)opts.push(['decl',1]);
+    if(!o.modal&&o.tense!=='imp'&&o.verb!=='vouloir')opts.push(['mod',f==='modal'?6:3]);
+    if(o.tense!=='imp'&&o.modal!=='faut')opts.push(['pron',f==='on'?6:2]);
+    if(o.tense==='pres'&&!o.modal&&!o.q&&o.pron in IMPI&&!V[o.verb].noimp)opts.push(['imp',f==='imp'?8:1]);
+    if(f==='cond'){const c=opts.find(x=>x[0]==='cond'||x[0]==='pres');if(c)c[1]=8}
+    if(!opts.length)continue;
+    const tr=wpick(opts,x=>x[1])[0],o2={...o};let iF,iE;
+    if(tr==='cond'){o2.tense='cond';iF='Mettez la phrase au conditionnel.';iE='Pon la oración en condicional.'}
+    if(tr==='pres'){o2.tense='pres';iF='Mettez la phrase au présent.';iE='Pon la oración en presente.'}
+    if(tr==='neg'){o2.neg=true;iF='Mettez la phrase à la forme négative.';iE='Pon la oración en negativo.'}
+    if(tr==='aff'){o2.neg=false;iF='Mettez la phrase à la forme affirmative.';iE='Pon la oración en afirmativo.'}
+    if(tr==='q'){o2.q='ec';iF='Transformez la phrase en question avec « est-ce que ».';iE='Convierte la oración en pregunta con est-ce que.'}
+    if(tr==='decl'){o2.q=null;iF='Transformez la question en phrase déclarative.';iE='Convierte la pregunta en oración declarativa.'}
+    if(tr==='mod'){o2.modal=wpick(['pouvoir','vouloir','devoir'],errW);iF='Ajoutez le verbe « '+o2.modal+' » (même temps, même personne).';iE='Añade el verbo '+o2.modal+' (mismo tiempo y persona).'}
+    if(tr==='pron'){o2.pron=f==='on'?'on':pick(PRS.filter(p=>p!==o.pron&&(p!=='je'||o.q!=='inv')));iF='Remplacez le sujet par « '+o2.pron+' ».';iE='Cambia el sujeto por '+o2.pron+'.'}
+    if(tr==='imp'){o2.tense='imp';iF="Mettez la phrase à l'impératif.";iE='Pon la oración en imperativo.'}
+    fixO(o2);const b1=build(o),b2=build(o2);if(b1.fr===b2.fr)continue;
+    const acc=tr==='q'?frAlts(o2):[b2.fr];
+    return mk(o2,b2,{mode:'transform',kind:'in',isFr:true,iFr:iF,iEs:iE,show:esc(b1.fr),showCls:'fr',tr:esShow(b1),say:b1.fr,pron:b1.pron,hint:TRH[tr]+(tr==='q'?'':''),ans:b2.fr,acc,trKind:tr});
+  }
+}
+function genConj(f){
+  let o=randO(f);if(o.modal==='faut')o.modal=pick(['pouvoir','devoir']);if(o.q==='inv')o.q='ec';if(o.verb==='vouloir'&&o.modal)o.modal='';fixO(o);
+  const b=build(o),ckn=V[b.ck].inf;
+  const parts=b.T.map((t,i)=>{const nx=b.T[i+1];if(t.r==='conj')return{h:'<span class="chg">____</span> <span class="mut">('+esc(ckn)+')</span>',sp:1};if(nx&&nx.r==='conj'&&t.el)return{h:esc(t.w0),sp:1};return{h:esc(t.w),sp:!t.el}});
+  let h='';parts.forEach((p,i)=>{h+=(i===0?p.h.replace(/^(.)/,m=>m.toUpperCase()):p.h)+(p.sp?' ':'')});h=h.trim()+esc(b.end);
+  const neV=o.neg&&/^[aeiouyhé]/.test(b.conj);
+  let hint='Mira el sujeto ('+(o.tense==='imp'?o.pron+', sin pronombre':o.pron)+') y el tiempo ('+TES[o.tense]+').';
+  if(o.tense==='cond')hint+=' Recuerda la r: -rais, -rait, -rions, -riez, -raient.';
+  if(STEMS[b.ck])hint+=' Raíces de '+b.ck+': '+STEMS[b.ck][o.tense==='cond'?'cond':'pres']+'.';
+  if(o.pron==='on')hint+=' on se conjuga como il.';
+  return mk(o,b,{mode:'conj',kind:'in',isConj:true,iFr:'Conjuguez le verbe '+ckn+' '+TFR[o.tense]+(o.tense==='imp'?' ('+o.pron+')':'')+'.',iEs:'Conjuga el verbo '+ckn+' en '+TES[o.tense]+(o.tense==='imp'?' ('+o.pron+')':'')+'.',show:h,showCls:'fr',tr:esShow(b),say:b.fr,sayLbl:'Escuchar (revela la respuesta)',pron:null,hint,ans:b.conj,acc:[b.conj].concat(neV?["n'"+b.conj]:[]),topics:topicsOf(o,['t06'])});
+}
+function checkConj(user,it){
+  let u=nrm(user).replace(/[?!.]/g,'').trim();if(!u)return{empty:1};
+  if(it.acc.some(a=>nrm(a)===u))return{ok:1,good:['<span class=fr>'+it.ans+'</span> con '+(it.o.pron)+' en '+TES[it.o.tense]]};
+  if(it.acc.some(a=>na(nrm(a))===na(u)))return{ok:0,mid:1,good:['Forma correcta'],bad:[{m:'Solo fallan los acentos o la cedilla.',tag:'accent'}]};
+  const F=formsOf(it.o.modal&&it.o.modal!=='faut'?it.o.modal:it.o.verb),d=F.find(f=>f.w===u),o=it.o,bad=[];let conf=null;
+  if(o.tense==='imp'&&u===it.ans+'s')bad.push({m:'Imperativo con tu: los verbos en -er (y aller) pierden la s.',tag:'imp'});
+  else if(d&&d.tn!==o.tense){bad.push({m:'<span class=fr>'+u+'</span> es '+TES[d.tn]+'; se pide '+TES[o.tense]+': <span class=fr>'+it.ans+'</span>.',tag:'pres-cond'});conf=u+' → '+it.ans}
+  else if(d){const on=o.pron==='on'&&d.i===3;bad.push({m:'<span class=fr>'+u+'</span> corresponde a '+PERS[d.i]+'; con '+o.pron+' es <span class=fr>'+it.ans+'</span>.'+(on?' on se conjuga como il.':''),tag:on?'on':'conj'});conf=u+' → '+it.ans}
+  else if(o.tense==='cond'&&u===futOf(it.ans))bad.push({m:'<span class=fr>'+u+'</span> es futuro simple; el condicional es <span class=fr>'+it.ans+'</span> (-ais, -ait, -ions, -iez, -aient).',tag:'pres-cond'});
+  else if((o.verb==='manger'||o.verb==='commencer')&&o.pron==='nous')bad.push({m:'Verbos en -ger / -cer con nous: mangeons, commençons.',tag:'cer-ger'});
+  else bad.push({m:'La forma correcta es <span class=fr>'+it.ans+'</span>.',tag:'conj'});
+  return{ok:0,good:[],bad,conf};
+}
+function genRecog(f){
+  const o=randO(f==='q'||f==='neg'?f:f);if(o.neg&&o.q)o.neg=Math.random()<.5,o.q=o.neg?null:o.q;const b=build(o);
+  return mk(o,b,{mode:'recog',kind:'recog',iFr:'Identifiez le temps (ou le mode) et la forme de la phrase.',iEs:'Identifica el tiempo o modo y la forma de la oración.',show:esc(b.fr),showCls:'fr',tr:esShow(b),say:b.fr,pron:b.pron,hint:'-rais, -rait, -rions… → condicional. Sin sujeto → imperativo. ne… pas → negativa. ? → interrogativa.',ans:{t:o.tense,f:o.q?'q':o.neg?'n':'a'}});
+}
+function genTranslate(f){
+  const o=randO(f),b=build(o);
+  if(Math.random()<.5)return mk(o,b,{mode:'translate',kind:'in',isFr:true,iFr:'Traduisez la phrase en français.',iEs:'Traduce la oración al francés.',show:esc(esShow(b)),showCls:'es',tr:null,say:null,pron:null,hint:'Verbo: '+V[o.verb].inf+' ('+V[o.verb].es+')'+(o.modal&&o.modal!=='faut'?' + '+o.modal:'')+' · '+TES[o.tense]+(o.q?' · pregunta':'')+(o.neg?' · negativa':''),ans:b.fr,acc:frAlts(o,true)});
+  return mk(o,b,{mode:'translate',kind:'in',isEs:true,iFr:'Traduisez la phrase en espagnol.',iEs:'Traduce la oración al español.',show:esc(b.fr),showCls:'fr',tr:null,say:b.fr,pron:b.pron,hint:'Tiempo: '+TES[o.tense]+(o.modal&&o.modal!=='faut'?' · '+o.modal+' = '+V[o.modal].es:'')+'. '+V[o.verb].inf+' = '+V[o.verb].es+'.',ans:b.es[0],acc:b.es,tags:['trad']});
+}
+const FIXH={'modal-de':'Mira lo que hay entre el modal y el infinitivo.','conj':'Revisa la terminación del verbo conjugado según el sujeto.','on':'¿Cómo se conjuga on?','neg-place':'Revisa dónde están ne y pas.','neg-de':'¿Qué pasa con un / une / du en negativo?','elision':'Mira las palabras delante de una vocal.','ec':'Est-ce que no se mezcla con la inversión.','imp':'Imperativo con tu: ¿lleva s?','inf':'¿Qué forma lleva el segundo verbo?'};
+function genFix(f){
+  for(let k=0;k<50;k++){
+    const o=randO(f),b=build(o),T=b.T.map(t=>({...t})),c=b.comp,ops=[];
+    if(o.modal&&o.modal!=='faut')ops.push('modal-de','inf');
+    if(o.tense!=='imp'&&o.modal!=='faut')ops.push(o.pron==='on'?'on':'conj');
+    if(o.neg)ops.push('neg-place');if(o.neg&&c[3])ops.push('neg-de');
+    if(T.some(t=>t.el))ops.push('elision');if(o.q==='ec'&&o.tense!=='imp')ops.push('ec');
+    if(o.tense==='imp'&&o.pron==='tu'&&(V[o.verb].g===1||o.verb==='aller'))ops.push('imp','imp');
+    if(!ops.length)continue;
+    const tw=f&&f!=='auto'&&f!=='all'?ops.filter(x=>TAGS[x][2]===f):[];const er=tw.length?pick(tw):wpick(ops,x=>1+(st.stats.tags[x]||0));
+    const ic=T.findIndex(t=>t.r==='conj'),pr=PI[o.pron];
+    if(er==='modal-de')T.splice(ic+(o.neg?2:1),0,{w:/^[aeiouyhé]/.test(V[o.verb].inf)?"d'":'de',el:/^[aeiouyhé]/.test(V[o.verb].inf)});
+    if(er==='inf'){const ii=T.findIndex(t=>t.r==='inf');T[ii].w=V[o.verb].pres[pr]}
+    if(er==='conj'||er==='on'){const fs=V[b.ck][o.tense];const alt=er==='on'?fs[3]:pick(fs.filter(x=>x!==b.conj));if(!alt)continue;T[ic].w=T[ic].suf?alt+T[ic].suf:alt;
+      const ie=T.findIndex(t=>t.el&&(t.w0==='je'||t.w0==='ne'));if(ie>=0&&ie===ic-1&&!/^[aeiouyhé]/.test(alt)){T[ie].w=T[ie].w0;T[ie].el=false}}
+    if(er==='neg-place'){const ip=T.findIndex(t=>t.w==='pas');if(o.modal&&Math.random()<.6){const p=T.splice(ip,1)[0];const ii=T.findIndex(t=>t.r==='inf');T.splice(ii+1,0,p)}else{const ine=T.findIndex(t=>t.w0==='ne');T.splice(ine,1)}}
+    if(er==='neg-de'){T[T.length-1].w=c[0]}
+    if(er==='elision'){const e=T.filter(t=>t.el);const t=pick(e);t.w=t.w0;t.el=false}
+    if(er==='ec'){const is=T.findIndex(t=>t.r==='subj');if(is<0)continue;const s=T.splice(is,1)[0];const ic2=T.findIndex(t=>t.r==='conj');T[ic2].w=T[ic2].w+'-'+s.w0;T[0].w='est-ce que';T[0].el=false}
+    if(er==='imp'){T[ic].w=T[ic].w+'s'}
+    let s='';T.forEach(t=>{s+=t.w+(t.el?'':' ')});const wrong=cap(s.trim())+b.end;
+    if(nrm(wrong)===nrm(b.fr))continue;
+    return mk(o,b,{mode:'fix',kind:'in',isFr:true,errTag:er,iFr:'Cette phrase contient une erreur. Écrivez la phrase correcte.',iEs:'Esta oración tiene un error. Escríbela corregida.',show:esc(wrong),showCls:'fr chg-src',tr:esShow(b),say:null,pron:null,hint:FIXH[er],ans:b.fr,acc:o.q?frAlts(o):[b.fr],prefill:wrong,tags:[er]});
+  }
+}
+const QW=[["Où est-ce que tu habites ?","¿Dónde vives?"],["Quand est-ce que le cours commence ?","¿Cuándo empieza la clase?"],["Pourquoi est-ce que tu apprends le français ?","¿Por qué aprendes francés?"],["Comment est-ce que tu vas à l'école ?","¿Cómo vas a la escuela?"],["Qu'est-ce que tu veux manger ?","¿Qué quieres comer?"],["Quelle heure est-il ?","¿Qué hora es?"],["Combien de frères est-ce que tu as ?","¿Cuántos hermanos tienes?"],["Qui est ton professeur ?","¿Quién es tu profesor?"]];
+function genOrder(f){
+  let fr,es,o=null,b=null;
+  if(f==='qword'||Math.random()<.18){const q=pick(QW);fr=q[0];es=q[1]}else{o=randO(f);b=build(o);fr=b.fr;es=esShow(b)}
+  const m=fr.match(/^(.*?)\s*([.?!])$/);const body=m[1],end=m[2];const ws=body.split(' ');
+  let sh=shuffle(ws);for(let k=0;k<8&&sh.join(' ')===body;k++)sh=shuffle(ws);
+  const base={mode:'order',kind:'order',iFr:"Mettez les mots dans l'ordre.",iEs:'Ordena las palabras para formar la oración.',show:'',showCls:'fr',tr:es,say:fr,sayLbl:'Escuchar (revela la respuesta)',pron:null,hint:'Empieza por: '+ws[0],ans:fr,acc:[fr],chips:sh,end:end==='.'?'.':' '+end};
+  if(o)return mk(o,b,{...base,isFr:true});
+  return Object.assign(base,{o:null,topics:['t14'],tags:['qword'],verb:null});
+}
+const GENS={recog:genRecog,conj:genConj,transform:genTransform,translate:genTranslate,fix:genFix,order:genOrder};
+function genItem(mode,f){const m=mode==='mix'?pick(['recog','conj','transform','transform','translate','fix','order']):mode;return GENS[m](f)||genTransform(f)}
+
+/* ============ registro ============ */
+function record(it,ok,tags,conf){
+  const S=st.stats;S.n++;if(ok)S.ok++;
+  (it.topics||[]).forEach(t=>{const x=S.topics[t]||(S.topics[t]={ok:0,n:0});x.n++;if(ok)x.ok++});
+  if(it.verb){const x=S.verbs[it.verb]||(S.verbs[it.verb]={ok:0,n:0});x.n++;if(ok)x.ok++}
+  if(!ok)(tags||[]).forEach(g=>{S.tags[g]=(S.tags[g]||0)+1});
+  if(conf&&!ok){S.conf=S.conf||{};S.conf[conf]=(S.conf[conf]||0)+1}
+  st.hist.unshift({d:Date.now(),m:it.mode,q:strip(it.show||it.ans).replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').slice(0,90),ok:!!ok});
+  if(st.hist.length>150)st.hist.length=150;save();
+}
+
+/* ============ renderizador de ejercicios ============ */
+function renderEx(box,it,opt){
+  opt=opt||{};const exam=!!opt.exam;let done=false,sel=null,sel2=null,built=[];
+  const ansArea=it.kind==='in'?`<input class="exin" id="exin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta" placeholder="${it.isEs?'Escribe en español…':'Escribe en francés…'}">${it.isEs?'':keysHtml()}`
+   :it.kind==='mc'?`<div class="opts">${it.opts.map((o,i)=>`<button class="opt ${it.showCls==='es'&&!it.isFr?'':'fr'}" data-o="${i}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`
+   :it.kind==='recog'?`<div><span class="lbl">Tiempo / modo</span><div class="opts">${[['pres','Présent'],['cond','Conditionnel'],['imp','Impératif']].map(([k,l])=>`<button class="opt" data-r1="${k}" aria-pressed="false">${l}</button>`).join('')}</div></div><div><span class="lbl">Forma</span><div class="opts">${[['a','Afirmativa'],['n','Negativa'],['q','Interrogativa']].map(([k,l])=>`<button class="opt" data-r2="${k}" aria-pressed="false">${l}</button>`).join('')}</div></div>`
+   :`<div class="build fr" id="built" aria-label="Tu oración"><span class="mut">Toca las palabras en orden…</span></div><div class="chips" id="pool">${it.chips.map((w,i)=>`<button class="chip fr" data-w="${i}">${esc(w)}</button>`).join('')}</div>`;
+  box.innerHTML=`<div class="ex">
+   <div class="instr"><span class="fr">${esc(it.iFr)}</span> ${exam?'':`<button class="lnk" data-x="ies">¿Qué me piden?</button>`}<div class="es hide" data-r="ies" style="font-weight:400">${esc(it.iEs)}</div></div>
+   ${it.pre||''}
+   ${it.show?`<div class="cahier"><div class="sent md ${it.showCls}">${it.show}</div></div>`:''}
+   ${exam?'':`<div class="reveal"><p class="es tr hide" data-r="tr">${esc(it.tr||'')}</p><p class="ph prn hide" data-r="ph">${esc(it.pron||'')}</p><p class="hint hide" data-r="hint">Pista: ${esc(it.hint||'')}</p><p class="hide" data-r="ans">Respuesta: <b class="fr">${esc(typeof it.ans==='object'?TN[it.ans.t]+' · '+{a:'afirmativa',n:'negativa',q:'interrogativa'}[it.ans.f]:it.kind==='mc'?it.opts[it.ans]:it.ans)}</b></p></div>`}
+   ${ansArea}
+   <div class="row">${exam?'':`<button class="btn sm" data-x="tr" ${it.tr?'':'disabled title="No disponible: aquí la traducción es la respuesta"'}>Ver traducción</button><button class="btn sm" data-x="say" ${it.say?'':'disabled title="No disponible en este ejercicio"'}>${it.sayLbl||'Escuchar'}</button><button class="btn sm" data-x="ph" ${it.pron?'':'disabled title="No disponible en este ejercicio"'}>Ver pronunciación</button><button class="btn sm" data-x="hint">Pista</button><button class="btn sm" data-x="show">Mostrar respuesta</button>`}
+   ${!exam&&it.hide?'':''}<button class="btn pri" data-x="check">${exam?'Siguiente':'Comprobar'}</button></div>
+   <div class="fb hide" aria-live="polite"></div></div>`;
+  if(it.hide||it.kind==='mc'&&it.say&&!it.show){}
+  const inp=$('#exin',box);if(inp&&it.prefill)inp.value=it.prefill;
+  if(inp&&!opt.noFocus&&matchMedia('(min-width:860px)').matches)inp.focus();
+  const fb=$('.fb',box);
+  const userVal=()=>it.kind==='in'?inp.value:it.kind==='mc'?sel:it.kind==='recog'?{t:sel,f:sel2}:(built.map(i=>it.chips[i]).join(' ')+it.end);
+  const evaluate=()=>{
+    const u=userVal();
+    if(it.kind==='mc'){if(u===null)return{empty:1};const ok=+u===it.ans;return ok?{ok:1,good:[it.why]}:{ok:0,good:[],bad:[{m:it.why,tag:it.tags[0]}]}}
+    if(it.kind==='recog'){if(!u.t||!u.f)return{empty:1,msg:'Elige el tiempo y la forma.'};const g=[],b=[];
+      if(u.t===it.ans.t)g.push('Tiempo / modo: <b>'+TN[u.t]+'</b>');else b.push({m:'Es <b>'+TN[it.ans.t]+'</b>, no '+TN[u.t]+'. '+(it.ans.t==='cond'?'Fíjate en la r + -ais / -ait / -ions.':it.ans.t==='imp'?'No hay sujeto: es una orden.':'No hay r antes de la terminación.'),tag:(u.t==='cond'||it.ans.t==='cond')?'pres-cond':'tense-id'});
+      const FN={a:'afirmativa',n:'negativa',q:'interrogativa'};if(u.f===it.ans.f)g.push('Forma: <b>'+FN[u.f]+'</b>');else b.push({m:'La forma es <b>'+FN[it.ans.f]+'</b>. '+(it.ans.f==='n'?'Busca ne… pas.':it.ans.f==='q'?'Mira el ? o est-ce que.':'No hay ne… pas ni pregunta.'),tag:'form-id'});
+      return{ok:b.length?0:1,good:g,bad:b}}
+    if(it.kind==='order'){if(!built.length)return{empty:1};if(built.length<it.chips.length)return{empty:1,msg:'Usa todas las palabras.'};const r=nrm(u)===nrm(it.ans);if(r)return{ok:1};return it.o?{ok:0,...diagFr(u,it)}:{ok:0,good:[],bad:[{m:'Palabra interrogativa + est-ce que + sujeto + verbo.',tag:'qword'}]}}
+    if(it.isConj)return checkConj(u,it);
+    if(it.isEs)return checkEs(u,it);
+    return checkText(u,it);
+  };
+  const showFb=(r)=>{
+    const ansTxt=it.kind==='mc'?it.opts[it.ans]:it.kind==='recog'?TN[it.ans.t]+' · '+{a:'afirmativa',n:'negativa',q:'interrogativa'}[it.ans.f]:it.ans;
+    const cls=r.ok?(r.warn?'mid':'ok'):r.mid?'mid':'bad';
+    let diff='';if(!r.ok&&it.kind==='in'&&!it.isConj&&!it.isEs&&!r.mid){const E=new Set(words(ansTxt));diff='<p>Tu respuesta: '+String(inp.value).split(/\s+/).map(w=>E.has(np(w).replace(/'/g,"' ").split(' ')[0])||words(w).every(x=>E.has(x))?'<span class=fr>'+esc(w)+'</span>':'<s class=chg>'+esc(w)+'</s>').join(' ')+'</p>'}
+    fb.className='fb '+cls;
+    fb.innerHTML=`<h3>${r.ok?(r.warn?'Correcto, con un detalle':'¡Correcto!'):r.mid?'Casi':'Todavía no'}</h3>${r.ok&&it.kind==='mc'?'':`<p>Respuesta correcta: <b class="${it.isEs||it.kind==='mc'&&it.showCls==='es'&&!it.isFr?'es':'fr'}">${esc(ansTxt)}</b> ${it.isEs||!(it.kind==='in'||it.kind==='order')?'':sayBtn(it.ans,'Escuchar')}</p>`}${diff}
+     ${r.warn?`<p class="hint">${r.warn}</p>`:''}
+     ${(r.good||[]).length?`<p class="lbl" style="margin-top:8px">Lo que hiciste bien</p><ul>${r.good.map(g=>'<li class="g">'+g+'</li>').join('')}</ul>`:''}
+     ${(r.bad||[]).length?`<p class="lbl" style="margin-top:8px">Lo que debes revisar</p><ul>${r.bad.map(b=>'<li class="b">'+b.m+(tagInfo(b.tag)?` <a href="#tema-${tagInfo(b.tag)[1]}">Repasar: ${esc(tagInfo(b.tag)[0])}</a>`:'')+'</li>').join('')}</ul>`:''}
+     ${it.mode==='fix'&&!r.ok?`<p class="mut">El error era: ${esc(TAGS[it.errTag][0])}.</p>`:''}
+     <div class="row" style="margin-top:10px"><button class="btn pri" data-x="next">Siguiente</button></div>`;
+    fb.classList.remove('hide');$('[data-x=next]',fb).focus();
+  };
+  box.onclick=e=>{
+    const k=e.target.closest('[data-k]');if(k&&inp){const s=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,s)+k.dataset.k+inp.value.slice(inp.selectionEnd??s);inp.focus();inp.selectionStart=inp.selectionEnd=s+k.dataset.k.length;return}
+    const sy=e.target.closest('[data-say]');if(sy){speak(sy.dataset.say);return}
+    const o=e.target.closest('[data-o]');if(o&&!done){sel=o.dataset.o;$$('[data-o]',box).forEach(b=>b.setAttribute('aria-pressed',b===o));return}
+    const r1=e.target.closest('[data-r1]');if(r1&&!done){sel=r1.dataset.r1;$$('[data-r1]',box).forEach(b=>b.setAttribute('aria-pressed',b===r1));return}
+    const r2=e.target.closest('[data-r2]');if(r2&&!done){sel2=r2.dataset.r2;$$('[data-r2]',box).forEach(b=>b.setAttribute('aria-pressed',b===r2));return}
+    const w=e.target.closest('#pool [data-w]');if(w&&!done){built.push(+w.dataset.w);w.disabled=true;drawBuilt();return}
+    const bw=e.target.closest('#built [data-b]');if(bw&&!done){const i=+bw.dataset.b;const wi=built.splice(i,1)[0];$(`#pool [data-w="${wi}"]`,box).disabled=false;drawBuilt();return}
+    const x=e.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;
+    if(a==='ies'){$('[data-r=ies]',box).classList.toggle('hide');return}
+    if(a==='tr'||a==='ph'||a==='hint'){$(`[data-r=${a}]`,box).classList.toggle('hide');return}
+    if(a==='say'){speak(it.say);return}
+    if(a==='show'){$('[data-r=ans]',box).classList.remove('hide');if(!done){done=true;it.shown=true;record(it,false,[]);if(opt.onResult)opt.onResult(false);showFb({ok:0,good:[],bad:[{m:'Respuesta mostrada: este ejercicio cuenta como no resuelto.',tag:''}]})}return}
+    if(a==='next'){opt.onNext&&opt.onNext();return}
+    if(a==='check'){
+      if(done&&!exam)return;
+      const r=evaluate();
+      if(exam){opt.onExam(r,userVal());return}
+      if(r.empty){toast(r.msg||'Escribe o elige una respuesta primero.');return}
+      done=true;const tags=(r.bad||[]).map(b=>b.tag).filter(Boolean);
+      record(it,!!r.ok,tags.length?tags:(r.ok?[]:it.tags),r.conf);if(opt.onResult)opt.onResult(!!r.ok);
+      if(it.kind==='mc'){$$('[data-o]',box).forEach(b=>{if(+b.dataset.o===it.ans)b.classList.add('good');else if(b.dataset.o===sel)b.classList.add('badc')})}
+      showFb(r);
+    }
+  };
+  function drawBuilt(){$('#built',box).innerHTML=built.length?built.map((wi,i)=>`<button class="chip fr" data-b="${i}">${esc(it.chips[wi])}</button>`).join('')+'<span class="fr" style="font-weight:700">'+esc(it.end.trim())+'</span>':'<span class="mut">Toca las palabras en orden…</span>'}
+  if(inp)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=$('[data-x=next]',box);if(done&&n)n.click();else $('[data-x=check]',box).click()}};
+}
+
+/* ============ práctica ============ */
+const MODES=[['mix','Mixto','Un poco de todo'],['recog','Reconocimiento','¿Qué tiempo y qué forma?'],['conj','Conjugación','Completa el verbo'],['transform','Transformación','Cambia tiempo, forma o tipo'],['translate','Traducción','Español ↔ francés'],['fix','Detección de errores','Encuentra y corrige'],['order','Ordenar palabras','Construye la oración'],['conv','Conversación','Situaciones reales en Québec'],['exam','Simulación de examen','12 preguntas, sin pistas'],['cards','Flashcards','Repetición espaciada']];
+const FOCI=[['auto','Mis errores'],['all','Todo'],['modal','Modales'],['cond','Presente / condicional'],['neg','Negación'],['q','Preguntas'],['qword','Palabras interrogativas'],['on','El pronombre on'],['imp','Imperativo'],['faut','Il faut'],['etre-avoir','être / avoir'],['cer-ger','-cer / -ger']];
+let P={mode:'transform',focus:'auto',sess:{ok:0,n:0}};
+function renderPractice(){
+  const m=MODES.find(x=>x[0]===P.mode);
+  $('#view').innerHTML=`<div class="row" style="justify-content:space-between;gap:12px"><h1>Práctica</h1><span class="score" id="sscore"></span></div>
+  <div class="scrollx" style="margin:14px 0 8px" role="tablist" aria-label="Modo">${MODES.map(([k,l])=>`<button class="chip" data-mode="${k}" aria-pressed="${P.mode===k}">${l}</button>`).join('')}</div>
+  ${['conv','cards','exam'].includes(P.mode)?'':`<div class="row" style="margin-bottom:10px"><span class="lbl" style="margin:0">Enfoque:</span><div class="scrollx">${FOCI.map(([k,l])=>`<button class="chip" data-focus="${k}" aria-pressed="${P.focus===k}">${l}</button>`).join('')}</div></div>`}
+  <p class="mut" style="margin:4px 0 14px">${esc(m[2])}.${!['conv','cards','exam'].includes(P.mode)&&(P.mode==='mix'||P.focus==='auto')?' «Mis errores» prioriza las reglas en las que más te equivocas (y, al principio, tus dificultades: modales, presente / condicional, negación, preguntas y on).':''}</p>
+  <div class="panel" id="pbox"></div>
+  <p class="row" style="margin-top:12px"><button class="btn sm" id="pend">Terminar sesión</button></p>`;
+  updScore();
+  if(P.mode==='conv')return renderConv();
+  if(P.mode==='cards')return renderCards();
+  if(P.mode==='exam')return renderExam();
+  nextItem();
+}
+function updScore(){const s=$('#sscore');if(s)s.textContent=P.sess.n?`Sesión: ${P.sess.ok} / ${P.sess.n} correctas`:''}
+function nextItem(){const it=genItem(P.mode,P.focus);renderEx($('#pbox'),it,{onResult:ok=>{P.sess.n++;if(ok)P.sess.ok++;updScore()},onNext:nextItem})}
+function endSession(){const s=P.sess;$('#pbox').innerHTML=`<h2>Sesión terminada</h2><p>${s.n?`${s.ok} de ${s.n} correctas (${Math.round(100*s.ok/s.n)} %).`:'No respondiste ningún ejercicio.'}</p><div class="row"><a class="btn pri" href="#progreso" style="text-decoration:none">Ver mi progreso</a><button class="btn" id="prestart">Empezar otra sesión</button></div>`;P.sess={ok:0,n:0};updScore()}
+/* examen */
+let EX=null;
+function renderExam(){
+  if(!EX||EX.fin){const seq=['recog','conj','transform','transform','translate','fix','order','conj','transform','recog','translate','fix'];EX={items:seq.map(m=>GENS[m]('all')||genTransform('all')),i:0,res:[],fin:false};EX.items.forEach(it=>it.mode='exam')}
+  if(EX.i>=EX.items.length)return examEnd();
+  $('#pbox').innerHTML=`<p class="mut" style="margin-top:0">Pregunta ${EX.i+1} de ${EX.items.length}. Sin pistas, sin traducción y sin audio: como en el examen.</p><div id="exi"></div>`;
+  renderEx($('#exi'),EX.items[EX.i],{exam:true,onExam:(r,u)=>{if(r.empty){toast('Responde antes de continuar.');return}EX.res.push({r,u});EX.i++;renderExam()}});
+}
+function examEnd(){
+  EX.fin=true;let ok=0;
+  const rows=EX.items.map((it,i)=>{const {r,u}=EX.res[i];if(r.ok)ok++;const tags=(r.bad||[]).map(b=>b.tag).filter(Boolean);record(it,!!r.ok,tags,r.conf);
+   const ua=typeof u==='object'&&u?TN[u.t]+' · '+({a:'afirmativa',n:'negativa',q:'interrogativa'}[u.f]||''):it.kind==='mc'?it.opts[u]:u;const ans=it.kind==='recog'?TN[it.ans.t]+' · '+{a:'afirmativa',n:'negativa',q:'interrogativa'}[it.ans.f]:it.ans;
+   return `<tr><td>${i+1}</td><td>${esc(it.iEs)}<br><span class="${it.showCls}">${it.show||''}</span></td><td class="${r.ok?'es':'chg'}">${esc(ua)}</td><td class="fr">${esc(ans)}</td><td>${(r.bad||[]).map(b=>b.m).join('<br>')}</td></tr>`}).join('');
+  $('#pbox').innerHTML=`<h2>Resultado: ${ok} / ${EX.items.length}</h2><p class="mut">${ok>=10?'Excelente nivel en estas estructuras.':ok>=7?'Buen resultado: repasa las reglas marcadas.':'Repasa las reglas marcadas y vuelve a intentarlo.'}</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Pregunta</th><th>Tu respuesta</th><th>Correcta</th><th>Revisar</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="exagain">Nuevo examen</button></div>`;
+}
+/* conversación */
+const CONV=[
+{t:'Au café',e:'En el café',s:[["Bonjour ! Qu'est-ce que je vous sers ?","¡Buenos días! ¿Qué le sirvo?",/voudrais|veux|prends|aimerais|un |une /,"Bonjour ! Je voudrais un café, s'il vous plaît."],["Petit, moyen ou grand ?","¿Pequeño, mediano o grande?",/petit|moyen|grand/,"Un moyen, s'il vous plaît."],["Pour ici ou pour emporter ?","¿Para tomar aquí o para llevar?",/ici|emporter/,"Pour emporter, merci."],["Ça fait 3,25 $. Comptant ou carte ?","Son 3,25 $. ¿Efectivo o tarjeta?",/comptant|carte|débit|crédit/,"Par carte, s'il vous plaît."],["Parfait. Bonne journée !","Perfecto. ¡Que tenga un buen día!",/merci|vous aussi|bonne/,"Merci, vous aussi !"]]},
+{t:'Demander son chemin',e:'Preguntar una dirección',s:[["Oui ? Je peux vous aider ?","¿Sí? ¿Le puedo ayudar?",/où|cherche|station|métro|rue|excusez/,"Excusez-moi, où est la station de métro, s'il vous plaît ?"],["C'est tout près. Allez tout droit, puis tournez à gauche au feu.","Está muy cerca. Siga recto y luego gire a la izquierda en el semáforo.",/droit|gauche|merci|répéter|compris/,"Tout droit, puis à gauche au feu. Merci !"],["Vous connaissez le quartier ?","¿Conoce el barrio?",/non|oui|nouveau|nouvelle|arrivé/,"Non, je suis nouvelle à Montréal."],["Bienvenue à Montréal ! Bonne journée !","¡Bienvenida a Montreal! ¡Buen día!",/merci|bonne/,"Merci beaucoup, bonne journée !"]]},
+{t:"Inscription à l'école",e:'Inscripción en la escuela',s:[["Bonjour ! Quel est votre nom ?","¡Buenos días! ¿Cuál es su nombre?",/appelle|nom|suis/,"Je m'appelle Ana García."],["Pouvez-vous épeler votre nom de famille ?","¿Puede deletrear su apellido?",/[a-z]/,"G - A - R - C - I - A."],["Quelle est votre date de naissance ?","¿Cuál es su fecha de nacimiento?",/\d|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|premier/,"Je suis née le 12 mai 1990."],["Quel est votre numéro de téléphone ?","¿Cuál est su número de teléfono?",/\d|cinq|quatre|un|deux|trois|six|sept|huit|neuf|zéro/,"C'est le 514 555-0123."],["Vous parlez quelles langues ?","¿Qué idiomas habla?",/parle|espagnol|anglais|français/,"Je parle espagnol et un peu français."],["Merci. Le cours commence lundi à 8 h 30.","Gracias. La clase empieza el lunes a las 8:30.",/merci|accord|parfait|lundi/,"Merci beaucoup. À lundi !"]]},
+{t:"Demander de l'aide",e:'Pedir ayuda',s:[["Bonjour, je peux vous aider ?","Buenos días, ¿le puedo ayudar?",/besoin|aide|pourriez|pouvez|oui/,"Oui, j'ai besoin d'aide. Pourriez-vous m'aider, s'il vous plaît ?"],["Bien sûr. Quel est le problème ?","Claro. ¿Cuál es el problema?",/comprends|trouve|perdu|mal|formulaire/,"Je ne comprends pas ce formulaire."],["Pas de problème. Vous devez écrire votre adresse ici.","No hay problema. Tiene que escribir su dirección aquí.",/merci|accord|dois|signer|où/,"D'accord. Est-ce que je dois signer aussi ?"],["Oui, ici, en bas de la page.","Sí, aquí, abajo de la página.",/merci/,"Merci beaucoup pour votre aide !"]]},
+{t:'Se présenter en classe',e:'Presentarse en clase',s:[["Bonjour ! Présentez-vous, s'il vous plaît.","¡Hola! Preséntese, por favor.",/appelle|suis|nom/,"Bonjour, je m'appelle Carlos. J'ai 34 ans."],["D'où venez-vous ?","¿De dónde viene?",/viens|suis d|du |de |d'/,"Je viens du Mexique."],["Depuis quand êtes-vous au Québec ?","¿Desde cuándo está en Quebec?",/depuis|mois|semaine|an/,"Je suis au Québec depuis deux mois."],["Pourquoi apprenez-vous le français ?","¿Por qué aprende francés?",/parce que|pour|travail|veux/,"Parce que je veux travailler à Montréal."],["Très bien ! Bienvenue dans le cours.","¡Muy bien! Bienvenido al curso.",/merci/,"Merci beaucoup !"]]}];
+let CV={si:0,step:0,log:[],waiting:false};
+let dict=null,dictBound=false;
+function renderConv(){
+  const sc=CONV[CV.si],line=sc.s[CV.step];
+  $('#pbox').innerHTML=`<div class="chips" style="margin-bottom:12px">${CONV.map((c,i)=>`<button class="chip" data-sc="${i}" aria-pressed="${CV.si===i}">${esc(c.t)}</button>`).join('')}</div>
+  <h2 class="fr">${esc(sc.t)} <small class="es" style="font:16px 'Atkinson Hyperlegible',sans-serif">${esc(sc.e)}</small></h2>
+  <div class="chat" style="margin-top:12px">${CV.log.map(l=>`<div class="bubble ${l.me?'me':''}"><span class="${l.me?'fr':'fr'}">${esc(l.t)}</span>${l.fb?`<p class="${l.ok?'es':'hint'}" style="font-size:15px;margin-bottom:0">${l.fb}</p>`:''}</div>`).join('')}
+   <div class="bubble"><b class="fr">${esc(line[0])}</b><p class="es hide" data-r="ctr" style="margin-bottom:0">${esc(line[1])}</p><div class="row" style="margin-top:6px">${sayBtn(line[0])}<button class="btn sm" data-x="ctr">Ver traducción</button><button class="btn sm" data-x="cmod">Ver respuesta modelo</button></div><p class="fr hide" data-r="cmod" style="margin-bottom:0">Modelo: ${esc(line[3])}</p></div></div>
+  <div style="margin-top:14px"><input class="exin" id="cin" autocomplete="off" spellcheck="false" placeholder="Responde en francés…" aria-label="Tu respuesta">${keysHtml()}
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="csend">Responder</button><button class="btn" id="cmic">Dictar</button><span class="mut" id="cmicst" style="font-size:14px"></span></div></div>`;
+  const ci=$('#cin');if(matchMedia('(min-width:860px)').matches)ci.focus();
+  ci.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#csend').click()}};
+}
+function convSend(){
+  const ci=$('#cin'),v=ci.value.trim();if(!v){toast('Escribe tu respuesta (o pulsa Dictar).');return}
+  const sc=CONV[CV.si],line=sc.s[CV.step],ok=line[2].test(na(v.toLowerCase()))||line[2].test(v.toLowerCase());
+  const it={mode:'conv',show:esc(line[0]),topics:['t23',CV.si===2||CV.si===4?'t22':CV.si===1?'t19':'t23'],verb:null};
+  record(it,ok,ok?[]:['vocab']);P.sess.n++;if(ok)P.sess.ok++;updScore();
+  CV.log.push({t:line[0]},{t:v,me:1,ok,fb:(ok?'Respuesta comprensible. ':'Tu respuesta no responde del todo a la pregunta. ')+'Modelo: «'+esc(line[3])+'»'});
+  CV.step++;if(CV.step>=sc.s.length){CV.log.push({t:'— Fin de «'+sc.t+'». Seguimos con la siguiente situación. —'});CV.si=(CV.si+1)%CONV.length;CV.step=0;if(CV.log.length>24)CV.log=CV.log.slice(-6)}
+  renderConv();
+}
+async function micClick(){
+  const stt=$('#cmicst');
+  if(!dict){stt.textContent='Dictado no disponible en este navegador o vista: escribe tu respuesta.';return}
+  if(!dictBound){dictBound=true;dict.onFinal(({text})=>{const c=$('#cin');if(c)c.value=(c.value?c.value+' ':'')+text});dict.onPartial(({text})=>{const s=$('#cmicst');if(s)s.textContent='… '+text});dict.onState(({state})=>{const s=$('#cmicst'),b=$('#cmic');if(b)b.textContent=state==='listening'?'Detener':'Dictar';if(s&&state!=='listening')s.textContent=''})}
+  const b=$('#cmic');if(b.textContent==='Detener'){try{await dict.stop()}catch(e){}return}
+  dict.start().catch(e=>{const s=$('#cmicst');if(s)s.textContent=e&&e.code==='not_granted'?'Permiso de micrófono denegado: escribe tu respuesta.':'No se pudo iniciar el dictado.'});
+}
+/* flashcards */
+const RULECARDS=TOPICS.flatMap(t=>t.e.map((e,i)=>({id:'r-'+t.id+'-'+i,k:'rule',f:'¿Qué está mal? «'+e[0]+'»',b:e[1],x:e[2],t:t.id})));
+function deck(){
+  const c=[];TOPICS.forEach(t=>(t.voc||[]).forEach((v,i)=>c.push({id:'v-'+t.id+'-'+i,k:'voc',f:v[0],b:v[1],p:v[2]||'',t:t.id})));
+  ['pouvoir','vouloir','devoir'].forEach(m=>['pres','cond'].forEach(tn=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p];c.push({id:'c-'+m+tn+p,k:'conj',f:p+' · '+m+' · '+TN[tn],b:p+' '+V[m][tn][i],p:PP[p]+' '+V[m][tn==='pres'?'pp':'cp'][i],es:ESPR[p]+' '+V[m][tn==='pres'?'esP':'esCo'][ESI[p]],t:tn==='cond'?'t09':'t11'})})));
+  ['etre','avoir','aller','faire','prendre','venir'].forEach(m=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p],f=V[m].pres[i],j=p==='je'&&/^[aeiouh]/.test(f);c.push({id:'c-'+m+p,k:'conj',f:p+' · '+V[m].inf+' · présent',b:(j?"j'":p+' ')+f,p:(j?'zh':PP[p]+' ')+V[m].pp[i],es:ESPR[p]+' '+V[m].esP[ESI[p]],t:'t08'})}));
+  return c.concat(RULECARDS);
+}
+const INT=[0,1,2,4,8,16,30];
+let CD={filter:'all',dir:'fr',q:[],cur:null,shown:false,done:0};
+function cardQueue(){const now=Date.now(),D=deck().filter(c=>CD.filter==='all'||c.k===CD.filter);const due=D.filter(c=>{const s=st.cards[c.id];return s&&s.d<=now}).sort((a,b)=>st.cards[a.id].b-st.cards[b.id].b);const nw=D.filter(c=>!st.cards[c.id]);return due.concat(shuffle(nw).slice(0,Math.max(0,20-due.length)))}
+function renderCards(){
+  if(!CD.q.length&&!CD.cur){CD.q=cardQueue()}
+  if(!CD.cur)CD.cur=CD.q.shift()||null;
+  const all=deck().filter(c=>CD.filter==='all'||c.k===CD.filter),now=Date.now(),dueN=all.filter(c=>st.cards[c.id]&&st.cards[c.id].d<=now).length,learned=all.filter(c=>st.cards[c.id]&&st.cards[c.id].b>=3).length;
+  const c=CD.cur;
+  const front=c?(CD.dir==='fr'||c.k!=='voc'?c.f:c.b):'',back=c?(c.k==='rule'?c.b:CD.dir==='fr'||c.k!=='voc'?c.b:c.f):'';
+  const frontFr=c&&(c.k==='conj'||c.k==='rule'||CD.dir==='fr');
+  $('#pbox').innerHTML=`<div class="row" style="justify-content:space-between"><div class="chips">${[['all','Todo'],['voc','Vocabulario'],['conj','Conjugación'],['rule','Reglas']].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${CD.filter===k}">${l}</button>`).join('')}</div>
+   <div class="chips"><button class="chip" data-cdir="fr" aria-pressed="${CD.dir==='fr'}">Francés → español</button><button class="chip" data-cdir="es" aria-pressed="${CD.dir==='es'}">Español → francés</button></div></div>
+   <p class="mut">${all.length} tarjetas · ${learned} aprendidas · ${dueN} para repasar hoy · ${CD.done} vistas en esta sesión</p>
+   ${c?`<div class="cahier card3d"><span class="lbl">${{voc:'Vocabulario',conj:'Conjugación',rule:'Regla'}[c.k]} · ${esc(TBY[c.t].es)}</span>
+    <div class="sent ${c.k==='rule'?'md ':''}${frontFr?'fr':'es'}">${esc(front)}</div>
+    ${CD.shown?`<div class="sent md ${frontFr&&c.k==='voc'?'es':'fr'}">${esc(back)}</div>${c.es?`<p class="es">${esc(c.es)}</p>`:''}${c.x?`<p>${esc(c.x)}</p>`:''}`:''}
+    <p class="ph prn hide" data-r="cph">${esc(c.p||'')}</p></div>
+    <div class="row" style="margin-top:12px;justify-content:center">${CD.shown?`<button class="btn" data-rate="0">No lo sabía</button><button class="btn" data-rate="1">Difícil</button><button class="btn pri" data-rate="2">Lo sabía</button><button class="btn" data-rate="3">Fácil</button>`:`<button class="btn pri" data-x="cflip">Mostrar respuesta</button>`}
+    <button class="btn sm" data-csay="1">Escuchar</button><button class="btn sm" data-x="cph" ${c.p?'':'disabled title="Usa Escuchar"'}>Ver pronunciación</button></div>`
+   :`<div class="cahier card3d"><div class="sent md fr">Bravo !</div><p>No quedan tarjetas pendientes en este grupo por hoy.</p><button class="btn" data-x="cmore">Repasar más tarjetas nuevas</button></div>`}`;
+}
+function rateCard(r){const c=CD.cur;if(!c)return;const s=st.cards[c.id]||{b:0,d:0};if(r===0){s.b=0;s.d=Date.now();CD.q.splice(Math.min(3,CD.q.length),0,c)}else{s.b=Math.min(6,s.b+(r===3?2:r===2?1:0));s.d=Date.now()+INT[s.b]*864e5}st.cards[c.id]=s;CD.done++;const it={mode:'cards',show:esc(c.f),topics:[c.t],verb:null};record(it,r>=2,r>=2?[]:[c.k==='conj'?'conj':c.k==='rule'?TAGS[TBY[c.t].pr]?TBY[c.t].pr:'vocab':'vocab']);CD.cur=null;CD.shown=false;renderCards()}
+
+/* ============ progreso ============ */
+const MNAME=Object.fromEntries(MODES.map(m=>[m[0],m[1]]).concat([['lec','Lección']]));
+function renderProgress(){
+  const S=st.stats,cnt=k=>TOPICS.filter(t=>topicSt(t.id)===k).length,acc=S.n?Math.round(100*S.ok/S.n):0;
+  const days=new Set(st.hist.map(h=>new Date(h.d).toDateString())).size;
+  const tags=Object.entries(S.tags).filter(([k])=>tagInfo(k)).sort((a,b)=>b[1]-a[1]);
+  const verbs=Object.entries(S.verbs).filter(([k,v])=>v.n>=2&&V[k]).map(([k,v])=>[k,v.ok/v.n,v.n]).sort((a,b)=>a[1]-b[1]).slice(0,8);
+  const conf=Object.entries(S.conf||{}).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const now=Date.now(),dueCards=deck().filter(c=>st.cards[c.id]&&st.cards[c.id].d<=now).length;
+  const recs=[];tags.slice(0,3).forEach(([k])=>{const g=tagInfo(k);recs.push(`<li>Refuerza <b>${esc(g[0])}</b>: <a href="#tema-${g[1]}">repasar la lección</a> · <button class="lnk" data-practice="${g[2]==='all'?'auto':g[2]}">practicar</button></li>`)});
+  TOPICS.filter(t=>topicSt(t.id)==='apr'&&!(S.topics[t.id]&&S.topics[t.id].n>=10)).slice(0,3).forEach(t=>recs.push(`<li>Tema en aprendizaje con poca práctica: <a href="#tema-${t.id}">${esc(t.es)}</a></li>`));
+  if(dueCards)recs.push(`<li>Tienes <b>${dueCards}</b> flashcards para repasar hoy: <button class="lnk" data-gomode="cards">abrir flashcards</button></li>`);
+  TOPICS.filter(t=>{const s=S.topics[t.id];return s&&s.n>=15&&s.ok/s.n>=.85&&topicSt(t.id)!=='dom'}).forEach(t=>recs.push(`<li>Con tus resultados, <a href="#tema-${t.id}">${esc(t.es)}</a> podría marcarse como dominado.</li>`));
+  if(!recs.length)recs.push('<li>Empieza con una sesión de <button class="lnk" data-gomode="transform">Transformación</button> enfocada en tus errores: así el panel aprende qué reforzar.</li>');
+  $('#view').innerHTML=`<h1>Mi progreso</h1><p class="mut">Un tema solo cuenta como dominado cuando tú lo marcas; consultar una lección no lo cambia.</p>
+  <div class="kpis sec"><div class="kpi"><b>${cnt('dom')}<small style="font-size:18px"> / ${TOPICS.length}</small></b><span>temas dominados</span></div><div class="kpi"><b>${cnt('apr')}</b><span>en aprendizaje</span></div><div class="kpi"><b>${cnt('est')}</b><span>estudiados</span></div><div class="kpi"><b>${cnt('pen')}</b><span>pendientes</span></div><div class="kpi"><b>${S.n?acc+' %':'—'}</b><span>aciertos (${S.n} ejercicios)</span></div><div class="kpi"><b>${days}</b><span>días con práctica</span></div></div>
+  <div class="grid2 sec">
+   <div class="panel"><h2>Recomendaciones de repaso</h2><ul class="why">${recs.join('')}</ul></div>
+   <div class="panel"><h2>Errores frecuentes</h2>${tags.length?tags.slice(0,8).map(([k,n])=>`<div class="hrow"><a href="#tema-${tagInfo(k)[1]}">${esc(tagInfo(k)[0])}</a><div class="bar"><i style="width:${Math.round(100*n/tags[0][1])}%;background:var(--chg)"></i></div><span class="num">${n}</span></div>`).join(''):'<p class="mut">Todavía no hay errores registrados.</p>'}</div>
+  </div>
+  <div class="grid2 sec">
+   <div class="panel"><h2>Verbos que necesito reforzar</h2>${verbs.length?verbs.map(([k,r,n])=>`<div class="hrow"><span class="fr">${esc(V[k].inf)}</span><div class="bar"><i style="width:${Math.round(100*r)}%"></i></div><span class="num">${Math.round(100*r)} %</span></div>`).join('')+'<p class="mut" style="font-size:14px">Porcentaje de aciertos (mínimo 2 intentos). Los verbos con más errores aparecen más en la práctica.</p>':'<p class="mut">Se mostrarán cuando practiques con al menos 2 ejercicios por verbo.</p>'}</div>
+   <div class="panel"><h2>Reglas y formas que confundo</h2>${conf.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Escribiste → correcto</th><th>Veces</th></tr></thead><tbody>'+conf.map(([k,n])=>`<tr><td class="fr">${esc(k)}</td><td>${n}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Aquí aparecerán pares como «peut → peux» o «pouvons → pourrions» cuando los confundas.</p>'}</div>
+  </div>
+  <div class="sec panel"><h2>Progreso por tema</h2>${TOPICS.map(t=>{const s=S.topics[t.id],a=s&&s.n?Math.round(100*s.ok/s.n):0;return `<div class="hrow"><a href="#tema-${t.id}">${esc(t.es)}</a><div class="bar"><i style="width:${a}%"></i></div><span class="num">${s&&s.n?a+' %':'—'}</span></div>`}).join('')}</div>
+  <div class="sec panel"><h2>Historial de práctica</h2>${st.hist.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Fecha</th><th>Modo</th><th>Ejercicio</th><th>Resultado</th></tr></thead><tbody>'+st.hist.slice(0,30).map(h=>`<tr><td style="white-space:nowrap">${new Date(h.d).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(MNAME[h.m]||h.m)}</td><td class="fr">${esc(h.q)}</td><td class="${h.ok?'es':'chg'}">${h.ok?'Correcto':'Incorrecto'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Sin ejercicios todavía.</p>'}</div>
+  <details class="card"><summary>Copia de seguridad y reinicio</summary><div>
+   <p>Tu progreso se guarda en este navegador${rdoc?' y en tu cuenta':''}. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.</p>
+   <div class="row"><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
+   <textarea id="bkin" placeholder="Pega aquí una copia de seguridad para restaurarla" style="margin-top:10px"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn sm" id="bkload">Restaurar</button><button class="btn sm" id="rsask">Reiniciar estadísticas…</button><span id="rsconf" class="hide"><b class="chg">¿Seguro? Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).</b> <button class="btn sm" id="rsyes">Sí, reiniciar</button> <button class="btn sm" id="rsno">Cancelar</button></span></div>
+  </div></details>`;
+}
+
+/* ============ más adelante ============ */
+function renderFuture(){
+  $('#view').innerHTML=`<h1>Más adelante</h1><p class="mut" style="max-width:70ch">Contenidos habituales del nivel inicial que todavía no tienes confirmados como estudiados. Están aquí separados: <b>no aparecen en tus ejercicios</b>. Algunos pueden corresponder a etapas posteriores del programa de tu centro. Cambia el estado cuando los veas en clase.</p>
+  <div class="sec scroll"><table class="tbl stack"><thead><tr><th>Tema</th><th>Ejemplo</th><th>Traducción</th><th>Cómo funciona</th><th>Estado</th></tr></thead><tbody>${FUT.map((f,i)=>`<tr><td><b>${esc(f[0])}</b></td><td class="fr">${esc(f[1])} ${f[2]!=='—'?sayBtn(f[1].split(' / ')[0],'▶'):''}</td><td class="es">${esc(f[2])}</td><td>${esc(f[3])}</td><td>${stSelect('f'+i,st.future['f'+i]||f[4],FST,'data-fst')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ============ búsqueda ============ */
+function search(q){
+  const n=na(q.toLowerCase().trim());if(n.length<2)return[];const R=[];
+  TOPICS.forEach(t=>{if(na((t.fr+' '+t.es+' '+strip(t.d)).toLowerCase()).includes(n))R.push({h:'#tema-'+t.id,t:t.es,s:'Tema · '+t.fr})});
+  Object.values(V).forEach(v=>{const all=[v.inf,v.es,...v.pres,...v.cond,...(v.imp||[])];const hit=all.find(w=>na(w.toLowerCase())===n||na(w.toLowerCase()).startsWith(n));if(hit)R.push({lab:v.key,t:v.inf+' ('+v.es+')',s:'Verbo · '+(hit!==v.inf?'forma «'+hit+'» · ':'')+'abrir en el laboratorio'})});
+  TOPICS.forEach(t=>t.e.forEach(e=>{if(na((e[0]+' '+e[1]+' '+e[2]).toLowerCase()).includes(n))R.push({h:'#tema-'+t.id,t:e[1],s:'Regla · '+e[2]})}));
+  Object.entries(TAGS).forEach(([k,v])=>{if(na(v[0].toLowerCase()).includes(n))R.push({h:'#tema-'+v[1],t:v[0],s:'Regla'})});
+  return R.slice(0,14);
+}
+
+/* ============ navegación ============ */
+function route(){
+  const h=(location.hash||'#labo').slice(1);
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('tema-')&&a.getAttribute('href')==='#temario')));
+  if(h.startsWith('tema-'))renderTopic(h.slice(5));
+  else if(h==='temario')renderTemario();
+  else if(h==='practica')renderPractice();
+  else if(h==='progreso')renderProgress();
+  else if(h==='futuro')renderFuture();
+  else renderLab();
+}
+function goPractice(f,mode){P.focus=f||'auto';P.mode=mode||(['recog','conj','transform','translate','fix','order','mix'].includes(P.mode)?P.mode:'transform');P.sess={ok:0,n:0};if(location.hash==='#practica')renderPractice();else location.hash='practica';window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+document.addEventListener('click',e=>{
+  const sy=e.target.closest('[data-say]');if(sy&&!e.target.closest('.ex')){speak(sy.dataset.say);return}
+  if(e.target.closest('.lab .ctl,.lab .strip')){if(e.target.id==='lreset'){lab={pron:'je',verb:lab.verb,modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:lab.ci};return labUpd()}if(e.target.id==='lpract'){const o=labO();return goPractice(o.modal==='faut'?'faut':o.tense==='imp'?'imp':o.tense==='cond'?'cond':o.modal?'modal':o.q?'q':o.neg?'neg':o.pron==='on'?'on':'auto','transform')}return labClick(e)}
+  const pr=e.target.closest('[data-practice]');if(pr)return goPractice(pr.dataset.practice);
+  const gm=e.target.closest('[data-gomode]');if(gm)return goPractice('auto',gm.dataset.gomode);
+  const tl=e.target.closest('[data-tolab]');if(tl){const t=TBY[tl.dataset.tolab];lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},t.lab);if(t.lab.q){lab.q=true;lab.qt=t.lab.q}st.prefs.lab=lab;save();location.hash='labo';return}
+  const tf=e.target.closest('[data-tf]');if(tf){tFilter=tf.dataset.tf;return renderTemario()}
+  const md=e.target.closest('[data-mode]');if(md){P.mode=md.dataset.mode;P.sess={ok:0,n:0};if(P.mode==='exam')EX=null;return renderPractice()}
+  const fc=e.target.closest('[data-focus]');if(fc){P.focus=fc.dataset.focus;$$('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',b===fc));return nextItem()}
+  if(e.target.id==='pend')return endSession();
+  if(e.target.id==='prestart'){return renderPractice()}
+  if(e.target.id==='exagain'){EX=null;return renderExam()}
+  const sc=e.target.closest('[data-sc]');if(sc){CV={si:+sc.dataset.sc,step:0,log:[]};return renderConv()}
+  if(e.target.id==='csend')return convSend();
+  if(e.target.id==='cmic')return micClick();
+  const cx=e.target.closest('#pbox [data-x]');
+  if(cx&&!e.target.closest('.ex')){const a=cx.dataset.x;if(a==='ctr'||a==='cmod')return $(`[data-r=${a}]`).classList.toggle('hide');if(a==='cflip'){CD.shown=true;return renderCards()}if(a==='cph')return $('[data-r=cph]').classList.toggle('hide');if(a==='cmore'){CD.q=shuffle(deck().filter(c=>(CD.filter==='all'||c.k===CD.filter))).slice(0,15);CD.cur=null;return renderCards()}}
+  if(e.target.closest('[data-csay]')&&CD.cur){const c=CD.cur;speak(c.k==='voc'?c.f:c.b);return}
+  const rt=e.target.closest('[data-rate]');if(rt)return rateCard(+rt.dataset.rate);
+  const cf=e.target.closest('[data-cf]');if(cf){CD={...CD,filter:cf.dataset.cf,q:[],cur:null,shown:false};return renderCards()}
+  const cd=e.target.closest('[data-cdir]');if(cd){CD.dir=cd.dataset.cdir;CD.shown=false;return renderCards()}
+  if(e.target.id==='copysum'){const t=$('#sumtxt').textContent;navigator.clipboard.writeText(t).then(()=>toast('Resumen copiado.'),()=>{const r=document.createRange();r.selectNodeContents($('#sumtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto seleccionado: cópialo con Ctrl+C / Cmd+C.')});return}
+  if(e.target.id==='bkcopy'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>toast('Copia de seguridad copiada.'),()=>{$('#bkin').value=JSON.stringify(st);$('#bkin').select();toast('Copia el texto seleccionado.')});return}
+  if(e.target.id==='bkload'){try{const j=JSON.parse($('#bkin').value);if(!j||!j.stats)throw 0;st=Object.assign(S0(),j);save();toast('Progreso restaurado.');renderProgress()}catch(err){toast('El texto pegado no es una copia de seguridad válida.')}return}
+  if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
+  if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}
+  if(e.target.id==='rsyes'){const keep={status:st.status,future:st.future,prefs:st.prefs};st=Object.assign(S0(),keep);save();toast('Estadísticas reiniciadas.');return renderProgress()}
+  const sp=e.target.closest('#speed [data-s]');if(sp){st.prefs.slow=sp.dataset.s==='s';save();updSpeed();return}
+  const sr=e.target.closest('#sres button');if(sr){$('#sres').hidden=true;$('#q').value='';if(sr.dataset.lab){lab={...lab,verb:sr.dataset.lab,modal:sr.dataset.lab==='vouloir'?'':lab.modal,ci:0};if(V[sr.dataset.lab].modal){lab.modal=sr.dataset.lab;lab.verb='parler'}st.prefs.lab=lab;save();if(location.hash==='#labo'||!location.hash)renderLab();else location.hash='labo'}else location.hash=sr.dataset.h.slice(1);return}
+  if(!e.target.closest('.srch'))$('#sres').hidden=true;
+});
+document.addEventListener('change',e=>{
+  const s=e.target.closest('select[data-st]');if(s){st.status[s.dataset.st]=s.value;s.dataset.v=s.value;save();toast('Estado actualizado: '+STS.find(x=>x[0]===s.value)[1]+'.');if(location.hash==='#temario')renderTemario();return}
+  const f=e.target.closest('select[data-fst]');if(f){st.future[f.dataset.fst]=f.value;f.dataset.v=f.value;save();return}
+});
+$('#q').addEventListener('input',e=>{const R=search(e.target.value),b=$('#sres');if(!e.target.value.trim()){b.hidden=true;return}b.innerHTML=R.length?R.map(r=>`<button ${r.lab?`data-lab="${r.lab}"`:`data-h="${esc(r.h)}"`}>${esc(r.t)}<small>${esc(r.s)}</small></button>`).join(''):'<p class="mut" style="padding:8px;margin:0">Sin resultados. Prueba con «pouvoir», «négation» o «de».</p>';b.hidden=false});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sres').hidden=true}if(e.key==='Enter'){const f=$('#sres button');if(f)f.click()}});
+function updSpeed(){$$('#speed [data-s]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='s')===!!st.prefs.slow))}
+updSpeed();route();
+
+/* ============ capacidades opcionales: sincronización y dictado ============ */
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    claude.use('dictation').then(d=>{dict=d||null}).catch(()=>{});
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const ref=db.doc('data/users/'+id+'/progress');
+    const snap=await ref.get();rdoc=ref;
+    const d=snap.exists?snap.data():null;
+    if(d&&d.state&&d.state.stats&&(d.state.savedAt||0)>(st.savedAt||0)){st=Object.assign(S0(),JSON.parse(JSON.stringify(d.state)));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});updSpeed();route()}
+    else if(st.savedAt)pushRemote();
+    setSync('Progreso sincronizado con tu cuenta.');
+  }catch(e){rdoc=null}
+})();
+window.__mf={fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO};
+}
+</script>
+</body>
+</html>
