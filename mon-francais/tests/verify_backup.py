@@ -63,7 +63,33 @@ def check_numbers(obj, path="data"):
     return bad
 
 
+def verdict(doc, schema_path):
+    """True si el documento no produce ningún FAIL (lo que la app debería aceptar)."""
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        f.write(doc)
+        name = f.name
+    try:
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main([name, "--schema", schema_path])
+        return code == 0
+    finally:
+        os.unlink(name)
+
+
 def main(argv):
+    if "--batch" in argv:
+        # Entrada: archivo JSON con una lista de cadenas (cada una, un documento a restaurar).
+        # Salida: lista JSON de booleanos (true = sin FAIL).
+        here = os.path.dirname(os.path.abspath(__file__))
+        sp = os.path.join(here, "..", "BACKUP_SCHEMA.json")
+        with open(argv[argv.index("--batch") + 1], encoding="utf-8") as f:
+            docs = json.load(f)
+        print(json.dumps([verdict(d, sp) for d in docs]))
+        return 0
     if "--vectors" in argv:
         for v in VECTORS:
             print(json.dumps(v, ensure_ascii=False), fnv1a32_utf16(v))
@@ -106,7 +132,7 @@ def main(argv):
     else:
         raw = False
         out("PASS", "format = %s" % FORMAT)
-        for k, exp in (("schemaVersion", SCHEMA_VERSION), ("storageKey", STORAGE_KEY), ("dataVersion", DATA_VERSION)):
+        for k, exp in (("schemaVersion", SCHEMA_VERSION), ("storageKey", STORAGE_KEY), ("dataVersion", DATA_VERSION), ("app", "Mon Français")):
             out("PASS" if j.get(k) == exp else "FAIL", "%s = %r (esperado %r)" % (k, j.get(k), exp))
         data = j.get("data")
         if not isinstance(data, dict):
@@ -116,43 +142,61 @@ def main(argv):
         out("PASS" if not floats else "WARN", "data solo contiene enteros (serialización idéntica a JavaScript)" + ("" if not floats else ": decimales en " + ", ".join(floats[:5])))
         cs = fnv1a32_utf16(js_stringify(data))
         if "checksum" not in j:
-            out("WARN", "sin checksum: la app 1.1.0 lo aceptaría igualmente")
+            out("FAIL", "falta checksum (la app 1.1.1 lo rechaza; la 1.1.0 lo aceptaba)")
         else:
             out("PASS" if cs == j["checksum"] else "FAIL", "checksum recalculado %s / declarado %s" % (cs, j.get("checksum")))
-        s = j.get("summary") or {}
-        st = data.get("stats") or {}
+        s = j.get("summary") if isinstance(j.get("summary"), dict) else {}
+        st = data.get("stats") if isinstance(data.get("stats"), dict) else {}
+
+        def ln(x):
+            return len(x) if isinstance(x, (dict, list)) else 0
+
         exp = {
-            "topicStatuses": len(data.get("status") or {}),
-            "futureStatuses": len(data.get("future") or {}),
+            "topicStatuses": ln(data.get("status")),
+            "futureStatuses": ln(data.get("future")),
             "exercises": st.get("n", 0),
             "correct": st.get("ok", 0),
-            "history": len(data.get("hist") or []),
-            "cards": len(data.get("cards") or {}),
+            "history": ln(data.get("hist")),
+            "cards": ln(data.get("cards")),
             "savedAt": data.get("savedAt", 0),
         }
         diff = {k: (s.get(k), v) for k, v in exp.items() if s.get(k) != v}
         out("PASS" if not diff else "FAIL", "summary coincide con data" + ("" if not diff else ": %r" % diff))
 
     data = j["data"]
+    if not isinstance(data, dict):
+        out("FAIL", "data es un objeto")
+        return report(res, argv)
     # Regla mínima que aplica la propia app al restaurar
     out("PASS" if isinstance(data.get("stats"), dict) else "FAIL", "data.stats existe (regla de la app al restaurar)")
 
-    # Coherencia semántica (no la comprueba la app)
-    st = data.get("stats") or {}
+    # Coherencia semántica (no la comprueba la app; solo avisa)
+    st = data.get("stats") if isinstance(data.get("stats"), dict) else {}
     incoh = []
+    try:
+        _semantic(st, data, incoh)
+    except (TypeError, AttributeError):
+        incoh.append("no evaluable (tipos incorrectos; ver esquema)")
+    out("PASS" if not incoh else "WARN", "coherencia semántica" + ("" if not incoh else ": " + "; ".join(incoh)))
+    _schema_check(j, data, raw, schema_path, out)
+    return report(res, argv)
+
+
+def _semantic(st, data, incoh):
     if isinstance(st.get("ok"), int) and isinstance(st.get("n"), int) and st["ok"] > st["n"]:
         incoh.append("stats.ok > stats.n")
     for grp in ("topics", "verbs"):
-        for k, v in (st.get(grp) or {}).items():
-            if isinstance(v, dict) and v.get("ok", 0) > v.get("n", 0):
+        g = st.get(grp)
+        for k, v in (g.items() if isinstance(g, dict) else []):
+            if isinstance(v, dict) and isinstance(v.get("ok"), int) and isinstance(v.get("n"), int) and v["ok"] > v["n"]:
                 incoh.append("stats.%s.%s ok > n" % (grp, k))
-    hist = data.get("hist") or []
-    ds = [h.get("d", 0) for h in hist if isinstance(h, dict)]
+    hist = data.get("hist") if isinstance(data.get("hist"), list) else []
+    ds = [h.get("d") for h in hist if isinstance(h, dict) and isinstance(h.get("d"), int)]
     if ds != sorted(ds, reverse=True):
         incoh.append("hist no está en orden descendente")
-    out("PASS" if not incoh else "WARN", "coherencia semántica" + ("" if not incoh else ": " + "; ".join(incoh)))
 
-    # Esquema
+
+def _schema_check(j, data, raw, schema_path, out):
     try:
         import jsonschema  # type: ignore
     except ImportError:
@@ -169,8 +213,6 @@ def main(argv):
                 out("FAIL", "esquema: %s → %s" % ("/".join(map(str, e.path)) or "(raíz)", e.message))
         else:
             out("PASS", "válido contra BACKUP_SCHEMA.json" + (" ($defs/stateV1)" if raw else ""))
-
-    return report(res, argv)
 
 
 def report(res, argv):

@@ -1,10 +1,10 @@
-# Especificación del respaldo · formato 1 (app 1.1.0)
+# Especificación del respaldo · formato 1 (apps 1.1.0 y 1.1.1)
 
 Documento para la auditoría independiente. Describe lo que la app **hace realmente**, incluidas sus debilidades. Cada afirmación remite a un caso de `TEST_CASES.json` que la comprueba.
 
 Archivos:
-- `BACKUP_SCHEMA.json`: esquema JSON (draft 2020-12), revisión 2.
-- `samples/backup-sample-anon-v1.1.0.json`: respaldo de ejemplo.
+- `BACKUP_SCHEMA.json`: esquema JSON (draft 2020-12), revisión 3.
+- `samples/backup-sample-anon-v1.1.1.json` y `…-v1.1.0.json`: respaldos de ejemplo. Su `data` es idéntico; solo cambia `appVersion`.
 - `tests/verify_backup.py`: verificador independiente.
 - `tests/run-all.sh`: ejecuta todas las pruebas.
 - `tests/results/phase0-results.txt`: resultados de la última ejecución.
@@ -91,48 +91,111 @@ salida   : "fnv1a32:" + h en hexadecimal, 8 dígitos, minúsculas
   - **No** protege contra una modificación intencionada, porque cualquiera puede recalcularlo.
   - 32 bits: la probabilidad de una colisión accidental es de aproximadamente 1 entre 4 300 millones.
 
-## 4. Reglas de validación al restaurar (comportamiento real de la 1.1.0)
+## 4. Validación al restaurar (app 1.1.1)
 
-Botón **Restaurar** (pegar texto). Se aplican estas reglas en este orden:
+**Restaurar** primero lee y valida **todo** el texto pegado (`parseBackup`), sin modificar nada. Solo si todo es válido pasa a la restauración atómica (§4.2). Cualquier rechazo deja el almacenamiento, la copia previa y el estado en memoria idénticos byte a byte (RJ-ALL, 64 casos).
 
-| # | Regla | Si falla | Caso |
-|---|---|---|---|
-| 1 | El texto es JSON válido. | Rechazo, estado intacto. | VR-01 |
-| 2 | Si `format === "mon-francais-backup"` y hay `checksum`, debe coincidir con `data`. | Rechazo, estado intacto. | VR-02, VR-03 |
-| 3 | Si es una cabecera, se usa `j.data`; si no, el JSON entero se trata como estado (formato antiguo). | — | BC-01 |
-| 4 | El resultado existe y tiene `stats` (cualquier valor que no sea falso). | Rechazo, estado intacto. | VR-04, VR-05, VR-06 |
-| 5 | `st = Object.assign(estadoPorDefecto, j)` (fusión **superficial**), luego guardar y redibujar. | — | SM-02 |
+### 4.1 Reglas
 
-**Lo que la 1.1.0 NO valida** (debilidades heredadas de la 1.0; se corrigen en la fase 1):
-- Acepta un archivo **sin checksum** (VR-07).
-- No comprueba `schemaVersion`, `dataVersion` ni `appVersion`; acepta, por ejemplo, `schemaVersion: 2` (VR-08).
-- No valida tipos ni estructura dentro de `data`; acepta, por ejemplo, `stats.n: "mucho"` (VR-09).
-- No valida contra `BACKUP_SCHEMA.json`. El esquema solo lo usa el verificador externo.
-- **Error confirmado B-11** (KB-B11):
-  - `{"stats":{}}` pasa la regla 4. Se guarda antes de redibujar; el redibujado falla; el aviso dice «no es una copia válida», **pero el progreso ya se sobrescribió**. Al recargar, la app lanza errores en todas las páginas.
-  - Solo ocurre con un JSON incompleto escrito a mano, nunca con un archivo exportado por la app.
-  - Mientras no se corrija: **restaurar solo archivos exportados por la app, sin editarlos.**
+**Archivo con cabecera** (`format` presente). Se acepta solo si se cumplen todas estas reglas:
+
+| Regla | Mensaje si falla |
+|---|---|
+| JSON válido y objeto | «no es JSON válido: puede estar incompleto o cortado» |
+| `format === "mon-francais-backup"` | «Formato desconocido» |
+| `schemaVersion === 1` (si es mayor: «versión más nueva, actualiza la app») | schemaVersion no compatible |
+| `dataVersion === 1`, `storageKey === "monfrancais-v1"`, `app === "Mon Français"` | … |
+| `appVersion` con formato `x.y.z`; `exportedAt` en formato ISO UTC con milisegundos | … |
+| `checksum` **obligatorio**, con formato correcto, e igual al recalculado sobre `data` (§3) | «el archivo está dañado o fue editado» |
+| `data` cumple todas las reglas de estado (abajo) | una línea por campo |
+| `summary` presente e igual al calculado sobre `data` | «El resumen no coincide» |
+
+**Texto antiguo** (sin `format`, de «Copiar copia de seguridad»): se acepta si `data` cumple las reglas de estado. No tiene checksum, así que solo se valida la estructura.
+
+**Reglas de estado** (`validateState`). Son las mismas que `$defs/stateV1` de `BACKUP_SCHEMA.json` rev. 3:
+- Obligatorios: `status`, `future`, `stats`, `cards` y `prefs` como objetos; `hist` como lista; `savedAt` como entero ≥ 0.
+- `status`: claves `tNN`, valores pen/apr/est/dom.
+- `future`: claves `fN`, valores pend/conf/ref/est.
+- `stats`:
+  - `topics`, `verbs` y `tags` son obligatorios; `conf` es opcional;
+  - `ok` y `n` son enteros ≥ 0;
+  - cada entrada de `topics` y `verbs` es exactamente `{ok, n}` con enteros;
+  - `tags` y `conf` son enteros ≥ 0.
+- `hist`:
+  - como máximo 150 entradas;
+  - cada una tiene exactamente `{d, m, q, ok}`: `d` entero, `m` uno de los 10 modos, `q` texto de ≤ 90 caracteres (puntos de código), `ok` booleano.
+- `cards`: cada carta es exactamente `{b: 0–6, d: entero ≥ 0}`.
+- `prefs`:
+  - `slow` es booleano, si existe;
+  - en `lab`: `pron`, `verb` (uno de los 14 verbos), `modal`, `tense` y `qt` en sus listas; `neg` y `q` booleanos; `ci` entero ≥ 0.
+- Se **permiten** claves desconocidas en la raíz de `data`, en `stats` y en la cabecera, por compatibilidad hacia delante.
+
+**Equivalencia con el verificador independiente.** La app (JavaScript) y `verify_backup.py` (Python + jsonschema) se comparan sobre 73 documentos: 9 válidos y 64 inválidos.
+- Cada caso inválido rompe una sola regla.
+- En las mutaciones de `data`, el checksum y el resumen se recalculan con una tercera implementación (Node), para que solo falle la regla que se está probando.
+- Los dos aceptan y rechazan exactamente lo esperado en los 73 casos (DF-ALL).
+
+### 4.2 Restauración atómica
+
+Pasos, en este orden:
+
+1. **Copia previa.** Se guarda el estado actual como un respaldo completo, con checksum, en `localStorage['monfrancais-v1-prerestore']`, y se verifica leyéndolo.
+   - Si no se puede guardar, se aborta sin cambiar nada (AT-04).
+2. **Aplicar en memoria.** El estado nuevo se construye con `savedAt` actualizado.
+3. **Prueba de dibujado.** Se dibujan con el estado nuevo el laboratorio, el temario, una lección, Más adelante, la práctica, la cola de cartas y Progreso.
+4. **Escritura** en `localStorage['monfrancais-v1']`.
+5. **Verificación**, leyendo lo escrito y comparándolo byte a byte.
+6. **Confirmación.** Solo después se programa la sincronización con la cuenta, si está activa.
+
+Si algo falla en los pasos 2–5, el estado en memoria y el texto original del almacenamiento se reponen exactamente, y el aviso dice «se deshizo. Tu progreso no cambió.». Se probaron los tres fallos inyectados (AT-01 dibujado, AT-02 escritura, AT-03 verificación), y en los tres el progreso sigue igual después de recargar.
+
+**Deshacer.** «Deshacer la última restauración» restaura la copia previa por el mismo camino: validación completa y restauración atómica. Por eso, a su vez, guarda el estado que se deshace (UN-01 a UN-05).
+
+### 4.3 Al abrir la app (carga tolerante)
+
+La carga **nunca descarta datos ni falla por ellos**:
+- Si el progreso guardado no es JSON, o no es un objeto: se empieza vacío.
+- Si faltan contenedores o tienen otro tipo (por ejemplo `stats:{}`, el caso de B-11): se rellenan solo esos contenedores con valores vacíos y se conserva el resto.
+
+En los dos casos:
+- El texto original queda guardado **intacto** en `localStorage['monfrancais-v1-damaged']`.
+- Progreso muestra un aviso con «Descargar los datos originales dañados» (LD-01 a LD-04).
+
+Un progreso válido no produce avisos ni cambios (LD-05, LD-06).
+
+### 4.4 Sincronización con la cuenta (dentro de Claude)
+
+| Situación | Comportamiento |
+|---|---|
+| Copia remota más reciente y válida | Se aplica (como antes) (RM-02). |
+| Copia remota más reciente pero no válida, con progreso local | Se ignora y se sube la copia local (RM-01). |
+| Copia remota más reciente pero no válida, sin progreso local | Se recupera lo válido y se guarda el original en `…-damaged` (RM-03). |
+
+### 4.5 Límites conocidos
+
+- La validación es **estructural**. No comprueba la coherencia entre campos (por ejemplo `ok > n`); el verificador lo señala como WARN.
+- Las claves de `stats.topics`, `stats.verbs` y `cards` no se contrastan con el catálogo, porque la fase 1 introduce ids nuevos con alias.
+- Si el navegador no permite almacenamiento, no se puede restaurar: no hay dónde guardar la copia previa.
+- «Reiniciar estadísticas» no crea copia previa (fuera del alcance de B-11; anotado en BACKLOG).
 
 ## 5. Compatibilidad
 
 | Origen → destino | Resultado | Caso |
 |---|---|---|
-| Texto de «Copiar copia de seguridad» (1.0 y 1.1) → Restaurar 1.1.0 | ✅ Se restaura | BC-01 |
-| Archivo 1.1.0 completo → Restaurar 1.1.0 | ✅ Se restaura, idéntico salvo `savedAt` | SM-02 |
-| Archivo 1.1.0 completo → Restaurar **1.0.0** | ❌ Rechazado (no conoce la cabecera) | BC-02 |
-| Solo el campo `data` del archivo 1.1.0 → Restaurar 1.0.0 | ✅ Se restaura | BC-03 |
-| localStorage escrito por 1.0.0 → abrir 1.1.0 (la actualización real del artifact) | ✅ Se usa sin cambios y se exporta byte a byte | BC-05, BC-06 |
-| localStorage escrito por 1.1.0 → abrir 1.0.0 (volver atrás) | ✅ Funciona | BC-07 |
-| Re-exportar lo restaurado | ✅ Mismo `data`, `checksum` y `summary` | RT-01, RT-02 |
-| Sincronización con Claude (db) | Sin cambios: guarda el mismo objeto `st` | — |
+| Texto de «Copiar copia de seguridad» (1.0, 1.1.x) → Restaurar 1.1.1 | ✅ Si es válido | BC-01 |
+| Archivo 1.1.0 → Restaurar 1.1.1 | ✅ | BC-09, DF ok-env10 |
+| Archivo 1.1.1 → Restaurar 1.1.0 | ✅ (mismo formato 1) | BC-08 |
+| Archivo 1.1.x completo → Restaurar 1.0.0 | ❌ No conoce la cabecera. ✅ Acepta su campo `data` | BC-02, BC-10, BC-03 |
+| localStorage 1.0.0 → abrir 1.1.x | ✅ Sin cambios; se exporta byte a byte | BC-05, BC-06, LD-06 |
+| localStorage 1.1.x → abrir 1.0.0 | ✅ | BC-07 |
+| localStorage dañado por B-11 en la 1.1.0 → abrir 1.1.1 | ✅ La app funciona; original conservado | LD-01 |
+| Ida y vuelta exportar → restaurar → exportar | ✅ Mismo `data`, checksum y summary | RT-01, RT-02 |
 
-La 1.1.0 **no modificó la forma del estado**. Solo añadió la cabecera del archivo exportado.
-
-**Fase 1:** leerá el formato 1 (cabecera con `schemaVersion: 1` o el estado sin cabecera) y migrará `dataVersion` 1 → 2, guardando antes una copia de seguridad.
+Ni la 1.1.0 ni la 1.1.1 cambiaron la forma del estado ni el formato del archivo (`schemaVersion` 1). La 1.1.1 solo añade dos claves auxiliares de almacenamiento: `monfrancais-v1-prerestore` y `monfrancais-v1-damaged`.
 
 ## 6. Respaldo de ejemplo anonimizado
 
-- `samples/backup-sample-anon-v1.1.0.json` es **sintético**: no deriva de los datos de ninguna persona.
+- `samples/backup-sample-anon-v1.1.1.json` (y su predecesor v1.1.0) es **sintético**: no deriva de los datos de ninguna persona.
 - Lo genera `tests/make-sample.js`:
   1. construye un estado con ids reales de la app (temas, verbos, etiquetas, cartas de los tres tipos `v-`, `r-` y `c-`) y valores plausibles;
   2. lo carga en la app;
@@ -154,7 +217,7 @@ La 1.1.0 **no modificó la forma del estado**. Solo añadió la cabecera del arc
 
 ```bash
 cd mon-francais
-tests/run-all.sh                                   # todas las suites → tests/results/phase0-results.txt
+tests/run-all.sh                                   # todas las suites + verificador + regeneración → tests/results/phase0-results.txt
 python3 -I tests/verify_backup.py ARCHIVO.json     # auditar cualquier respaldo (sin navegador)
 python3 -I tests/verify_backup.py --vectors        # vectores de checksum
 node tests/make-sample.js                          # regenerar el ejemplo (mismo checksum)

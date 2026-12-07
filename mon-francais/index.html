@@ -201,17 +201,18 @@ const np=s=>nrm(s).replace(/[?!.,;:¿¡«»"]/g,' ').replace(/-/g,' ').replace(/
 const na=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const words=s=>np(s).replace(/'/g,"' ").split(' ').filter(Boolean);
 /* ============ copia de seguridad en archivo (v1.1) ============ */
-const APP_VERSION='1.1.0',BK_FORMAT='mon-francais-backup',BK_SCHEMA=1;
+const APP_VERSION='1.1.1',BK_FORMAT='mon-francais-backup',BK_SCHEMA=1;
 let dlP=null;
 function bkHash(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return 'fnv1a32:'+h.toString(16).padStart(8,'0')}
 function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function summaryOf(data){return {topicStatuses:Object.keys(data.status||{}).length,futureStatuses:Object.keys(data.future||{}).length,exercises:(data.stats&&data.stats.n)||0,correct:(data.stats&&data.stats.ok)||0,history:(data.hist||[]).length,cards:Object.keys(data.cards||{}).length,savedAt:data.savedAt||0}}
 function makeBackup(){const data=JSON.parse(JSON.stringify(st)),now=new Date();
   return {format:BK_FORMAT,schemaVersion:BK_SCHEMA,app:'Mon Français',appVersion:APP_VERSION,storageKey:KEY,dataVersion:1,
     exportedAt:now.toISOString(),exportedAtLocal:now.toLocaleString('es'),
-    summary:{topicStatuses:Object.keys(data.status||{}).length,futureStatuses:Object.keys(data.future||{}).length,exercises:(data.stats&&data.stats.n)||0,correct:(data.stats&&data.stats.ok)||0,history:(data.hist||[]).length,cards:Object.keys(data.cards||{}).length,savedAt:data.savedAt||0},
+    summary:summaryOf(data),
     checksum:bkHash(JSON.stringify(data)),data}}
-async function exportFile(){
-  const b=makeBackup(),txt=JSON.stringify(b,null,1),name='mon-francais-respaldo-'+localDate(new Date())+'.json';
+async function exportFile(){return saveText(JSON.stringify(makeBackup(),null,1),'mon-francais-respaldo-'+localDate(new Date())+'.json')}
+async function saveText(txt,name){
   const inClaude=!!(window.claude&&typeof window.claude.use==='function');
   if(inClaude){let dl=null;try{dl=await (dlP||(dlP=claude.use('downloads')))}catch(e){}
     if(dl){try{await dl.save({filename:name,data:txt});toast('Copia de seguridad guardada: '+name);return}catch(e){if(e&&e.code==='declined'){toast('Descarga cancelada.');return}if(e&&e.code==='rate_limited'){toast('Espera un momento y vuelve a intentarlo.');return}}}
@@ -755,9 +756,121 @@ const TAGS={'modal-de':["No añadir «de» entre el modal y el infinitivo",'t11'
 const FTAG={modal:'conj',cond:'pres-cond',neg:'neg-place',q:'ec',qword:'qword',on:'on',imp:'imp',faut:'faut','etre-avoir':'conj','cer-ger':'cer-ger',pres:'conj'};
 const tagInfo=k=>TAGS[k]||(/^lec-t\d\d$/.test(k)&&TBY[k.slice(4)]?['Lección: '+TBY[k.slice(4)].es,k.slice(4),'all']:null);
 /* ============ estado ============ */
-const KEY='monfrancais-v1';
+const KEY='monfrancais-v1',PRE_KEY='monfrancais-v1-prerestore',BAD_KEY='monfrancais-v1-damaged';
+/* validación estricta de un estado v1 (misma regla que BACKUP_SCHEMA.json, $defs/stateV1) */
+function isObj(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
+function isInt(x){return Number.isInteger(x)&&x>=0}
+function validateState(d){
+  const E=[],e=(p,m)=>{if(E.length<40)E.push(p+': '+m)};
+  if(!isObj(d)){e('data','no es un objeto');return E}
+  for(const k of ['status','future','stats','cards','prefs'])if(!isObj(d[k]))e(k,'falta o no es un objeto');
+  if(!Array.isArray(d.hist))e('hist','falta o no es una lista');
+  if(!isInt(d.savedAt))e('savedAt','debe ser un entero ≥ 0');
+  if(isObj(d.status))for(const[k,v]of Object.entries(d.status)){if(!/^t\d{2}$/.test(k))e('status.'+k,'clave no válida');if(!['pen','apr','est','dom'].includes(v))e('status.'+k,'valor no válido')}
+  if(isObj(d.future))for(const[k,v]of Object.entries(d.future)){if(!/^f\d{1,2}$/.test(k))e('future.'+k,'clave no válida');if(!['pend','conf','ref','est'].includes(v))e('future.'+k,'valor no válido')}
+  const S=d.stats;
+  if(isObj(S)){
+    for(const g of ['topics','verbs','tags'])if(!isObj(S[g]))e('stats.'+g,'falta o no es un objeto');
+    if('conf' in S&&!isObj(S.conf))e('stats.conf','no es un objeto');
+    for(const g of ['ok','n'])if(!isInt(S[g]))e('stats.'+g,'debe ser un entero ≥ 0');
+    for(const g of ['topics','verbs'])if(isObj(S[g]))for(const[k,v]of Object.entries(S[g]))if(!isObj(v)||Object.keys(v).some(x=>x!=='ok'&&x!=='n')||!isInt(v.ok)||!isInt(v.n))e('stats.'+g+'.'+k,'debe ser {ok, n} enteros');
+    for(const g of ['tags','conf'])if(isObj(S[g]))for(const[k,v]of Object.entries(S[g]))if(!isInt(v))e('stats.'+g+'.'+k,'debe ser un entero ≥ 0');
+  }
+  if(Array.isArray(d.hist)){if(d.hist.length>150)e('hist','más de 150 entradas');
+    d.hist.forEach((h,i)=>{const P='hist['+i+']';if(!isObj(h)){e(P,'no es un objeto');return}
+      if(Object.keys(h).some(x=>!['d','m','q','ok'].includes(x)))e(P,'campos desconocidos');
+      if(!isInt(h.d))e(P+'.d','debe ser un entero ≥ 0');
+      if(!['recog','conj','transform','translate','fix','order','conv','exam','cards','lec'].includes(h.m))e(P+'.m','modo no válido');
+      if(typeof h.q!=='string'||[...h.q].length>90)e(P+'.q','texto ausente o de más de 90 caracteres');
+      if(typeof h.ok!=='boolean')e(P+'.ok','debe ser verdadero o falso')})}
+  if(isObj(d.cards))for(const[k,v]of Object.entries(d.cards))if(!isObj(v)||Object.keys(v).some(x=>x!=='b'&&x!=='d')||!Number.isInteger(v.b)||v.b<0||v.b>6||!isInt(v.d))e('cards.'+k,'debe ser {b: 0–6, d: entero}');
+  if(isObj(d.prefs)){const P=d.prefs;
+    if('slow' in P&&typeof P.slow!=='boolean')e('prefs.slow','debe ser verdadero o falso');
+    if('lab' in P){const L=P.lab;if(!isObj(L))e('prefs.lab','no es un objeto');else{
+      const en=(k,a)=>{if(k in L&&!a.includes(L[k]))e('prefs.lab.'+k,'valor no válido')};
+      en('pron',['je','tu','il','elle','on','nous','vous','ils','elles']);en('verb',Object.keys(V));en('modal',['','pouvoir','vouloir','devoir','faut']);en('tense',['pres','cond','imp']);en('qt',['ec','int','inv']);
+      for(const k of ['neg','q'])if(k in L&&typeof L[k]!=='boolean')e('prefs.lab.'+k,'debe ser verdadero o falso');
+      if('ci' in L&&!isInt(L.ci))e('prefs.lab.ci','debe ser un entero ≥ 0')}}}
+  return E;
+}
+/* lectura de un respaldo pegado: no modifica nada; devuelve {data,kind} o {errors} */
+function parseBackup(txt){
+  let j;try{j=JSON.parse(txt)}catch(err){return{errors:['El texto no es JSON válido: puede estar incompleto o cortado.']}}
+  if(!isObj(j))return{errors:['El contenido no es una copia de seguridad (no es un objeto JSON).']};
+  if('format' in j){
+    if(j.format!==BK_FORMAT)return{errors:['Formato desconocido: «'+String(j.format).slice(0,40)+'».']};
+    const E=[];
+    if(j.schemaVersion!==BK_SCHEMA)E.push(typeof j.schemaVersion==='number'&&j.schemaVersion>BK_SCHEMA?'El archivo es de una versión más nueva de la app (formato '+j.schemaVersion+'): actualiza la app antes de restaurarlo.':'schemaVersion no compatible.');
+    if(j.dataVersion!==1)E.push('dataVersion no compatible.');
+    if(j.storageKey!==KEY)E.push('storageKey no corresponde a Mon Français.');
+    if(j.app!=='Mon Français')E.push('El archivo no es de Mon Français.');
+    if(typeof j.appVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(j.appVersion))E.push('appVersion ausente o no válida.');
+    if(typeof j.exportedAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(j.exportedAt))E.push('exportedAt ausente o no válida.');
+    if(!('data' in j))E.push('Falta data.');
+    if(typeof j.checksum!=='string'||!/^fnv1a32:[0-9a-f]{8}$/.test(j.checksum))E.push('Falta el checksum o no es válido.');
+    else if('data' in j&&bkHash(JSON.stringify(j.data))!==j.checksum)E.push('El checksum no coincide: el archivo está dañado o fue editado.');
+    const SE=validateState(j.data);E.push(...SE.map(x=>'data.'+x));
+    if(!SE.length){const sm=summaryOf(j.data);if(!isObj(j.summary)||Object.keys(sm).some(k=>j.summary[k]!==sm[k]))E.push('El resumen (summary) no coincide con los datos.')}
+    return E.length?{errors:E}:{data:j.data,kind:'archivo '+j.appVersion};
+  }
+  const E=validateState(j);
+  return E.length?{errors:E.map(x=>'data.'+x)}:{data:j,kind:'copia en texto'};
+}
+/* carga tolerante: nunca descarta datos; si algo está dañado guarda el original intacto en BAD_KEY */
+let loadIssue=null;
+function stashDamaged(raw,why){try{const prev=localStorage.getItem(BAD_KEY);if(prev===null||JSON.parse(prev).raw!==raw)localStorage.setItem(BAD_KEY,JSON.stringify({savedAt:Date.now(),why,raw}))}catch(e){}loadIssue=why}
+function repairState(j){
+  const d=Object.assign(S0(),j),n=[],D=S0();
+  for(const k of ['status','future','cards','prefs'])if(!isObj(d[k])){n.push(k);d[k]=D[k]}
+  if(!Array.isArray(d.hist)){n.push('hist');d.hist=[]}
+  if(!isInt(d.savedAt)){n.push('savedAt');d.savedAt=0}
+  if(!isObj(d.stats)){n.push('stats');d.stats=D.stats}
+  for(const g of ['topics','verbs','tags','conf'])if(!isObj(d.stats[g])){n.push('stats.'+g);d.stats[g]={}}
+  for(const g of ['ok','n'])if(!isInt(d.stats[g])){n.push('stats.'+g);d.stats[g]=0}
+  return{state:d,notes:n};
+}
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){return S0()}
+  if(raw===null)return S0();
+  let j;try{j=JSON.parse(raw)}catch(e){stashDamaged(raw,'el progreso guardado no es JSON válido');return S0()}
+  if(!isObj(j)){stashDamaged(raw,'el progreso guardado no es un objeto');return S0()}
+  const r=repairState(j);
+  if(r.notes.length)stashDamaged(raw,'faltaban o estaban dañados: '+r.notes.join(', '));
+  return r.state;
+}
+/* restauración atómica: respaldo previo → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión completa */
+const LAB0={pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0};
+function probeViews(){renderLab();renderTemario();renderTopic('t01');renderFuture();renderPractice();cardQueue();renderProgress()}
+function restoreData(data,origin){
+  const prevSt=st,prevLab=lab;let prevRaw;
+  try{prevRaw=localStorage.getItem(KEY)}catch(e){return{ok:false,msg:'El almacenamiento de este navegador no está disponible. No se cambió nada.'}}
+  try{const pre=JSON.stringify(Object.assign(makeBackup(),{note:'Estado anterior a la restauración ('+origin+')'}));localStorage.setItem(PRE_KEY,pre);if(localStorage.getItem(PRE_KEY)!==pre)throw 0}
+  catch(e){return{ok:false,msg:'No se pudo guardar la copia previa a la restauración (¿almacenamiento lleno?). No se cambió nada.'}}
+  const cand=Object.assign(S0(),JSON.parse(JSON.stringify(data)));cand.savedAt=Date.now();const candTxt=JSON.stringify(cand);
+  try{
+    st=cand;lab=Object.assign({},LAB0,st.prefs.lab||{});
+    probeViews();
+    localStorage.setItem(KEY,candTxt);
+    if(localStorage.getItem(KEY)!==candTxt)throw new Error('la escritura no se pudo verificar');
+  }catch(err){
+    st=prevSt;lab=prevLab;let back=false;
+    try{if(prevRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,prevRaw);back=localStorage.getItem(KEY)===prevRaw}catch(e){}
+    try{renderProgress()}catch(e){}
+    return{ok:false,msg:'La restauración falló ('+String(err&&err.message||err).slice(0,80)+') y se deshizo. '+(back?'Tu progreso no cambió.':'Tu progreso sigue en pantalla; no cierres la app y descarga una copia ahora.')};
+  }
+  loadIssue=null;updSpeed();if(rdoc){clearTimeout(rTimer);rTimer=setTimeout(pushRemote,2000)}
+  return{ok:true};
+}
+let BK={open:false,msg:'',ok:false,errs:[]};
+function bkRestore(txt,origin){
+  BK={open:true,msg:'',ok:false,errs:[]};
+  const r=parseBackup(txt);
+  if(r.errors){BK.msg='No se restauró nada: la copia no es válida. Tu progreso no cambió.';BK.errs=r.errors;try{renderProgress()}catch(e){}toast('Copia rechazada: tu progreso no cambió.');return}
+  const x=restoreData(r.data,origin||r.kind);
+  if(!x.ok){BK.msg=x.msg;try{renderProgress()}catch(e){}toast(x.msg);return}
+  BK.ok=true;BK.msg='Progreso restaurado ('+r.kind+'). El estado anterior quedó guardado: puedes deshacerlo con «Deshacer la última restauración».';renderProgress();toast('Progreso restaurado.');
+}
 const S0=()=>({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:false},savedAt:0});
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)return Object.assign(S0(),j)}catch(e){}return S0()}
 let st=load();
 let rdoc=null,rTimer=null,rBusy=false,rDirty=false;
 function save(){st.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(rdoc){clearTimeout(rTimer);rTimer=setTimeout(pushRemote,2000)}}
@@ -1321,6 +1434,7 @@ function rateCard(r){const c=CD.cur;if(!c)return;const s=st.cards[c.id]||{b:0,d:
 
 /* ============ progreso ============ */
 const MNAME=Object.fromEntries(MODES.map(m=>[m[0],m[1]]).concat([['lec','Lección']]));
+function hasPre(){try{return localStorage.getItem(PRE_KEY)!==null}catch(e){return false}}
 function renderProgress(){
   const S=st.stats,cnt=k=>TOPICS.filter(t=>topicSt(t.id)===k).length,acc=S.n?Math.round(100*S.ok/S.n):0;
   const days=new Set(st.hist.map(h=>new Date(h.d).toDateString())).size;
@@ -1345,12 +1459,14 @@ function renderProgress(){
   </div>
   <div class="sec panel"><h2>Progreso por tema</h2>${TOPICS.map(t=>{const s=S.topics[t.id],a=s&&s.n?Math.round(100*s.ok/s.n):0;return `<div class="hrow"><a href="#tema-${t.id}">${esc(t.es)}</a><div class="bar"><i style="width:${a}%"></i></div><span class="num">${s&&s.n?a+' %':'—'}</span></div>`}).join('')}</div>
   <div class="sec panel"><h2>Historial de práctica</h2>${st.hist.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Fecha</th><th>Modo</th><th>Ejercicio</th><th>Resultado</th></tr></thead><tbody>'+st.hist.slice(0,30).map(h=>`<tr><td style="white-space:nowrap">${new Date(h.d).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(MNAME[h.m]||h.m)}</td><td class="fr">${esc(h.q)}</td><td class="${h.ok?'es':'chg'}">${h.ok?'Correcto':'Incorrecto'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Sin ejercicios todavía.</p>'}</div>
-  <details class="card"><summary>Copia de seguridad y reinicio</summary><div>
+  <details class="card"${BK.open||loadIssue?' open':''}><summary>Copia de seguridad y reinicio</summary><div>
+   ${loadIssue?`<p class="chg" role="alert"><b>Al abrir la app se encontraron datos dañados</b> (${esc(loadIssue)}). Se conservó una copia intacta del original. Puedes descargarla o restaurar un respaldo.</p><div class="row" style="margin-bottom:10px"><button class="btn sm" id="bkbad">Descargar los datos originales dañados</button></div>`:''}
    <p>Tu progreso se guarda en este navegador${rdoc?' y en tu cuenta':''}. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.</p>
    <div class="row"><button class="btn sm" id="bkfile">Descargar copia (.json)</button><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
    <p class="mut" style="font-size:14px;margin:8px 0 0">El archivo incluye los estados de los temas, las estadísticas, el historial, las flashcards y tus preferencias. Guárdalo fuera del navegador (correo, nube o computadora).</p>
    <textarea id="bkin" placeholder="Pega aquí una copia de seguridad para restaurarla" style="margin-top:10px"></textarea>
-   <div class="row" style="margin-top:8px"><button class="btn sm" id="bkload">Restaurar</button><button class="btn sm" id="rsask">Reiniciar estadísticas…</button><span id="rsconf" class="hide"><b class="chg">¿Seguro? Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).</b> <button class="btn sm" id="rsyes">Sí, reiniciar</button> <button class="btn sm" id="rsno">Cancelar</button></span></div>
+   ${BK.msg?`<div id="bkres" role="status" style="margin-top:8px"><p class="${BK.ok?'':'chg'}" style="margin:0"><b>${esc(BK.msg)}</b></p>${BK.errs.length?`<ul style="margin:4px 0 0;font-size:14px">${BK.errs.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}${BK.errs.length>8?`<li>… y ${BK.errs.length-8} más</li>`:''}</ul>`:''}</div>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn sm" id="bkload">Restaurar</button>${hasPre()?'<button class="btn sm" id="bkundo">Deshacer la última restauración</button>':''}<button class="btn sm" id="rsask">Reiniciar estadísticas…</button><span id="rsconf" class="hide"><b class="chg">¿Seguro? Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).</b> <button class="btn sm" id="rsyes">Sí, reiniciar</button> <button class="btn sm" id="rsno">Cancelar</button></span></div>
   </div></details>`;
 }
 
@@ -1407,7 +1523,9 @@ document.addEventListener('click',e=>{
   if(e.target.id==='copysum'){const t=$('#sumtxt').textContent;navigator.clipboard.writeText(t).then(()=>toast('Resumen copiado.'),()=>{const r=document.createRange();r.selectNodeContents($('#sumtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto seleccionado: cópialo con Ctrl+C / Cmd+C.')});return}
   if(e.target.id==='bkfile'){exportFile();return}
   if(e.target.id==='bkcopy'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>toast('Copia de seguridad copiada.'),()=>{$('#bkin').value=JSON.stringify(st);$('#bkin').select();toast('Copia el texto seleccionado.')});return}
-  if(e.target.id==='bkload'){try{let j=JSON.parse($('#bkin').value);if(j&&j.format===BK_FORMAT){if(j.checksum&&j.checksum!==bkHash(JSON.stringify(j.data)))throw 0;j=j.data}if(!j||!j.stats)throw 0;st=Object.assign(S0(),j);save();toast('Progreso restaurado.');renderProgress()}catch(err){toast('El texto pegado no es una copia de seguridad válida.')}return}
+  if(e.target.id==='bkload'){bkRestore($('#bkin').value);return}
+  if(e.target.id==='bkundo'){let t=null;try{t=localStorage.getItem(PRE_KEY)}catch(err){}if(t)bkRestore(t,'deshacer');return}
+  if(e.target.id==='bkbad'){let t='';try{t=localStorage.getItem(BAD_KEY)||''}catch(err){}if(t)saveText(t,'mon-francais-datos-danados-'+localDate(new Date())+'.json');return}
   if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
   if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}
   if(e.target.id==='rsyes'){const keep={status:st.status,future:st.future,prefs:st.prefs};st=Object.assign(S0(),keep);save();toast('Estadísticas reiniciadas.');return renderProgress()}
@@ -1435,12 +1553,14 @@ updSpeed();route();
     const ref=db.doc('data/users/'+id+'/progress');
     const snap=await ref.get();rdoc=ref;
     const d=snap.exists?snap.data():null;
-    if(d&&d.state&&d.state.stats&&(d.state.savedAt||0)>(st.savedAt||0)){st=Object.assign(S0(),JSON.parse(JSON.stringify(d.state)));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});updSpeed();route()}
+    const rs=d&&d.state,rOK=isObj(rs)&&!validateState(rs).length,rNew=isObj(rs)&&(isInt(rs.savedAt)?rs.savedAt:0)>(st.savedAt||0);
+    if(rNew&&!rOK&&isObj(rs)&&!st.savedAt){const r=repairState(JSON.parse(JSON.stringify(rs)));stashDamaged(JSON.stringify(rs),'la copia de tu cuenta tenía datos dañados: '+(r.notes.join(', ')||'valores no válidos'));st=r.state;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});updSpeed();route()}
+    else if(rNew&&rOK){st=Object.assign(S0(),JSON.parse(JSON.stringify(d.state)));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});updSpeed();route()}
     else if(st.savedAt)pushRemote();
     setSync('Progreso sincronizado con tu cuenta.');
   }catch(e){rdoc=null}
 })();
-window.__mf={makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO};
+window.__mf={getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairState,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO};
 }
 </script>
 </body>

@@ -8,6 +8,10 @@ const V11='file://'+path.join(ROOT,'index.html');
 const V10_FILE=path.join(os.tmpdir(),'mon-francais-v1.0.0.html');
 fs.writeFileSync(V10_FILE,cp.execSync('git show 4dfba2c:mon-francais/index.html',{cwd:ROOT}));
 const V10='file://'+V10_FILE;
+const V110_FILE=path.join(os.tmpdir(),'mon-francais-v1.1.0.html');
+fs.writeFileSync(V110_FILE,cp.execSync('git show 6c8816a:mon-francais/index.html',{cwd:ROOT}));
+const V110='file://'+V110_FILE;
+const S111=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.1.json'),'utf8'));
 const SAMPLE=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.0.json'),'utf8'));
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
 const K=[];const known=(id,c,m)=>{K.push((c?'KNOWN ':'GONE  ')+id+' '+m)};
@@ -51,7 +55,7 @@ async function restore(p,text){if(!(await p.isVisible('#bkin')))await p.click('s
 
 // VR: reglas de validación al restaurar en 1.1.0 (comportamiento REAL, incluidas las debilidades)
 {const {p,ctx}=await open(V11,SAMPLE.data);const before=()=>p.evaluate(()=>localStorage.getItem('monfrancais-v1'));
- const reject=async(id,text,m)=>{const b0=await before();const x=await restore(p,text);ok(id,/no es una copia/.test(x.toast)&&JSON.stringify(x.state)===b0,'rechazado sin cambios: '+m)};
+ const reject=async(id,text,m)=>{const b0=await before();const x=await restore(p,text);ok(id,/rechazada/.test(x.toast)&&JSON.stringify(x.state)===b0,'rechazado sin cambios: '+m)};
  await reject('VR-01','{esto no es json','JSON inválido');
  await reject('VR-02',JSON.stringify({...SAMPLE,checksum:'fnv1a32:00000000'}),'checksum que no coincide');
  const t=JSON.parse(JSON.stringify(SAMPLE));t.data.stats.n=999;await reject('VR-03',JSON.stringify(t),'data modificada con el checksum original');
@@ -59,17 +63,16 @@ async function restore(p,text){if(!(await p.isVisible('#bkin')))await p.click('s
  const ns=JSON.parse(JSON.stringify(SAMPLE));delete ns.data.stats;ns.checksum=await p.evaluate(d=>window.__mf.bkHash(JSON.stringify(d)),ns.data);
  await reject('VR-05',JSON.stringify(ns),'data sin stats (checksum correcto)');
  await reject('VR-06','null','null');
- // aceptados (documentados como debilidades para F1, BACKLOG B-05/B-10)
- const nc={...SAMPLE};delete nc.checksum;let x=await restore(p,JSON.stringify(nc));ok('VR-07',/restaurado/.test(x.toast),'ACEPTA un respaldo sin checksum (debilidad documentada)');
- x=await restore(p,JSON.stringify({...SAMPLE,schemaVersion:2}));ok('VR-08',/restaurado/.test(x.toast),'ACEPTA schemaVersion 2: no comprueba la versión (debilidad documentada)');
- const wt=JSON.parse(JSON.stringify(SAMPLE.data));wt.stats.n='mucho';x=await restore(p,JSON.stringify(wt));ok('VR-09',/restaurado/.test(x.toast)&&x.state.stats.n==='mucho','ACEPTA tipos incorrectos dentro de data: sin validación profunda (debilidad documentada)');
+ // debilidades de la 1.1.0 corregidas en la 1.1.1 (B-10): ahora se rechazan
+ const nc={...SAMPLE};delete nc.checksum;await reject('VR-07',JSON.stringify(nc),'respaldo sin checksum (1.1.0 lo aceptaba)');
+ await reject('VR-08',JSON.stringify({...SAMPLE,schemaVersion:2}),'schemaVersion 2 (1.1.0 lo aceptaba)');
+ const wt=JSON.parse(JSON.stringify(SAMPLE.data));wt.stats.n='mucho';await reject('VR-09',JSON.stringify(wt),'tipos incorrectos dentro de data (1.1.0 lo aceptaba)');
  await ctx.close()}
 
-// KB: errores confirmados que esta suite REPRODUCE (no cuentan como FAIL; dejarán de reproducirse cuando se corrijan)
-{const {p,ctx}=await open(V11,SAMPLE.data);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- const x=await restore(p,'{"stats":{}}');await p.reload();await p.waitForTimeout(150);
- const repro=/no es una copia/.test(x.toast)&&x.state&&x.state.stats&&!x.state.stats.topics&&x.state.hist.length===0&&errs.length>0;
- known('KB-B11',repro,'«Restaurar» con {"stats":{}}: avisa «no es válida» pero YA sobrescribió el progreso; tras recargar la app lanza «'+(errs[0]||'')+'» (BACKLOG B-11)');
+// B11: el caso de B-11 ya no destruye el progreso (detalle en tests/b11-restore.test.js)
+{const {p,ctx}=await open(V11,SAMPLE.data);const errs=[];p.on('pageerror',e=>errs.push(e.message));const b0=await p.evaluate(()=>localStorage.getItem('monfrancais-v1'));
+ const x=await restore(p,'{"stats":{}}');await p.reload();await p.waitForTimeout(150);const b1=await p.evaluate(()=>localStorage.getItem('monfrancais-v1'));
+ ok('B11-01',/rechazada/.test(x.toast)&&b1===b0&&errs.length===0,'«Restaurar» con {"stats":{}}: rechazado, progreso intacto y la app funciona tras recargar');
  await ctx.close()}
 
 // BC: compatibilidad entre versiones
@@ -90,11 +93,18 @@ async function restore(p,text){if(!(await p.isVisible('#bkin')))await p.click('s
  const {p:p3,ctx:c3,errs:e3}=await open(V10,SAMPLE.data);const s=await p3.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));
  ok('BC-07',JSON.stringify(strip(s))===JSON.stringify(strip(SAMPLE.data))&&e3.length===0,'1.0.0 abre el estado de 1.1.0 (la 1.1.0 no cambió la forma del estado)');await c3.close()}
 
+// BC-08…10: 1.1.1 ↔ 1.1.0
+{let {p,ctx}=await open(V110);let x=await restore(p,JSON.stringify(S111));
+ ok('BC-08',/restaurado/.test(x.toast)&&JSON.stringify(strip(x.state))===JSON.stringify(strip(S111.data)),'1.1.0 restaura un archivo 1.1.1 (mismo formato 1)');await ctx.close();
+ ({p,ctx}=await open(V11));x=await restore(p,JSON.stringify(SAMPLE));
+ ok('BC-09',/restaurado/.test(x.toast),'1.1.1 restaura un archivo 1.1.0');await ctx.close();
+ ({p,ctx}=await open(V10));x=await restore(p,JSON.stringify(S111));ok('BC-10',/no es una copia/.test(x.toast),'1.0.0 rechaza el archivo 1.1.1 completo (como el 1.1.0); acepta su campo data (BC-03)');await ctx.close()}
+
 // AN: anonimato del ejemplo
 {const txt=JSON.stringify(SAMPLE);const ds=[SAMPLE.data.savedAt,...SAMPLE.data.hist.map(h=>h.d),...Object.values(SAMPLE.data.cards).map(c=>c.d)];
  ok('AN-01',!/@|user|usuario|nombre|name/i.test(Object.keys(SAMPLE.data).join()+txt.replace(/"(q)":"[^"]*"/g,'')),'sin campos de identidad ni correos');
  ok('AN-02',ds.every(d=>d>=Date.UTC(2026,10,1)&&d<Date.UTC(2026,11,10)),'todas las fechas son ficticias (nov.–dic. 2026)');
  ok('AN-03',SAMPLE.exportedAt==='2026-11-28T19:45:00.000Z','fecha de exportación fija (archivo reproducible)')}
 
-await b.close();console.log(R.join('\n'));console.log('\nErrores conocidos reproducidos:\n'+K.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);if(fails)process.exitCode=1;
+await b.close();console.log(R.join('\n'));if(K.length)console.log('\nErrores conocidos reproducidos:\n'+K.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);if(fails)process.exitCode=1;
 })();

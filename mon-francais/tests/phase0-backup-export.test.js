@@ -1,7 +1,7 @@
 const __path=require('path');const __APP='file://'+__path.resolve(__dirname,'..','index.html');const __OUT=require('os').tmpdir();
 const {chromium}=require('playwright');const fs=require('fs');
 const URL=__APP+'';
-const seed={status:{t01:'est',t02:'apr',t08:'dom'},future:{f1:'conf'},stats:{topics:{t01:{ok:4,n:8}},verbs:{parler:{ok:3,n:5}},tags:{modal:{ok:1,n:4}},conf:{'cond>pres':2},ok:8,n:17},hist:[{d:1765000000000,m:'conj',q:'Elles parlent anglais.',ok:1}],cards:{'v-parler-pres-3':{b:2,d:1765100000000}},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0}},savedAt:1765000000000};
+const seed={status:{t01:'est',t02:'apr',t08:'dom'},future:{f1:'conf'},stats:{topics:{t01:{ok:4,n:8}},verbs:{parler:{ok:3,n:5}},tags:{'modal-de':3},conf:{'peux → pourrais':2},ok:8,n:17},hist:[{d:1765000000000,m:'conj',q:'Elles parlent anglais.',ok:true}],cards:{'c-parlerpresils':{b:2,d:1765100000000}},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0}},savedAt:1765000000000};
 const R=[];const ok=(c,m)=>{R.push((c?'PASS ':'FAIL ')+m)};
 (async()=>{const b=await chromium.launch();
 // --- 1-4: fuera de Claude
@@ -12,7 +12,7 @@ const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#bkfile')]);
 const fn=dl.suggestedFilename();const path=__path.join(__OUT,'export.json');await dl.saveAs(path);
 const txt=fs.readFileSync(path,'utf8');const f=JSON.parse(txt);
 ok(/^mon-francais-respaldo-\d{4}-\d{2}-\d{2}\.json$/.test(fn),'nombre de archivo '+fn);
-ok(f.format==='mon-francais-backup'&&f.schemaVersion===1&&f.appVersion==='1.1.0'&&f.storageKey==='monfrancais-v1','cabecera del respaldo');
+ok(f.format==='mon-francais-backup'&&f.schemaVersion===1&&/^1\.1\.\d+$/.test(f.appVersion)&&f.storageKey==='monfrancais-v1','cabecera del respaldo');
 const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));
 ok(JSON.stringify(f.data)===JSON.stringify(stored),'data idéntico a localStorage');
 const sd=JSON.parse(JSON.stringify(seed));for(const k of Object.keys(sd))ok(JSON.stringify(f.data[k])===JSON.stringify(sd[k])||k==='savedAt','campo conservado: '+k);
@@ -29,7 +29,7 @@ const bad=JSON.parse(txt);bad.data.stats.n=999;await p.evaluate(()=>{});await p.
 if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
 await p.fill('#bkin',JSON.stringify(bad));await p.click('#bkload');
 const t=await p.textContent('#toast');after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));
-ok(after.stats.n===17&&/no es una copia/.test(t),'archivo alterado rechazado ("'+t+'")');
+ok(after.stats.n===17&&/rechazada/.test(t),'archivo alterado rechazado ("'+t+'")');
 // formato antiguo (Copiar copia de seguridad) sigue funcionando
 if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
 const old=JSON.parse(JSON.stringify(seed));old.stats.n=5;await p.fill('#bkin',JSON.stringify(old));await p.click('#bkload');

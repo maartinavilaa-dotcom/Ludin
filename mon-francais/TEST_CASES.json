@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), documented_weakness (comportamiento real aceptado hasta F1; la prueba confirma que ocurre), known_bug (error; la suite lo reproduce o está pendiente), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
   "suites": {
     "phase0-backup-export": {
@@ -19,17 +19,22 @@
     "phase0-compat": {
       "file": "tests/phase0-compat.test.js",
       "run": "node tests/phase0-compat.test.js",
-      "expect": "35/35 PASS + 1 KNOWN (KB-B11)"
+      "expect": "39/39 PASS"
     },
     "verify-backup": {
       "file": "tests/verify_backup.py",
-      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.0.json",
+      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.1.json",
       "expect": "sin FAIL, código 0"
     },
     "all": {
       "file": "tests/run-all.sh",
       "run": "tests/run-all.sh",
-      "expect": "RESULTADO GLOBAL: OK; salida en tests/results/phase0-results.txt"
+      "expect": "RESULTADO GLOBAL: OK (incluye ambos ejemplos y la regeneración byte a byte)"
+    },
+    "b11-restore": {
+      "file": "tests/b11-restore.test.js",
+      "run": "node tests/b11-restore.test.js",
+      "expect": "32/32 PASS"
     }
   },
   "cases": [
@@ -240,28 +245,28 @@
       "id": "VR-07",
       "kind": "technical",
       "suite": "phase0-compat",
-      "status": "documented_weakness",
+      "status": "pass",
       "backlog": "B-10",
       "when": "cabecera sin checksum",
-      "then": "se ACEPTA"
+      "then": "RECHAZO, estado intacto (1.1.0 lo aceptaba; corregido en 1.1.1, B-10)"
     },
     {
       "id": "VR-08",
       "kind": "technical",
       "suite": "phase0-compat",
-      "status": "documented_weakness",
+      "status": "pass",
       "backlog": "B-10",
       "when": "schemaVersion 2",
-      "then": "se ACEPTA (no comprueba versiones)"
+      "then": "RECHAZO, estado intacto (1.1.0 lo aceptaba; corregido en 1.1.1, B-10)"
     },
     {
       "id": "VR-09",
       "kind": "technical",
       "suite": "phase0-compat",
-      "status": "documented_weakness",
+      "status": "pass",
       "backlog": "B-10",
       "when": "stats.n = 'mucho'",
-      "then": "se ACEPTA (sin validación de tipos)"
+      "then": "RECHAZO, estado intacto (1.1.0 lo aceptaba; corregido en 1.1.1, B-10)"
     },
     {
       "id": "BC-01",
@@ -334,13 +339,222 @@
       "then": "exportedAt fijo; make-sample.js regenera el archivo byte a byte"
     },
     {
-      "id": "KB-B11",
+      "id": "B11-01",
       "kind": "technical",
       "suite": "phase0-compat",
-      "status": "known_bug",
+      "status": "pass",
       "backlog": "B-11",
       "when": "Restaurar {\"stats\":{}}",
-      "then": "HOY: avisa «no es válida» pero sobrescribe el progreso; tras recargar, la app falla. ESPERADO: rechazo sin tocar el estado"
+      "then": "rechazo; progreso intacto; la app funciona tras recargar"
+    },
+    {
+      "id": "BC-08",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "la 1.1.0 restaura un archivo 1.1.1"
+    },
+    {
+      "id": "BC-09",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "la 1.1.1 restaura un archivo 1.1.0"
+    },
+    {
+      "id": "BC-10",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "la 1.0.0 rechaza el archivo 1.1.1 completo"
+    },
+    {
+      "id": "DF-ALL",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "73 documentos (9 válidos, 64 inválidos; cada inválido rompe una sola regla): parseBackup (app) y verify_backup.py (Python + jsonschema) dan exactamente el resultado esperado"
+    },
+    {
+      "id": "RJ-ALL",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "las 64 copias inválidas, restauradas por la interfaz: localStorage, copia previa y estado en memoria idénticos byte a byte"
+    },
+    {
+      "id": "RJ-MSG",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "cada rechazo avisa «rechazada» y «tu progreso no cambió»"
+    },
+    {
+      "id": "RJ-RELOAD",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "tras 64 rechazos y recarga: mismo progreso, 4 rutas sin errores"
+    },
+    {
+      "id": "RJ-LIST",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "el aviso enumera los campos inválidos"
+    },
+    {
+      "id": "AT-01",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "when": "fallo inyectado al dibujar las vistas con el estado nuevo",
+      "then": "reversión; almacenamiento y memoria intactos; aviso «se deshizo. Tu progreso no cambió»; copia previa creada; intacto tras recargar (a, b, c)"
+    },
+    {
+      "id": "AT-02",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "when": "fallo inyectado al escribir (cuota)",
+      "then": "ídem"
+    },
+    {
+      "id": "AT-03",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "when": "la lectura de verificación no coincide",
+      "then": "ídem"
+    },
+    {
+      "id": "AT-04",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "when": "no se puede guardar la copia previa",
+      "then": "no se restaura nada; sin copia previa"
+    },
+    {
+      "id": "UN-01",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "una restauración válida aplica exactamente el archivo (salvo savedAt)"
+    },
+    {
+      "id": "UN-02",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "la copia previa es un respaldo válido con checksum, idéntico al progreso anterior"
+    },
+    {
+      "id": "UN-03",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "aparece «Deshacer la última restauración»"
+    },
+    {
+      "id": "UN-04",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "deshacer recupera el progreso anterior"
+    },
+    {
+      "id": "UN-05",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "deshacer guarda a su vez el estado deshecho"
+    },
+    {
+      "id": "UN-06",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "then": "sin errores de consola"
+    },
+    {
+      "id": "LD-01",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "almacenamiento con el estado dañado por B-11 en la 1.1.0",
+      "then": "la app abre sin errores en 6 rutas; original intacto en monfrancais-v1-damaged; aviso visible; se conservan los datos válidos (b); el botón descarga el original (c)"
+    },
+    {
+      "id": "LD-02",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "almacenamiento no JSON",
+      "then": "ídem"
+    },
+    {
+      "id": "LD-03",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "almacenamiento = 42",
+      "then": "ídem"
+    },
+    {
+      "id": "LD-04",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "status como lista, hist como texto",
+      "then": "ídem"
+    },
+    {
+      "id": "LD-05",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "estado válido de usuario",
+      "then": "sin aviso ni copia de dañados; nada se modifica"
+    },
+    {
+      "id": "LD-06",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "estado del ejemplo 1.1.0",
+      "then": "ídem"
+    },
+    {
+      "id": "RM-01",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "copia remota dañada, más reciente, con progreso local",
+      "then": "se ignora; se conserva y se sube la local"
+    },
+    {
+      "id": "RM-02",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "copia remota válida y más reciente",
+      "then": "se aplica"
+    },
+    {
+      "id": "RM-03",
+      "kind": "technical",
+      "suite": "b11-restore",
+      "status": "pass",
+      "given": "navegador vacío y copia remota dañada",
+      "then": "se recupera lo válido; original guardado"
+    },
+    {
+      "id": "SM-11",
+      "kind": "technical",
+      "suite": "verify-backup",
+      "status": "pass",
+      "then": "samples/backup-sample-anon-v1.1.1.json: verificador sin FAIL; mismo data y checksum que el ejemplo 1.1.0; regeneración byte a byte"
     },
     {
       "id": "EN-01",

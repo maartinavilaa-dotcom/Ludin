@@ -1,0 +1,205 @@
+{
+ "format": "mon-francais-backup",
+ "schemaVersion": 1,
+ "app": "Mon Français",
+ "appVersion": "1.1.1",
+ "storageKey": "monfrancais-v1",
+ "dataVersion": 1,
+ "exportedAt": "2026-11-28T19:45:00.000Z",
+ "exportedAtLocal": "28/11/2026, 14:45:00",
+ "summary": {
+  "topicStatuses": 14,
+  "futureStatuses": 4,
+  "exercises": 54,
+  "correct": 35,
+  "history": 9,
+  "cards": 6,
+  "savedAt": 1795876200000
+ },
+ "checksum": "fnv1a32:e746deb4",
+ "data": {
+  "status": {
+   "t01": "dom",
+   "t02": "est",
+   "t03": "est",
+   "t04": "apr",
+   "t05": "apr",
+   "t06": "apr",
+   "t07": "pen",
+   "t08": "dom",
+   "t09": "est",
+   "t10": "est",
+   "t11": "apr",
+   "t12": "apr",
+   "t13": "apr",
+   "t14": "pen"
+  },
+  "future": {
+   "f0": "est",
+   "f1": "conf",
+   "f2": "ref",
+   "f4": "pend"
+  },
+  "stats": {
+   "topics": {
+    "t01": {
+     "ok": 4,
+     "n": 8
+    },
+    "t06": {
+     "ok": 9,
+     "n": 12
+    },
+    "t09": {
+     "ok": 5,
+     "n": 11
+    },
+    "t11": {
+     "ok": 7,
+     "n": 10
+    },
+    "t12": {
+     "ok": 3,
+     "n": 7
+    },
+    "t13": {
+     "ok": 6,
+     "n": 6
+    }
+   },
+   "verbs": {
+    "parler": {
+     "ok": 10,
+     "n": 12
+    },
+    "pouvoir": {
+     "ok": 6,
+     "n": 11
+    },
+    "vouloir": {
+     "ok": 4,
+     "n": 7
+    },
+    "etre": {
+     "ok": 5,
+     "n": 5
+    },
+    "avoir": {
+     "ok": 3,
+     "n": 6
+    }
+   },
+   "tags": {
+    "modal-de": 3,
+    "neg-place": 2,
+    "pres-cond": 5,
+    "on": 1,
+    "neg-de": 2,
+    "ec": 1
+   },
+   "conf": {
+    "peux → pourrais": 3,
+    "pourrons → pourrions": 1,
+    "veux → voudrais": 1
+   },
+   "ok": 35,
+   "n": 54
+  },
+  "hist": [
+   {
+    "d": 1795874700000,
+    "m": "conj",
+    "q": "Elles parlent anglais.",
+    "ok": true
+   },
+   {
+    "d": 1795788360000,
+    "m": "transform",
+    "q": "Je pourrais parler français.",
+    "ok": false
+   },
+   {
+    "d": 1795702020000,
+    "m": "fix",
+    "q": "Je ne peux pas parler.",
+    "ok": true
+   },
+   {
+    "d": 1795615680000,
+    "m": "recog",
+    "q": "Nous voudrions un café.",
+    "ok": true
+   },
+   {
+    "d": 1795529340000,
+    "m": "translate",
+    "q": "On peut aller à la bibliothèque.",
+    "ok": false
+   },
+   {
+    "d": 1795443000000,
+    "m": "order",
+    "q": "Est-ce qu'il a un livre ?",
+    "ok": true
+   },
+   {
+    "d": 1795356660000,
+    "m": "conv",
+    "q": "Bonjour ! Qu'est-ce que je vous sers ?",
+    "ok": true
+   },
+   {
+    "d": 1795270320000,
+    "m": "cards",
+    "q": "pouvoir · je",
+    "ok": true
+   },
+   {
+    "d": 1795183980000,
+    "m": "lec",
+    "q": "Ellas hablan inglés.",
+    "ok": false
+   }
+  ],
+  "cards": {
+   "v-t01-0": {
+    "b": 0,
+    "d": 1795953600000
+   },
+   "v-t01-1": {
+    "b": 1,
+    "d": 1796040000000
+   },
+   "r-t01-0": {
+    "b": 2,
+    "d": 1796126400000
+   },
+   "r-t01-1": {
+    "b": 3,
+    "d": 1796212800000
+   },
+   "c-pouvoirpresje": {
+    "b": 5,
+    "d": 1796299200000
+   },
+   "c-pouvoirprestu": {
+    "b": 6,
+    "d": 1796385600000
+   }
+  },
+  "prefs": {
+   "slow": true,
+   "lab": {
+    "pron": "elles",
+    "verb": "parler",
+    "modal": "pouvoir",
+    "tense": "cond",
+    "neg": true,
+    "q": false,
+    "qt": "ec",
+    "ci": 1
+   }
+  },
+  "savedAt": 1795876200000
+ }
+}

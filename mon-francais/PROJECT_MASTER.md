@@ -20,7 +20,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Colores fijos: francés **azul**, español **verde**, pronunciación **morado**, cambios y correcciones **rojo**.
 - Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y resumen para la libreta. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
 - Identidad: cuaderno Seyès, Québec, diseño adaptable.
-- Tablas de conjugación en 6 filas (Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles); imperativo e impersonales con sus filas propias; los 9 pronombres siguen separados en el motor y los ejercicios (BACKLOG F-01, próxima actualización).
+- Tablas de conjugación en 6 filas (Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles); imperativo e impersonales con sus filas propias; los 9 pronombres siguen separados en el motor y los ejercicios (BACKLOG F-01, aprobado para F3; concordancia de on según su referente, liaison según el contexto fonético).
 - Navegación en 5 grupos: Aujourd'hui · Parcours · Bibliothèque (verbos, artículos, gramática, vocabulario, pronunciación) · Pratique (laboratorio, ejercicios, conversaciones, exámenes, cartas) · Progression.
 
 ## 4. Aprendizaje y evaluación
@@ -48,7 +48,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Migraciones versionadas en orden (`schemaVersion`), probadas con datos reales.
 - Copia automática antes de cada migración.
 - Importación validada; fusión por elemento sin duplicar eventos ni perder historiales.
-- Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`).
+- Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`). Restauración con validación completa, copia previa, atomicidad y reversión (desde la 1.1.1, `BACKUP_SPEC.md` §4).
 - localStorage persistente no sustituye los respaldos exportados.
 - Origen estable: el artifact de Claude (mismo slug) o un único sitio. Cada origen tiene su propio almacenamiento.
 
@@ -61,7 +61,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 ## 8. Fases
 | Fase | Contenido | Estado |
 |---|---|---|
-| 0 | Exportación JSON en la v1 sin otros cambios | Entregada (1.1.0); pendiente de validación |
+| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) | Entregada (1.1.0 y 1.1.1); pendiente de auditoría |
 | 1 | Infraestructura: módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
 | 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados | — |
 | 3 | Motor de conjugación + biblioteca de verbos (entrega incremental, sin esperar a los 100) | — |
@@ -75,7 +75,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 Orden de prioridades: proteger el progreso → infraestructura → corregir A1 → verbos y artículos → mazos → A2 progresivo.
 
 ## 9. Archivos del proyecto
-- `index.html`: la app (v1.1.0).
+- `index.html`: la app (v1.1.1).
 - `BACKUP_SCHEMA.json`: esquema del archivo de respaldo.
 - `CHANGELOG.md`, `BACKLOG.md`, `TEST_CASES.json`.
 - `tests/`: pruebas automáticas (Node + Playwright).

@@ -2,6 +2,53 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.1.1 · 2026-12-07 · Corrección crítica B-11 (restauración segura)
+
+### Cambios en la app
+- **Restaurar valida todo antes de tocar nada** (`parseBackup` y `validateState`, equivalentes al esquema rev. 3):
+  - el checksum es obligatorio;
+  - se comprueban las versiones y la cabecera;
+  - el resumen debe coincidir con los datos;
+  - se validan tipos y valores de todos los campos.
+  Se rechazan los archivos incompletos, corruptos o incompatibles, con la lista de motivos en pantalla.
+- **Copia previa automática** antes de cada restauración (`monfrancais-v1-prerestore`), y botón «Deshacer la última restauración».
+- **Restauración atómica:** aplicar en memoria → dibujar todas las vistas → escribir → verificar la escritura. Ante cualquier fallo, reversión exacta, y el aviso dice «se deshizo. Tu progreso no cambió.».
+- **Carga tolerante:**
+  - un progreso guardado dañado (por ejemplo, por B-11 en la 1.1.0) ya no rompe la app;
+  - se rellenan solo los contenedores que faltan;
+  - el original se conserva intacto (`monfrancais-v1-damaged`), con aviso y botón para descargarlo.
+- **Sincronización con la cuenta:** una copia remota no válida ya no reemplaza el progreso local.
+- Corrige B-10: la 1.1.0 aceptaba respaldos sin checksum, versiones futuras y tipos incorrectos.
+- Sin cambios en el formato del archivo (formato 1) ni en la forma del estado. Archivos 1.1.0 ↔ 1.1.1 compatibles en ambos sentidos.
+
+### Documentación y pruebas
+- `BACKUP_SCHEMA.json` rev. 3: `prefs.lab.verb` limitado a los 14 verbos; descripción alineada con la app.
+- `BACKUP_SPEC.md` §4–5 reescritas: reglas, restauración atómica, carga tolerante, sincronización, límites, compatibilidad.
+- `samples/backup-sample-anon-v1.1.1.json`: mismo `data` y checksum que el de la 1.1.0.
+- `tests/verify_backup.py`:
+  - falta de checksum = FAIL (antes era WARN);
+  - modo `--batch`;
+  - robusto ante tipos incorrectos: la prueba diferencial lo hacía fallar con una excepción.
+- **Nueva suite** `tests/b11-restore.test.js` (32/32):
+  - diferencial app ↔ Python en 73 documentos;
+  - 64 rechazos con progreso intacto byte a byte;
+  - 3 fallos inyectados con reversión;
+  - copia previa y deshacer;
+  - 6 casos de carga;
+  - 3 de sincronización.
+- `phase0-compat` (39/39):
+  - VR-07 a VR-09 ahora esperan rechazo;
+  - KB-B11 sustituido por B11-01 (corregido);
+  - nuevos casos de compatibilidad 1.1.0 ↔ 1.1.1 (BC-08 a BC-10).
+- `phase0-backup-export`: la semilla de prueba usaba formas que la app nunca escribe (`tags` como {ok,n}, `hist.ok` numérico). Corregida.
+- `tests/run-all.sh`: incluye la nueva suite, los dos ejemplos y la regeneración byte a byte.
+
+### Probado / no probado
+- Probado: ver `tests/results/phase0-results.txt`.
+- No probado:
+  - la descarga real y la restauración en el dispositivo del usuario;
+  - el almacenamiento lleno real (simulado por inyección).
+
 ## Documentación y pruebas · 2026-12-07 (sin cambios en la app; index.html sigue siendo 1.1.0)
 - `BACKUP_SCHEMA.json` rev. 2: corrige `stats.tags`, `stats.conf`, `future`, `hist` y `prefs.lab` tras contrastarlos con el código. La rev. 1 era inexacta.
 - `BACKUP_SPEC.md`: estructura, algoritmo del checksum con vectores, reglas de validación reales, matriz de compatibilidad, anonimización y cómo reproducir.

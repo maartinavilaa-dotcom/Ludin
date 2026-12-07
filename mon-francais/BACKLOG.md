@@ -7,7 +7,8 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 - [ ] **P0** El usuario descarga un respaldo real desde el artifact y lo guarda fuera del navegador.
 - [ ] **P0** Comprobar en el dispositivo del usuario que la descarga funciona dentro de Claude. Si no, usar «Copiar copia de seguridad» y guardar el texto.
 - [ ] **P0** ChatGPT audita BACKUP_SCHEMA.json (rev. 2), BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados.
-- [ ] **P0** Decisión: ¿se corrige B-11 antes de la fase 1 (cambio mínimo en Restaurar) o dentro de ella?
+- [x] **P0** Decisión B-11: crítico y bloqueante de F0. Corregido en la 1.1.1.
+- [ ] **P0** Auditoría independiente de la 1.1.1 (ChatGPT).
 
 ## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
 | Id | Tipo | Descripción | Origen en el código |
@@ -16,20 +17,22 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 | B-02 | BUG/LING | *Être* se traduce siempre como «estar» (tablas y cartas: *je suis* = «estoy»). | `V.etre.es/esP` |
 | B-03 | BUG/PED | Las conversaciones se validan por palabra clave (regex). El paso de deletrear acepta cualquier letra. | `CONV[].s[i][2]` |
 | B-04 | LING | La negación con artículo se traduce mal: *Il n'a pas de livre* → «no tiene un libro». Debe ser «no tiene libro» o «ningún libro». | `esOf` |
-| B-05 | BUG | `load()` y Restaurar hacen una fusión superficial y el estado no tiene número de versión; la restauración no valida la estructura interna. | `load`, `bkload` (fase 1) |
+| B-05 | BUG (parcial) | El estado no tiene número de versión y `load()` hace una fusión superficial. La validación de Restaurar ya está resuelta (1.1.1); la versión y la migración quedan para F1. | `load` (fase 1) |
 | B-06 | PED | El quiz del tema 1 pide conjugar *parlent* sin haberlo enseñado. Falta un grafo de prerrequisitos. | `TOPICS.t01.q` |
 | B-07 | PED | `fixO` corrige en silencio las combinaciones inválidas del laboratorio. | `fixO` |
 | B-08 | LING | La notación aproximada de pronunciación (ë, ö, ü, õ, ã, ẽ, zh) no tiene leyenda. No hay IPA. | global |
 | B-09 | LING | Traducciones con «vosotros». Debe ser «ustedes» (decisión: español mexicano). | `esP`, `esC`, `esN`, `esOf` |
-| B-10 | RIESGO | Restaurar no valida versiones, la presencia del checksum ni los tipos dentro de `data` (VR-07, VR-08, VR-09). | `bkload` (fase 1: validación contra el esquema) |
-| B-11 | BUG | **Pierde datos:** Restaurar con `{"stats":{}}` guarda antes de redibujar; el redibujado falla, el aviso dice «no es válida», pero el progreso ya se sobrescribió y tras recargar la app falla en todas las páginas. Heredado de la 1.0. No ocurre con archivos exportados por la app. Corrección propuesta (pendiente de aprobación): validar la estructura mínima antes de asignar y deshacer si el redibujado falla. | `bkload`, `load` (KB-B11) |
+| B-10 | ✅ 1.1.1 | ~~Restaurar no valida versiones, la presencia del checksum ni los tipos dentro de `data` (VR-07, VR-08, VR-09).~~ Ahora se rechazan. | `parseBackup` |
+| B-11 | ✅ 1.1.1 | ~~**Pierde datos:** Restaurar con `{"stats":{}}` guarda antes de redibujar; el redibujado falla, el aviso dice «no es válida», pero el progreso ya se sobrescribió y tras recargar la app falla en todas las páginas. Heredado de la 1.0. No ocurre con archivos exportados por la app. Corrección propuesta (pendiente de aprobación): validar la estructura mínima antes de asignar y deshacer si el redibujado falla.~~ Corregido: validación completa, copia previa, restauración atómica y carga tolerante. | `tests/b11-restore.test.js` |
 
-## Próxima actualización (aprobado, no implementar antes)
+## Aprobado para F3 (no implementar antes)
 - [ ] **P1 FEAT F-01 · Tablas de conjugación en 6 filas**: Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles, para todos los verbos y tiempos compatibles.
   - Solo cambian las tablas (presentación). El motor y los ejercicios conservan los 9 pronombres por separado (`PRS`).
   - Imperativo: 3 filas (tu, nous, vous), sin sujeto.
   - Verbos impersonales (il faut, il pleut…): 1 fila, «il».
-  - Concordancias en la fila combinada (tiempos compuestos con être, fase 3): mostrar las variantes, p. ej. «il est allé / elle est allée / on est allé(e)s» e «ils sont allés / elles sont allées».
+  - Concordancias en la fila combinada (tiempos compuestos con être, fase 3): mostrar las variantes, p. ej. «il est allé / elle est allée» e «ils sont allés / elles sont allées».
+  - **on según su referente:** si on = «uno / la gente» (indefinido), el participio queda en masculino singular: «on est allé». Si on = «nosotros», concuerda con el referente: «on est allés» (grupo masculino o mixto), «on est allées» (solo mujeres). En los tres casos el verbo va en 3ª persona del singular. La tabla muestra «on est allé(e)(s)» con una nota que remite a la regla; los ejercicios indican el referente cuando la respuesta depende de él.
+  - **Liaison según el contexto fonético, no según el pronombre:** solo ante vocal o h muda. on‿a, ils‿ont, elles‿aiment, nous‿avons, vous‿êtes, pero «ils parlent» (sin liaison) y «ils haïssent» (h aspirada, sin liaison). Con la inversión, -t- eufónica: «a-t-on», «parle-t-il». En la fila combinada, la pronunciación se da para cada pronombre por separado cuando cambia.
   - Elisión por fila: j'/je según el verbo.
   - Pronunciación por fila: indicar la liaison de on/ils/elles cuando se dé.
   - Traducción por fila: él / ella / se (uno), ellos / ellas.
@@ -41,6 +44,9 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 
 ## Corrección del informe técnico
 - El informe decía «no hay exportación ni importación». No es exacto: la v1 ya tenía «Copiar copia de seguridad» (al portapapeles) y «Restaurar» (pegando texto). Faltaba la descarga de un archivo, que la fase 0 añade.
+
+## Pendiente menor
+- P2: «Reiniciar estadísticas» no crea copia previa. Proponer el mismo mecanismo que en Restaurar (no está incluido en la 1.1.1, para limitar el alcance).
 
 ## Riesgos
 - R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada.

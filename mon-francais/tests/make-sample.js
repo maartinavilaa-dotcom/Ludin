@@ -1,11 +1,12 @@
-// Genera samples/backup-sample-anon-v1.1.0.json: estado v1 SINTÉTICO (no proviene de ningún usuario),
+// Genera samples/backup-sample-anon-v<versión de la app>.json: estado v1 SINTÉTICO (no proviene de ningún usuario),
 // construido con ids reales de la app y exportado con el botón real «Descargar copia (.json)».
 // Determinista: sin Math.random ni Date.now en los datos (fechas fijas ficticias).
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
 const APP='file://'+path.resolve(__dirname,'..','index.html');
-const OUT=path.resolve(__dirname,'..','samples','backup-sample-anon-v1.1.0.json');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({acceptDownloads:true,timezoneId:'America/Toronto',locale:'es-MX'});const p=await ctx.newPage();
 await p.goto(APP);
+const ver=(fs.readFileSync(path.resolve(__dirname,'..','index.html'),'utf8').match(/APP_VERSION='([\d.]+)'/)||[])[1];
+const OUT=path.resolve(__dirname,'..','samples','backup-sample-anon-v'+ver+'.json');
 const ids=await p.evaluate(()=>{const M=window.__mf;return {topics:M.TOPICS.map(t=>t.id),verbs:Object.keys(M.V),cards:M.deck().map(c=>c.id)}});
 const D=(day,h,m)=>Date.UTC(2026,10,day,h,m);              // noviembre 2026, fechas ficticias
 const st={status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'pouvoir',tense:'cond',neg:true,q:false,qt:'ec',ci:1}},savedAt:0};
