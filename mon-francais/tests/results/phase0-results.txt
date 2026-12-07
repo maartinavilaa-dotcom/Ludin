@@ -1,5 +1,5 @@
 # Mon Français · resultados fase 0
-commit: 6c8816a
+commit: caff7b6
 index.html sha256: 65c4cefd15df3dbd…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -14,7 +14,7 @@ PASS campo conservado: hist
 PASS campo conservado: cards
 PASS campo conservado: prefs
 PASS campo conservado: savedAt
-PASS checksum fnv1a32:2cd19fd2
+PASS checksum fnv1a32:5df5cb95
 PASS resumen {"topicStatuses":3,"futureStatuses":1,"exercises":17,"correct":8,"history":1,"cards":1,"savedAt":1765000000000}
 PASS reinicio borra estadísticas y conserva estados
 PASS restaurar desde archivo exportado
