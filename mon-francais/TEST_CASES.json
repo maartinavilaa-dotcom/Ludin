@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), known_bug (falla hoy; corresponde a un id de BACKLOG.md), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
+  "suites": {
+    "phase0-backup-export": {
+      "file": "tests/phase0-backup-export.test.js",
+      "run": "node tests/phase0-backup-export.test.js"
+    },
+    "engine-exhaustive": {
+      "file": "tests/engine-exhaustive.test.js",
+      "run": "node tests/engine-exhaustive.test.js",
+      "expect": "errors [], bad 0, undef 0"
+    },
+    "diagnosis-ui": {
+      "file": "tests/diagnosis-ui.test.js",
+      "run": "node tests/diagnosis-ui.test.js",
+      "expect": "13 PASS (DG-01…DG-13), errors [], scrollWidth 390 en móvil"
+    }
+  },
+  "cases": [
+    {
+      "id": "BK-01",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "given": "estado v1 con estados, estadísticas, historial, cartas y preferencias",
+      "when": "Descargar copia (.json) fuera de Claude",
+      "then": "archivo mon-francais-respaldo-AAAA-MM-DD.json con fecha local"
+    },
+    {
+      "id": "BK-02",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "then": "format=mon-francais-backup, schemaVersion=1, appVersion=1.1.0, storageKey=monfrancais-v1"
+    },
+    {
+      "id": "BK-03",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "then": "JSON.stringify(data) === localStorage['monfrancais-v1']; los 8 campos del estado se conservan"
+    },
+    {
+      "id": "BK-04",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "then": "checksum = fnv1a32 de JSON.stringify(data); el resumen coincide con los contadores"
+    },
+    {
+      "id": "BK-05",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "reiniciar estadísticas y pegar el archivo en Restaurar",
+      "then": "estado idéntico al exportado salvo savedAt"
+    },
+    {
+      "id": "BK-06",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "pegar un archivo con data modificada y el checksum original",
+      "then": "rechazado con aviso; estado sin cambios"
+    },
+    {
+      "id": "BK-07",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "pegar el texto antiguo de «Copiar copia de seguridad»",
+      "then": "se restaura (compatibilidad)"
+    },
+    {
+      "id": "BK-08",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "en Claude con permiso de descargas (simulado)",
+      "then": "downloads.save recibe nombre .json y el respaldo completo"
+    },
+    {
+      "id": "BK-09",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "en Claude, el visor rechaza el guardado",
+      "then": "aviso «Descarga cancelada», sin reintentos"
+    },
+    {
+      "id": "BK-10",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "when": "en Claude sin permiso de descargas",
+      "then": "el JSON aparece seleccionado en el cuadro de texto con instrucciones"
+    },
+    {
+      "id": "BK-11",
+      "kind": "technical",
+      "suite": "phase0-backup-export",
+      "status": "pass",
+      "then": "sin scroll horizontal a 390 px; sin errores de consola"
+    },
+    {
+      "id": "BK-12",
+      "kind": "technical",
+      "status": "manual",
+      "when": "descarga real desde el artifact en el dispositivo del usuario",
+      "then": "el archivo se guarda y se puede abrir; summary coincide con lo que muestra Progreso"
+    },
+    {
+      "id": "EN-01",
+      "kind": "technical",
+      "suite": "engine-exhaustive",
+      "status": "pass",
+      "then": "todas las combinaciones válidas (tras fixO) generan una oración sin excepciones ni 'undefined'; 4 000 ejercicios generados sin error"
+    },
+    {
+      "id": "DG-01",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je peux de parler français.",
+      "expected_tags": "modal-de",
+      "expected": "Je peux parler français."
+    },
+    {
+      "id": "DG-02",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je peut parler français.",
+      "expected_tags": "conj",
+      "expected": "Je peux parler français."
+    },
+    {
+      "id": "DG-03",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "je peux parler francais",
+      "expected_tags": "accent",
+      "expected": "Je peux parler français."
+    },
+    {
+      "id": "DG-04",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je peux parler français (sin punto)",
+      "expected_tags": "OK (aviso de puntuación)",
+      "expected": "Je peux parler français."
+    },
+    {
+      "id": "DG-05",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je ne peux parler pas français.",
+      "expected_tags": "neg-place",
+      "expected": "Je ne peux pas parler français."
+    },
+    {
+      "id": "DG-06",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je peux parler français. (se pide condicional)",
+      "expected_tags": "pres-cond",
+      "expected": "Je pourrais parler français."
+    },
+    {
+      "id": "DG-07",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "On pouvons parler français.",
+      "expected_tags": "on",
+      "expected": "On peut parler français."
+    },
+    {
+      "id": "DG-08",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je ne mange pas une pomme.",
+      "expected_tags": "neg-de",
+      "expected": "Je ne mange pas de pomme."
+    },
+    {
+      "id": "DG-09",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Est-ce que il peut parler français ?",
+      "expected_tags": "elision",
+      "expected": "Est-ce qu'il peut parler français ?"
+    },
+    {
+      "id": "DG-10",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Il peut parler français ? (se pide est-ce que)",
+      "expected_tags": "ec",
+      "expected": "Est-ce qu'il peut parler français ?"
+    },
+    {
+      "id": "DG-11",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Nous pourrons parler français. (se pide condicional)",
+      "expected_tags": "pres-cond (mensaje: futuro simple)",
+      "expected": "Nous pourrions parler français."
+    },
+    {
+      "id": "DG-12",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Parles français !",
+      "expected_tags": "imp",
+      "expected": "Parle français !"
+    },
+    {
+      "id": "DG-13",
+      "kind": "linguistic",
+      "suite": "diagnosis-ui",
+      "status": "pass",
+      "input": "Je veux parle français. (se pide pouvoir)",
+      "expected_tags": "conj + inf",
+      "expected": "Je peux parler français."
+    },
+    {
+      "id": "KB-01",
+      "kind": "linguistic",
+      "status": "known_bug",
+      "backlog": "B-01",
+      "given": "laboratorio: avoir + imperativo",
+      "expected": "Aie / Ayons / Ayez + complemento"
+    },
+    {
+      "id": "KB-02",
+      "kind": "linguistic",
+      "status": "known_bug",
+      "backlog": "B-02",
+      "given": "tabla de être en presente",
+      "expected": "je suis = soy / estoy según el contexto; Je suis mexicaine = Soy mexicana"
+    },
+    {
+      "id": "KB-03",
+      "kind": "linguistic",
+      "status": "known_bug",
+      "backlog": "B-04",
+      "given": "Il n'a pas de livre.",
+      "expected": "Él no tiene libro. / Él no tiene ningún libro."
+    },
+    {
+      "id": "KB-04",
+      "kind": "technical",
+      "status": "known_bug",
+      "backlog": "B-03",
+      "given": "conversación, paso de deletrear",
+      "input": "hola",
+      "expected": "no se considera correcto"
+    },
+    {
+      "id": "KB-05",
+      "kind": "linguistic",
+      "status": "known_bug",
+      "backlog": "B-09",
+      "given": "Vous parlez (plural)",
+      "expected": "Ustedes hablan (nunca «habláis»)"
+    }
+  ]
+}

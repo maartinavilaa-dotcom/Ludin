@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon Français</title>
+<meta name="claude:search" content="Mon Français is an interactive French study app for beginners learning Québec French, written for Spanish speakers. It has lessons laid out like a French ruled notebook, a grammar lab that changes a sentence step by step, practice exercises with detailed feedback, flashcards and a progress dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
@@ -199,6 +200,25 @@ const nrm=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[’‘`´]/g
 const np=s=>nrm(s).replace(/[?!.,;:¿¡«»"]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
 const na=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const words=s=>np(s).replace(/'/g,"' ").split(' ').filter(Boolean);
+/* ============ copia de seguridad en archivo (v1.1) ============ */
+const APP_VERSION='1.1.0',BK_FORMAT='mon-francais-backup',BK_SCHEMA=1;
+let dlP=null;
+function bkHash(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return 'fnv1a32:'+h.toString(16).padStart(8,'0')}
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function makeBackup(){const data=JSON.parse(JSON.stringify(st)),now=new Date();
+  return {format:BK_FORMAT,schemaVersion:BK_SCHEMA,app:'Mon Français',appVersion:APP_VERSION,storageKey:KEY,dataVersion:1,
+    exportedAt:now.toISOString(),exportedAtLocal:now.toLocaleString('es'),
+    summary:{topicStatuses:Object.keys(data.status||{}).length,futureStatuses:Object.keys(data.future||{}).length,exercises:(data.stats&&data.stats.n)||0,correct:(data.stats&&data.stats.ok)||0,history:(data.hist||[]).length,cards:Object.keys(data.cards||{}).length,savedAt:data.savedAt||0},
+    checksum:bkHash(JSON.stringify(data)),data}}
+async function exportFile(){
+  const b=makeBackup(),txt=JSON.stringify(b,null,1),name='mon-francais-respaldo-'+localDate(new Date())+'.json';
+  const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+  if(inClaude){let dl=null;try{dl=await (dlP||(dlP=claude.use('downloads')))}catch(e){}
+    if(dl){try{await dl.save({filename:name,data:txt});toast('Copia de seguridad guardada: '+name);return}catch(e){if(e&&e.code==='declined'){toast('Descarga cancelada.');return}if(e&&e.code==='rate_limited'){toast('Espera un momento y vuelve a intentarlo.');return}}}
+    const ta=$('#bkin');if(ta){ta.value=txt;ta.select()}toast('Aquí no se puede descargar: copia el texto seleccionado y guárdalo como .json.');return}
+  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Copia de seguridad descargada: '+name)}
+  catch(e){const ta=$('#bkin');if(ta){ta.value=txt;ta.select()}toast('No se pudo descargar: copia el texto seleccionado.')}
+}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
 
 /* ============ verbos ============ */
@@ -1327,7 +1347,8 @@ function renderProgress(){
   <div class="sec panel"><h2>Historial de práctica</h2>${st.hist.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Fecha</th><th>Modo</th><th>Ejercicio</th><th>Resultado</th></tr></thead><tbody>'+st.hist.slice(0,30).map(h=>`<tr><td style="white-space:nowrap">${new Date(h.d).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(MNAME[h.m]||h.m)}</td><td class="fr">${esc(h.q)}</td><td class="${h.ok?'es':'chg'}">${h.ok?'Correcto':'Incorrecto'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Sin ejercicios todavía.</p>'}</div>
   <details class="card"><summary>Copia de seguridad y reinicio</summary><div>
    <p>Tu progreso se guarda en este navegador${rdoc?' y en tu cuenta':''}. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.</p>
-   <div class="row"><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
+   <div class="row"><button class="btn sm" id="bkfile">Descargar copia (.json)</button><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
+   <p class="mut" style="font-size:14px;margin:8px 0 0">El archivo incluye los estados de los temas, las estadísticas, el historial, las flashcards y tus preferencias. Guárdalo fuera del navegador (correo, nube o computadora).</p>
    <textarea id="bkin" placeholder="Pega aquí una copia de seguridad para restaurarla" style="margin-top:10px"></textarea>
    <div class="row" style="margin-top:8px"><button class="btn sm" id="bkload">Restaurar</button><button class="btn sm" id="rsask">Reiniciar estadísticas…</button><span id="rsconf" class="hide"><b class="chg">¿Seguro? Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).</b> <button class="btn sm" id="rsyes">Sí, reiniciar</button> <button class="btn sm" id="rsno">Cancelar</button></span></div>
   </div></details>`;
@@ -1384,8 +1405,9 @@ document.addEventListener('click',e=>{
   const cf=e.target.closest('[data-cf]');if(cf){CD={...CD,filter:cf.dataset.cf,q:[],cur:null,shown:false};return renderCards()}
   const cd=e.target.closest('[data-cdir]');if(cd){CD.dir=cd.dataset.cdir;CD.shown=false;return renderCards()}
   if(e.target.id==='copysum'){const t=$('#sumtxt').textContent;navigator.clipboard.writeText(t).then(()=>toast('Resumen copiado.'),()=>{const r=document.createRange();r.selectNodeContents($('#sumtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto seleccionado: cópialo con Ctrl+C / Cmd+C.')});return}
+  if(e.target.id==='bkfile'){exportFile();return}
   if(e.target.id==='bkcopy'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>toast('Copia de seguridad copiada.'),()=>{$('#bkin').value=JSON.stringify(st);$('#bkin').select();toast('Copia el texto seleccionado.')});return}
-  if(e.target.id==='bkload'){try{const j=JSON.parse($('#bkin').value);if(!j||!j.stats)throw 0;st=Object.assign(S0(),j);save();toast('Progreso restaurado.');renderProgress()}catch(err){toast('El texto pegado no es una copia de seguridad válida.')}return}
+  if(e.target.id==='bkload'){try{let j=JSON.parse($('#bkin').value);if(j&&j.format===BK_FORMAT){if(j.checksum&&j.checksum!==bkHash(JSON.stringify(j.data)))throw 0;j=j.data}if(!j||!j.stats)throw 0;st=Object.assign(S0(),j);save();toast('Progreso restaurado.');renderProgress()}catch(err){toast('El texto pegado no es una copia de seguridad válida.')}return}
   if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
   if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}
   if(e.target.id==='rsyes'){const keep={status:st.status,future:st.future,prefs:st.prefs};st=Object.assign(S0(),keep);save();toast('Estadísticas reiniciadas.');return renderProgress()}
@@ -1407,6 +1429,7 @@ updSpeed();route();
   try{
     if(!window.claude||typeof window.claude.use!=='function')return;
     claude.use('dictation').then(d=>{dict=d||null}).catch(()=>{});
+    dlP=claude.use('downloads');dlP.catch(()=>{});
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
     const id=await user.id();if(!id)return;
     const ref=db.doc('data/users/'+id+'/progress');
@@ -1417,7 +1440,7 @@ updSpeed();route();
     setSync('Progreso sincronizado con tu cuenta.');
   }catch(e){rdoc=null}
 })();
-window.__mf={fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO};
+window.__mf={makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO};
 }
 </script>
 </body>

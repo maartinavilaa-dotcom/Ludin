@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mon-francais-backup-v1",
+  "title": "Mon Français: archivo de respaldo, esquema 1 (app 1.1.0)",
+  "description": "Archivo que genera el botón «Descargar copia (.json)». El campo data es el estado v1 tal como está guardado en localStorage['monfrancais-v1'], sin transformaciones. El checksum detecta corrupción accidental (archivo truncado o editado por error); no es una firma de seguridad.",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "appVersion",
+    "storageKey",
+    "dataVersion",
+    "exportedAt",
+    "checksum",
+    "data"
+  ],
+  "properties": {
+    "format": {
+      "const": "mon-francais-backup"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "Versión del formato del archivo, no de la app."
+    },
+    "app": {
+      "const": "Mon Français"
+    },
+    "appVersion": {
+      "type": "string",
+      "examples": [
+        "1.1.0"
+      ]
+    },
+    "storageKey": {
+      "const": "monfrancais-v1"
+    },
+    "dataVersion": {
+      "const": 1,
+      "description": "Versión del esquema del estado contenido en data. La v1 no guarda número de versión dentro del estado."
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, ISO 8601."
+    },
+    "exportedAtLocal": {
+      "type": "string",
+      "description": "Fecha y hora locales legibles, solo informativas."
+    },
+    "summary": {
+      "type": "object",
+      "description": "Resumen informativo para comprobar el archivo sin abrir data. No se usa al restaurar.",
+      "properties": {
+        "topicStatuses": {
+          "type": "integer",
+          "description": "Temas con estado guardado."
+        },
+        "futureStatuses": {
+          "type": "integer"
+        },
+        "exercises": {
+          "type": "integer",
+          "description": "stats.n"
+        },
+        "correct": {
+          "type": "integer",
+          "description": "stats.ok"
+        },
+        "history": {
+          "type": "integer",
+          "description": "Entradas en hist."
+        },
+        "cards": {
+          "type": "integer",
+          "description": "Flashcards con estado Leitner."
+        },
+        "savedAt": {
+          "type": "integer",
+          "description": "Milisegundos epoch del último guardado."
+        }
+      }
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^fnv1a32:[0-9a-f]{8}$",
+      "description": "FNV-1a de 32 bits sobre las unidades UTF-16 de JSON.stringify(data) sin sangría."
+    },
+    "data": {
+      "$ref": "#/$defs/stateV1"
+    }
+  },
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "integer"
+        },
+        "n": {
+          "type": "integer"
+        }
+      }
+    },
+    "stateV1": {
+      "type": "object",
+      "required": [
+        "stats"
+      ],
+      "properties": {
+        "status": {
+          "type": "object",
+          "description": "Estado declarado por tema. Clave: id de tema (t01…t27). Valores v1: 'pen' pendiente, 'apr' en aprendizaje, 'est' estudiado, 'dom' dominado.",
+          "additionalProperties": {
+            "enum": [
+              "pen",
+              "apr",
+              "est",
+              "dom"
+            ]
+          }
+        },
+        "future": {
+          "type": "object",
+          "description": "Estado de los temas de «Más adelante».",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "topics": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/stat"
+              }
+            },
+            "verbs": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/stat"
+              }
+            },
+            "tags": {
+              "type": "object",
+              "description": "Aciertos y fallos por etiqueta de error.",
+              "additionalProperties": {
+                "$ref": "#/$defs/stat"
+              }
+            },
+            "conf": {
+              "type": "object",
+              "description": "Contador de confusiones (p. ej. presente/condicional).",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "ok": {
+              "type": "integer"
+            },
+            "n": {
+              "type": "integer"
+            }
+          }
+        },
+        "hist": {
+          "type": "array",
+          "description": "Historial de ejercicios, el más reciente primero.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "d": {
+                "type": "integer",
+                "description": "Fecha, ms epoch."
+              },
+              "m": {
+                "type": "string",
+                "description": "Modo de práctica."
+              },
+              "q": {
+                "type": "string",
+                "description": "Enunciado o respuesta esperada."
+              },
+              "ok": {
+                "description": "Correcto (1/true) o incorrecto."
+              }
+            }
+          }
+        },
+        "cards": {
+          "type": "object",
+          "description": "Estado Leitner por carta. Clave: id de carta.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "b": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6,
+                "description": "Caja (intervalos 0,1,2,4,8,16,30 días)."
+              },
+              "d": {
+                "type": "integer",
+                "description": "Próximo repaso, ms epoch."
+              }
+            }
+          }
+        },
+        "prefs": {
+          "type": "object",
+          "properties": {
+            "slow": {
+              "type": "boolean",
+              "description": "Audio lento."
+            },
+            "lab": {
+              "type": "object",
+              "description": "Última configuración del laboratorio."
+            }
+          }
+        },
+        "savedAt": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

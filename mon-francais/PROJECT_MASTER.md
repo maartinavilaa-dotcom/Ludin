@@ -1,0 +1,81 @@
+# Mon Français — Documento maestro
+
+Acuerdos vigentes entre la usuaria/el usuario, ChatGPT y Claude. Este archivo es la referencia: los mensajes posteriores solo comunican cambios, decisiones pendientes, resultados y bloqueos.
+
+**Roles.** ChatGPT: arquitectura pedagógica, planificación, revisión lingüística, control de calidad, inventarios y casos de referencia. Claude: desarrollo técnico, implementación, decisiones de arquitectura técnica, pruebas automáticas. Ambos pueden proponer y cuestionar. Las decisiones finales son del usuario.
+
+## 1. Objetivo
+Plataforma personal de aprendizaje del francés (Québec) para un hispanohablante en francisation, usable a diario y ampliable durante todo el recorrido. Prioridad: exactitud lingüística > funcionalidad > calidad pedagógica > cantidad.
+
+## 2. Decisiones lingüísticas
+- Español latinoamericano, preferentemente mexicano. **Ustedes**, no vosotros.
+- Passé composé → pretérito simple («hablé») por defecto; se admite el pretérito perfecto compuesto («he hablado») cuando corresponda.
+- *Être* → ser o estar según el contexto (cada ejemplo o complemento indica cuál).
+- Sin traducciones al inglés salvo petición expresa.
+- Pronunciación: IPA de referencia + variantes quebequenses documentadas. Además, aproximación para hispanohablantes con una leyenda única y coherente. Distinguir transcripción fonológica (/…/) y realización fonética ([…]).
+- Niveles: orientación MCER. A1 y A2 activos; B1–C2 solo como itinerarios futuros. Sin equivalencias oficiales con Francisation Québec.
+- Nunca afirmar dominio lingüístico, evaluación fonética ni certificación oficial sin evidencia suficiente.
+
+## 3. Presentación
+- Colores fijos: francés **azul**, español **verde**, pronunciación **morado**, cambios y correcciones **rojo**.
+- Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y resumen para la libreta. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
+- Identidad: cuaderno Seyès, Québec, diseño adaptable.
+- Navegación en 5 grupos: Aujourd'hui · Parcours · Bibliothèque (verbos, artículos, gramática, vocabulario, pronunciación) · Pratique (laboratorio, ejercicios, conversaciones, exámenes, cartas) · Progression.
+
+## 4. Aprendizaje y evaluación
+- **Estado declarado** (lo marca el usuario: Non étudié, En cours, Étudié) separado del **dominio demostrado** (calculado).
+- **Maîtrisé (provisional):** ≥10 respuestas evaluables, ≥90 % de aciertos, ≥3 días distintos y ≥3 producciones correctas.
+- **À réviser:** repaso vencido o deterioro demostrado.
+- Los umbrales son configurables. El usuario puede forzar un estado, pero la app muestra que es declarado.
+- **Dificultad:** básica = reconocimiento, una regla; intermedia = producción guiada, combinación de reglas estudiadas; desafiante = producción autónoma y contextualizada.
+- **Prerrequisitos:** se aplican a los ejercicios guiados. La exploración libre y el diagnóstico no tienen restricciones. Nunca se evalúa como enseñado un contenido pendiente.
+- **Texto libre:** si no se puede evaluar con fiabilidad, se dice y se ofrece una respuesta modelo y una rúbrica. Nada de evaluar por palabra clave.
+
+## 5. Arquitectura técnica (acordada)
+- Código fuente en módulos en el repositorio (motor, interfaz, datos por nivel). Un script genera **un único HTML autónomo** que funciona fuera de Claude.
+- Catálogo común de elementos con **ids estables para siempre**: tema, verbo, artículo y uso, vocabulario, expresión, sonido. Para reestructurar se usa una tabla de alias, nunca se renombra.
+- El catálogo separa: nivel de introducción, niveles de repaso, estado, favoritos y selección temporal.
+- Bibliotecas con un único componente y filtros. Bandeja de selección global (practicar, crear mazo, añadir a mazo).
+- Conjugaciones generadas por un motor de modelos y tablas de irregulares, verificadas contra referencias independientes. La biblioteca, el laboratorio, los ejercicios y las cartas usan el mismo motor.
+- Artículos: cada función de *du/des* es un elemento propio; las excepciones de negación, elisión y contracción están documentadas.
+- Laboratorio: restricciones explícitas con explicación y alternativa; **nunca correcciones silenciosas**. Estructuras añadidas progresivamente.
+- Cartas: **FSRS** con una implementación validada, conservando su licencia. Historial y dirección por carta. Parámetros por defecto, sin improvisar. La fusión no duplica registros.
+- Paquetes JSON importables: solo datos declarativos validados, nunca código ejecutable.
+
+## 6. Persistencia
+- Contenido y estado del usuario separados; el estado solo guarda ids y resultados.
+- Migraciones versionadas en orden (`schemaVersion`), probadas con datos reales.
+- Copia automática antes de cada migración.
+- Importación validada; fusión por elemento sin duplicar eventos ni perder historiales.
+- Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`).
+- localStorage persistente no sustituye los respaldos exportados.
+- Origen estable: el artifact de Claude (mismo slug) o un único sitio. Cada origen tiene su propio almacenamiento.
+
+## 7. Control de calidad
+- «Sin excepciones JavaScript» no equivale a «lingüísticamente correcto»: son verificaciones distintas.
+- Pruebas: validación de esquema, referencias independientes, casos positivos y negativos, regresiones (ver `TEST_CASES.json` y `tests/`).
+- ChatGPT revisa exportaciones legibles de los datos (formas, oraciones, cartas, mensajes), no el código. Cada error encontrado se convierte en una prueba de regresión.
+- Entrega = pruebas en verde + revisión aprobada + `CHANGELOG.md` con lo probado y lo no probado.
+
+## 8. Fases
+| Fase | Contenido | Estado |
+|---|---|---|
+| 0 | Exportación JSON en la v1 sin otros cambios | Entregada (1.1.0); pendiente de validación |
+| 1 | Infraestructura: módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
+| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados | — |
+| 3 | Motor de conjugación + biblioteca de verbos (entrega incremental, sin esperar a los 100) | — |
+| 4 | Biblioteca de artículos + laboratorio de artículos | — |
+| 5 | Mazos personalizados + FSRS + bandeja de selección | — |
+| 6 | A2 progresivo, un módulo por entrega | — |
+| 7 | Laboratorio avanzado (pronominales, COD/COI, y, en) | — |
+| 8 | Exámenes, diagnóstico, conversaciones rediseñadas | — |
+| 9 | Itinerario B1–C2 | — |
+
+Orden de prioridades: proteger el progreso → infraestructura → corregir A1 → verbos y artículos → mazos → A2 progresivo.
+
+## 9. Archivos del proyecto
+- `index.html`: la app (v1.1.0).
+- `BACKUP_SCHEMA.json`: esquema del archivo de respaldo.
+- `CHANGELOG.md`, `BACKLOG.md`, `TEST_CASES.json`.
+- `tests/`: pruebas automáticas (Node + Playwright).
+- Artifact publicado: mismo slug en cada versión, para conservar el almacenamiento local del usuario.

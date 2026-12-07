@@ -1,0 +1,43 @@
+# Backlog
+
+Prioridad: P0 bloqueante · P1 siguiente fase · P2 posterior.
+Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüístico).
+
+## Validación pendiente (bloquea la fase 1)
+- [ ] **P0** El usuario descarga un respaldo real desde el artifact y lo guarda fuera del navegador.
+- [ ] **P0** Comprobar en el dispositivo del usuario que la descarga funciona dentro de Claude. Si no, usar «Copiar copia de seguridad» y guardar el texto.
+- [ ] **P0** ChatGPT valida `BACKUP_SCHEMA.json`.
+
+## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
+| Id | Tipo | Descripción | Origen en el código |
+|---|---|---|---|
+| B-01 | BUG/LING | El imperativo de *avoir* (aie, ayons, ayez) no se genera en el laboratorio ni en los ejercicios; la lección sí lo menciona. | `V.avoir.noimp:1` |
+| B-02 | BUG/LING | *Être* se traduce siempre como «estar» (tablas y cartas: *je suis* = «estoy»). | `V.etre.es/esP` |
+| B-03 | BUG/PED | Las conversaciones se validan por palabra clave (regex). El paso de deletrear acepta cualquier letra. | `CONV[].s[i][2]` |
+| B-04 | LING | La negación con artículo se traduce mal: *Il n'a pas de livre* → «no tiene un libro». Debe ser «no tiene libro» o «ningún libro». | `esOf` |
+| B-05 | BUG | `load()` y Restaurar hacen una fusión superficial y el estado no tiene número de versión; la restauración no valida la estructura interna. | `load`, `bkload` (fase 1) |
+| B-06 | PED | El quiz del tema 1 pide conjugar *parlent* sin haberlo enseñado. Falta un grafo de prerrequisitos. | `TOPICS.t01.q` |
+| B-07 | PED | `fixO` corrige en silencio las combinaciones inválidas del laboratorio. | `fixO` |
+| B-08 | LING | La notación aproximada de pronunciación (ë, ö, ü, õ, ã, ẽ, zh) no tiene leyenda. No hay IPA. | global |
+| B-09 | LING | Traducciones con «vosotros». Debe ser «ustedes» (decisión: español mexicano). | `esP`, `esC`, `esN`, `esOf` |
+
+## Corrección del informe técnico
+- El informe decía «no hay exportación ni importación». No es exacto: la v1 ya tenía «Copiar copia de seguridad» (al portapapeles) y «Restaurar» (pegando texto). Faltaba la descarga de un archivo, que la fase 0 añade.
+
+## Riesgos
+- R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada.
+- R-02: la sincronización con Claude reemplaza el estado entero (gana el último). Puede perder progreso entre dispositivos. Fase 1: fusión por elemento.
+- R-03: cada origen (artifact, archivo local, otro dominio) tiene su propio almacenamiento. Hay que mantener el mismo slug del artifact.
+- R-04: formas verbales escritas a mano; al crecer, posibles erratas. Fase 3: motor + referencias.
+- R-05: la separación raíz/terminación de los irregulares debe guardarse como dato pedagógico.
+
+## Fases siguientes (resumen; detalle en PROJECT_MASTER.md)
+- P1 Fase 1: infraestructura, esquema v2, migración desde la v1 (usando un respaldo real como dato de prueba), importación de archivos validada, copia de seguridad previa a la migración.
+- P1 Fase 2: B-01 a B-09 + navegación en 5 grupos + estados declarado/demostrado.
+- P2 Fases 3–9.
+
+## Esperando a ChatGPT (por fase)
+- Fase 1: taxonomía de errores ampliada; esquema de bloques de lección (Claude propone el borrador).
+- Fase 2: leyenda de pronunciación definitiva; ser/estar por complemento; revisión de todas las traducciones a «ustedes».
+- Fase 3: inventario de verbos (primer lote), casos de referencia de conjugación.
+- Fase 4: inventario de usos de los artículos y sus excepciones.
