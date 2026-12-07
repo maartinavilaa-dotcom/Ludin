@@ -38,6 +38,6 @@ await p.fill('#q','peut');await p.waitForTimeout(100);console.log('SEARCH:',awai
 const m=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});m.on('pageerror',e=>errs.push('M '+e.message));
 await m.goto(__APP+'');await m.waitForTimeout(300);await m.screenshot({path:__path.join(__OUT,'m-lab.png')});
 const ow=await m.evaluate(()=>document.documentElement.scrollWidth);console.log('mobile scrollWidth',ow);
-await m.goto(__APP+'#tema-t12');await m.waitForTimeout(200);console.log('mobile topic sw',await m.evaluate(()=>document.documentElement.scrollWidth));await m.screenshot({path:'m-topic.png'});
-await m.goto(__APP+'#practica');await m.waitForTimeout(200);console.log('mobile prac sw',await m.evaluate(()=>document.documentElement.scrollWidth));await m.screenshot({path:'m-prac.png'});
+await m.goto(__APP+'#tema-t12');await m.waitForTimeout(200);console.log('mobile topic sw',await m.evaluate(()=>document.documentElement.scrollWidth));await m.screenshot({path:__path.join(__OUT,'m-topic.png')});
+await m.goto(__APP+'#practica');await m.waitForTimeout(200);console.log('mobile prac sw',await m.evaluate(()=>document.documentElement.scrollWidth));await m.screenshot({path:__path.join(__OUT,'m-prac.png')});
 console.log('errors',errs);await b.close();})();

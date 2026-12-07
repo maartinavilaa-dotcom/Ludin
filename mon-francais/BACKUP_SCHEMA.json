@@ -1,229 +1,130 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "mon-francais-backup-v1",
-  "title": "Mon Français: archivo de respaldo, esquema 1 (app 1.1.0)",
-  "description": "Archivo que genera el botón «Descargar copia (.json)». El campo data es el estado v1 tal como está guardado en localStorage['monfrancais-v1'], sin transformaciones. El checksum detecta corrupción accidental (archivo truncado o editado por error); no es una firma de seguridad.",
+  "title": "Mon Français: archivo de respaldo (formato 1, app 1.1.0). Revisión 2 del documento.",
+  "description": "Archivo que genera el botón «Descargar copia (.json)». data es el estado v1 tal como está guardado en localStorage['monfrancais-v1'], sin transformaciones. Este esquema DESCRIBE lo que la app escribe; la app NO valida con él al restaurar (ver BACKUP_SPEC.md §4). La revisión 2 corrige la revisión 1 (stats.tags, stats.conf, future, hist.ok, prefs.lab) tras contrastarla con el código.",
   "type": "object",
-  "required": [
-    "format",
-    "schemaVersion",
-    "appVersion",
-    "storageKey",
-    "dataVersion",
-    "exportedAt",
-    "checksum",
-    "data"
-  ],
+  "required": ["format", "schemaVersion", "app", "appVersion", "storageKey", "dataVersion", "exportedAt", "summary", "checksum", "data"],
+  "additionalProperties": true,
   "properties": {
-    "format": {
-      "const": "mon-francais-backup"
-    },
-    "schemaVersion": {
-      "const": 1,
-      "description": "Versión del formato del archivo, no de la app."
-    },
-    "app": {
-      "const": "Mon Français"
-    },
-    "appVersion": {
-      "type": "string",
-      "examples": [
-        "1.1.0"
-      ]
-    },
-    "storageKey": {
-      "const": "monfrancais-v1"
-    },
-    "dataVersion": {
-      "const": 1,
-      "description": "Versión del esquema del estado contenido en data. La v1 no guarda número de versión dentro del estado."
-    },
-    "exportedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "UTC, ISO 8601."
-    },
-    "exportedAtLocal": {
-      "type": "string",
-      "description": "Fecha y hora locales legibles, solo informativas."
-    },
+    "format": { "const": "mon-francais-backup" },
+    "schemaVersion": { "const": 1, "description": "Versión del formato del archivo, no de la app." },
+    "app": { "const": "Mon Français" },
+    "appVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "storageKey": { "const": "monfrancais-v1" },
+    "dataVersion": { "const": 1, "description": "Versión del esquema del estado contenido en data. La v1 no guarda número de versión dentro del estado." },
+    "exportedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "description": "UTC, Date.prototype.toISOString()." },
+    "exportedAtLocal": { "type": "string", "description": "toLocaleString('es'). Solo informativo." },
     "summary": {
       "type": "object",
-      "description": "Resumen informativo para comprobar el archivo sin abrir data. No se usa al restaurar.",
+      "description": "Derivado de data en el momento de exportar. Informativo: no se usa al restaurar, pero el verificador comprueba que coincide.",
+      "required": ["topicStatuses", "futureStatuses", "exercises", "correct", "history", "cards", "savedAt"],
       "properties": {
-        "topicStatuses": {
-          "type": "integer",
-          "description": "Temas con estado guardado."
-        },
-        "futureStatuses": {
-          "type": "integer"
-        },
-        "exercises": {
-          "type": "integer",
-          "description": "stats.n"
-        },
-        "correct": {
-          "type": "integer",
-          "description": "stats.ok"
-        },
-        "history": {
-          "type": "integer",
-          "description": "Entradas en hist."
-        },
-        "cards": {
-          "type": "integer",
-          "description": "Flashcards con estado Leitner."
-        },
-        "savedAt": {
-          "type": "integer",
-          "description": "Milisegundos epoch del último guardado."
-        }
+        "topicStatuses": { "type": "integer", "minimum": 0, "description": "Número de claves en data.status." },
+        "futureStatuses": { "type": "integer", "minimum": 0, "description": "Número de claves en data.future." },
+        "exercises": { "type": "integer", "minimum": 0, "description": "data.stats.n" },
+        "correct": { "type": "integer", "minimum": 0, "description": "data.stats.ok" },
+        "history": { "type": "integer", "minimum": 0, "description": "Longitud de data.hist." },
+        "cards": { "type": "integer", "minimum": 0, "description": "Número de claves en data.cards." },
+        "savedAt": { "type": "integer", "minimum": 0, "description": "data.savedAt" }
       }
     },
     "checksum": {
       "type": "string",
       "pattern": "^fnv1a32:[0-9a-f]{8}$",
-      "description": "FNV-1a de 32 bits sobre las unidades UTF-16 de JSON.stringify(data) sin sangría."
+      "description": "FNV-1a 32 bits aplicado a cada unidad de código UTF-16 de JSON.stringify(data) (sin espacios). Ver BACKUP_SPEC.md §3."
     },
-    "data": {
-      "$ref": "#/$defs/stateV1"
-    }
+    "data": { "$ref": "#/$defs/stateV1" }
   },
   "$defs": {
-    "stat": {
+    "okN": {
       "type": "object",
-      "properties": {
-        "ok": {
-          "type": "integer"
-        },
-        "n": {
-          "type": "integer"
-        }
-      }
+      "required": ["ok", "n"],
+      "properties": { "ok": { "type": "integer", "minimum": 0 }, "n": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
     },
     "stateV1": {
       "type": "object",
-      "required": [
-        "stats"
-      ],
+      "required": ["status", "future", "stats", "hist", "cards", "prefs", "savedAt"],
+      "additionalProperties": true,
       "properties": {
         "status": {
           "type": "object",
-          "description": "Estado declarado por tema. Clave: id de tema (t01…t27). Valores v1: 'pen' pendiente, 'apr' en aprendizaje, 'est' estudiado, 'dom' dominado.",
-          "additionalProperties": {
-            "enum": [
-              "pen",
-              "apr",
-              "est",
-              "dom"
-            ]
-          }
+          "description": "Estado declarado por tema. Clave: id de tema t01…t27. Valores: pen = pendiente, apr = en aprendizaje, est = estudiado, dom = dominado.",
+          "propertyNames": { "pattern": "^t\\d{2}$" },
+          "additionalProperties": { "enum": ["pen", "apr", "est", "dom"] }
         },
         "future": {
           "type": "object",
-          "description": "Estado de los temas de «Más adelante».",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "description": "Estado de los temas de «Más adelante». Clave: f + índice en FUT (f0…f15). Valores: pend = pendiente, conf = por confirmar, ref = reforzar, est = estudiado. Si falta la clave, la app muestra el valor por defecto del tema.",
+          "propertyNames": { "pattern": "^f\\d{1,2}$" },
+          "additionalProperties": { "enum": ["pend", "conf", "ref", "est"] }
         },
         "stats": {
           "type": "object",
+          "required": ["topics", "verbs", "tags", "ok", "n"],
+          "additionalProperties": true,
           "properties": {
-            "topics": {
-              "type": "object",
-              "additionalProperties": {
-                "$ref": "#/$defs/stat"
-              }
-            },
-            "verbs": {
-              "type": "object",
-              "additionalProperties": {
-                "$ref": "#/$defs/stat"
-              }
-            },
-            "tags": {
-              "type": "object",
-              "description": "Aciertos y fallos por etiqueta de error.",
-              "additionalProperties": {
-                "$ref": "#/$defs/stat"
-              }
-            },
-            "conf": {
-              "type": "object",
-              "description": "Contador de confusiones (p. ej. presente/condicional).",
-              "additionalProperties": {
-                "type": "integer"
-              }
-            },
-            "ok": {
-              "type": "integer"
-            },
-            "n": {
-              "type": "integer"
-            }
+            "topics": { "type": "object", "description": "Aciertos por tema (id t01…).", "additionalProperties": { "$ref": "#/$defs/okN" } },
+            "verbs": { "type": "object", "description": "Aciertos por verbo (clave de V: parler, etre, pouvoir…).", "additionalProperties": { "$ref": "#/$defs/okN" } },
+            "tags": { "type": "object", "description": "Número de ERRORES por etiqueta (modal-de, neg-place, pres-cond…). Entero, no {ok,n}.", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "conf": { "type": "object", "description": "Confusiones de forma: clave «escrito → esperado», valor = veces.", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "ok": { "type": "integer", "minimum": 0 },
+            "n": { "type": "integer", "minimum": 0 }
           }
         },
         "hist": {
           "type": "array",
-          "description": "Historial de ejercicios, el más reciente primero.",
+          "maxItems": 150,
+          "description": "Historial, el más reciente primero; la app lo recorta a 150. q es el enunciado o la respuesta esperada del ejercicio, NUNCA el texto que escribió el usuario.",
           "items": {
             "type": "object",
+            "required": ["d", "m", "q", "ok"],
+            "additionalProperties": false,
             "properties": {
-              "d": {
-                "type": "integer",
-                "description": "Fecha, ms epoch."
-              },
-              "m": {
-                "type": "string",
-                "description": "Modo de práctica."
-              },
-              "q": {
-                "type": "string",
-                "description": "Enunciado o respuesta esperada."
-              },
-              "ok": {
-                "description": "Correcto (1/true) o incorrecto."
-              }
+              "d": { "type": "integer", "minimum": 0, "description": "Fecha, ms epoch." },
+              "m": { "enum": ["recog", "conj", "transform", "translate", "fix", "order", "conv", "exam", "cards", "lec"], "description": "Modo de práctica; lec = mini-quiz de una lección." },
+              "q": { "type": "string", "maxLength": 90 },
+              "ok": { "type": "boolean" }
             }
           }
         },
         "cards": {
           "type": "object",
-          "description": "Estado Leitner por carta. Clave: id de carta.",
+          "description": "Estado Leitner por carta. Clave: id de carta (v-tXX-i vocabulario, r-tXX-i regla, c-<verbo><tiempo><pronombre> conjugación).",
           "additionalProperties": {
             "type": "object",
+            "required": ["b", "d"],
+            "additionalProperties": false,
             "properties": {
-              "b": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 6,
-                "description": "Caja (intervalos 0,1,2,4,8,16,30 días)."
-              },
-              "d": {
-                "type": "integer",
-                "description": "Próximo repaso, ms epoch."
-              }
+              "b": { "type": "integer", "minimum": 0, "maximum": 6, "description": "Caja; intervalos 0, 1, 2, 4, 8, 16, 30 días." },
+              "d": { "type": "integer", "minimum": 0, "description": "Próximo repaso, ms epoch." }
             }
           }
         },
         "prefs": {
           "type": "object",
+          "additionalProperties": true,
           "properties": {
-            "slow": {
-              "type": "boolean",
-              "description": "Audio lento."
-            },
+            "slow": { "type": "boolean", "description": "Audio lento." },
             "lab": {
               "type": "object",
-              "description": "Última configuración del laboratorio."
+              "description": "Última configuración del laboratorio.",
+              "properties": {
+                "pron": { "enum": ["je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles"] },
+                "verb": { "type": "string" },
+                "modal": { "enum": ["", "pouvoir", "vouloir", "devoir", "faut"] },
+                "tense": { "enum": ["pres", "cond", "imp"] },
+                "neg": { "type": "boolean" },
+                "q": { "type": "boolean" },
+                "qt": { "enum": ["ec", "int", "inv"] },
+                "ci": { "type": "integer", "minimum": 0 }
+              }
             }
           }
         },
-        "savedAt": {
-          "type": "integer"
-        }
-      },
-      "additionalProperties": true
+        "savedAt": { "type": "integer", "minimum": 0, "description": "ms epoch del último guardado; 0 = nunca." }
+      }
     }
   }
 }

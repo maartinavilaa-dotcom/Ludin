@@ -1,7 +1,7 @@
 const __path=require('path');const __APP='file://'+__path.resolve(__dirname,'..','index.html');const __OUT=require('os').tmpdir();
 const {chromium}=require('playwright');const fs=require('fs');
 const URL=__APP+'';
-const seed={status:{t01:'est',t02:'apr',t08:'dom'},future:{f01:'pen'},stats:{topics:{t01:{ok:4,n:8}},verbs:{parler:{ok:3,n:5}},tags:{modal:{ok:1,n:4}},conf:{'cond>pres':2},ok:8,n:17},hist:[{d:1765000000000,m:'conj',q:'Elles parlent anglais.',ok:1}],cards:{'v-parler-pres-3':{b:2,d:1765100000000}},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0}},savedAt:1765000000000};
+const seed={status:{t01:'est',t02:'apr',t08:'dom'},future:{f1:'conf'},stats:{topics:{t01:{ok:4,n:8}},verbs:{parler:{ok:3,n:5}},tags:{modal:{ok:1,n:4}},conf:{'cond>pres':2},ok:8,n:17},hist:[{d:1765000000000,m:'conj',q:'Elles parlent anglais.',ok:1}],cards:{'v-parler-pres-3':{b:2,d:1765100000000}},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0}},savedAt:1765000000000};
 const R=[];const ok=(c,m)=>{R.push((c?'PASS ':'FAIL ')+m)};
 (async()=>{const b=await chromium.launch();
 // --- 1-4: fuera de Claude

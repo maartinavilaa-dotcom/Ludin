@@ -1,0 +1,105 @@
+# Mon Français · resultados fase 0
+commit: 6c8816a
+index.html sha256: 65c4cefd15df3dbd…
+node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
+
+== phase0-backup-export
+PASS nombre de archivo mon-francais-respaldo-2026-12-07.json
+PASS cabecera del respaldo
+PASS data idéntico a localStorage
+PASS campo conservado: status
+PASS campo conservado: future
+PASS campo conservado: stats
+PASS campo conservado: hist
+PASS campo conservado: cards
+PASS campo conservado: prefs
+PASS campo conservado: savedAt
+PASS checksum fnv1a32:2cd19fd2
+PASS resumen {"topicStatuses":3,"futureStatuses":1,"exercises":17,"correct":8,"history":1,"cards":1,"savedAt":1765000000000}
+PASS reinicio borra estadísticas y conserva estados
+PASS restaurar desde archivo exportado
+PASS archivo alterado rechazado ("El texto pegado no es una copia de seguridad válida.")
+PASS restaurar formato antiguo (texto copiado)
+PASS sin scroll horizontal a 390 px
+PASS sin errores de consola 
+PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-07.json
+PASS Claude: descarga rechazada → aviso
+PASS Claude sin downloads → JSON en el cuadro de texto
+
+== phase0-compat
+PASS CK-01 vector "": app fnv1a32:811c9dc5 / python fnv1a32:811c9dc5
+PASS CK-01 vector "a": app fnv1a32:e40c292c / python fnv1a32:e40c292c
+PASS CK-01 vector "foobar": app fnv1a32:bf9cf968 / python fnv1a32:bf9cf968
+PASS CK-01 vector "é": app fnv1a32:6c0b6c44 / python fnv1a32:6c0b6c44
+PASS CK-01 vector "Elles parlent anglais.": app fnv1a32:f2055fc1 / python fnv1a32:f2055fc1
+PASS CK-01 vector "peux → pourrais": app fnv1a32:e01142dc / python fnv1a32:e01142dc
+PASS CK-01 vector "😀": app fnv1a32:cb31c4b8 / python fnv1a32:cb31c4b8
+PASS CK-01 vector "{\"stats\":{\"ok\":0,\"n\":0}}": app fnv1a32:015ebb3a / python fnv1a32:015ebb3a
+PASS CK-02 vectores ASCII = FNV-1a 32 estándar ("", "a", "foobar")
+PASS CK-03 checksum del ejemplo recalculado en la app: fnv1a32:e746deb4
+PASS SM-01 verificador independiente: sin FAIL
+PASS SM-02 el ejemplo se restaura en 1.1.0 y queda idéntico (salvo savedAt)
+PASS SM-03 con el ejemplo cargado: 6 rutas y 50 ejercicios sin errores 
+PASS SM-04 Progreso muestra el historial del ejemplo
+PASS RT-01 re-exportar el ejemplo da data y checksum idénticos
+PASS RT-02 summary idéntico
+PASS VR-01 rechazado sin cambios: JSON inválido
+PASS VR-02 rechazado sin cambios: checksum que no coincide
+PASS VR-03 rechazado sin cambios: data modificada con el checksum original
+PASS VR-04 rechazado sin cambios: format desconocido y sin stats en la raíz
+PASS VR-05 rechazado sin cambios: data sin stats (checksum correcto)
+PASS VR-06 rechazado sin cambios: null
+PASS VR-07 ACEPTA un respaldo sin checksum (debilidad documentada)
+PASS VR-08 ACEPTA schemaVersion 2: no comprueba la versión (debilidad documentada)
+PASS VR-09 ACEPTA tipos incorrectos dentro de data: sin validación profunda (debilidad documentada)
+PASS BC-01 1.1.0 restaura el formato antiguo (estado sin cabecera)
+PASS BC-02 1.0.0 RECHAZA el archivo 1.1.0 completo (no conoce la cabecera)
+PASS BC-03 1.0.0 restaura el campo data del archivo 1.1.0
+PASS BC-04 1.0.0 no tiene el botón de descarga (control)
+PASS BC-05 1.1.0 abre sin cambios el estado guardado por 1.0.0 (misma clave y forma)
+PASS BC-06 y lo exporta byte a byte
+PASS BC-07 1.0.0 abre el estado de 1.1.0 (la 1.1.0 no cambió la forma del estado)
+PASS AN-01 sin campos de identidad ni correos
+PASS AN-02 todas las fechas son ficticias (nov.–dic. 2026)
+PASS AN-03 fecha de exportación fija (archivo reproducible)
+KNOWN KB-B11 «Restaurar» con {"stats":{}}: avisa «no es válida» pero YA sobrescribió el progreso; tras recargar la app lanza «Cannot convert undefined or null to object» (BACKLOG B-11)
+35/35 PASS
+
+== diagnosis-ui
+PASS DG-01 modal-de (esperado modal-de)
+PASS DG-02 conj (esperado conj)
+PASS DG-03 accent (esperado accent)
+PASS DG-04 OK (esperado OK)
+PASS DG-05 neg-place (esperado neg-place)
+PASS DG-06 pres-cond (esperado pres-cond)
+PASS DG-07 on (esperado on)
+PASS DG-08 neg-de (esperado neg-de)
+PASS DG-09 elision (esperado elision)
+PASS DG-10 ec (esperado ec)
+PASS DG-11 pres-cond (esperado pres-cond)
+PASS DG-12 imp (esperado imp)
+PASS DG-13 conj,inf (esperado conj,inf)
+mobile scrollWidth 390
+mobile topic sw 390
+mobile prac sw 390
+errors []
+
+== engine-exhaustive
+errors []
+bad 0 []
+undef 0 []
+
+== verify_backup.py · samples/backup-sample-anon-v1.1.0.json
+PASS JSON válido
+PASS format = mon-francais-backup
+PASS schemaVersion = 1 (esperado 1)
+PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
+PASS dataVersion = 1 (esperado 1)
+PASS data solo contiene enteros (serialización idéntica a JavaScript)
+PASS checksum recalculado fnv1a32:e746deb4 / declarado fnv1a32:e746deb4
+PASS summary coincide con data
+PASS data.stats existe (regla de la app al restaurar)
+PASS coherencia semántica
+PASS válido contra BACKUP_SCHEMA.json
+
+RESULTADO GLOBAL: OK

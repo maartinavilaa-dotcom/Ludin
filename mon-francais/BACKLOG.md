@@ -6,7 +6,8 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 ## Validación pendiente (bloquea la fase 1)
 - [ ] **P0** El usuario descarga un respaldo real desde el artifact y lo guarda fuera del navegador.
 - [ ] **P0** Comprobar en el dispositivo del usuario que la descarga funciona dentro de Claude. Si no, usar «Copiar copia de seguridad» y guardar el texto.
-- [ ] **P0** ChatGPT valida `BACKUP_SCHEMA.json`.
+- [ ] **P0** ChatGPT audita BACKUP_SCHEMA.json (rev. 2), BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados.
+- [ ] **P0** Decisión: ¿se corrige B-11 antes de la fase 1 (cambio mínimo en Restaurar) o dentro de ella?
 
 ## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
 | Id | Tipo | Descripción | Origen en el código |
@@ -20,6 +21,11 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 | B-07 | PED | `fixO` corrige en silencio las combinaciones inválidas del laboratorio. | `fixO` |
 | B-08 | LING | La notación aproximada de pronunciación (ë, ö, ü, õ, ã, ẽ, zh) no tiene leyenda. No hay IPA. | global |
 | B-09 | LING | Traducciones con «vosotros». Debe ser «ustedes» (decisión: español mexicano). | `esP`, `esC`, `esN`, `esOf` |
+| B-10 | RIESGO | Restaurar no valida versiones, la presencia del checksum ni los tipos dentro de `data` (VR-07, VR-08, VR-09). | `bkload` (fase 1: validación contra el esquema) |
+| B-11 | BUG | **Pierde datos:** Restaurar con `{"stats":{}}` guarda antes de redibujar; el redibujado falla, el aviso dice «no es válida», pero el progreso ya se sobrescribió y tras recargar la app falla en todas las páginas. Heredado de la 1.0. No ocurre con archivos exportados por la app. Corrección propuesta (pendiente de aprobación): validar la estructura mínima antes de asignar y deshacer si el redibujado falla. | `bkload`, `load` (KB-B11) |
+
+## Correcciones de documentos propios
+- BACKUP_SCHEMA.json rev. 1 describía mal `stats.tags` (son enteros, no {ok,n}), `future` (claves f0…f15 con valores pend/conf/ref/est), `hist.ok` (booleano) y `prefs.lab`. La rev. 2 se contrastó con el código y se valida con jsonschema (SM-01).
 
 ## Corrección del informe técnico
 - El informe decía «no hay exportación ni importación». No es exacto: la v1 ya tenía «Copiar copia de seguridad» (al portapapeles) y «Restaurar» (pegando texto). Faltaba la descarga de un archivo, que la fase 0 añade.

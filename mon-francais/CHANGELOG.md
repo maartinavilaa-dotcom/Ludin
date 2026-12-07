@@ -2,6 +2,15 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## Documentación y pruebas · 2026-12-07 (sin cambios en la app; index.html sigue siendo 1.1.0)
+- `BACKUP_SCHEMA.json` rev. 2: corrige `stats.tags`, `stats.conf`, `future`, `hist` y `prefs.lab` tras contrastarlos con el código. La rev. 1 era inexacta.
+- `BACKUP_SPEC.md`: estructura, algoritmo del checksum con vectores, reglas de validación reales, matriz de compatibilidad, anonimización y cómo reproducir.
+- `samples/backup-sample-anon-v1.1.0.json`: respaldo sintético exportado por la app real; regeneración idéntica byte a byte.
+- `tests/verify_backup.py`: verificador independiente en Python.
+- `tests/phase0-compat.test.js`: checksum (app = Python), ejemplo, ida y vuelta, reglas de validación, compatibilidad 1.0↔1.1, anonimato: 35/35.
+- `tests/run-all.sh` y `tests/results/phase0-results.txt`.
+- Error nuevo encontrado y reproducido, sin corregir: **B-11** (Restaurar con JSON incompleto sobrescribe el progreso).
+
 ## 1.1.0 · 2026-12-07 · Fase 0: exportación de respaldo
 
 ### Cambios

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), known_bug (falla hoy; corresponde a un id de BACKLOG.md), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
+  "version": 2,
+  "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), documented_weakness (comportamiento real aceptado hasta F1; la prueba confirma que ocurre), known_bug (error; la suite lo reproduce o está pendiente), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
   "suites": {
     "phase0-backup-export": {
       "file": "tests/phase0-backup-export.test.js",
@@ -15,6 +15,21 @@
       "file": "tests/diagnosis-ui.test.js",
       "run": "node tests/diagnosis-ui.test.js",
       "expect": "13 PASS (DG-01…DG-13), errors [], scrollWidth 390 en móvil"
+    },
+    "phase0-compat": {
+      "file": "tests/phase0-compat.test.js",
+      "run": "node tests/phase0-compat.test.js",
+      "expect": "35/35 PASS + 1 KNOWN (KB-B11)"
+    },
+    "verify-backup": {
+      "file": "tests/verify_backup.py",
+      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.0.json",
+      "expect": "sin FAIL, código 0"
+    },
+    "all": {
+      "file": "tests/run-all.sh",
+      "run": "tests/run-all.sh",
+      "expect": "RESULTADO GLOBAL: OK; salida en tests/results/phase0-results.txt"
     }
   },
   "cases": [
@@ -108,7 +123,224 @@
       "kind": "technical",
       "status": "manual",
       "when": "descarga real desde el artifact en el dispositivo del usuario",
-      "then": "el archivo se guarda y se puede abrir; summary coincide con lo que muestra Progreso"
+      "then": "el archivo se guarda y se puede abrir; summary coincide con lo que muestra Progreso; verify_backup.py sin FAIL sobre ese archivo"
+    },
+    {
+      "id": "CK-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "bkHash (app) = fnv1a32_utf16 (Python) en 8 vectores, incluidos é, → y un par sustituto"
+    },
+    {
+      "id": "CK-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "vectores ASCII = FNV-1a 32 estándar: '' 811c9dc5, 'a' e40c292c, 'foobar' bf9cf968"
+    },
+    {
+      "id": "CK-03",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "checksum del ejemplo recalculado en la app = declarado"
+    },
+    {
+      "id": "SM-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "verify_backup.py sin FAIL sobre el ejemplo (incluye la validación contra BACKUP_SCHEMA.json)"
+    },
+    {
+      "id": "SM-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "el ejemplo se restaura en 1.1.0 y data queda idéntico salvo savedAt"
+    },
+    {
+      "id": "SM-03",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "con el ejemplo cargado: 6 rutas y 50 ejercicios sin errores de consola"
+    },
+    {
+      "id": "SM-04",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "Progreso muestra el historial del ejemplo"
+    },
+    {
+      "id": "RT-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "re-exportar el ejemplo restaurado da data y checksum idénticos"
+    },
+    {
+      "id": "RT-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "summary idéntico tras la ida y vuelta"
+    },
+    {
+      "id": "VR-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "Restaurar texto no JSON",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "checksum distinto",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-03",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "data modificada con el checksum original",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-04",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "format desconocido sin stats en la raíz",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-05",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "cabecera válida, data sin stats",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-06",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "when": "null",
+      "then": "rechazo, estado intacto"
+    },
+    {
+      "id": "VR-07",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "documented_weakness",
+      "backlog": "B-10",
+      "when": "cabecera sin checksum",
+      "then": "se ACEPTA"
+    },
+    {
+      "id": "VR-08",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "documented_weakness",
+      "backlog": "B-10",
+      "when": "schemaVersion 2",
+      "then": "se ACEPTA (no comprueba versiones)"
+    },
+    {
+      "id": "VR-09",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "documented_weakness",
+      "backlog": "B-10",
+      "when": "stats.n = 'mucho'",
+      "then": "se ACEPTA (sin validación de tipos)"
+    },
+    {
+      "id": "BC-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "1.1.0 restaura el formato antiguo (estado sin cabecera)"
+    },
+    {
+      "id": "BC-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "1.0.0 rechaza el archivo 1.1.0 completo"
+    },
+    {
+      "id": "BC-03",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "1.0.0 restaura el campo data del archivo 1.1.0"
+    },
+    {
+      "id": "BC-04",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "control: 1.0.0 no tiene botón de descarga"
+    },
+    {
+      "id": "BC-05",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "1.1.0 abre sin cambios el localStorage escrito por 1.0.0"
+    },
+    {
+      "id": "BC-06",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "y lo exporta byte a byte"
+    },
+    {
+      "id": "BC-07",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "1.0.0 abre el localStorage escrito por 1.1.0"
+    },
+    {
+      "id": "AN-01",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "ejemplo sin campos de identidad ni correos"
+    },
+    {
+      "id": "AN-02",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "fechas del ejemplo ficticias (nov.–dic. 2026)"
+    },
+    {
+      "id": "AN-03",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "pass",
+      "then": "exportedAt fijo; make-sample.js regenera el archivo byte a byte"
+    },
+    {
+      "id": "KB-B11",
+      "kind": "technical",
+      "suite": "phase0-compat",
+      "status": "known_bug",
+      "backlog": "B-11",
+      "when": "Restaurar {\"stats\":{}}",
+      "then": "HOY: avisa «no es válida» pero sobrescribe el progreso; tras recargar, la app falla. ESPERADO: rechazo sin tocar el estado"
     },
     {
       "id": "EN-01",
