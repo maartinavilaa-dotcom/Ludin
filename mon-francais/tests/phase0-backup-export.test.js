@@ -49,4 +49,4 @@ for(const mode of ['ok','declined','null']){
  if(mode==='declined')ok(/cancelada/.test(r.t)&&!r.s,'Claude: descarga rechazada → aviso');
  if(mode==='null')ok(JSON.parse(r.ta).format==='mon-francais-backup'&&/copia el texto/.test(r.t),'Claude sin downloads → JSON en el cuadro de texto');
  await ctx.close();}
-await b.close();console.log(R.join('\n'));})();
+await b.close();console.log(R.join('\n'));const nf=R.filter(x=>x.startsWith('FAIL')).length;console.log('\n'+(R.length-nf)+'/'+R.length+' PASS');if(nf)process.exitCode=1;})();

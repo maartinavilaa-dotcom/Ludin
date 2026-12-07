@@ -1,7 +1,42 @@
-# Mon Français · resultados fase 0
-commit: caff7b6
-index.html sha256: 65c4cefd15df3dbd…
+# Mon Français · resultados fase 0 (app 1.1.1)
+commit: 5b2eb81
+index.html sha256: 861da4b37a711b18…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
+
+== b11-restore
+PASS DF-ALL 73/73 casos: app y verificador independiente coinciden con lo esperado (9 válidos, 64 inválidos)
+PASS RJ-ALL 64/64 copias inválidas: localStorage, copia previa y estado en memoria idénticos byte a byte
+PASS RJ-MSG 64/64: el aviso dice que se rechazó y que el progreso no cambió
+PASS RJ-RELOAD tras recargar: mismo progreso y ningún error (antes, B-11 rompía la app) 
+PASS RJ-LIST el aviso enumera los campos que faltan
+PASS AT-01 fallo al dibujar las vistas (probe): progreso intacto en almacenamiento y memoria; aviso «La restauración falló (fallo inyectado al dibujar) y se deshizo. Tu progreso no cambió.…»
+PASS AT-01b fallo al dibujar las vistas (probe): la copia previa existe y contiene el progreso anterior
+PASS AT-01c fallo al dibujar las vistas (probe): tras recargar sigue el progreso original
+PASS AT-02 fallo al escribir el progreso: progreso intacto en almacenamiento y memoria; aviso «La restauración falló (QuotaExceededError inyectado) y se deshizo. Tu progreso no cambió.…»
+PASS AT-02b fallo al escribir el progreso: la copia previa existe y contiene el progreso anterior
+PASS AT-02c fallo al escribir el progreso: tras recargar sigue el progreso original
+PASS AT-03 la lectura de verificación no coincide: progreso intacto en almacenamiento y memoria; aviso «La restauración falló (la escritura no se pudo verificar) y se deshizo. Tu progreso no cam…»
+PASS AT-03b la lectura de verificación no coincide: la copia previa existe y contiene el progreso anterior
+PASS AT-03c la lectura de verificación no coincide: tras recargar sigue el progreso original
+PASS AT-04 si no se puede guardar la copia previa, no se restaura nada
+PASS UN-01 restauración válida: el estado es el del archivo (salvo savedAt)
+PASS UN-02 la copia previa es un respaldo válido (checksum incluido) idéntico al progreso anterior
+PASS UN-03 aparece «Deshacer la última restauración»
+PASS UN-04 deshacer recupera el progreso anterior
+PASS UN-05 y guarda a su vez el estado deshecho (se puede rehacer)
+PASS UN-06 sin errores de consola 
+PASS LD-01 estado de B-11 guardado por la 1.1.0: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-01b los datos válidos que quedaban (estados, historial) se conservan; solo se rellenan los que faltan
+PASS LD-01c «Descargar los datos originales dañados» entrega el original
+PASS LD-02 almacenamiento con texto no JSON: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-03 almacenamiento con un número: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-04 status como lista y hist como texto: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-05 datos válidos: sin falsos positivos, nada se modifica (estado de usuario)
+PASS LD-06 datos válidos: sin falsos positivos, nada se modifica (ejemplo 1.1.0)
+PASS RM-01 copia remota dañada y más reciente: se ignora, se conserva la local y se sube la local
+PASS RM-02 copia remota válida y más reciente: se aplica (comportamiento anterior)
+PASS RM-03 navegador vacío y copia remota dañada: se recupera lo válido y se guarda el original
+32/32 PASS
 
 == phase0-backup-export
 PASS nombre de archivo mon-francais-respaldo-2026-12-07.json
@@ -14,11 +49,11 @@ PASS campo conservado: hist
 PASS campo conservado: cards
 PASS campo conservado: prefs
 PASS campo conservado: savedAt
-PASS checksum fnv1a32:5df5cb95
+PASS checksum fnv1a32:f74d980f
 PASS resumen {"topicStatuses":3,"futureStatuses":1,"exercises":17,"correct":8,"history":1,"cards":1,"savedAt":1765000000000}
 PASS reinicio borra estadísticas y conserva estados
 PASS restaurar desde archivo exportado
-PASS archivo alterado rechazado ("El texto pegado no es una copia de seguridad válida.")
+PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
 PASS restaurar formato antiguo (texto copiado)
 PASS sin scroll horizontal a 390 px
 PASS sin errores de consola 
@@ -49,9 +84,10 @@ PASS VR-03 rechazado sin cambios: data modificada con el checksum original
 PASS VR-04 rechazado sin cambios: format desconocido y sin stats en la raíz
 PASS VR-05 rechazado sin cambios: data sin stats (checksum correcto)
 PASS VR-06 rechazado sin cambios: null
-PASS VR-07 ACEPTA un respaldo sin checksum (debilidad documentada)
-PASS VR-08 ACEPTA schemaVersion 2: no comprueba la versión (debilidad documentada)
-PASS VR-09 ACEPTA tipos incorrectos dentro de data: sin validación profunda (debilidad documentada)
+PASS VR-07 rechazado sin cambios: respaldo sin checksum (1.1.0 lo aceptaba)
+PASS VR-08 rechazado sin cambios: schemaVersion 2 (1.1.0 lo aceptaba)
+PASS VR-09 rechazado sin cambios: tipos incorrectos dentro de data (1.1.0 lo aceptaba)
+PASS B11-01 «Restaurar» con {"stats":{}}: rechazado, progreso intacto y la app funciona tras recargar
 PASS BC-01 1.1.0 restaura el formato antiguo (estado sin cabecera)
 PASS BC-02 1.0.0 RECHAZA el archivo 1.1.0 completo (no conoce la cabecera)
 PASS BC-03 1.0.0 restaura el campo data del archivo 1.1.0
@@ -59,11 +95,13 @@ PASS BC-04 1.0.0 no tiene el botón de descarga (control)
 PASS BC-05 1.1.0 abre sin cambios el estado guardado por 1.0.0 (misma clave y forma)
 PASS BC-06 y lo exporta byte a byte
 PASS BC-07 1.0.0 abre el estado de 1.1.0 (la 1.1.0 no cambió la forma del estado)
+PASS BC-08 1.1.0 restaura un archivo 1.1.1 (mismo formato 1)
+PASS BC-09 1.1.1 restaura un archivo 1.1.0
+PASS BC-10 1.0.0 rechaza el archivo 1.1.1 completo (como el 1.1.0); acepta su campo data (BC-03)
 PASS AN-01 sin campos de identidad ni correos
 PASS AN-02 todas las fechas son ficticias (nov.–dic. 2026)
 PASS AN-03 fecha de exportación fija (archivo reproducible)
-KNOWN KB-B11 «Restaurar» con {"stats":{}}: avisa «no es válida» pero YA sobrescribió el progreso; tras recargar la app lanza «Cannot convert undefined or null to object» (BACKLOG B-11)
-35/35 PASS
+39/39 PASS
 
 == diagnosis-ui
 PASS DG-01 modal-de (esperado modal-de)
@@ -89,17 +127,35 @@ errors []
 bad 0 []
 undef 0 []
 
-== verify_backup.py · samples/backup-sample-anon-v1.1.0.json
+== verify_backup.py · samples/backup-sample-anon-v1.1.1.json
 PASS JSON válido
 PASS format = mon-francais-backup
 PASS schemaVersion = 1 (esperado 1)
 PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
 PASS dataVersion = 1 (esperado 1)
+PASS app = 'Mon Français' (esperado 'Mon Français')
 PASS data solo contiene enteros (serialización idéntica a JavaScript)
 PASS checksum recalculado fnv1a32:e746deb4 / declarado fnv1a32:e746deb4
 PASS summary coincide con data
 PASS data.stats existe (regla de la app al restaurar)
 PASS coherencia semántica
 PASS válido contra BACKUP_SCHEMA.json
+
+== verify_backup.py · samples/backup-sample-anon-v1.1.0.json
+PASS JSON válido
+PASS format = mon-francais-backup
+PASS schemaVersion = 1 (esperado 1)
+PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
+PASS dataVersion = 1 (esperado 1)
+PASS app = 'Mon Français' (esperado 'Mon Français')
+PASS data solo contiene enteros (serialización idéntica a JavaScript)
+PASS checksum recalculado fnv1a32:e746deb4 / declarado fnv1a32:e746deb4
+PASS summary coincide con data
+PASS data.stats existe (regla de la app al restaurar)
+PASS coherencia semántica
+PASS válido contra BACKUP_SCHEMA.json
+
+== regeneración del ejemplo (debe ser idéntica byte a byte)
+PASS regeneración idéntica
 
 RESULTADO GLOBAL: OK
