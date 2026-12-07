@@ -1,5 +1,5 @@
 # Mon Français · resultados fase 0 (app 1.1.1)
-commit: 5b2eb81
+commit: 68a4c79
 index.html sha256: 861da4b37a711b18…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -60,6 +60,7 @@ PASS sin errores de consola
 PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-07.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
+21/21 PASS
 
 == phase0-compat
 PASS CK-01 vector "": app fnv1a32:811c9dc5 / python fnv1a32:811c9dc5
