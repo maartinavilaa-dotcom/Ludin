@@ -20,6 +20,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Colores fijos: francés **azul**, español **verde**, pronunciación **morado**, cambios y correcciones **rojo**.
 - Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y resumen para la libreta. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
 - Identidad: cuaderno Seyès, Québec, diseño adaptable.
+- Tablas de conjugación en 6 filas (Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles); imperativo e impersonales con sus filas propias; los 9 pronombres siguen separados en el motor y los ejercicios (BACKLOG F-01, próxima actualización).
 - Navegación en 5 grupos: Aujourd'hui · Parcours · Bibliothèque (verbos, artículos, gramática, vocabulario, pronunciación) · Pratique (laboratorio, ejercicios, conversaciones, exámenes, cartas) · Progression.
 
 ## 4. Aprendizaje y evaluación

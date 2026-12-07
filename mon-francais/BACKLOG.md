@@ -24,6 +24,18 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 | B-10 | RIESGO | Restaurar no valida versiones, la presencia del checksum ni los tipos dentro de `data` (VR-07, VR-08, VR-09). | `bkload` (fase 1: validación contra el esquema) |
 | B-11 | BUG | **Pierde datos:** Restaurar con `{"stats":{}}` guarda antes de redibujar; el redibujado falla, el aviso dice «no es válida», pero el progreso ya se sobrescribió y tras recargar la app falla en todas las páginas. Heredado de la 1.0. No ocurre con archivos exportados por la app. Corrección propuesta (pendiente de aprobación): validar la estructura mínima antes de asignar y deshacer si el redibujado falla. | `bkload`, `load` (KB-B11) |
 
+## Próxima actualización (aprobado, no implementar antes)
+- [ ] **P1 FEAT F-01 · Tablas de conjugación en 6 filas**: Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles, para todos los verbos y tiempos compatibles.
+  - Solo cambian las tablas (presentación). El motor y los ejercicios conservan los 9 pronombres por separado (`PRS`).
+  - Imperativo: 3 filas (tu, nous, vous), sin sujeto.
+  - Verbos impersonales (il faut, il pleut…): 1 fila, «il».
+  - Concordancias en la fila combinada (tiempos compuestos con être, fase 3): mostrar las variantes, p. ej. «il est allé / elle est allée / on est allé(e)s» e «ils sont allés / elles sont allées».
+  - Elisión por fila: j'/je según el verbo.
+  - Pronunciación por fila: indicar la liaison de on/ils/elles cuando se dé.
+  - Traducción por fila: él / ella / se (uno), ellos / ellas.
+  - Origen hoy: `conjTable` dibuja 9 filas.
+  - Pruebas: número de filas por tipo de verbo y tiempo, las 9 formas siguen presentes en los ejercicios, regresión del laboratorio.
+
 ## Correcciones de documentos propios
 - BACKUP_SCHEMA.json rev. 1 describía mal `stats.tags` (son enteros, no {ok,n}), `future` (claves f0…f15 con valores pend/conf/ref/est), `hist.ok` (booleano) y `prefs.lab`. La rev. 2 se contrastó con el código y se valida con jsonschema (SM-01).
 
