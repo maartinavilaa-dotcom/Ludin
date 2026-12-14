@@ -52,6 +52,14 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 | F-07 | **Centro «À mémoriser»:** verbos y modelos, vocabulario, reglas, expresiones, fonética, excepciones y errores, Québec, cognados y falsos amigos. Clasificar por nivel, tema, prioridad, frecuencia validada y dominio; integrado con cartas y progreso. | Vocabulario por tema (tablas), errores frecuentes (`TAGS`), notas de Québec dispersas. | Tipos de elemento `expr`, `phon`, `cognate`, `false-friend`; campos `priority`, `freq` (con fuente) y `qc`; vista del centro. | Esquema F1; datos F3–F6; centro F5 |
 | F-08 | **Contenidos de clase** (añadir solo lo que falta) | -tu quebequense (t13, reconocimiento); comidas de Québec (t25); au/aux/à l' (t04); preguntas cerradas (t13); transporte básico (t19); hora básica (t20); prendre y aller en `V`. | Situar acciones en el tiempo; momentos del día; à/vers/environ/à peu près; avant/pendant/après; aller + au/à la/à l'/aux/**chez** como tema; ce/cet/cette/ces (está en FUT f4, sin lección); acciones habituales vs. puntuales; transportes ampliados; verbo *lire*. | A1, F2 (lecciones con el formato actual); *lire* en F3 |
 
+| F-09 | **Contenidos FIA-1 recientes** (ampliar temas existentes; no crear duplicados) | Partitivos du/de la/de l'/des (t04) y su cambio en negativa (t12); déjeuner/dîner/souper (t25); où/quand/comment (t14); entonación, est-ce que, inversión (t13); -tu de Québec (t13, solo una nota); au/aux (t04); «lundi» vs «le lundi» (habitual/puntual, una tabla). | Bebidas como vocabulario; collation, apéro, grignoter; lugares, actividades, tareas domésticas; «avec qui», «à quelle heure» (t14); **ejercicio de audio afirmación vs. pregunta**; restricciones del -tu (lección); posición de las expresiones de tiempo; habitual vs. puntual con artículos **y demostrativos** (enlaza con F-08). | F2 (lecciones); ejercicio de audio F2, ver C-9 |
+| F-10 | **Auditoría de fundamentos A1** | Saludos y presentación (t22, t23); consignas (t26, t27); hora, fechas, días, meses, estaciones (t20); números cardinales (t20); deletrear (solo en una conversación); ç solo como -çons (t07); liaison y nasales solo en FUT («Phonétique», sin lección). | Alfabeto y deletreo; vocales, consonantes, acentos, cedilla, nasales, liaison, elisión y letras mudas como sección de fonética (ya prevista en F2/F5 del plan); puntuación francesa (espacio antes de ? ! : ;); ordinales; colores; calendario como tema. Auditoría completa tema por tema antes de redactar. | F2 (auditoría y lecciones A1) |
+| F-11 | **«Les mots transparents et les faux amis»:** patrones -ción/-tion, -dad/-té, -mente/-ment, -able; excepciones; falsos amigos. | Nada. | Lección + elementos `cognate` y `false-friend` (ya previstos en F-07). | Lección F2; elementos del catálogo F4 |
+| F-12 | **Bloques acumulativos de 100 palabras:** IPA, audio, traducción, técnica de memorización, flashcards, ejercicios. | Vocabulario disperso en las tablas de los temas, sin ids propios. | Biblioteca de vocabulario con ids estables; bloques como **colecciones ordenadas de ids** (no copias); lista y orden validados por ChatGPT. | Datos y biblioteca F4; cartas y ejercicios F5 |
+| F-13 | **Integración** de F-09 a F-12 con «À mémoriser» (F-07) y las fichas imprimibles (F-05, F-06). | — | Cada elemento nuevo lleva nivel, tema, `tags` (FIA-1) y prioridad, para aparecer en el centro, las fichas y el cuadernillo. | Según el elemento; centro y cuadernillo F5 |
+
+**Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
+
 ### Conflictos y decisiones pendientes
 - **C-1 · Imprimir dentro de Claude.** El visor de artifacts bloquea `window.print` y las descargas directas.
   - Fuera de Claude (archivo local o un sitio propio): imprimir / guardar como PDF del navegador.
@@ -70,6 +78,13 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - **C-5 · Payer.** Dos formas válidas (paie/paye): el motor debe aceptar ambas y la tabla mostrar una principal y su variante.
 - **C-6 · «Frecuencia validada».** Requiere una fuente citada (corpus o lista de frecuencia). Sin fuente, el campo queda vacío; no se estima.
 - **C-7 · Coudre.** Es poco frecuente para A1, pero viene del material real. Va con la etiqueta FIA-1 y prioridad baja, salvo que se decida otra cosa.
+- **C-9 · Afirmación vs. pregunta por audio.** La entonación de la voz sintética del navegador ante «?» no es fiable y varía según la voz y el sistema. Opciones:
+  - audio grabado (más peso; fuentes con licencia);
+  - entonación forzada por SSML, sin soporte general;
+  - ejercicio limitado a pares en los que la voz probada sí distingue la entonación, avisando de la limitación.
+  **Decisión pendiente.** Mientras tanto, no se presenta como evaluación auditiva fiable.
+- **C-10 · -tu quebequense.** Hay que decidir el alcance pedagógico: reconocimiento siempre, producción opcional y marcada como oral informal, nunca en las respuestas escritas formales ni en los exámenes. ChatGPT debe validar las restricciones gramaticales: solo preguntas cerradas, sin combinarlo con la inversión, uso con todas las personas.
+- **C-11 · Plan anterior.** El plan inicial ponía el vocabulario y la fonética en F5. Para cumplir «antes de F5»: fonética y lecciones en F2; biblioteca de vocabulario en F4 (junto con los artículos, que necesitan los sustantivos con género). Las cartas de los bloques esperan a FSRS (F5), para no migrarlas dos veces.
 - **C-8 · parler, habiter, commencer** no están en FIA-1. Se conservan, sin la etiqueta; no se borra nada.
 
 ### Dependencias
@@ -103,6 +118,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - Fase 1: taxonomía de errores ampliada; esquema de bloques de lección (Claude propone el borrador).
 - Fase 2: leyenda de pronunciación definitiva; ser/estar por complemento; revisión de todas las traducciones a «ustedes».
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
+- F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.
 - F-07: fuente de frecuencia; listas de cognados y falsos amigos; prioridades pedagógicas.
 - F-08: contenido de las lecciones nuevas (tiempo, horas aproximadas, avant/pendant/après, aller + preposiciones y chez, demostrativos, habitual vs. puntual).
 - Fase 4: inventario de usos de los artículos y sus excepciones.
