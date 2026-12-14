@@ -65,7 +65,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 
 **Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
 
-### F-15 · Requisito pedagógico transversal «À mémoriser» por lección (2026-12-14; registrado, no implementado)
+### F-15 ✅ aprobado · Requisito pedagógico transversal «À mémoriser» por lección (2026-12-14; no implementado)
 Se aplica a **todos los temas existentes y futuros**.
 - Recuadro destacado **«À mémoriser»** al inicio de cada lección, justo después del título.
 - Solo lo imprescindible: reglas, fórmulas, terminaciones, conjugaciones, vocabulario esencial y excepciones.
@@ -81,11 +81,13 @@ Se aplica a **todos los temas existentes y futuros**.
 
 | Fase | Alcance de F-15 |
 |---|---|
-| F1 | Esquema y metadatos: tipo de bloque de lección `memo`/`comprendre`/`pratiquer`, referencias a ids del catálogo, `priority` (esencial/importante/complementaria), categoría, nivel. |
-| F2 | Recuadros por lección (auditoría de los 27 temas incluida) y fichas imprimibles con «solo memorizar». |
-| F3 | Recuadros de verbos y modelos de conjugación (desde el motor). |
-| F4 | Vocabulario esencial acumulativo (biblioteca, bloques F-12). |
-| F5 | Centro global, repasos, flashcards y cuadernillos. |
+| F1 | Esquema, metadatos e ids: tipo de bloque de lección `memo`/`comprendre`/`pratiquer`, referencias a ids del catálogo, `priority` (esencial/importante/complementaria), categoría, nivel. |
+| F2 | Recuadros «À mémoriser», auditoría de los 27 temas y fichas imprimibles (con «solo memorizar»). |
+| F3 | Verbos esenciales y modelos de conjugación (desde el motor). |
+| F4 | Infraestructura FSRS, flashcards y conexión con los elementos memorizables. |
+| F5 | Vocabulario acumulativo, centro global y cuadernillos. |
+
+**Fuente única de datos:** lecciones, fichas, biblioteca, flashcards y centro global leen los mismos elementos del catálogo por id; ninguna vista guarda copias.
 
 Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
 
@@ -111,6 +113,10 @@ Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
 - C-9: fuente de audio humano validado (ChatGPT/usuario).
 - C-10: validación de las restricciones del -tu, también con nous/vous.
 - F-14: fase del tipo de ejercicio verdadero/falso (propuesta: F2).
+- **C-12 · Orden F4/F5 (conflicto abierto por F-15).** F-15 pone FSRS y flashcards en **F4** y el vocabulario acumulativo en **F5**. C-11 y el plan de fases ponen la biblioteca de vocabulario y los bloques en **F4** (con los artículos) y FSRS en **F5**. Opciones:
+  - A) adelantar FSRS y flashcards a F4 en todo el plan, y el vocabulario a F5 (las cartas de vocabulario se crearían en F5 sobre FSRS ya existente, sin migrarlas dos veces);
+  - B) mantener C-11 y aplicar a F-15 el orden del plan.
+  **Hasta decidir, el plan de fases de PROJECT_MASTER no cambia**; la tabla de F-15 refleja la precisión aprobada.
 
 ### Dependencias
 - F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06 y F-15 (esquema de recuadros).

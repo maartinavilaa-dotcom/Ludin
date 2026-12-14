@@ -34,7 +34,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 - `TEST_CASES.json` v4 (131 casos); `BACKUP_SPEC.md` §4.2, §4.5 y §5; `BACKLOG.md` (A-01…A-05, C-9…C-11, memorización, F-14); `PROJECT_MASTER.md`.
 
 ### No probado
-- Dispositivo real del usuario, dentro de Claude, y el respaldo real (bloquea F1).
+- Dispositivo real del usuario, dentro de Claude, y el respaldo real. Por decisión del usuario, el respaldo real es **opcional y no bloquea F1**; las pruebas usan respaldos sintéticos. F1 solo necesita autorización expresa.
 - Límite real de cuota de cada navegador: se simuló con `QuotaExceededError` inyectado.
 
 ## 1.1.1 · 2026-12-07 · Corrección crítica B-11 (restauración segura)
