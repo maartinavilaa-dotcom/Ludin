@@ -44,11 +44,21 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Cartas: **FSRS** con una implementación validada, conservando su licencia. Historial y dirección por carta. Parámetros por defecto, sin improvisar. La fusión no duplica registros.
 - Paquetes JSON importables: solo datos declarativos validados, nunca código ejecutable.
 
+## 5b. Decisiones de catálogo (2026-12-14)
+- Impresión: CSS de impresión A4 y Letter + exportación de la ficha en HTML. Sin librerías PDF.
+- Estado de memorización: siempre calculado (dominio demostrado + FSRS). Nunca un tercer estado manual.
+- `falloir` con id propio; `faut` es alias permanente; el progreso se migra en F1.
+- Imperativos: solo formas validadas, también las de *vouloir* (veuille/veuillons/veuillez), con sus restricciones de uso.
+- Se aceptan las variantes ortográficas válidas (paie/paye…).
+- `freq` (estadística, con fuente) y `priority` (pedagógica) son campos separados.
+- Las etiquetas curriculares (FIA-1…) no son estados; no se borra ningún verbo existente.
+
 ## 6. Persistencia
 - Contenido y estado del usuario separados; el estado solo guarda ids y resultados.
 - Migraciones versionadas en orden (`schemaVersion`), probadas con datos reales.
 - Copia automática antes de cada migración.
 - Importación validada; fusión por elemento sin duplicar eventos ni perder historiales.
+- Toda operación que borre o sustituya progreso (restaurar, reiniciar estadísticas, migrar) guarda antes una copia recuperable y es atómica con reversión.
 - Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`). Restauración con validación completa, copia previa, atomicidad y reversión (desde la 1.1.1, `BACKUP_SPEC.md` §4).
 - localStorage persistente no sustituye los respaldos exportados.
 - Origen estable: el artifact de Claude (mismo slug) o un único sitio. Cada origen tiene su propio almacenamiento.

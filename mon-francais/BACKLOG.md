@@ -44,7 +44,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 
 | Id | Requisito | Ya existe | Falta | Fase |
 |---|---|---|---|---|
-| F-02 | **FIA-1 como etiqueta curricular** (`tags:['FIA-1']` en el catálogo), filtro en la biblioteca y la práctica. 45 verbos. | 11 ya en `V`: avoir, être, aller, faire, manger, finir, venir, devoir, pouvoir, vouloir, prendre. *falloir* existe solo como modal `faut`. | 34 verbos: aimer, acheter, appeler, jeter, lancer, lever, payer, courir, dormir, mourir, ouvrir, partir, sortir, tenir, recevoir, savoir, voir, pleuvoir, attendre, boire, conduire, connaître, coudre, croire, dire, écrire, lire, mettre, perdre, répondre, rire, suivre, vivre; *falloir* como entrada de verbo. | Campo `tags` en F1; datos en F3 |
+| F-02 | **FIA-1 como etiqueta curricular** (`tags:['FIA-1']` en el catálogo), filtro en la biblioteca y la práctica. 45 verbos. | 11 ya en `V`: avoir, être, aller, faire, manger, finir, venir, devoir, pouvoir, vouloir, prendre. *falloir* existe solo como modal `faut`. | **34 verbos pendientes, incluido *falloir*** (45 − 11 ya existentes): aimer, acheter, appeler, jeter, lancer, lever, payer, courir, dormir, mourir, ouvrir, partir, sortir, tenir, recevoir, savoir, voir, pleuvoir, falloir, attendre, boire, conduire, connaître, coudre, croire, dire, écrire, lire, mettre, perdre, répondre, rire, suivre, vivre. | Campo `tags` en F1; datos en F3 |
 | F-03 | **Fichas de verbo:** infinitivo, significado, grupo, regularidad, prioridad; présent + impératif (FIA-1); IPA, audio, aproximación, variantes de Québec; ejemplos, expresiones, errores. | Présent, conditionnel e imperativo de los 14; aproximación; audio TTS; ejemplos por complemento. | IPA, prioridad, ficha individual, expresiones y errores por verbo, el resto de los 34 verbos. | F3 (con F-01) |
 | F-04 | **Familias y modelos de conjugación:** aimer (-ER), finir (2º), attendre/perdre/répondre (-RE), acheter/lever (e→è), appeler/jeter (duplicación), manger (-geons), lancer (-çons), payer (y/i), partir/sortir/dormir, venir/tenir, prendre y derivados, mettre y derivados, ouvrir y derivados. Distinguir regla, tendencia y excepción. | Modelos implícitos: -er (parler), -ger, -cer (commencer), finir; tema t07. | El motor por modelos (ya previsto en F3) con estos modelos explícitos + irregulares sueltos (courir, mourir, recevoir, savoir, voir, boire, conduire, connaître, coudre, croire, dire, écrire, lire, rire, suivre, vivre) + impersonales (pleuvoir, falloir). | F3 |
 | F-05 | **Fichas imprimibles A4** (tema y verbo): sin interfaz, PDF. | Nada (`@media print` = 0). | CSS de impresión, plantilla de ficha. | Ficha de tema F2; ficha de verbo F3 |
@@ -60,24 +60,16 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 
 **Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
 
-### Conflictos y decisiones pendientes
-- **C-1 · Imprimir dentro de Claude.** El visor de artifacts bloquea `window.print` y las descargas directas.
-  - Fuera de Claude (archivo local o un sitio propio): imprimir / guardar como PDF del navegador.
-  - Dentro de Claude: «Descargar ficha (.html)» con el permiso de descargas, para abrir e imprimir.
-  - Un PDF generado dentro de la app requeriría una librería de unos 300 KB. **Decisión pendiente.**
-- **C-2 · Tres sistemas de estado.**
-  - Ya acordados: estado declarado (No estudiado / En curso / Estudiado) y dominio demostrado (À réviser / Maîtrisé).
-  - Nuevo: por memorizar / practicando / memorizado.
-  - Propuesta: **derivar** el estado de memorización del estado FSRS de las cartas del elemento (nueva → aprendizaje → repaso maduro), no un cuarto estado manual. **Decisión pendiente.**
-- **C-3 · *falloir*.** Hoy es el modal `faut`. Hay que darle id de verbo `falloir` con un alias de `faut`, sin duplicarlo y conservando el progreso guardado como `faut`.
-- **C-4 · Imperativo «solo formas válidas».** Hay que validarlo verbo por verbo (ChatGPT):
-  - sin imperativo: pouvoir, falloir, pleuvoir;
-  - de uso raro: devoir;
-  - *vouloir* solo «veuillez», en registro formal;
-  - formas especiales: *avoir* aie/ayons/ayez (B-01), *savoir* sache/sachons/sachez, *être* sois/soyons/soyez.
-- **C-5 · Payer.** Dos formas válidas (paie/paye): el motor debe aceptar ambas y la tabla mostrar una principal y su variante.
-- **C-6 · «Frecuencia validada».** Requiere una fuente citada (corpus o lista de frecuencia). Sin fuente, el campo queda vacío; no se estima.
-- **C-7 · Coudre.** Es poco frecuente para A1, pero viene del material real. Va con la etiqueta FIA-1 y prioridad baja, salvo que se decida otra cosa.
+### Decisiones tomadas (2026-12-14)
+- **C-1 ✅ · Impresión.** CSS de impresión (`@media print`, `@page`) en formatos **A4 y Letter**, que se pueden elegir. Como alternativa, exportar la ficha en **HTML** (permiso de descargas dentro de Claude) para abrirla e imprimirla. **Sin librerías PDF pesadas**: el PDF lo genera el navegador al imprimir.
+- **C-2 ✅ · Estado de memorización calculado**, nunca manual. Se deriva del dominio demostrado (reglas de Maîtrisé y À réviser) y del estado FSRS de las cartas del elemento: por memorizar = sin evidencia o cartas nuevas; practicando = en aprendizaje o con repaso vencido; memorizado = Maîtrisé y cartas en repaso maduro. Los umbrales concretos los define ChatGPT.
+- **C-3 ✅ · *falloir*.** Id propio `falloir`, con `faut` como alias permanente. La migración (F1) traslada el progreso guardado bajo `faut` (`stats.verbs`, `prefs.lab.modal`, ids de cartas) sin perder ni duplicar nada, con pruebas de migración.
+- **C-4 ✅ · Imperativos validados verbo por verbo** (ChatGPT, antes de F3), incluidas las formas válidas de *vouloir* (veuille, veuillons, veuillez) y sus restricciones de uso: «veuillez» + infinitivo como fórmula de cortesía formal y escrita. Solo se muestran y aceptan formas validadas.
+- **C-5 ✅ · Variantes ortográficas válidas aceptadas** en la corrección (paie/paye y equivalentes). La tabla muestra una forma principal y su variante.
+- **C-6 ✅ · Dos campos separados:** `freq` (frecuencia estadística, siempre con la fuente citada; vacío si no hay fuente) y `priority` (prioridad pedagógica, decisión editorial). Nunca se deriva uno del otro.
+- **C-7/C-8 ✅ · Se conservan todos los verbos y sus etiquetas curriculares.** *coudre* va con FIA-1. parler, habiter y commencer se conservan, sin FIA-1. Ningún verbo se borra.
+
+### Conflictos pendientes
 - **C-9 · Afirmación vs. pregunta por audio.** La entonación de la voz sintética del navegador ante «?» no es fiable y varía según la voz y el sistema. Opciones:
   - audio grabado (más peso; fuentes con licencia);
   - entonación forzada por SSML, sin soporte general;
@@ -85,7 +77,6 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
   **Decisión pendiente.** Mientras tanto, no se presenta como evaluación auditiva fiable.
 - **C-10 · -tu quebequense.** Hay que decidir el alcance pedagógico: reconocimiento siempre, producción opcional y marcada como oral informal, nunca en las respuestas escritas formales ni en los exámenes. ChatGPT debe validar las restricciones gramaticales: solo preguntas cerradas, sin combinarlo con la inversión, uso con todas las personas.
 - **C-11 · Plan anterior.** El plan inicial ponía el vocabulario y la fonética en F5. Para cumplir «antes de F5»: fonética y lecciones en F2; biblioteca de vocabulario en F4 (junto con los artículos, que necesitan los sustantivos con género). Las cartas de los bloques esperan a FSRS (F5), para no migrarlas dos veces.
-- **C-8 · parler, habiter, commencer** no están en FIA-1. Se conservan, sin la etiqueta; no se borra nada.
 
 ### Dependencias
 - F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07 y F-06.
@@ -100,7 +91,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - El informe decía «no hay exportación ni importación». No es exacto: la v1 ya tenía «Copiar copia de seguridad» (al portapapeles) y «Restaurar» (pegando texto). Faltaba la descarga de un archivo, que la fase 0 añade.
 
 ## Pendiente menor
-- P2: «Reiniciar estadísticas» no crea copia previa. Proponer el mismo mecanismo que en Restaurar (no está incluido en la 1.1.1, para limitar el alcance).
+- **P1 · R-RESET · Respaldo recuperable antes de «Reiniciar estadísticas»** (requisito aprobado, sin implementar). Mismo mecanismo que Restaurar: copia previa completa y válida (con checksum) en `monfrancais-v1-prerestore`, reinicio atómico con reversión, botón «Deshacer». Si no se puede guardar la copia, no se reinicia. Pruebas: copia válida, deshacer recupera todo, fallo inyectado → nada cambia. **Fase:** la próxima versión que se autorice (propuesta: 1.1.2, antes de F1, porque protege el progreso).
 
 ## Riesgos
 - R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada.
