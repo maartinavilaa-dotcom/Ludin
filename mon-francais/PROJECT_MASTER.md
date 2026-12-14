@@ -62,11 +62,11 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) | Entregada (1.1.0 y 1.1.1); pendiente de auditoría |
-| 1 | Infraestructura: módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
-| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados | — |
-| 3 | Motor de conjugación + biblioteca de verbos (entrega incremental, sin esperar a los 100) | — |
+| 1 | Infraestructura (incluye `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
+| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08), ficha imprimible de tema (F-05) | — |
+| 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01) | — |
 | 4 | Biblioteca de artículos + laboratorio de artículos | — |
-| 5 | Mazos personalizados + FSRS + bandeja de selección | — |
+| 5 | Mazos personalizados + FSRS + bandeja de selección + centro «À mémoriser» (F-07) + cuadernillo imprimible (F-06) | — |
 | 6 | A2 progresivo, un módulo por entrega | — |
 | 7 | Laboratorio avanzado (pronominales, COD/COI, y, en) | — |
 | 8 | Exámenes, diagnóstico, conversaciones rediseñadas | — |

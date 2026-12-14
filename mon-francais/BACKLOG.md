@@ -39,6 +39,45 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
   - Origen hoy: `conjTable` dibuja 9 filas.
   - Pruebas: número de filas por tipo de verbo y tiempo, las 9 formas siguen presentes en los ejercicios, regresión del laboratorio.
 
+## Requisitos 2026-12-14 (auditados; ninguno implementado)
+Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin CSS de impresión, cartas Leitner solo con ids de temas y verbos.
+
+| Id | Requisito | Ya existe | Falta | Fase |
+|---|---|---|---|---|
+| F-02 | **FIA-1 como etiqueta curricular** (`tags:['FIA-1']` en el catálogo), filtro en la biblioteca y la práctica. 45 verbos. | 11 ya en `V`: avoir, être, aller, faire, manger, finir, venir, devoir, pouvoir, vouloir, prendre. *falloir* existe solo como modal `faut`. | 34 verbos: aimer, acheter, appeler, jeter, lancer, lever, payer, courir, dormir, mourir, ouvrir, partir, sortir, tenir, recevoir, savoir, voir, pleuvoir, attendre, boire, conduire, connaître, coudre, croire, dire, écrire, lire, mettre, perdre, répondre, rire, suivre, vivre; *falloir* como entrada de verbo. | Campo `tags` en F1; datos en F3 |
+| F-03 | **Fichas de verbo:** infinitivo, significado, grupo, regularidad, prioridad; présent + impératif (FIA-1); IPA, audio, aproximación, variantes de Québec; ejemplos, expresiones, errores. | Présent, conditionnel e imperativo de los 14; aproximación; audio TTS; ejemplos por complemento. | IPA, prioridad, ficha individual, expresiones y errores por verbo, el resto de los 34 verbos. | F3 (con F-01) |
+| F-04 | **Familias y modelos de conjugación:** aimer (-ER), finir (2º), attendre/perdre/répondre (-RE), acheter/lever (e→è), appeler/jeter (duplicación), manger (-geons), lancer (-çons), payer (y/i), partir/sortir/dormir, venir/tenir, prendre y derivados, mettre y derivados, ouvrir y derivados. Distinguir regla, tendencia y excepción. | Modelos implícitos: -er (parler), -ger, -cer (commencer), finir; tema t07. | El motor por modelos (ya previsto en F3) con estos modelos explícitos + irregulares sueltos (courir, mourir, recevoir, savoir, voir, boire, conduire, connaître, coudre, croire, dire, écrire, lire, rire, suivre, vivre) + impersonales (pleuvoir, falloir). | F3 |
+| F-05 | **Fichas imprimibles A4** (tema y verbo): sin interfaz, PDF. | Nada (`@media print` = 0). | CSS de impresión, plantilla de ficha. | Ficha de tema F2; ficha de verbo F3 |
+| F-06 | **Impresión múltiple y cuadernillo acumulativo:** por selección, nivel, categoría o pendientes de memorizar. | — | Requiere la bandeja de selección, el catálogo y el estado de memorización. | F5 |
+| F-07 | **Centro «À mémoriser»:** verbos y modelos, vocabulario, reglas, expresiones, fonética, excepciones y errores, Québec, cognados y falsos amigos. Clasificar por nivel, tema, prioridad, frecuencia validada y dominio; integrado con cartas y progreso. | Vocabulario por tema (tablas), errores frecuentes (`TAGS`), notas de Québec dispersas. | Tipos de elemento `expr`, `phon`, `cognate`, `false-friend`; campos `priority`, `freq` (con fuente) y `qc`; vista del centro. | Esquema F1; datos F3–F6; centro F5 |
+| F-08 | **Contenidos de clase** (añadir solo lo que falta) | -tu quebequense (t13, reconocimiento); comidas de Québec (t25); au/aux/à l' (t04); preguntas cerradas (t13); transporte básico (t19); hora básica (t20); prendre y aller en `V`. | Situar acciones en el tiempo; momentos del día; à/vers/environ/à peu près; avant/pendant/après; aller + au/à la/à l'/aux/**chez** como tema; ce/cet/cette/ces (está en FUT f4, sin lección); acciones habituales vs. puntuales; transportes ampliados; verbo *lire*. | A1, F2 (lecciones con el formato actual); *lire* en F3 |
+
+### Conflictos y decisiones pendientes
+- **C-1 · Imprimir dentro de Claude.** El visor de artifacts bloquea `window.print` y las descargas directas.
+  - Fuera de Claude (archivo local o un sitio propio): imprimir / guardar como PDF del navegador.
+  - Dentro de Claude: «Descargar ficha (.html)» con el permiso de descargas, para abrir e imprimir.
+  - Un PDF generado dentro de la app requeriría una librería de unos 300 KB. **Decisión pendiente.**
+- **C-2 · Tres sistemas de estado.**
+  - Ya acordados: estado declarado (No estudiado / En curso / Estudiado) y dominio demostrado (À réviser / Maîtrisé).
+  - Nuevo: por memorizar / practicando / memorizado.
+  - Propuesta: **derivar** el estado de memorización del estado FSRS de las cartas del elemento (nueva → aprendizaje → repaso maduro), no un cuarto estado manual. **Decisión pendiente.**
+- **C-3 · *falloir*.** Hoy es el modal `faut`. Hay que darle id de verbo `falloir` con un alias de `faut`, sin duplicarlo y conservando el progreso guardado como `faut`.
+- **C-4 · Imperativo «solo formas válidas».** Hay que validarlo verbo por verbo (ChatGPT):
+  - sin imperativo: pouvoir, falloir, pleuvoir;
+  - de uso raro: devoir;
+  - *vouloir* solo «veuillez», en registro formal;
+  - formas especiales: *avoir* aie/ayons/ayez (B-01), *savoir* sache/sachons/sachez, *être* sois/soyons/soyez.
+- **C-5 · Payer.** Dos formas válidas (paie/paye): el motor debe aceptar ambas y la tabla mostrar una principal y su variante.
+- **C-6 · «Frecuencia validada».** Requiere una fuente citada (corpus o lista de frecuencia). Sin fuente, el campo queda vacío; no se estima.
+- **C-7 · Coudre.** Es poco frecuente para A1, pero viene del material real. Va con la etiqueta FIA-1 y prioridad baja, salvo que se decida otra cosa.
+- **C-8 · parler, habiter, commencer** no están en FIA-1. Se conservan, sin la etiqueta; no se borra nada.
+
+### Dependencias
+- F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07 y F-06.
+- F3 (motor por modelos) → F-01, F-03, F-04 y *lire* (F-08).
+- F5 (FSRS + bandeja de selección) → F-06 y F-07.
+- F-05 de tema puede ir en F2 (no depende del motor).
+
 ## Correcciones de documentos propios
 - BACKUP_SCHEMA.json rev. 1 describía mal `stats.tags` (son enteros, no {ok,n}), `future` (claves f0…f15 con valores pend/conf/ref/est), `hist.ok` (booleano) y `prefs.lab`. La rev. 2 se contrastó con el código y se valida con jsonschema (SM-01).
 
@@ -63,5 +102,7 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 ## Esperando a ChatGPT (por fase)
 - Fase 1: taxonomía de errores ampliada; esquema de bloques de lección (Claude propone el borrador).
 - Fase 2: leyenda de pronunciación definitiva; ser/estar por complemento; revisión de todas las traducciones a «ustedes».
-- Fase 3: inventario de verbos (primer lote), casos de referencia de conjugación.
+- Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
+- F-07: fuente de frecuencia; listas de cognados y falsos amigos; prioridades pedagógicas.
+- F-08: contenido de las lecciones nuevas (tiempo, horas aproximadas, avant/pendant/après, aller + preposiciones y chez, demostrativos, habitual vs. puntual).
 - Fase 4: inventario de usos de los artículos y sus excepciones.
