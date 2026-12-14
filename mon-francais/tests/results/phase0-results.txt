@@ -1,5 +1,5 @@
 # Mon Français · resultados fase 0 + R-RESET (app 1.1.2)
-commit: 0a993ff (index.html con cambios sin confirmar)
+commit: 5de0ba8
 index.html sha256: 6ae3d3f21c7f3288…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
