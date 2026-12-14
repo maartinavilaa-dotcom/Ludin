@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), documented_weakness (comportamiento real aceptado hasta F1; la prueba confirma que ocurre), known_bug (error; la suite lo reproduce o está pendiente), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
   "suites": {
     "phase0-backup-export": {
@@ -23,18 +23,23 @@
     },
     "verify-backup": {
       "file": "tests/verify_backup.py",
-      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.1.json",
+      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.2.json",
       "expect": "sin FAIL, código 0"
     },
     "all": {
       "file": "tests/run-all.sh",
       "run": "tests/run-all.sh",
-      "expect": "RESULTADO GLOBAL: OK (incluye ambos ejemplos y la regeneración byte a byte)"
+      "expect": "RESULTADO GLOBAL: OK (incluye los 3 ejemplos y la regeneración byte a byte)"
     },
     "b11-restore": {
       "file": "tests/b11-restore.test.js",
       "run": "node tests/b11-restore.test.js",
       "expect": "32/32 PASS"
+    },
+    "r-reset": {
+      "file": "tests/r-reset.test.js",
+      "run": "node tests/r-reset.test.js",
+      "expect": "43/43 PASS"
     }
   },
   "cases": [
@@ -720,6 +725,307 @@
       "backlog": "B-09",
       "given": "Vous parlez (plural)",
       "expected": "Ustedes hablan (nunca «habláis»)"
+    },
+    {
+      "id": "RS-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "pedir el reinicio no cambia nada hasta confirmar"
+    },
+    {
+      "id": "RS-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "«Cancelar» no cambia nada"
+    },
+    {
+      "id": "RS-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "se conservan estados de temas, temas futuros y preferencias"
+    },
+    {
+      "id": "RS-04",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "se borran ejercicios, errores, historial y flashcards"
+    },
+    {
+      "id": "RS-05",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "el reinicio se escribió y verificó (almacenamiento = memoria)"
+    },
+    {
+      "id": "RV-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la copia previa supera parseBackup (checksum, versiones, resumen, datos)"
+    },
+    {
+      "id": "RV-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la copia previa contiene el progreso completo anterior, byte a byte, con su motivo"
+    },
+    {
+      "id": "RV-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la copia previa supera también el verificador Python independiente"
+    },
+    {
+      "id": "RS-06",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "el aviso confirma la copia y ofrece deshacer"
+    },
+    {
+      "id": "RS-07",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "sin errores de consola"
+    },
+    {
+      "id": "RR-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "tras recargar, el reinicio persiste"
+    },
+    {
+      "id": "RR-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "«Deshacer la última operación» recupera todo el progreso"
+    },
+    {
+      "id": "RR-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "deshacer guarda el estado reiniciado y conserva la copia original en la ranura 2"
+    },
+    {
+      "id": "RR-04",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "tras recargar, la recuperación persiste"
+    },
+    {
+      "id": "RR-05",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "cada copia automática se puede descargar"
+    },
+    {
+      "id": "RF-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "almacenamiento lleno (toda escritura falla): progreso intacto en almacenamiento y memoria; aviso «…no cambió»"
+    },
+    {
+      "id": "RF-01b",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "almacenamiento lleno (toda escritura falla): no se guardó nada"
+    },
+    {
+      "id": "RF-01c",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "almacenamiento lleno (toda escritura falla): tras recargar sigue el progreso original"
+    },
+    {
+      "id": "RF-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla la escritura del progreso: progreso intacto en almacenamiento y memoria; aviso «…no cambió»"
+    },
+    {
+      "id": "RF-02b",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla la escritura del progreso: la copia previa quedó guardada y es correcta"
+    },
+    {
+      "id": "RF-02c",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla la escritura del progreso: tras recargar sigue el progreso original"
+    },
+    {
+      "id": "RF-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la verificación de lo escrito no coincide: progreso intacto en almacenamiento y memoria; aviso «…no cambió»"
+    },
+    {
+      "id": "RF-03b",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la verificación de lo escrito no coincide: la copia previa quedó guardada y es correcta"
+    },
+    {
+      "id": "RF-03c",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la verificación de lo escrito no coincide: tras recargar sigue el progreso original"
+    },
+    {
+      "id": "RF-04",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla el dibujado con el estado reiniciado: progreso intacto en almacenamiento y memoria; aviso «…no cambió»"
+    },
+    {
+      "id": "RF-04b",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla el dibujado con el estado reiniciado: la copia previa quedó guardada y es correcta"
+    },
+    {
+      "id": "RF-04c",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "falla el dibujado con el estado reiniciado: tras recargar sigue el progreso original"
+    },
+    {
+      "id": "RF-05",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "si no se puede desplazar una copia, se aborta: progreso y copias existentes intactos"
+    },
+    {
+      "id": "RV-04",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "si el progreso actual no se puede respaldar de forma válida, el reinicio se rechaza y se explica el motivo"
+    },
+    {
+      "id": "RV-05",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "lo mismo para «Restaurar» (A-04): no se reemplaza un progreso que no se puede respaldar"
+    },
+    {
+      "id": "RO-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "una segunda operación desplaza la copia anterior a la ranura 2"
+    },
+    {
+      "id": "RO-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "tres copias distintas en las 3 ranuras"
+    },
+    {
+      "id": "RO-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "una copia con datos idénticos a la última no se duplica ni desplaza las demás"
+    },
+    {
+      "id": "RO-04a",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "restaurar tras un reinicio sin cambios tampoco duplica la copia (se compara el contenido, no la hora)"
+    },
+    {
+      "id": "RO-04",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "con las 3 ranuras llenas, solo se descarta la más antigua, y después de guardar la nueva"
+    },
+    {
+      "id": "RO-05",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la lista de copias automáticas muestra 3 copias válidas"
+    },
+    {
+      "id": "RO-06",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "restaurar desde una ranura anterior funciona (validada con parseBackup)"
+    },
+    {
+      "id": "RO-07",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "las 3 copias superan el verificador Python"
+    },
+    {
+      "id": "RG-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "la copia previa escrita por la 1.1.1 se conserva (se desplaza a la ranura 2), no se sobrescribe"
+    },
+    {
+      "id": "RG-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "y se puede restaurar"
+    },
+    {
+      "id": "RG-03",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "a 390 px no hay desplazamiento horizontal ni errores"
+    },
+    {
+      "id": "RY-01",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "tras un reinicio correcto se sincroniza el estado reiniciado"
+    },
+    {
+      "id": "RY-02",
+      "kind": "technical",
+      "suite": "r-reset",
+      "status": "pass",
+      "then": "si el reinicio falla, nunca se sube un estado reiniciado"
     }
   ]
 }

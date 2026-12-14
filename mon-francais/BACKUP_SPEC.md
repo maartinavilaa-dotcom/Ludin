@@ -91,7 +91,7 @@ salida   : "fnv1a32:" + h en hexadecimal, 8 dígitos, minúsculas
   - **No** protege contra una modificación intencionada, porque cualquiera puede recalcularlo.
   - 32 bits: la probabilidad de una colisión accidental es de aproximadamente 1 entre 4 300 millones.
 
-## 4. Validación al restaurar (app 1.1.1)
+## 4. Validación al restaurar (app 1.1.1; transacción ampliada en la 1.1.2)
 
 **Restaurar** primero lee y valida **todo** el texto pegado (`parseBackup`), sin modificar nada. Solo si todo es válido pasa a la restauración atómica (§4.2). Cualquier rechazo deja el almacenamiento, la copia previa y el estado en memoria idénticos byte a byte (RJ-ALL, 64 casos).
 
@@ -135,12 +135,15 @@ salida   : "fnv1a32:" + h en hexadecimal, 8 dígitos, minúsculas
 - En las mutaciones de `data`, el checksum y el resumen se recalculan con una tercera implementación (Node), para que solo falle la regla que se está probando.
 - Los dos aceptan y rechazan exactamente lo esperado en los 73 casos (DF-ALL).
 
-### 4.2 Restauración atómica
+### 4.2 Transacción atómica (restaurar, deshacer y reiniciar estadísticas)
 
-Pasos, en este orden:
+Desde la 1.1.2 las tres operaciones que sustituyen progreso usan la misma función (`applyAtomic`). Pasos, en este orden:
 
-1. **Copia previa.** Se guarda el estado actual como un respaldo completo, con checksum, en `localStorage['monfrancais-v1-prerestore']`, y se verifica leyéndolo.
-   - Si no se puede guardar, se aborta sin cambiar nada (AT-04).
+0. **Validar la copia previa.** El estado actual se empaqueta como respaldo completo (con checksum y `note: "Antes de: …"`) y se valida con `parseBackup`, la misma validación que un archivo importado. Si no la supera, **no se cambia nada** y se muestran los motivos (RV-04, RV-05). Caso posible solo con un almacenamiento dañado o editado a mano que la carga tolerante conservó (A-03, F1): la operación queda bloqueada hasta exportar con «Copiar copia de seguridad».
+1. **Copia previa con rotación.** Se conservan las **3 copias más recientes**: `monfrancais-v1-prerestore` (la última; misma clave que la 1.1.1), `…-prerestore-2` y `…-prerestore-3`.
+   - Se desplazan desde la más antigua (2→3, 1→2), verificando cada escritura; solo después se escribe y verifica la nueva. Un fallo a mitad no pierde ninguna copia existente; solo se descarta la 3.ª más antigua (RO-01…RO-04, RF-05).
+   - Si el contenido (sin `savedAt`) es idéntico al de la última copia, no se duplica (RO-03, RO-04a).
+   - Si no se puede guardar, se aborta sin cambiar nada (AT-04, RF-01).
 2. **Aplicar en memoria.** El estado nuevo se construye con `savedAt` actualizado.
 3. **Prueba de dibujado.** Se dibujan con el estado nuevo el laboratorio, el temario, una lección, Más adelante, la práctica, la cola de cartas y Progreso.
 4. **Escritura** en `localStorage['monfrancais-v1']`.
@@ -149,7 +152,9 @@ Pasos, en este orden:
 
 Si algo falla en los pasos 2–5, el estado en memoria y el texto original del almacenamiento se reponen exactamente, y el aviso dice «se deshizo. Tu progreso no cambió.». Se probaron los tres fallos inyectados (AT-01 dibujado, AT-02 escritura, AT-03 verificación), y en los tres el progreso sigue igual después de recargar.
 
-**Deshacer.** «Deshacer la última restauración» restaura la copia previa por el mismo camino: validación completa y restauración atómica. Por eso, a su vez, guarda el estado que se deshace (UN-01 a UN-05).
+**Deshacer.** «Deshacer la última operación» restaura la copia más reciente por el mismo camino: validación completa y transacción atómica. Por eso, a su vez, guarda el estado que se deshace (UN-01 a UN-05, RR-02, RR-03). La lista «Copias automáticas» permite restaurar o descargar cualquiera de las 3 (RO-06, RR-05).
+
+**Reiniciar estadísticas (1.1.2).** Doble confirmación. Conserva `status`, `future` y `prefs`; vacía `stats`, `hist` y `cards`. Los mismos fallos inyectados (almacenamiento lleno, escritura, verificación, dibujado) dejan el progreso igual en memoria, en almacenamiento y tras recargar (RF-01…RF-04). La sincronización solo sube el estado reiniciado si la transacción se confirmó (RY-01, RY-02).
 
 ### 4.3 Al abrir la app (carga tolerante)
 
@@ -176,13 +181,17 @@ Un progreso válido no produce avisos ni cambios (LD-05, LD-06).
 - La validación es **estructural**. No comprueba la coherencia entre campos (por ejemplo `ok > n`); el verificador lo señala como WARN.
 - Las claves de `stats.topics`, `stats.verbs` y `cards` no se contrastan con el catálogo, porque la fase 1 introduce ids nuevos con alias.
 - Si el navegador no permite almacenamiento, no se puede restaurar: no hay dónde guardar la copia previa.
-- «Reiniciar estadísticas» no crea copia previa (fuera del alcance de B-11; anotado en BACKLOG).
+- Si el estado actual no es estrictamente válido (A-03), restaurar y reiniciar se rechazan (seguro, pero bloqueante); la corrección es de F1.
+- Las copias automáticas viven en el mismo almacenamiento que el progreso: si el navegador lo borra, se pierden también. No sustituyen al archivo descargado.
+- `save()` no avisa si falla una escritura ordinaria (A-02, F1).
 
 ## 5. Compatibilidad
 
 | Origen → destino | Resultado | Caso |
 |---|---|---|
-| Texto de «Copiar copia de seguridad» (1.0, 1.1.x) → Restaurar 1.1.1 | ✅ Si es válido | BC-01 |
+| Texto de «Copiar copia de seguridad» (1.0, 1.1.x) → Restaurar 1.1.1/1.1.2 | ✅ Si es válido | BC-01 |
+| Archivo 1.1.2 ↔ 1.1.0/1.1.1 | ✅ Mismo formato 1 y mismo `data` (checksum del ejemplo idéntico) | run-all: verificador sobre los 3 ejemplos |
+| Copia previa escrita por la 1.1.1 → abrir 1.1.2 | ✅ Se conserva, se desplaza a la ranura 2 y se puede restaurar | RG-01, RG-02 |
 | Archivo 1.1.0 → Restaurar 1.1.1 | ✅ | BC-09, DF ok-env10 |
 | Archivo 1.1.1 → Restaurar 1.1.0 | ✅ (mismo formato 1) | BC-08 |
 | Archivo 1.1.x completo → Restaurar 1.0.0 | ❌ No conoce la cabecera. ✅ Acepta su campo `data` | BC-02, BC-10, BC-03 |
@@ -191,11 +200,11 @@ Un progreso válido no produce avisos ni cambios (LD-05, LD-06).
 | localStorage dañado por B-11 en la 1.1.0 → abrir 1.1.1 | ✅ La app funciona; original conservado | LD-01 |
 | Ida y vuelta exportar → restaurar → exportar | ✅ Mismo `data`, checksum y summary | RT-01, RT-02 |
 
-Ni la 1.1.0 ni la 1.1.1 cambiaron la forma del estado ni el formato del archivo (`schemaVersion` 1). La 1.1.1 solo añade dos claves auxiliares de almacenamiento: `monfrancais-v1-prerestore` y `monfrancais-v1-damaged`.
+Ni la 1.1.0 ni la 1.1.1 cambiaron la forma del estado ni el formato del archivo (`schemaVersion` 1). La 1.1.1 solo añade dos claves auxiliares de almacenamiento: `monfrancais-v1-prerestore` y `monfrancais-v1-damaged`. La 1.1.2 añade `monfrancais-v1-prerestore-2` y `-3`; la 1.1.1 las ignora. El respaldo puede llevar un campo `note` (ya permitido por el esquema).
 
 ## 6. Respaldo de ejemplo anonimizado
 
-- `samples/backup-sample-anon-v1.1.1.json` (y su predecesor v1.1.0) es **sintético**: no deriva de los datos de ninguna persona.
+- `samples/backup-sample-anon-v1.1.2.json` (y sus predecesores v1.1.1 y v1.1.0, con el mismo `data` y checksum) es **sintético**: no deriva de los datos de ninguna persona.
 - Lo genera `tests/make-sample.js`:
   1. construye un estado con ids reales de la app (temas, verbos, etiquetas, cartas de los tres tipos `v-`, `r-` y `c-`) y valores plausibles;
   2. lo carga en la app;

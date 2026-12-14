@@ -19,7 +19,7 @@ const sd=JSON.parse(JSON.stringify(seed));for(const k of Object.keys(sd))ok(JSON
 const h=await p.evaluate(d=>window.__mf.bkHash(JSON.stringify(d)),f.data);ok(h===f.checksum,'checksum '+f.checksum);
 ok(f.summary.topicStatuses===3&&f.summary.exercises===17&&f.summary.correct===8&&f.summary.history===1&&f.summary.cards===1,'resumen '+JSON.stringify(f.summary));
 // restaurar: reiniciar y pegar archivo
-await p.click('#rsask');await p.click('#rsyes');await p.click('summary:has-text("Copia de seguridad")').catch(()=>{});
+await p.click('#rsask');await p.click('#rsyes');if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
 let after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));ok(after.stats.n===0&&after.status.t08==='dom','reinicio borra estadísticas y conserva estados');
 await p.fill('#bkin',txt);await p.click('#bkload');
 after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.savedAt;return c};

@@ -8,7 +8,10 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 - [ ] **P0** Comprobar en el dispositivo del usuario que la descarga funciona dentro de Claude. Si no, usar «Copiar copia de seguridad» y guardar el texto.
 - [ ] **P0** ChatGPT audita BACKUP_SCHEMA.json (rev. 2), BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados.
 - [x] **P0** Decisión B-11: crítico y bloqueante de F0. Corregido en la 1.1.1.
-- [ ] **P0** Auditoría independiente de la 1.1.1 (ChatGPT).
+- [x] **P0** Auditoría independiente de la 1.1.1 (ChatGPT): SHA-256 20/20, HTML idéntico, ejemplos válidos. Pendiente en su lado: pruebas en navegador, compatibilidad histórica, respaldo real.
+- [x] **P0** R-RESET (1.1.2): reinicio de estadísticas con copia previa validada, atómico, con «Deshacer».
+- [ ] **P0** Auditoría de la 1.1.2 (ChatGPT).
+- [ ] **P0** Validación del respaldo real del usuario (requisito para autorizar F1).
 
 ## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
 | Id | Tipo | Descripción | Origen en el código |
@@ -39,7 +42,7 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
   - Origen hoy: `conjTable` dibuja 9 filas.
   - Pruebas: número de filas por tipo de verbo y tiempo, las 9 formas siguen presentes en los ejercicios, regresión del laboratorio.
 
-## Requisitos 2026-12-14 (auditados; ninguno implementado)
+## Requisitos 2026-12-14 (auditados; ninguno implementado salvo R-RESET)
 Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin CSS de impresión, cartas Leitner solo con ids de temas y verbos.
 
 | Id | Requisito | Ya existe | Falta | Fase |
@@ -58,6 +61,8 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 | F-12 | **Bloques acumulativos de 100 palabras:** IPA, audio, traducción, técnica de memorización, flashcards, ejercicios. | Vocabulario disperso en las tablas de los temas, sin ids propios. | Biblioteca de vocabulario con ids estables; bloques como **colecciones ordenadas de ids** (no copias); lista y orden validados por ChatGPT. | Datos y biblioteca F4; cartas y ejercicios F5 |
 | F-13 | **Integración** de F-09 a F-12 con «À mémoriser» (F-07) y las fichas imprimibles (F-05, F-06). | — | Cada elemento nuevo lleva nivel, tema, `tags` (FIA-1) y prioridad, para aparecer en el centro, las fichas y el cuadernillo. | Según el elemento; centro y cuadernillo F5 |
 
+| F-14 | **Contenidos de clase recientes** (auditados en la 1.1.2, sin duplicar) | *il faut* + infinitivo: ya existe (t16 «formes impersonnelles», t17 «obligations…»; 18 apariciones). Imperativo (t21). | **Receta:** instrucciones (imperativo/infinitivo) y comprensión auditiva; **vocabulario culinario** (ingredientes, utensilios, acciones); **cantidades** (une poignée de, une cuillère de, une pincée de… + *de* sin artículo, enlaza con t04); **antónimos** y el **prefijo inversivo dé-** (faire/défaire, couvrir/découvrir; con excepciones: no todo *dé-* es inversivo); **ejercicio verdadero/falso** (tipo nuevo). Solo se añade *il faut* como ejemplos de receta en t16/t17. | Lecciones F2; vocabulario culinario como elementos del catálogo F4; verdadero/falso: propuesta F2 |
+
 **Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
 
 ### Decisiones tomadas (2026-12-14)
@@ -70,13 +75,18 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - **C-7/C-8 ✅ · Se conservan todos los verbos y sus etiquetas curriculares.** *coudre* va con FIA-1. parler, habiter y commencer se conservan, sin FIA-1. Ningún verbo se borra.
 
 ### Conflictos pendientes
-- **C-9 · Afirmación vs. pregunta por audio.** La entonación de la voz sintética del navegador ante «?» no es fiable y varía según la voz y el sistema. Opciones:
-  - audio grabado (más peso; fuentes con licencia);
-  - entonación forzada por SSML, sin soporte general;
-  - ejercicio limitado a pares en los que la voz probada sí distingue la entonación, avisando de la limitación.
-  **Decisión pendiente.** Mientras tanto, no se presenta como evaluación auditiva fiable.
-- **C-10 · -tu quebequense.** Hay que decidir el alcance pedagógico: reconocimiento siempre, producción opcional y marcada como oral informal, nunca en las respuestas escritas formales ni en los exámenes. ChatGPT debe validar las restricciones gramaticales: solo preguntas cerradas, sin combinarlo con la inversión, uso con todas las personas.
-- **C-11 · Plan anterior.** El plan inicial ponía el vocabulario y la fonética en F5. Para cumplir «antes de F5»: fonética y lecciones en F2; biblioteca de vocabulario en F4 (junto con los artículos, que necesitan los sustantivos con género). Las cartas de los bloques esperan a FSRS (F5), para no migrarlas dos veces.
+- **C-9 ✅ (2026-12-14) · Audio de entonación.** Solo **audio humano validado** sirve para *evaluar* afirmación vs. pregunta. La voz sintética (TTS) no validada solo se usa para *practicar*, y se indica. Pendiente: fuente del audio humano (licencia) — sin ella, el ejercicio no evalúa.
+- **C-10 ✅ (2026-12-14) · -tu quebequense.** Obligatorio en **reconocimiento**; opcional en **producción oral informal**; excluido de la **escritura formal** (y de sus correcciones). Pendiente (ChatGPT): validar restricciones y usos, incluidos los casos con nous/vous, **sin prohibiciones absolutas** no comprobadas.
+- **C-11 ✅ (2026-12-14) · Reparto por fases.** Fundamentos y fonética en **F2**; biblioteca de vocabulario y bloques de 100 palabras en **F4**; FSRS, cartas y centro «À mémoriser» en **F5**.
+
+### Memorización (provisional, F5)
+- **Memorizado** = dominio demostrado (≥10 respuestas, ≥90 % de aciertos, ≥3 días, ≥3 producciones correctas) **y** FSRS: retención estimada ≥90 %, estabilidad ≥21 días, sin repaso vencido.
+- Umbrales configurables. Memorizado ≠ dominio lingüístico: la app no lo presenta como tal.
+
+### Pendiente
+- C-9: fuente de audio humano validado (ChatGPT/usuario).
+- C-10: validación de las restricciones del -tu, también con nous/vous.
+- F-14: fase del tipo de ejercicio verdadero/falso (propuesta: F2).
 
 ### Dependencias
 - F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07 y F-06.
@@ -90,12 +100,21 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 ## Corrección del informe técnico
 - El informe decía «no hay exportación ni importación». No es exacto: la v1 ya tenía «Copiar copia de seguridad» (al portapapeles) y «Restaurar» (pegando texto). Faltaba la descarga de un archivo, que la fase 0 añade.
 
+## Auditoría estática de la 1.1.1 (hallazgos A-01…A-05)
+| Id | Hallazgo | Estado | Fase y dependencia |
+|---|---|---|---|
+| A-01 | «Reiniciar estadísticas» borraba sin respaldo. | ✅ Resuelto en la 1.1.2 (R-RESET). | — |
+| A-02 | `save()` silencia los errores de persistencia (almacenamiento lleno = el progreso de la sesión no se guarda y no se avisa). | Abierto. **No** se tocó en la 1.1.2 (alcance). | F1: capa de persistencia con errores visibles y reintento. |
+| A-03 | `repairState` no valida todos los valores internos (p. ej. `hist[].ok:1` sobrevive a la carga). | Abierto. Interacción con la 1.1.2: si el estado guardado tiene un valor así, la copia previa no supera `parseBackup` y **Restaurar y Reiniciar se rechazan** sin cambiar nada (se avisa y se propone «Copiar copia de seguridad»). Seguro, pero bloqueante para ese usuario. | F1: validación estricta en la carga con cuarentena; depende de la migración v1→v2. |
+| A-04 | `restoreData` no validaba la copia previa con `parseBackup`. | ✅ Resuelto en la 1.1.2: Restaurar, Deshacer y Reiniciar comparten la misma transacción (`applyAtomic`), que valida la copia previa antes de cualquier cambio. Se declara aquí porque amplía el arreglo a Restaurar. | — |
+| A-05 | La sincronización reemplaza el estado completo. | Abierto = **R-02**. | F1 (fusión por elemento). |
+
 ## Pendiente menor
-- **P1 · R-RESET · Respaldo recuperable antes de «Reiniciar estadísticas»** (requisito aprobado, sin implementar). Mismo mecanismo que Restaurar: copia previa completa y válida (con checksum) en `monfrancais-v1-prerestore`, reinicio atómico con reversión, botón «Deshacer». Si no se puede guardar la copia, no se reinicia. Pruebas: copia válida, deshacer recupera todo, fallo inyectado → nada cambia. **Fase:** la próxima versión que se autorice (propuesta: 1.1.2, antes de F1, porque protege el progreso).
+- ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
 
 ## Riesgos
 - R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada.
-- R-02: la sincronización con Claude reemplaza el estado entero (gana el último). Puede perder progreso entre dispositivos. Fase 1: fusión por elemento.
+- R-02 (= A-05): la sincronización con Claude reemplaza el estado entero (gana el último). Puede perder progreso entre dispositivos. Fase 1: fusión por elemento.
 - R-03: cada origen (artifact, archivo local, otro dominio) tiene su propio almacenamiento. Hay que mantener el mismo slug del artifact.
 - R-04: formas verbales escritas a mano; al crecer, posibles erratas. Fase 3: motor + referencias.
 - R-05: la separación raíz/terminación de los irregulares debe guardarse como dato pedagógico.

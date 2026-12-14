@@ -1,6 +1,6 @@
-# Mon Français · resultados fase 0 (app 1.1.1)
-commit: 68a4c79
-index.html sha256: 861da4b37a711b18…
+# Mon Français · resultados fase 0 + R-RESET (app 1.1.2)
+commit: 0a993ff (index.html con cambios sin confirmar)
+index.html sha256: 6ae3d3f21c7f3288…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
 == b11-restore
@@ -9,13 +9,13 @@ PASS RJ-ALL 64/64 copias inválidas: localStorage, copia previa y estado en memo
 PASS RJ-MSG 64/64: el aviso dice que se rechazó y que el progreso no cambió
 PASS RJ-RELOAD tras recargar: mismo progreso y ningún error (antes, B-11 rompía la app) 
 PASS RJ-LIST el aviso enumera los campos que faltan
-PASS AT-01 fallo al dibujar las vistas (probe): progreso intacto en almacenamiento y memoria; aviso «La restauración falló (fallo inyectado al dibujar) y se deshizo. Tu progreso no cambió.…»
+PASS AT-01 fallo al dibujar las vistas (probe): progreso intacto en almacenamiento y memoria; aviso «La operación falló (fallo inyectado al dibujar) y se deshizo. Tu progreso no cambió.…»
 PASS AT-01b fallo al dibujar las vistas (probe): la copia previa existe y contiene el progreso anterior
 PASS AT-01c fallo al dibujar las vistas (probe): tras recargar sigue el progreso original
-PASS AT-02 fallo al escribir el progreso: progreso intacto en almacenamiento y memoria; aviso «La restauración falló (QuotaExceededError inyectado) y se deshizo. Tu progreso no cambió.…»
+PASS AT-02 fallo al escribir el progreso: progreso intacto en almacenamiento y memoria; aviso «La operación falló (QuotaExceededError inyectado) y se deshizo. Tu progreso no cambió.…»
 PASS AT-02b fallo al escribir el progreso: la copia previa existe y contiene el progreso anterior
 PASS AT-02c fallo al escribir el progreso: tras recargar sigue el progreso original
-PASS AT-03 la lectura de verificación no coincide: progreso intacto en almacenamiento y memoria; aviso «La restauración falló (la escritura no se pudo verificar) y se deshizo. Tu progreso no cam…»
+PASS AT-03 la lectura de verificación no coincide: progreso intacto en almacenamiento y memoria; aviso «La operación falló (la escritura no se pudo verificar) y se deshizo. Tu progreso no cambió…»
 PASS AT-03b la lectura de verificación no coincide: la copia previa existe y contiene el progreso anterior
 PASS AT-03c la lectura de verificación no coincide: tras recargar sigue el progreso original
 PASS AT-04 si no se puede guardar la copia previa, no se restaura nada
@@ -38,8 +38,54 @@ PASS RM-02 copia remota válida y más reciente: se aplica (comportamiento anter
 PASS RM-03 navegador vacío y copia remota dañada: se recupera lo válido y se guarda el original
 32/32 PASS
 
+== r-reset
+PASS RS-01 pedir el reinicio no cambia nada hasta confirmar
+PASS RS-02 «Cancelar» no cambia nada
+PASS RS-03 se conservan estados de temas, temas futuros y preferencias
+PASS RS-04 se borran ejercicios, errores, historial y flashcards
+PASS RS-05 el reinicio se escribió y verificó (almacenamiento = memoria)
+PASS RV-01 la copia previa supera parseBackup (checksum, versiones, resumen, datos)
+PASS RV-02 la copia previa contiene el progreso completo anterior, byte a byte, con su motivo
+PASS RV-03 la copia previa supera también el verificador Python independiente
+PASS RS-06 el aviso confirma la copia y ofrece deshacer
+PASS RS-07 sin errores de consola 
+PASS RR-01 tras recargar, el reinicio persiste
+PASS RR-02 «Deshacer la última operación» recupera todo el progreso
+PASS RR-03 deshacer guarda el estado reiniciado y conserva la copia original en la ranura 2
+PASS RR-04 tras recargar, la recuperación persiste
+PASS RR-05 cada copia automática se puede descargar
+PASS RF-01 almacenamiento lleno (toda escritura falla): progreso intacto en almacenamiento y memoria; aviso «No se pudo guardar la copia previa (¿almacenamiento lleno?). No se rei…»
+PASS RF-01b almacenamiento lleno (toda escritura falla): no se guardó nada
+PASS RF-01c almacenamiento lleno (toda escritura falla): tras recargar sigue el progreso original
+PASS RF-02 falla la escritura del progreso: progreso intacto en almacenamiento y memoria; aviso «La operación falló (escritura fallida) y se deshizo. Tu progreso no ca…»
+PASS RF-02b falla la escritura del progreso: la copia previa quedó guardada y es correcta
+PASS RF-02c falla la escritura del progreso: tras recargar sigue el progreso original
+PASS RF-03 la verificación de lo escrito no coincide: progreso intacto en almacenamiento y memoria; aviso «La operación falló (la escritura no se pudo verificar) y se deshizo. T…»
+PASS RF-03b la verificación de lo escrito no coincide: la copia previa quedó guardada y es correcta
+PASS RF-03c la verificación de lo escrito no coincide: tras recargar sigue el progreso original
+PASS RF-04 falla el dibujado con el estado reiniciado: progreso intacto en almacenamiento y memoria; aviso «La operación falló (fallo al dibujar) y se deshizo. Tu progreso no cam…»
+PASS RF-04b falla el dibujado con el estado reiniciado: la copia previa quedó guardada y es correcta
+PASS RF-04c falla el dibujado con el estado reiniciado: tras recargar sigue el progreso original
+PASS RF-05 si no se puede desplazar una copia, se aborta: progreso y copias existentes intactos
+PASS RV-04 si el progreso actual no se puede respaldar de forma válida, el reinicio se rechaza y se explica el motivo
+PASS RV-05 lo mismo para «Restaurar» (A-04): no se reemplaza un progreso que no se puede respaldar
+PASS RO-01 una segunda operación desplaza la copia anterior a la ranura 2
+PASS RO-02 tres copias distintas en las 3 ranuras
+PASS RO-03 una copia con datos idénticos a la última no se duplica ni desplaza las demás
+PASS RO-04a restaurar tras un reinicio sin cambios tampoco duplica la copia (se compara el contenido, no la hora)
+PASS RO-04 con las 3 ranuras llenas, solo se descarta la más antigua, y después de guardar la nueva
+PASS RO-05 la lista de copias automáticas muestra 3 copias válidas
+PASS RO-06 restaurar desde una ranura anterior funciona (validada con parseBackup)
+PASS RO-07 las 3 copias superan el verificador Python
+PASS RG-01 la copia previa escrita por la 1.1.1 se conserva (se desplaza a la ranura 2), no se sobrescribe
+PASS RG-02 y se puede restaurar
+PASS RG-03 a 390 px no hay desplazamiento horizontal (ancho 390) ni errores
+PASS RY-01 tras un reinicio correcto se sincroniza el estado reiniciado
+PASS RY-02 si el reinicio falla, nunca se sube un estado reiniciado
+43/43 PASS
+
 == phase0-backup-export
-PASS nombre de archivo mon-francais-respaldo-2026-12-07.json
+PASS nombre de archivo mon-francais-respaldo-2026-12-14.json
 PASS cabecera del respaldo
 PASS data idéntico a localStorage
 PASS campo conservado: status
@@ -57,7 +103,7 @@ PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
 PASS restaurar formato antiguo (texto copiado)
 PASS sin scroll horizontal a 390 px
 PASS sin errores de consola 
-PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-07.json
+PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-14.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
 21/21 PASS
@@ -127,6 +173,20 @@ errors []
 errors []
 bad 0 []
 undef 0 []
+
+== verify_backup.py · samples/backup-sample-anon-v1.1.2.json
+PASS JSON válido
+PASS format = mon-francais-backup
+PASS schemaVersion = 1 (esperado 1)
+PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
+PASS dataVersion = 1 (esperado 1)
+PASS app = 'Mon Français' (esperado 'Mon Français')
+PASS data solo contiene enteros (serialización idéntica a JavaScript)
+PASS checksum recalculado fnv1a32:e746deb4 / declarado fnv1a32:e746deb4
+PASS summary coincide con data
+PASS data.stats existe (regla de la app al restaurar)
+PASS coherencia semántica
+PASS válido contra BACKUP_SCHEMA.json
 
 == verify_backup.py · samples/backup-sample-anon-v1.1.1.json
 PASS JSON válido

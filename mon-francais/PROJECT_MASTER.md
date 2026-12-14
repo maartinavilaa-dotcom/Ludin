@@ -16,6 +16,8 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Niveles: orientación MCER. A1 y A2 activos; B1–C2 solo como itinerarios futuros. Sin equivalencias oficiales con Francisation Québec.
 - Que un contenido se haya presentado en clase (o lleve la etiqueta FIA-1) no lo marca como estudiado ni dominado.
 - Nunca afirmar dominio lingüístico, evaluación fonética ni certificación oficial sin evidencia suficiente.
+- **-tu quebequense (C-10):** obligatorio en reconocimiento, opcional en producción oral informal, excluido de la escritura formal. Restricciones y usos (también con nous/vous) validados por ChatGPT, sin prohibiciones absolutas no comprobadas.
+- **Entonación (C-9):** solo el audio humano validado sirve para evaluar; la voz sintética no validada es solo práctica.
 
 ## 3. Presentación
 - Colores fijos: francés **azul**, español **verde**, pronunciación **morado**, cambios y correcciones **rojo**.
@@ -29,6 +31,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - **Maîtrisé (provisional):** ≥10 respuestas evaluables, ≥90 % de aciertos, ≥3 días distintos y ≥3 producciones correctas.
 - **À réviser:** repaso vencido o deterioro demostrado.
 - Los umbrales son configurables. El usuario puede forzar un estado, pero la app muestra que es declarado.
+- **Memorizado (provisional, F5):** Maîtrisé **y** FSRS con retención ≥90 %, estabilidad ≥21 días y sin repaso vencido. Configurable. Memorizado no equivale a dominio lingüístico.
 - **Dificultad:** básica = reconocimiento, una regla; intermedia = producción guiada, combinación de reglas estudiadas; desafiante = producción autónoma y contextualizada.
 - **Prerrequisitos:** se aplican a los ejercicios guiados. La exploración libre y el diagnóstico no tienen restricciones. Nunca se evalúa como enseñado un contenido pendiente.
 - **Texto libre:** si no se puede evaluar con fiabilidad, se dice y se ofrece una respuesta modelo y una rúbrica. Nada de evaluar por palabra clave.
@@ -59,7 +62,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Copia automática antes de cada migración.
 - Importación validada; fusión por elemento sin duplicar eventos ni perder historiales.
 - Toda operación que borre o sustituya progreso (restaurar, reiniciar estadísticas, migrar) guarda antes una copia recuperable y es atómica con reversión.
-- Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`). Restauración con validación completa, copia previa, atomicidad y reversión (desde la 1.1.1, `BACKUP_SPEC.md` §4).
+- Exportación JSON (desde la v1.1, esquema en `BACKUP_SCHEMA.json`). Restauración con validación completa, copia previa, atomicidad y reversión (desde la 1.1.1, `BACKUP_SPEC.md` §4). Desde la 1.1.2, Reiniciar estadísticas usa la misma transacción; la copia previa se valida con `parseBackup` antes de cualquier cambio y se conservan las 3 copias automáticas más recientes.
 - localStorage persistente no sustituye los respaldos exportados.
 - Origen estable: el artifact de Claude (mismo slug) o un único sitio. Cada origen tiene su propio almacenamiento.
 
@@ -72,9 +75,9 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 ## 8. Fases
 | Fase | Contenido | Estado |
 |---|---|---|
-| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) | Entregada (1.1.0 y 1.1.1); pendiente de auditoría |
-| 1 | Infraestructura (incluye `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
-| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09), auditoría de fundamentos A1 y fonética (F-10), mots transparents (F-11), ficha imprimible de tema (F-05) | — |
+| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) + R-RESET (reinicio seguro) | Entregada (1.1.0, 1.1.1, 1.1.2); 1.1.1 auditada; 1.1.2 pendiente de auditoría; falta validar el respaldo real |
+| 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
+| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09, F-14), auditoría de fundamentos A1 y fonética (F-10, C-11), mots transparents (F-11), ficha imprimible de tema (F-05) | — |
 | 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01) | — |
 | 4 | Biblioteca de artículos + laboratorio de artículos + biblioteca de vocabulario y bloques de 100 palabras (F-12) | — |
 | 5 | Mazos personalizados + FSRS + bandeja de selección + centro «À mémoriser» (F-07) + cuadernillo imprimible (F-06) | — |
@@ -86,7 +89,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 Orden de prioridades: proteger el progreso → infraestructura → corregir A1 → verbos y artículos → mazos → A2 progresivo.
 
 ## 9. Archivos del proyecto
-- `index.html`: la app (v1.1.1).
+- `index.html`: la app (v1.1.2).
 - `BACKUP_SCHEMA.json`: esquema del archivo de respaldo.
 - `CHANGELOG.md`, `BACKLOG.md`, `TEST_CASES.json`.
 - `tests/`: pruebas automáticas (Node + Playwright).

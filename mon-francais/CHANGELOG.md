@@ -2,6 +2,41 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.1.2 · 2026-12-14 · R-RESET (reinicio de estadísticas seguro)
+
+### Cambios en la app
+- **«Reiniciar estadísticas» ya no borra sin respaldo** (A-01). Usa la misma transacción atómica que Restaurar:
+  1. la copia previa completa se **valida con `parseBackup`** antes de tocar nada; si el progreso actual no la supera, no se cambia nada y se muestran los motivos;
+  2. se guarda y se verifica la copia previa;
+  3. se aplica en memoria, se dibujan todas las vistas, se escribe y se verifica;
+  4. ante cualquier fallo, reversión exacta («se deshizo. Tu progreso no cambió.»).
+- Comportamiento acordado: conserva estados de temas, temas futuros y preferencias; vacía ejercicios, errores, historial y flashcards. Doble confirmación sin cambios.
+- **Copias automáticas con rotación:** se guardan las 3 más recientes (`monfrancais-v1-prerestore`, `-2`, `-3`), desplazadas desde la más antigua y verificadas; una copia nunca se sobrescribe sin haberla desplazado antes. No se duplica una copia con el mismo contenido.
+- Botón «Deshacer la última operación» (antes «…restauración») y lista «Copias automáticas» con Restaurar y Descargar para cada una.
+- **A-04 resuelto también para Restaurar y Deshacer** (declarado aquí, no en silencio): la transacción es común, así que la validación de la copia previa se aplica a las tres operaciones.
+- La sincronización con la cuenta solo sube el estado nuevo si la transacción se confirmó.
+- Sin cambios en el formato del archivo ni en la forma del estado. Archivos 1.1.0 ↔ 1.1.1 ↔ 1.1.2 compatibles.
+
+### No incluido (clasificado en BACKLOG)
+- A-02 (`save()` silencia errores) → F1. A-03 (validación interna en la carga) → F1; mientras tanto, un estado guardado con valores internos inválidos bloquea Restaurar y Reiniciar (seguro, se avisa). A-05 = R-02 → F1.
+
+### Documentación y pruebas
+- Nueva suite `tests/r-reset.test.js`: **43/43 PASS**.
+  - Comportamiento y conservación (RS-01…07).
+  - Copia previa: `parseBackup` y verificador Python (RV-01…05).
+  - Almacenamiento lleno, escritura fallida, verificación fallida, dibujado fallido y fallo al desplazar copias (RF-01…05, con recarga).
+  - Recarga y recuperación (RR-01…05).
+  - Rotación (RO-01…07).
+  - Regresión con la copia de la 1.1.1 y móvil 390 px (RG-01…03).
+  - Sincronización (RY-01, RY-02).
+- Suites anteriores sin regresiones: b11-restore 32/32, phase0-backup-export 21/21 (ajuste de la prueba: la sección de copias sigue abierta tras reiniciar), phase0-compat 39/39, diagnosis-ui, engine-exhaustive.
+- `samples/backup-sample-anon-v1.1.2.json`: mismo `data` y checksum (`fnv1a32:e746deb4`).
+- `TEST_CASES.json` v4 (131 casos); `BACKUP_SPEC.md` §4.2, §4.5 y §5; `BACKLOG.md` (A-01…A-05, C-9…C-11, memorización, F-14); `PROJECT_MASTER.md`.
+
+### No probado
+- Dispositivo real del usuario, dentro de Claude, y el respaldo real (bloquea F1).
+- Límite real de cuota de cada navegador: se simuló con `QuotaExceededError` inyectado.
+
 ## 1.1.1 · 2026-12-07 · Corrección crítica B-11 (restauración segura)
 
 ### Cambios en la app
