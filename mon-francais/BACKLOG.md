@@ -3,15 +3,15 @@
 Prioridad: P0 bloqueante · P1 siguiente fase · P2 posterior.
 Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüístico).
 
-## Validación pendiente (bloquea la fase 1)
-- [ ] **P0** El usuario descarga un respaldo real desde el artifact y lo guarda fuera del navegador.
-- [ ] **P0** Comprobar en el dispositivo del usuario que la descarga funciona dentro de Claude. Si no, usar «Copiar copia de seguridad» y guardar el texto.
+## Validación pendiente (antes de F1)
+- **Decisión del usuario (2026-12-14):** el respaldo real **deja de ser requisito bloqueante**. Se mantienen todas las protecciones de persistencia (copia previa validada, atomicidad, reversión, rotación) y las pruebas con **respaldos sintéticos**. F1 sigue necesitando autorización expresa.
+- [ ] P2 (recomendado, no bloqueante) El usuario descarga un respaldo real y lo guarda fuera del navegador.
+- [ ] P2 (recomendado, no bloqueante) Comprobar en su dispositivo que la descarga funciona dentro de Claude; si no, «Copiar copia de seguridad».
 - [ ] **P0** ChatGPT audita BACKUP_SCHEMA.json (rev. 2), BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados.
 - [x] **P0** Decisión B-11: crítico y bloqueante de F0. Corregido en la 1.1.1.
 - [x] **P0** Auditoría independiente de la 1.1.1 (ChatGPT): SHA-256 20/20, HTML idéntico, ejemplos válidos. Pendiente en su lado: pruebas en navegador, compatibilidad histórica, respaldo real.
-- [x] **P0** R-RESET (1.1.2): reinicio de estadísticas con copia previa validada, atómico, con «Deshacer».
+- [x] **P0** R-RESET (1.1.2): reinicio de estadísticas con copia previa validada, atómico, con «Deshacer». **1.1.2 autorizada exclusivamente para esta protección; alcance cerrado** (sin funciones nuevas).
 - [ ] **P0** Auditoría de la 1.1.2 (ChatGPT).
-- [ ] **P0** Validación del respaldo real del usuario (requisito para autorizar F1).
 
 ## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
 | Id | Tipo | Descripción | Origen en el código |
@@ -65,6 +65,30 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 
 **Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
 
+### F-15 · Requisito pedagógico transversal «À mémoriser» por lección (2026-12-14; registrado, no implementado)
+Se aplica a **todos los temas existentes y futuros**.
+- Recuadro destacado **«À mémoriser»** al inicio de cada lección, justo después del título.
+- Solo lo imprescindible: reglas, fórmulas, terminaciones, conjugaciones, vocabulario esencial y excepciones.
+- Tres secciones diferenciadas: **À mémoriser**, **À comprendre** y **À pratiquer**.
+- Prioridad por elemento: **esencial**, **importante**, **complementaria** (campo `priority`, decisión editorial; distinto de `freq`, C-6).
+- Colores fijos: francés azul, español verde, pronunciación morada, cambios gramaticales rojos.
+- Incluido en las fichas imprimibles (F-05), con opción de **imprimir solo lo que hay que memorizar**.
+- Acceso a flashcards y repasos cuando existan (F5).
+- Centralización **automática** en el centro «À mémoriser» (F-07), agrupado por nivel, tema, categoría y prioridad; **cuadernillo acumulativo** (F-06).
+- «Por memorizar» (obligatorio) ≠ «memorizado» (calculado, C-2 y umbrales de F5). El recuadro nunca indica que algo ya está memorizado.
+- **Auditoría retrospectiva** de los 27 temas existentes antes de redactar sus recuadros (ChatGPT valida el contenido y las prioridades).
+- **Única fuente de datos:** los recuadros, el centro, las fichas y el cuadernillo son vistas de los mismos elementos del catálogo (ids estables), nunca copias.
+
+| Fase | Alcance de F-15 |
+|---|---|
+| F1 | Esquema y metadatos: tipo de bloque de lección `memo`/`comprendre`/`pratiquer`, referencias a ids del catálogo, `priority` (esencial/importante/complementaria), categoría, nivel. |
+| F2 | Recuadros por lección (auditoría de los 27 temas incluida) y fichas imprimibles con «solo memorizar». |
+| F3 | Recuadros de verbos y modelos de conjugación (desde el motor). |
+| F4 | Vocabulario esencial acumulativo (biblioteca, bloques F-12). |
+| F5 | Centro global, repasos, flashcards y cuadernillos. |
+
+Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
+
 ### Decisiones tomadas (2026-12-14)
 - **C-1 ✅ · Impresión.** CSS de impresión (`@media print`, `@page`) en formatos **A4 y Letter**, que se pueden elegir. Como alternativa, exportar la ficha en **HTML** (permiso de descargas dentro de Claude) para abrirla e imprimirla. **Sin librerías PDF pesadas**: el PDF lo genera el navegador al imprimir.
 - **C-2 ✅ · Estado de memorización calculado**, nunca manual. Se deriva del dominio demostrado (reglas de Maîtrisé y À réviser) y del estado FSRS de las cartas del elemento: por memorizar = sin evidencia o cartas nuevas; practicando = en aprendizaje o con repaso vencido; memorizado = Maîtrisé y cartas en repaso maduro. Los umbrales concretos los define ChatGPT.
@@ -89,7 +113,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - F-14: fase del tipo de ejercicio verdadero/falso (propuesta: F2).
 
 ### Dependencias
-- F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07 y F-06.
+- F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06 y F-15 (esquema de recuadros).
 - F3 (motor por modelos) → F-01, F-03, F-04 y *lire* (F-08).
 - F5 (FSRS + bandeja de selección) → F-06 y F-07.
 - F-05 de tema puede ir en F2 (no depende del motor).
@@ -120,7 +144,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - R-05: la separación raíz/terminación de los irregulares debe guardarse como dato pedagógico.
 
 ## Fases siguientes (resumen; detalle en PROJECT_MASTER.md)
-- P1 Fase 1: infraestructura, esquema v2, migración desde la v1 (usando un respaldo real como dato de prueba), importación de archivos validada, copia de seguridad previa a la migración.
+- P1 Fase 1: infraestructura, esquema v2, migración desde la v1 (probada con respaldos sintéticos que cubren todas las formas del estado v1), importación de archivos validada, copia de seguridad previa a la migración.
 - P1 Fase 2: B-01 a B-09 + navegación en 5 grupos + estados declarado/demostrado.
 - P2 Fases 3–9.
 
@@ -130,5 +154,6 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
 - F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.
 - F-07: fuente de frecuencia; listas de cognados y falsos amigos; prioridades pedagógicas.
+- F-15: auditoría retrospectiva de los 27 temas; contenido de cada recuadro y su prioridad (esencial/importante/complementaria).
 - F-08: contenido de las lecciones nuevas (tiempo, horas aproximadas, avant/pendant/après, aller + preposiciones y chez, demostrativos, habitual vs. puntual).
 - Fase 4: inventario de usos de los artículos y sus excepciones.

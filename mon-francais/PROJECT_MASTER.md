@@ -24,6 +24,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 - Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y resumen para la libreta. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
 - Identidad: cuaderno Seyès, Québec, diseño adaptable.
 - Tablas de conjugación en 6 filas (Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles); imperativo e impersonales con sus filas propias; los 9 pronombres siguen separados en el motor y los ejercicios (BACKLOG F-01, aprobado para F3; concordancia de on según su referente, liaison según el contexto fonético).
+- **Recuadro «À mémoriser» (F-15, transversal):** en cada lección, después del título, solo lo imprescindible (reglas, fórmulas, terminaciones, conjugaciones, vocabulario esencial, excepciones), con prioridad esencial/importante/complementaria. Secciones separadas «À mémoriser», «À comprendre», «À pratiquer». Aparece en las fichas imprimibles (con opción de imprimir solo eso) y se centraliza automáticamente en el centro «À mémoriser» y el cuadernillo acumulativo. «Por memorizar» nunca significa «memorizado». Una única fuente de datos (ids del catálogo), sin copias.
 - Navegación en 5 grupos: Aujourd'hui · Parcours · Bibliothèque (verbos, artículos, gramática, vocabulario, pronunciación) · Pratique (laboratorio, ejercicios, conversaciones, exámenes, cartas) · Progression.
 
 ## 4. Aprendizaje y evaluación
@@ -58,7 +59,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 
 ## 6. Persistencia
 - Contenido y estado del usuario separados; el estado solo guarda ids y resultados.
-- Migraciones versionadas en orden (`schemaVersion`), probadas con datos reales.
+- Migraciones versionadas en orden (`schemaVersion`), probadas con respaldos sintéticos que cubren todas las formas del estado (el respaldo real es opcional, no bloqueante).
 - Copia automática antes de cada migración.
 - Importación validada; fusión por elemento sin duplicar eventos ni perder historiales.
 - Toda operación que borre o sustituya progreso (restaurar, reiniciar estadísticas, migrar) guarda antes una copia recuperable y es atómica con reversión.
@@ -75,12 +76,12 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 ## 8. Fases
 | Fase | Contenido | Estado |
 |---|---|---|
-| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) + R-RESET (reinicio seguro) | Entregada (1.1.0, 1.1.1, 1.1.2); 1.1.1 auditada; 1.1.2 pendiente de auditoría; falta validar el respaldo real |
-| 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas | Bloqueada hasta validar la fase 0 y tener una copia del progreso real |
-| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09, F-14), auditoría de fundamentos A1 y fonética (F-10, C-11), mots transparents (F-11), ficha imprimible de tema (F-05) | — |
-| 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01) | — |
-| 4 | Biblioteca de artículos + laboratorio de artículos + biblioteca de vocabulario y bloques de 100 palabras (F-12) | — |
-| 5 | Mazos personalizados + FSRS + bandeja de selección + centro «À mémoriser» (F-07) + cuadernillo imprimible (F-06) | — |
+| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) + R-RESET (reinicio seguro) | Entregada (1.1.0, 1.1.1, 1.1.2); 1.1.1 auditada; 1.1.2 autorizada solo para R-RESET (alcance cerrado), pendiente de auditoría. El respaldo real ya no bloquea (decisión del usuario); pruebas con respaldos sintéticos |
+| 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas; esquema y metadatos de F-15 | Pendiente de autorización expresa |
+| 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09, F-14), auditoría de fundamentos A1 y fonética (F-10, C-11), mots transparents (F-11), ficha imprimible de tema (F-05); recuadros «À mémoriser» por lección y auditoría de los 27 temas (F-15) | — |
+| 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01); recuadros de verbos y modelos (F-15) | — |
+| 4 | Biblioteca de artículos + laboratorio de artículos + biblioteca de vocabulario y bloques de 100 palabras (F-12); vocabulario esencial acumulativo (F-15) | — |
+| 5 | Mazos personalizados + FSRS + bandeja de selección + centro «À mémoriser» (F-07) + cuadernillo imprimible (F-06); repasos y flashcards de F-15 | — |
 | 6 | A2 progresivo, un módulo por entrega | — |
 | 7 | Laboratorio avanzado (pronominales, COD/COI, y, en) | — |
 | 8 | Exámenes, diagnóstico, conversaciones rediseñadas | — |
