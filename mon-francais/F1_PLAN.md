@@ -490,10 +490,24 @@ Cada entrega incluye:
 4. Ids en cuatro niveles; alias inmutables, sin ciclos ni colisiones; `ids.lock` en verde.
 5. Esquemas v2 (estado, respaldo, catálogo, fonética, bloques, errores) y verificador Python v2.
 6. Crystal: plomería y preferencias persistentes, sin cambio visual.
-7. Aislamiento del artifact de prueba verificado; reversión a 1.1.2 probada.
+7. Aislamiento del artifact de prueba verificado; reversión a 1.1.2 probada. **Requisito obligatorio antes de publicar en el principal:**
+   - validaciones manuales diferidas de AI-01b: B3-iOS, B6 en escritorio real y B5 (pasiva);
+   - respaldo previo del principal.
+   - Ninguna se declara superada sin ejecutarse.
 8. Paquete de auditoría por entrega; aprobación de ChatGPT y autorización del usuario antes del slug principal.
 
 ## 16. Estado de autorizaciones
+**Decisiones del usuario (2026-12-15, tras AI-01b automatizada):**
+- **Pruebas manuales de AI-01b diferidas** al final de F1, como requisito obligatorio antes de publicar en el principal (§15.7).
+- Durante F1, automatizar todas las pruebas posibles.
+- El artifact principal permanece intacto. Claude no accede a ni modifica el progreso real del usuario.
+- Las validaciones pendientes se registran sin declararlas superadas.
+- **Etiqueta remota `v1.1.2`: sigue pendiente.**
+  - Commit congelado `5de0ba85c78254e378d41a02f71ed2ce9c7d0d54`.
+  - `index.html` sha256 `6ae3d3f21c7f3288c3a13e9b9769d28d0fd100a74692fa974bda3f574d3196db`.
+  - La etiqueta local `v1.1.2` apunta a ese commit.
+- **D1 en auditoría** con el paquete `audit/mon-francais-1.2.0-a-evidencia-D1-rev3.zip` (sha256 `85be5bf1…e4bf`). Claude se detiene hasta recibir el resultado. **D2 no se inicia.**
+
 - D-1, D-2 y D-3 confirmadas; D1 autorizada e implementada (2026-12-15). **Detenido para auditoría.**
 - **D2 requiere nueva autorización explícita.** No se publica en el artifact principal.
 - **AI-01 no superada** (incidencia I-01, §4.3): aislamiento correcto; persistencia fallida por un artifact de prueba sin `db` en un visor sin `localStorage` duradero. El código de D1 no es la causa. D1 sigue abierta.

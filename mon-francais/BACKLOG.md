@@ -258,7 +258,9 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
   - **No realizadas:** B5 (pendiente pasiva) y B3-iOS (validación final en dispositivo antes de publicar en el principal).
   - D1 sigue abierta.
 - **Debilidad heredada, incorporada a D2/A-02 (`F1_PLAN.md` §5):** sin `db` y sin `localStorage` duradero, la app pierde el progreso sin avisar. D2 debe clasificar la durabilidad y mostrar un aviso visible.
-- **D2 no empieza sin nueva autorización.**
+- **Pruebas manuales diferidas de AI-01b** (B3-iOS, B6 en escritorio real, B5 pasiva): requisito obligatorio antes de publicar en el principal. No superadas.
+- **Etiqueta remota `v1.1.2`: pendiente.** Commit congelado `5de0ba8…d0d54`, `index.html` sha256 `6ae3d3f2…96db`.
+- **D1 en auditoría** (paquete rev3). **D2 no empieza sin nueva autorización.**
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
