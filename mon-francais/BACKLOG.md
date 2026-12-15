@@ -130,7 +130,7 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 5. Verificación de **rendimiento, legibilidad y navegación** (5 grupos, sin desbordes a 390 px, `prefers-reduced-motion` y transparencia reducida respetados).
 6. **Preservación íntegra** del progreso, respaldos, ids, contenido y funcionalidades: todas las suites existentes en verde.
 
-### F-17 · «Phonétique transversale» (2026-12-15; aprobado, sin implementar)
+### F-17 ✅ aprobado pedagógicamente · «Phonétique transversale» (2026-12-15; auditoría ZIP 0617d28 OK; sin implementar)
 Resuelve la fonética dentro de C-11 (opción A). **Vinculado a F-10**: F-10 conserva la auditoría de fundamentos A1 y remite aquí todo lo fonético; no se duplica contenido.
 
 **Auditoría de lo existente (1.1.2, se reutiliza):** leyenda de pronunciación (nasales õ/ã/ẽ, liaison *nous‿avons*, *ils‿ont* ≠ *ils sont*); 14 aproximaciones `pron`; elisión *je/ne → j'/n'* (t01, laboratorio, etiqueta de error `elision`); TTS del navegador; tema futuro **f15 «Phonétique»** (solo una línea). El id `f15` se conserva como ancla (alias hacia los nuevos ids de F-17) y su estado guardado no se toca. Riesgo R-01 (toda h tratada como muda) se resuelve aquí con la marca de h aspirada.
@@ -145,12 +145,20 @@ Resuelve la fonética dentro de C-11 (opción A). **Vinculado a F-10**: F-10 con
 7. Elisión y apóstrofo.
 8. Terminaciones verbales mudas, en especial *-ent*.
 
-**Vocabulario trabajado en clase** (elementos del catálogo, ids estables; la clasificación de la h y las transcripciones las valida ChatGPT antes de F2): gare, gomme, gamine, légumes, gagner, gorille, guépard, garage, garçon, guitare, zoo, ongle, hôpital, histoire, heure, homme, horloge, hôtel, haricot, héros, hibou, handicap.
-- Propuesta para validar: h muette = hôpital, histoire, heure, homme, horloge, hôtel; h aspirée = haricot, héros, hibou, handicap (sin liaison ni elisión: *les | haricots*, *le héros*).
+**Vocabulario trabajado en clase** (elementos del catálogo, ids estables): gare, gomme, gamine, légumes, gagner, gorille, guépard, garage, garçon, guitare, zoo, ongle, hôpital, histoire, heure, homme, horloge, hôtel, haricot, héros, hibou, handicap.
+- ✅ **Clasificación de las 10 palabras con H (aprobada):** h muette = hôpital, histoire, heure, homme, horloge, hôtel; h aspirée = haricot, héros, hibou, handicap (sin liaison ni elisión: *les | haricots*, *le héros*). Las otras 12 no requieren clasificación.
 
 **Catálogo fonético A1, a completar progresivamente (estado «Non étudié» hasta que haya evidencia o declaración del usuario):** alfabeto y deletreo, vocales, consonantes, acentos, vocales nasales, U/OU, É/È/Ê, E muda, R francesa, consonantes finales.
 
 **Cada tema incluye:** regla sencilla; IPA (/fonológico/ y [fonético]) y aproximación para hispanohablantes con la leyenda única; pronunciación quebequense cuando corresponda (documentada, sin inventar); audio, ejemplos y ejercicios; técnica de memorización; recuadro «À mémoriser» (F-15); integración con flashcards y fichas imprimibles editoriales.
+
+**Precisiones de la auditoría (2026-12-15), obligatorias:**
+- IPA **fonológico** entre / / separado de las **variantes fonéticas** entre [ ]; estas últimas solo con evidencia documentada (fuente citada).
+- Aproximaciones para hispanohablantes **unificadas** con una única leyenda fonética (la misma en lecciones, biblioteca, flashcards y fichas).
+- Liaison clasificada como **obligatoria**, **facultativa** o **prohibida**, según contexto sintáctico y léxico (incluida la h aspirada), con ejemplos de cada caso.
+- Variantes de Québec documentadas con fuente, **sin generalizaciones ni transcripciones inventadas**; sin fuente, no se muestran.
+- Audio humano = objetivo de calidad; TTS exclusivamente para práctica.
+- Se preservan los estados «En cours», los ids y el progreso.
 
 **Audio:** el audio humano validado es un **objetivo de calidad**; su falta **no bloquea por sí sola** las lecciones de F2. TTS solo para práctica, nunca para evaluación fonética (C-9). Sin audio humano validado, ningún ejercicio se presenta como evaluación de pronunciación.
 
@@ -235,7 +243,7 @@ Presentación con Crystal (única identidad, C-13); fichas editoriales sin efect
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
 - F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.
 - F-07: fuente de frecuencia; listas de cognados y falsos amigos; prioridades pedagógicas.
-- F-17: validar IPA, aproximaciones, h muette/aspirée de las 22 palabras de clase, restricciones de la liaison y variantes de Québec.
+- F-17: IPA fonológico y variantes con fuente, leyenda unificada de aproximaciones, tabla de liaison (obligatoria/facultativa/prohibida), variantes de Québec documentadas (clasificación de la h: ✅ aprobada).
 - F-15: auditoría retrospectiva de los 27 temas; contenido de cada recuadro y su prioridad (esencial/importante/complementaria).
 - F-08: contenido de las lecciones nuevas (tiempo, horas aproximadas, avant/pendant/après, aller + preposiciones y chez, demostrativos, habitual vs. puntual).
 - Fase 4: inventario de usos de los artículos y sus excepciones.
