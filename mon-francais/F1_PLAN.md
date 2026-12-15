@@ -159,6 +159,30 @@ Sin `downloads`, la exportación en el artifact de prueba usa la vía alternativ
    5. Practicar en el principal no altera D1.
 3. Si AI-01b falla, se suspende el uso del artifact de prueba y se analiza la base de datos de D1 con las herramientas `db_*` (solo lectura).
 
+**Ejecución autorizada (2026-12-15), solo en el artifact privado de prueba:**
+- **Verificación previa (antes de cualquier escritura; solo metadatos, sin leer el progreso real):**
+  | Comprobación | Principal `00f0af9c-…` | Prueba `29e117fc-…` |
+  |---|---|---|
+  | Capacidades | `db`, `user`, `dictation`, `downloads` (sin cambios; versión `1797270253-3e65`) | antes ninguna; ahora las mismas cuatro |
+  | Id de usuario en el db | `u_rxGX…XPOw` | **el mismo** `u_rxGX…XPOw` |
+  | Documentos en el db | **1** (2 922 B) | **0** |
+  | `data/users/<id>/progress` | existe (no leído) | **no existe** |
+- **Conclusión:** la ruta es la misma pero los almacenes son distintos, separados por artifact. El aislamiento entre las dos bases de datos queda verificado antes de escribir.
+- **Republicación:**
+  - Versión de prueba `1797360609-e110`, contrato de ejecución `0.2.110` (el principal sigue en `0.2.103`).
+  - `index.html` sin cambios: misma cabecera de compilación y 195 partes; fuente local sha256 `f38834a8…0b30`.
+- **Protocolo AI-01b (usuario, solo datos ficticios):** ver «Instrucciones AI-01b» en `EVIDENCIA.md` y la tabla de resultados que sigue (se completa con lo que informe el usuario).
+
+| Paso | Esperado | Resultado |
+|---|---|---|
+| B1 · D1 al abrirlo | 0 ejercicios | pendiente |
+| B2 · practicar 5 ejercicios ficticios en D1 | aparece «Progreso sincronizado con tu cuenta.» | pendiente |
+| B3 · cerrar D1 por completo y reabrirlo desde su enlace | conserva los 5 ejercicios | pendiente |
+| B4 · abrir el principal | sin cambios (29 ejercicios, 66 %) | pendiente |
+| B5 · practicar 1 ejercicio en el principal y volver a D1 | D1 no cambia | pendiente |
+| B6 · repetir B3 en el escritorio | D1 conserva sus ejercicios | pendiente |
+| B7 · comprobación del servidor (Claude, `db_usage`) | principal 1 documento; prueba 1 documento | pendiente |
+
 **Consecuencia para D2 (A-02), registrada sin implementarla:**
 - En el visor, `localStorage` no es una copia duradera.
 - La capa de persistencia debe:
@@ -177,6 +201,16 @@ Sin `downloads`, la exportación en el artifact de prueba usa la vía alternativ
   - uso estimado (`navigator.storage.estimate()`);
   - `navigator.storage.persist()`.
 - Ningún error se silencia. Un fallo nunca deja medio escrito el estado: se escribe y se verifica, como en 1.1.2.
+- **Durabilidad del entorno (I-01, obligatorio):**
+  - Al iniciar, D2 clasifica la persistencia:
+    - **duradera**: `db` + `user` disponibles y lectura correcta;
+    - **solo local**: `localStorage` funciona, sin `db`;
+    - **ninguna**: `localStorage` falla o lanza.
+  - En el visor de artifacts, `localStorage` **no se considera duradero** (I-01: se pierde en el iPhone al cerrar).
+  - Si la persistencia no es duradera, aviso visible y permanente: «Tu progreso podría no conservarse al cerrar. Exporta una copia de seguridad.», con botón de exportar.
+  - Nunca se afirma «guardado» si solo se ha escrito en un almacenamiento no duradero.
+  - Si `db` falla durante la sesión (lectura o escritura), se pasa a «no duradera» y se avisa; nunca en silencio.
+  - **Pruebas D2:** escenarios AP-A/B/C de `ai01-persistence` más `db` que falla al leer, `db` que falla al escribir y `localStorage` que lanza. En cada caso, la clasificación y el aviso deben ser correctos.
 
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
@@ -432,5 +466,7 @@ Cada entrega incluye:
 - D-1, D-2 y D-3 confirmadas; D1 autorizada e implementada (2026-12-15). **Detenido para auditoría.**
 - **D2 requiere nueva autorización explícita.** No se publica en el artifact principal.
 - **AI-01 no superada** (incidencia I-01, §4.3): aislamiento correcto; persistencia fallida por un artifact de prueba sin `db` en un visor sin `localStorage` duradero. El código de D1 no es la causa. D1 sigue abierta.
-- Pendientes del usuario: crear la etiqueta `v1.1.2` y autorizar (o no) la solución de §4.3 y la repetición AI-01b.
+- Solución de I-01 autorizada y aplicada solo en el artifact de prueba (capacidades declaradas, aislamiento de los db verificado). **AI-01b pendiente de ejecución por el usuario.**
+- Pendiente del usuario: crear la etiqueta `v1.1.2`.
+- I-01 incorporada al requisito de persistencia de D2 (§5).
 - En paralelo, sin bloquear: ChatGPT revisa las precisiones de D6, D8, D9 y D11.

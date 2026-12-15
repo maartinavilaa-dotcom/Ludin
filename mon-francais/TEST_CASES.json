@@ -1166,7 +1166,7 @@
       "kind": "technical",
       "suite": "manual",
       "status": "known",
-      "then": "tras declarar db/user/dictation/downloads en el artifact de prueba: D1 conserva el progreso al reabrir en iPhone y escritorio, y sigue aislado del principal (pendiente de autorización)"
+      "then": "capacidades declaradas solo en el artifact de prueba y aislamiento de los db verificado (principal 1 documento, prueba 0, mismo id de usuario). Pendiente: el usuario ejecuta B1–B7 con datos ficticios en iPhone y escritorio"
     }
   ]
 }

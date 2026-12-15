@@ -32,8 +32,17 @@ Formato: versión · fecha · cambios · probado · no probado.
 - **Solución propuesta**, pendiente de autorización (`F1_PLAN.md` §4.3): declarar `db`, `user`, `dictation` y `downloads` solo en el artifact de prueba, y repetir la prueba como AI-01b con datos ficticios.
 - **Para D2:** aviso visible cuando no haya almacenamiento duradero.
 - D1 sigue abierta.
+- **Solución aplicada solo en el artifact de prueba** (autorizada):
+  - capacidades declaradas: `db`, `user`, `dictation`, `downloads`;
+  - nueva versión `1797360609-e110`;
+  - código sin cambios.
+- **Aislamiento de las bases de datos verificado antes de escribir:**
+  - mismo id de usuario y misma ruta en los dos artifacts;
+  - principal: 1 documento; prueba: 0;
+  - son almacenes separados por artifact.
+- I-01 incorporada al requisito de persistencia de D2: clasificación duradera / solo local / ninguna, y aviso visible.
 ### No probado
-- AI-01b (tras la solución de I-01).
+- AI-01b: pendiente de ejecución por el usuario.
 - Safari/iOS y la cuota real (pendientes de F0, sin cambios).
 
 ## Estado · 2026-12-15
