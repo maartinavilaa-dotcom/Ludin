@@ -152,4 +152,9 @@ textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--li
 .read{white-space:pre-line;font-size:17px;line-height:32px;color:var(--fr)}
 @media(prefers-reduced-motion:no-preference){.sent .tk.chg{animation:ink .45s ease-out}@keyframes ink{from{color:var(--fr)}}}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "ctl" "rest"}.lab .strip{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:6px}.lab .strip .sent{font-size:clamp(22px,6vw,30px)}.mods,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.cahier{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 36px,var(--margin) 36px 38px,transparent 38px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule2) 31px 32px),repeating-linear-gradient(180deg,transparent 0 7px,var(--rule) 7px 8px)}table{font-size:14px}.tbl th,.tbl td{padding:6px 5px}.hrow{grid-template-columns:minmax(0,1fr) 3.2em}.hrow .bar{grid-column:1/-1;grid-row:2}.lab .strip .tr,.lab .strip .prn{font-size:16px}}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.cahier{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 36px,var(--margin) 36px 38px,transparent 38px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule2) 31px 32px),repeating-linear-gradient(180deg,transparent 0 7px,var(--rule) 7px 8px)}table{font-size:14px}.tbl th,.tbl td{padding:6px 5px}.hrow{grid-template-columns:minmax(0,1fr) 3.2em}.hrow .bar{grid-column:1/-1;grid-row:2}.lab .strip .tr,.lab .strip .prn{font-size:16px}}/* persistencia (D2): aviso solo cuando hace falta actuar */
+.persist{max-width:1100px;margin:12px auto 0;padding:10px 16px;border-radius:12px;border:2px solid var(--warn);background:var(--card)}
+.persist.bad{border-color:#c62828}
+.persist p{margin:0 0 8px}
+.persist .row{gap:8px;flex-wrap:wrap}
+.persist .ptxt{display:block;width:100%;min-height:90px;margin:8px 0;font:13px/1.4 ui-monospace,monospace}

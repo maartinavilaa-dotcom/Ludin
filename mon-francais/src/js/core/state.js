@@ -116,7 +116,7 @@ function applyAtomic(cand,origin,verb){
     try{renderProgress()}catch(e){}
     return{ok:false,msg:'La operación falló ('+String(err&&err.message||err).slice(0,80)+') y se deshizo. '+(back?'Tu progreso no cambió.':'Tu progreso sigue en pantalla; no cierres la app y descarga una copia ahora.')};
   }
-  loadIssue=null;updSpeed();if(rdoc){clearTimeout(rTimer);rTimer=setTimeout(pushRemote,2000)}
+  loadIssue=null;updSpeed();PS.local='ok';if(rdoc){const m=syncMark();m.pending=st.savedAt;setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(2000)}showPersist();
   return{ok:true};
 }
 function restoreData(data,origin){return applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró')}
@@ -133,8 +133,7 @@ function bkRestore(txt,origin){
 }
 const S0=()=>({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:false},savedAt:0});
 let st=load();
-let rdoc=null,rTimer=null,rBusy=false,rDirty=false;
-function save(){st.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(rdoc){clearTimeout(rTimer);rTimer=setTimeout(pushRemote,2000)}}
-async function pushRemote(){if(!rdoc)return;if(rBusy){rDirty=true;return}rBusy=true;try{await rdoc.set({state:JSON.parse(JSON.stringify(st))})}catch(e){if(e&&e.code!=='unavailable'){rdoc=null;setSync('Progreso guardado solo en este navegador.')}}rBusy=false;if(rDirty){rDirty=false;pushRemote()}}
+let rdoc=null;
+function save(){st.savedAt=Date.now();persistNow()}   // D2: escritura verificada, estado visible y envío confirmado (persist.js)
 function setSync(m){$('#sync').textContent=m}
 const topicSt=id=>st.status[id]||TBY[id].st;

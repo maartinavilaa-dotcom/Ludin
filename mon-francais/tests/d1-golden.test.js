@@ -27,16 +27,21 @@ async function snapshot(file,state,w){
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
   // interacción: los primeros 40 botones del laboratorio (cada pulsación vuelve a dibujar) y cada modo de práctica con 3 respuestas
   const view=()=>p.$eval('#view',e=>e.innerText);
+  // cada acción se cuenta y todo fallo de interacción queda registrado (antes se silenciaba con .catch y el bucle se cortaba en 19 pulsaciones)
+  out.act={lab:0,mode:0,fill:0,opt:0,check:0,next:0};out.clickErr=[];
+  const calm=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(()=>setTimeout(r,0)),0))));   // tras hashchange y redibujado
+  const tap=async(h,label)=>{try{await h.click({timeout:2000});return true}catch(e){out.clickErr.push(label+': '+String(e.message).split('\n')[0].slice(0,100));return false}};
   await p.goto(url+'#labo');await p.reload();await p.waitForTimeout(60);out.labo=[];
-  for(let i=0;i<40;i++){const bs=await p.$$('#view button:not([disabled])');if(i>=bs.length)break;await bs[i].click({timeout:1000}).catch(()=>{});await p.waitForTimeout(10);out.labo.push(await view())}
+  for(let i=0;i<40;i++){const bs=await p.$$('#view button:not([disabled])');if(!bs.length){out.clickErr.push('labo#'+i+': sin botones');break}
+    if(await tap(bs[i%bs.length],'labo#'+i))out.act.lab++;await calm();out.labo.push(await view())}   // exactamente 40 pulsaciones (índice cíclico: el número de botones varía)
   await p.goto(url+'#practica');await p.reload();await p.waitForTimeout(60);out.prac=[];
-  const modes=await p.$$eval('#view button',bs=>bs.map(b=>b.textContent.trim()).slice(0,8));
-  for(const m of modes){await p.click(`#view button:text-is("${m}")`,{timeout:1000}).catch(()=>{});await p.waitForTimeout(20);
-    for(let k=0;k<3;k++){const inp=await p.$('#view input[type=text]:visible,#view textarea:visible');
-      if(inp)await inp.fill('je parle');else{const o=(await p.$$('#view .ex button, #view .opts button'))[0];if(o)await o.click({timeout:1000}).catch(()=>{})}
-      const chk=await p.$('#view button:has-text("Comprobar")');if(chk)await chk.click({timeout:1000}).catch(()=>{});
-      out.prac.push(await view());
-      const nx=await p.$('#view button:has-text("Siguiente")');if(nx)await nx.click({timeout:1000}).catch(()=>{});await p.waitForTimeout(15)}
+  const modes=await p.$$eval('#view button[data-mode]',bs=>bs.map(b=>b.dataset.mode).slice(0,8));
+  for(const m of modes){const mb=await p.$(`#view button[data-mode="${m}"]`);if(mb&&await tap(mb,'modo '+m))out.act.mode++;else if(!mb)out.clickErr.push('modo '+m+': no encontrado');await p.waitForTimeout(20);
+    for(let k=0;k<3;k++){const inp=await p.$('#view #exin:visible');
+      if(inp){await inp.fill('je parle');out.act.fill++}else{const o=await p.$('#view .opts button:not([disabled])');if(o&&await tap(o,m+'#'+k+' opción'))out.act.opt++}
+      const chk=await p.$('#view button[data-x="check"]:not([disabled])');if(chk&&await tap(chk,m+'#'+k+' comprobar'))out.act.check++;
+      await calm();out.prac.push(await view());
+      const nx=await p.$('#view button[data-x="next"]:not([disabled])');if(nx&&await tap(nx,m+'#'+k+' siguiente'))out.act.next++;await calm()}
     await p.goto(url+'#practica');await p.waitForTimeout(30)}
   out.state=await p.evaluate(()=>JSON.stringify(window.__mf.getState()));
   out.backup=await p.evaluate(()=>{const b=window.__mf.makeBackup();delete b.exportedAt;delete b.exportedAtLocal;return JSON.stringify(b)});
@@ -48,19 +53,21 @@ async function shot1(file,state,w,r){const ctx=await b.newContext({viewport:{wid
   await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());
   const png=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64');await ctx.close();return png}
 let retries=0;
+// primera diferencia de interacción (para diagnosticar un FAIL de GI)
+function firstDiff(a,c){for(const k of ['labo','prac']){const n=Math.max(a[k].length,c[k].length);for(let i=0;i<n;i++)if(a[k][i]!==c[k][i]){const x=a[k][i]||'',y=c[k][i]||'';let j=0;while(j<x.length&&x[j]===y[j])j++;return ` · primera diferencia: ${k}[${i}] · 1.1.2 «${x.slice(Math.max(0,j-40),j+60)}» · nueva «${y.slice(Math.max(0,j-40),j+60)}»`}}return ''}
 // una captura puede variar entre ejecuciones incluso en la 1.1.2 (G0); si difiere, se repite en contextos nuevos de ambas versiones (máx. 3)
 async function sameShot(a,c,state,w,r){if(a.png[r]===c.png[r])return true;const A=new Set([a.png[r]]),C=new Set([c.png[r]]);
   for(let k=0;k<3;k++){retries++;A.add(await shot1(OLD,state,w,r));C.add(await shot1(NEW,state,w,r));for(const x of C)if(A.has(x))return true}return false}
-{const x=await snapshot(OLD,JSON.stringify(S.data),390),y=await snapshot(OLD,JSON.stringify(S.data),390);
+for(const [g0n,g0s] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]]){const x=await snapshot(OLD,g0s,390),y=await snapshot(OLD,g0s,390);
  const nd=ROUTES.filter(r=>x.dom[r]!==y.dom[r]),np=Object.keys(x.png).filter(r=>x.png[r]!==y.png[r]);
- ok('G0-base',nd.length===0&&JSON.stringify(x.labo)===JSON.stringify(y.labo)&&JSON.stringify(x.prac)===JSON.stringify(y.prac),'control: la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas)'+(np.length?' · capturas con ruido de renderizado en esta ejecución: '+np.join(','):' · capturas sin ruido en esta ejecución'))}
+ ok('G0-'+g0n,nd.length===0&&x.clickErr.length===0&&x.act.lab===40&&JSON.stringify(x.labo)===JSON.stringify(y.labo)&&JSON.stringify(x.prac)===JSON.stringify(y.prac),'control ('+g0n+'): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas)'+firstDiff(x,y)+(np.length?' · capturas con ruido de renderizado en esta ejecución: '+np.join(','):' · capturas sin ruido en esta ejecución'))}
 for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])for(const w of [390,1280]){
   const a=await snapshot(OLD,state,w),c=await snapshot(NEW,state,w);
   const dd=ROUTES.filter(r=>a.dom[r]!==c.dom[r]);
   ok(`GV-${name}-${w}`,dd.length===0,`DOM idéntico en ${ROUTES.length} vistas (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):''));
   const pd=[];for(const r of Object.keys(a.png))if(!(await sameShot(a,c,state,w,r)))pd.push(r);
   ok(`GP-${name}-${w}`,pd.length===0,`capturas idénticas píxel a píxel en ${Object.keys(a.png).length} vistas`+(pd.length?' · difieren: '+pd.join(','):''));
-  ok(`GI-${name}-${w}`,a.labo.length>=15&&a.prac.length>=12&&JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac),`interacción idéntica: laboratorio (${a.labo.length} pulsaciones) y práctica (${a.prac.length} pasos en ${a.prac.length/3} modos)`);
+  ok(`GI-${name}-${w}`,a.act.lab===40&&a.prac.length===24&&a.act.mode===8&&a.clickErr.length===0&&c.clickErr.length===0&&JSON.stringify(a.act)===JSON.stringify(c.act)&&JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac),`interacción idéntica: laboratorio ${a.act.lab}/40 pulsaciones; práctica ${a.act.mode} modos, ${a.prac.length} pasos (escritas ${a.act.fill}, opciones ${a.act.opt}, comprobar ${a.act.check}, siguiente ${a.act.next}); fallos de interacción ${a.clickErr.length+c.clickErr.length}`+(a.clickErr.length+c.clickErr.length?' · '+[...a.clickErr,...c.clickErr].slice(0,3).join(' | '):'')+firstDiff(a,c));
   ok(`GS-${name}-${w}`,a.state===c.state&&a.backup===c.backup,'estado resultante y respaldo exportado idénticos (data, checksum, resumen)');
   ok(`GE-${name}-${w}`,a.errs.length===0&&c.errs.length===0,'sin errores de consola '+[...a.errs,...c.errs].join('|'))}
 R.push('INFO reintentos de captura por ruido: '+retries);

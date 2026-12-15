@@ -1,5 +1,5 @@
 {
-  "note": "Orden de unión. js: dentro de un único bloque { … } (mismo ámbito que la 1.1.2). Generado por build/split-from-1.1.2.mjs.",
+  "note": "Orden de unión. js: dentro de un único bloque { … } (mismo ámbito que la 1.1.2). Generado por build/split-from-1.1.2.mjs. changedSinceD1: archivos que D2 modifica respecto a D1 (lo comprueba BD-06).",
   "head": "html/head.html",
   "css": [
     "styles/app.css"
@@ -12,6 +12,7 @@
     "js/engine/sentence.js",
     "js/data/topics.js",
     "js/core/state.js",
+    "js/core/persist.js",
     "js/ui/audio.js",
     "js/ui/components.js",
     "js/ui/lab.js",
@@ -27,5 +28,12 @@
     "js/ui/nav.js",
     "js/core/remote.js"
   ],
-  "end": "html/end.html"
+  "end": "html/end.html",
+  "changedSinceD1": [
+    "manifest.json",
+    "styles/app.css",
+    "js/core/state.js",
+    "js/core/persist.js",
+    "js/core/remote.js"
+  ]
 }
