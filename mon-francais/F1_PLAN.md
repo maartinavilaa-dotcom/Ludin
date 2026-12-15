@@ -4,7 +4,7 @@ Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
-- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado; implementada y detenida para auditoría** (§5.1). D3 no se inicia. El artifact principal no se modifica.
+- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; **corregidos en D2 rev2 (§5.2) y detenida de nuevo para auditoría.** D3 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -267,10 +267,10 @@ Niveles de evidencia:
 | Eje | Valores | Texto del pie |
 |---|---|---|
 | Local | `ok` (escrito **y releído**) · `fail` · `none` (el navegador no permite guardar) | «No se pudo guardar tu progreso en este navegador.» / «… no se puede guardar en este navegador.» |
-| Remoto | `off` (sin copia de cuenta) · `checking` · `ready` (conectado, nada guardado aún) · `pending` · `confirmed` · `failed` | `off`: «Progreso guardado en este navegador.» (igual que la 1.1.2) o, en el visor, «… solo en este navegador: puede perderse al cerrar.»; `checking`/`pending`: «… comprobando / enviando a tu cuenta…»; `ready`: «Conectado con tu cuenta: tu progreso se guardará allí.»; `confirmed`: «Progreso sincronizado con tu cuenta.»; `failed`: «No se pudo guardar en tu cuenta: tu progreso está solo en este navegador.» |
+| Remoto | `off` (sin copia de cuenta) · `checking` · `ready` (conectado, nada guardado aún) · `pending` · `confirmed` · `failed` · `diverged` (rev2: la cuenta tiene otra versión con la misma hora) | `off`: «Progreso guardado en este navegador.» (igual que la 1.1.2) o, en el visor, «… solo en este navegador: puede perderse al cerrar.»; `checking`/`pending`: «… comprobando / enviando a tu cuenta…»; `ready`: «Conectado con tu cuenta: tu progreso se guardará allí.»; `confirmed`: «Progreso sincronizado con tu cuenta.»; `failed`: «No se pudo guardar en tu cuenta: tu progreso está solo en este navegador.» |
 
 **Reglas:**
-- **«Sincronizado» solo con confirmación:** escribir (`set`), releer (`get`) y comparar `savedAt`.
+- **«Sincronizado» solo con confirmación:** escribir (`set`), releer (`get`) y comparar el **contenido completo** en representación canónica (rev2; antes solo `savedAt`).
   - Al reabrir, también cuenta como confirmación leer de la cuenta exactamente la versión local.
   - Al conectar sin nada guardado no se afirma «sincronizado» (`ready`).
 - **Reintentos limitados:**
@@ -280,7 +280,7 @@ Niveles de evidencia:
   - sin conexión no se gasta ningún intento: queda `pending` hasta el evento `online`;
   - no se repite una escritura ya confirmada.
 - **Cambios pendientes:**
-  - `monfrancais-v1-sync = {pending, confirmed}` guarda lo que falta por confirmar. No forma parte del estado ni del respaldo.
+  - `monfrancais-v1-sync = {pending, confirmed}` guarda lo que falta por confirmar (rev2: huellas de contenido, no `savedAt`; escrita y releída). No forma parte del estado ni del respaldo.
   - Al ocultar la app (`visibilitychange`) o cerrarla (`pagehide`), lo pendiente se envía en el acto.
   - Al reabrir, lo pendiente se envía.
   - Si la cuenta trae una versión más nueva y hay cambios locales sin confirmar, se guarda primero una **copia automática recuperable** (ranuras de R-RESET) y después se aplica la de la cuenta. Si esa copia falla, no se aplica nada.
@@ -292,7 +292,7 @@ Niveles de evidencia:
   - `navigator.storage.persist()` se pide al arrancar.
 - **Concurrencia entre dispositivos:** sin cambios respecto a la 1.1.2 (gana el último que escribe). Es D6; D2 solo impide que el progreso se descarte o se dé por guardado en silencio.
 
-**Pruebas (`tests/d2-persistence.test.js`, 29/29):** reloj acelerado y servicios simulados, solo con datos ficticios.
+**Pruebas (`tests/d2-persistence.test.js`, 45/45 en rev2; P-19…P-29 en §5.2):** reloj acelerado y servicios simulados, solo con datos ficticios.
 | Id | Escenario |
 |---|---|
 | P-01 | Navegador normal: mismo texto que la 1.1.2, sin aviso |
@@ -321,6 +321,40 @@ Niveles de evidencia:
 **Regresión:** `d1-golden` (1.1.2 frente a D2, fuera del visor) 22/22; el comportamiento, los contenidos, los ids y el progreso no cambian.
 
 **No probado:** visor real del iPhone y del escritorio (AI-01b real, requisito previo a la publicación); cuota real de Safari/iOS.
+
+### 5.2 D2 rev2 · Correcciones de la auditoría D2
+La auditoría D2 (ZIP íntegro, 75/75 hashes, ejecuciones idénticas) dejó la aprobación pendiente de 7 hallazgos. Cambian solo `persist.js`, `remote.js` y `state.js` (ya declarados en BD-06).
+
+**Identificador de revisión = contenido.**
+- `canon()` serializa con claves ordenadas.
+- `stHash()` = longitud + dos FNV-1a de 32 bits (64 bits) sobre esa forma canónica.
+- La confirmación compara la **cadena canónica completa** enviada con la releída, no la huella. `savedAt` ya no identifica versiones.
+
+| # | Hallazgo | Corrección | Pruebas |
+|---|---|---|---|
+| 1 | `pushRemote` solo confirmaba `savedAt` | Compara el contenido completo enviado con el releído (canónico) | P-19, P-20 |
+| 2 | `savedAt` como identificador único | Huella de contenido en la marca y en la reapertura; con igual hora y distinto contenido, nunca «confirmado»; si el estado cambia durante el envío, se confirma solo lo enviado y lo nuevo sigue pendiente | P-19, P-21a/b, P-25 |
+| 3 | `setMark` silenciaba fallos | Escribe, relee y devuelve `true/false` (`PS.markOK`); aviso «No se pudo anotar qué cambios faltan por enviar a tu cuenta» con exportación mientras no haya confirmación | P-22a/b |
+| 4 | `applyRemote` ignoraba `writeLocal` | Devuelve el resultado; «confirmado en la cuenta» y «guardado aquí» se informan por separado (pie: «Progreso sincronizado con tu cuenta · no se pudo guardar en este navegador.» y aviso); reintentos locales | P-27, P-10 |
+| 5 | Textos y avisos | `persistText`/`persistAlert` revisados para las 21 combinaciones local × cuenta: solo se afirma copia local si `local==='ok'`; «sincronizado» solo si `confirmed`; aviso grave siempre que no haya copia local ni confirmación | P-29 |
+| 6 | Escenarios sin probar | Edición durante la conexión inicial (la decisión se toma tras leer la cuenta, con el estado de ese momento); fallo de la marca; cierre durante un envío (escritura llegada o no); estados divergentes con igual hora | P-21–P-25, P-28a/b |
+| 7 | Copias recuperables sin verificar | `safeCopy()`: valida con `parseBackup`, guarda (rotación R-RESET), relee, revalida y compara el contenido. Si falla, **no se sustituye nada** | P-23, P-24, P-25, P-26 |
+
+**Reapertura (decisión tras leer la cuenta, sin fusionar):**
+- Contenido idéntico → `confirmed` sin escribir.
+- Nada local → se aplica la cuenta.
+- Cuenta más nueva → copia verificada de lo local si no estaba confirmado, y después se aplica. Sin copia verificada, no se aplica nada (`failed`).
+- Local más nuevo → copia verificada de la versión de la cuenta si este dispositivo nunca la confirmó, y después se envía la local. Sin copia, `diverged`.
+- **Igual hora y distinto contenido → `diverged`:**
+  - se conserva la local;
+  - la de la cuenta queda en una copia automática verificada;
+  - no se envía nada (tampoco al seguir practicando) hasta que el usuario pulse «Usar la versión de este dispositivo» o restaure la copia.
+  - No es una fusión: la fusión sigue siendo D6.
+- Marca ausente, dañada o del formato rev1 → se trata como «nada confirmado» (más copias, nunca menos).
+
+**Contraprueba:** las pruebas nuevas ejecutadas contra la compilación rev1 (`MF_FILE=…`) dan 32/45. Fallan, entre otras, P-19, P-23, P-24, P-25a/b, P-26, P-27 y P-29; P-10, P-14b, P-20, P-21b y P-22a fallan por la nueva semántica de textos o marca. Registro en la evidencia (`logs/contraprueba-rev1.txt`).
+
+**Observación sin cambio:** la vista Progreso dice «Tu progreso se guarda en este navegador y en tu cuenta» como texto descriptivo de la 1.1.2 (`progress.js`, fuera de D2). Se deja para la auditoría; cambiarla afecta a `d1-golden`.
 
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
@@ -587,6 +621,7 @@ Cada entrega incluye:
 **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado:**
 - Requisitos: resolver A-02 e I-01; estados local, remoto confirmado, pendiente y fallido; nada de «sincronizado» sin confirmación; cambios pendientes protegidos; reintentos limitados y exportación de emergencia; fallos locales, remotos y simultáneos probados; conservar comportamiento, contenidos, ids y progreso.
 - **Implementada (§5.1); detenida para auditoría. D3 no se inicia.**
+- **Auditoría D2 (ChatGPT, 2026-12-15):** ZIP íntegro, 75/75 hashes, registros de ambas ejecuciones idénticos; aprobación pendiente de 7 hallazgos. **Corregidos en D2 rev2 (§5.2)**, con 16 regresiones nuevas (P-19…P-29), dos suites completas y paquete `audit/mon-francais-1.2.0-b-evidencia-D2-rev2.zip`. Detenida para auditoría.
 - Publicada solo en el artifact privado de prueba (`29e117fc-…`). El principal sigue en `1797270253-3e65`.
 - Requisitos previos a publicar en el principal (pendientes, no superados): AI-01b real (B3-iOS, B6 en escritorio real, B5 pasiva) y etiqueta remota `v1.1.2`.
 

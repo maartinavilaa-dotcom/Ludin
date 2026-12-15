@@ -2,6 +2,22 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-b rev2 · 2026-12-15 · F1 · D2 Correcciones de la auditoría D2 (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Confirmación por contenido:** se relee y compara el estado completo en forma canónica (claves ordenadas), no solo `savedAt`. La revisión se identifica por una huella de contenido.
+- **Cambios durante un envío:** se confirma solo lo enviado; lo nuevo sigue pendiente y se reenvía.
+- **Marca de pendientes verificada:** se escribe y se relee; si falla, se muestra un aviso con exportación.
+- **Copia de la cuenta aplicada:** si no se puede escribir aquí, se dice («sincronizado con tu cuenta · no se pudo guardar en este navegador») y se avisa.
+- **Textos y avisos revisados** para las 21 combinaciones: nunca se afirma una copia local no verificada.
+- **Reapertura sin pérdidas silenciosas:**
+  - incluye lo practicado durante la conexión inicial;
+  - toda versión que se va a sustituir (local o de la cuenta) se guarda antes en una copia automática **verificada**; si la copia no se verifica, no se sustituye nada;
+  - con igual hora y distinto contenido, nueva situación «Tu cuenta tiene otra versión»: se conserva la local, no se envía nada y aparece el botón «Usar la versión de este dispositivo». No hay fusión (D6).
+### Pruebas
+- `d2-persistence` 45/45 (P-19…P-29 nuevas; P-10 y P-14b más estrictas). Contraprueba: con la compilación rev1, 32/45.
+### No probado
+- Visor real (AI-01b real), requisito previo a la publicación.
+
 ## 1.2.0-b · 2026-12-15 · F1 · D2 Capa de persistencia (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Estado de guardado visible y veraz (A-02, I-01):**

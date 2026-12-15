@@ -116,7 +116,7 @@ function applyAtomic(cand,origin,verb){
     try{renderProgress()}catch(e){}
     return{ok:false,msg:'La operación falló ('+String(err&&err.message||err).slice(0,80)+') y se deshizo. '+(back?'Tu progreso no cambió.':'Tu progreso sigue en pantalla; no cierres la app y descarga una copia ahora.')};
   }
-  loadIssue=null;updSpeed();PS.local='ok';if(rdoc){const m=syncMark();m.pending=st.savedAt;setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(2000)}showPersist();
+  loadIssue=null;updSpeed();PS.local='ok';noteChange(true,2000);showPersist();   // restaurar una copia es una elección explícita: también resuelve 'diverged'
   return{ok:true};
 }
 function restoreData(data,origin){return applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró')}

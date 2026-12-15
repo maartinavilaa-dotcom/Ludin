@@ -1316,7 +1316,7 @@
       "kind": "technical",
       "suite": "d2-persistence",
       "status": "pass",
-      "then": "local lleno y cuenta confirmada: «sincronizado» veraz"
+      "then": "local lleno y cuenta confirmada: «sincronizado» y aviso de que no está en este navegador"
     },
     {
       "id": "P-11",
@@ -1373,6 +1373,118 @@
       "suite": "d2-persistence",
       "status": "pass",
       "then": "save() devuelve el resultado de la escritura verificada"
+    },
+    {
+      "id": "P-19",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "el servidor guarda otro contenido con la misma savedAt: no se confirma"
+    },
+    {
+      "id": "P-20",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "mismo contenido con otro orden de claves: confirmado (comparación canónica)"
+    },
+    {
+      "id": "P-21a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cambios durante un envío: se confirma solo lo enviado y sigue pendiente"
+    },
+    {
+      "id": "P-21b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "el segundo envío confirma la versión actual"
+    },
+    {
+      "id": "P-22a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "fallo de la marca de pendientes: detectado por relectura y avisado"
+    },
+    {
+      "id": "P-22b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "el aviso de la marca desaparece cuando la cuenta confirma"
+    },
+    {
+      "id": "P-23",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "edición durante la conexión inicial con cuenta más nueva: copia verificada antes de sustituir"
+    },
+    {
+      "id": "P-24",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "edición durante la conexión inicial con cuenta más antigua: copia verificada de la cuenta antes de enviar"
+    },
+    {
+      "id": "P-25a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "igual savedAt y distinto contenido: se conserva la local, copia de la cuenta, nada se envía"
+    },
+    {
+      "id": "P-25b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "seguir practicando en divergencia no sobrescribe la cuenta"
+    },
+    {
+      "id": "P-25c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "«Usar la versión de este dispositivo» envía y confirma"
+    },
+    {
+      "id": "P-26",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "copia recuperable no verificable: no se sustituye nada"
+    },
+    {
+      "id": "P-27",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "copia de la cuenta aplicada sin escritura local: se informa por separado"
+    },
+    {
+      "id": "P-28a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cierre durante un envío ya escrito: al reabrir se confirma sin reescribir"
+    },
+    {
+      "id": "P-28b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cierre antes de que la escritura llegue: al reabrir se reenvía y confirma"
+    },
+    {
+      "id": "P-29",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "matriz de 21 combinaciones local × cuenta para texto y aviso"
     },
     {
       "id": "D2-VISOR",
