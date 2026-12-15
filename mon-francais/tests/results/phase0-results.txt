@@ -1,12 +1,12 @@
 # Mon Français · resultados (F0 + F1·D1–D2) (app 1.1.2)
-commit: 0e6f84f
-index.html sha256: c9295a67c3292b2e…
+commit: 37dadeb
+index.html sha256: ccc8d5f0be18b0c1…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
 == build --check (D1–D2: linaje exacto de la 1.1.2, determinismo, tamaño, index.html = dist, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 c9295a67c3292b2e…)
-PASS BD-03 tamaño 210855 B = 102.8 % de la 1.1.2 (límite 115 %)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 ccc8d5f0be18b0c1…)
+PASS BD-03 tamaño 214998 B = 104.9 % de la 1.1.2 (límite 115 %)
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
 PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json, styles/app.css, js/core/state.js, js/core/persist.js, js/core/remote.js)
@@ -14,7 +14,7 @@ PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json,
 6/6 PASS
 
 == d1-golden
-PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
 PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
@@ -54,7 +54,7 @@ PASS P-07b reintentos locales limitados: 3 y se detiene
 PASS P-07c liberado el espacio, «Reintentar» guarda el progreso completo y retira el aviso
 PASS P-08 escritura local no verificable: se trata como fallo visible («la escritura no se pudo verificar»)
 PASS P-09 fallo simultáneo: aviso «ni en este navegador ni en tu cuenta» con exportación de emergencia
-PASS P-10 local lleno y cuenta confirmada: «sincronizado» (confirmado por relectura)
+PASS P-10 local lleno y cuenta confirmada: «sincronizado» y además dice que no se guardó en este navegador, con aviso («Progreso sincronizado con tu cuenta · no se pudo guardar en este navegador.»)
 PASS P-11 navegador sin almacenamiento: la app funciona, avisa y ofrece exportar; sin errores
 PASS P-12a navegador: descarga mon-francais-emergencia-2026-12-15.json válida (parseBackup) con los 2 ejercicios
 PASS P-12b visor con capacidad de descarga: guarda una copia válida (mon-francais-emergencia-2026-12-15.json)
@@ -68,7 +68,23 @@ PASS P-15 se aplica la versión de la cuenta (9) y los cambios locales sin sincr
 PASS P-16 cuenta al día: confirmado por lectura, sin escrituras
 PASS P-17 estado v1 y respaldo con los mismos campos que la 1.1.2; la marca de sincronización queda fuera
 PASS P-18 save() devuelve true si la escritura quedó verificada y false si falló (true/false)
-29/29 PASS
+PASS P-19 contenido distinto con igual savedAt al releer: no se confirma (4 intentos, estado failed)
+PASS P-20 mismo contenido con otro orden de claves: confirmado una sola vez; la marca guarda la huella del contenido
+PASS P-21a escritura 1 (1 ejercicio) confirmada mientras ya hay 2: sigue «pendiente», nunca «sincronizado», y se reenvía de inmediato
+PASS P-21b el segundo envío confirma la versión actual (2 ejercicios en la cuenta)
+PASS P-22a fallo de la marca: markOK=false y aviso «No se pudo anotar qué cambios faltan por enviar» con exportación
+PASS P-22b cuando la cuenta confirma, el aviso de la marca desaparece (el progreso ya está en la cuenta)
+PASS P-23 lo practicado mientras se comprobaba la cuenta (1) queda en copia automática válida antes de aplicar la versión de la cuenta (9)
+PASS P-24 la versión de la cuenta (9), nunca confirmada aquí, queda en copia automática válida antes de sustituirla por la local (1)
+PASS P-25a igual hora y distinto contenido: se conserva la local (4), la de la cuenta (9) queda en copia válida, nada se envía ni se marca «sincronizado»
+PASS P-25b seguir practicando no sobrescribe la cuenta mientras no se elija
+PASS P-25c «Usar la versión de este dispositivo»: se envía y confirma (5); la de la cuenta sigue en copias automáticas
+PASS P-26 sin copia verificable de los cambios locales: no se aplica la cuenta ni se escribe en ella; aviso visible
+PASS P-27 copia de la cuenta aplicada sin poder escribirla aquí: lo dice («Progreso sincronizado con tu cuenta · no se pudo guardar en este navegador.») y avisa
+PASS P-28a cerrada con la escritura sin confirmar: al reabrir la cuenta ya coincide por contenido y se confirma sin reescribir
+PASS P-28b cerrada antes de que la escritura llegara: al reabrir se reenvía y confirma (2 ejercicios)
+PASS P-29 21 combinaciones local × cuenta: copia local solo si está verificada, «sincronizado» solo si confirmado, aviso donde hace falta
+45/45 PASS
 
 == ai01-persistence
 PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
