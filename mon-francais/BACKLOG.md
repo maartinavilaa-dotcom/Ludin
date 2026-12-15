@@ -139,7 +139,7 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - **C-6 ✅ · Dos campos separados:** `freq` (frecuencia estadística, siempre con la fuente citada; vacío si no hay fuente) y `priority` (prioridad pedagógica, decisión editorial). Nunca se deriva uno del otro.
 - **C-7/C-8 ✅ · Se conservan todos los verbos y sus etiquetas curriculares.** *coudre* va con FIA-1. parler, habiter y commencer se conservan, sin FIA-1. Ningún verbo se borra.
 
-### Conflictos pendientes
+### Conflictos (C-9…C-13 resueltos; pendientes en «Pendiente»)
 - **C-9 ✅ (2026-12-14) · Audio de entonación.** Solo **audio humano validado** sirve para *evaluar* afirmación vs. pregunta. La voz sintética (TTS) no validada solo se usa para *practicar*, y se indica. Pendiente: fuente del audio humano (licencia) — sin ella, el ejercicio no evalúa.
 - **C-10 ✅ (2026-12-14) · -tu quebequense.** Obligatorio en **reconocimiento**; opcional en **producción oral informal**; excluido de la **escritura formal** (y de sus correcciones). Pendiente (ChatGPT): validar restricciones y usos, incluidos los casos con nous/vous, **sin prohibiciones absolutas** no comprobadas.
 - **C-11 ✅ (2026-12-14) · Reparto por fases.** Fundamentos y fonética en **F2**; ~~biblioteca de vocabulario y bloques en F4; FSRS y cartas en F5~~ (sustituido por C-12); centro «À mémoriser» en **F5**.
