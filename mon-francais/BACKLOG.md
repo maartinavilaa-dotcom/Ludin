@@ -91,6 +91,35 @@ Se aplica a **todos los temas existentes y futuros**.
 
 Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
 
+### F-16 · Rediseño visual «Crystal» (inspirado en el cristal líquido de iOS 26) (2026-12-15; registrado, sin implementar; propuesta visual pendiente de aprobación: https://claude.ai/artifact/2joEc8WAkvpJJbZLvUiJk7)
+Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya prevista: la implementa visualmente.
+
+**Sistema visual**
+- Superficies de cristal translúcido (desenfoque, profundidad, reflejos sutiles, bordes redondeados) sobre fondos degradados sobrios.
+- Tipografía del sistema (`-apple-system`, `system-ui`: SF en dispositivos Apple, la del sistema en los demás). Sin incrustar fuentes ni logotipos de Apple.
+- **Barra de navegación inferior flotante** con los 5 grupos ya acordados: Aujourd'hui · Parcours · Bibliothèque · Pratique · Progression (en escritorio, barra lateral o superior).
+- Tarjetas, botones, menús, flashcards e indicadores de progreso como componentes de la misma familia.
+- Animaciones fluidas y microinteracciones (pulsación, cambio de pestaña, giro de carta).
+- Tres modos: **Crystal Light**, **Crystal Dark**, **Crystal Auto** (sigue al sistema).
+- Responsive: prioridad iPhone (390 px), compatible con iPad y escritorio.
+
+**Requisitos obligatorios**
+- Colores pedagógicos intactos: francés azul, español verde, pronunciación morado, correcciones rojo; ajustados por modo para cumplir contraste.
+- Contraste **WCAG 2.2 AA** (texto 4,5:1, texto grande y elementos de interfaz 3:1) medido **sobre el cristal en el peor fondo**, no sobre el color de diseño. El texto pedagógico va sobre capas casi opacas.
+- Accesibilidad: objetivos táctiles ≥44 px, foco visible, `aria-label` en iconos, navegación por teclado, zoom de texto sin romper la barra.
+- Rendimiento: desenfoque solo en capas fijas (barra, cabecera, hojas modales), no en cada tarjeta de una lista; sin animar `backdrop-filter`; objetivo 60 fps en iPhone medio.
+- `prefers-reduced-motion`: sin animaciones de desplazamiento ni giro (transiciones instantáneas o fundidos breves).
+- `prefers-reduced-transparency` y `prefers-contrast: more`: superficies opacas. Como el soporte de estas preferencias es desigual entre navegadores, también un **interruptor en la app** («Reducir transparencia»).
+- CSS reutilizable: variables (tokens de color, radio, sombra, desenfoque, espaciado, movimiento), componentes modulares; alternativa sin `backdrop-filter` (`@supports not`) con superficies opacas equivalentes.
+- Impresión: `@media print` sin transparencias, desenfoques, sombras ni fondos; fichas limpias en blanco (C-1, F-05).
+- Se conservan funciones, contenido, ids, progreso, respaldos y arquitectura. El tema elegido y «Reducir transparencia» se guardan en `prefs` (cambio de esquema → F1, con migración y valores por defecto; un respaldo sin esos campos sigue siendo válido).
+
+| Fase | Alcance de F-16 |
+|---|---|
+| F1 | Arquitectura del sistema visual: tokens, capas, componentes, modos, alternativas; campos de `prefs`. Sin cambio visible obligatorio. |
+| F2 | Implementación del rediseño y de la navegación de 5 grupos (ya prevista en F2), con pruebas de contraste, movimiento reducido, transparencia reducida, impresión y sin desbordes a 390 px. |
+| F3–F9 | Cada módulo nuevo usa los mismos componentes y tokens. |
+
 ### Decisiones tomadas (2026-12-14)
 - **C-1 ✅ · Impresión.** CSS de impresión (`@media print`, `@page`) en formatos **A4 y Letter**, que se pueden elegir. Como alternativa, exportar la ficha en **HTML** (permiso de descargas dentro de Claude) para abrirla e imprimirla. **Sin librerías PDF pesadas**: el PDF lo genera el navegador al imprimir.
 - **C-2 ✅ · Estado de memorización calculado**, nunca manual. Se deriva del dominio demostrado (reglas de Maîtrisé y À réviser) y del estado FSRS de las cartas del elemento: por memorizar = sin evidencia o cartas nuevas; practicando = en aprendizaje o con repaso vencido; memorizado = Maîtrisé y cartas en repaso maduro. Los umbrales concretos los define ChatGPT.
@@ -117,9 +146,12 @@ Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
   - A) adelantar FSRS y flashcards a F4 en todo el plan, y el vocabulario a F5 (las cartas de vocabulario se crearían en F5 sobre FSRS ya existente, sin migrarlas dos veces);
   - B) mantener C-11 y aplicar a F-15 el orden del plan.
   **Hasta decidir, el plan de fases de PROJECT_MASTER no cambia**; la tabla de F-15 refleja la precisión aprobada.
+- **C-13 · Identidad visual (conflicto abierto por F-16).** PROJECT_MASTER §3 fija la identidad «cuaderno Seyès, Québec». F-16 la sustituye por el cristal. Opciones: A) Crystal reemplaza a Seyès; B) Crystal como sistema general y la cuadrícula Seyès solo como textura de la libreta / fichas «À mémoriser»; C) mantener Seyès. **Propuesta: B.** Hasta decidir, §3 no cambia.
+- **F-16 · Aprobación de la propuesta visual** antes de F1/F2.
 
 ### Dependencias
-- F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06 y F-15 (esquema de recuadros).
+- F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06, F-15 (esquema de recuadros) y F-16 (tokens y `prefs` de tema).
+- F2 (navegación de 5 grupos) → implementación visual de F-16.
 - F3 (motor por modelos) → F-01, F-03, F-04 y *lire* (F-08).
 - F5 (FSRS + bandeja de selección) → F-06 y F-07.
 - F-05 de tema puede ir en F2 (no depende del motor).
