@@ -56,7 +56,7 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 | F-08 | **Contenidos de clase** (añadir solo lo que falta) | -tu quebequense (t13, reconocimiento); comidas de Québec (t25); au/aux/à l' (t04); preguntas cerradas (t13); transporte básico (t19); hora básica (t20); prendre y aller en `V`. | Situar acciones en el tiempo; momentos del día; à/vers/environ/à peu près; avant/pendant/après; aller + au/à la/à l'/aux/**chez** como tema; ce/cet/cette/ces (está en FUT f4, sin lección); acciones habituales vs. puntuales; transportes ampliados; verbo *lire*. | A1, F2 (lecciones con el formato actual); *lire* en F3 |
 
 | F-09 | **Contenidos FIA-1 recientes** (ampliar temas existentes; no crear duplicados) | Partitivos du/de la/de l'/des (t04) y su cambio en negativa (t12); déjeuner/dîner/souper (t25); où/quand/comment (t14); entonación, est-ce que, inversión (t13); -tu de Québec (t13, solo una nota); au/aux (t04); «lundi» vs «le lundi» (habitual/puntual, una tabla). | Bebidas como vocabulario; collation, apéro, grignoter; lugares, actividades, tareas domésticas; «avec qui», «à quelle heure» (t14); **ejercicio de audio afirmación vs. pregunta**; restricciones del -tu (lección); posición de las expresiones de tiempo; habitual vs. puntual con artículos **y demostrativos** (enlaza con F-08). | F2 (lecciones); ejercicio de audio F2, ver C-9 |
-| F-10 | **Auditoría de fundamentos A1** | Saludos y presentación (t22, t23); consignas (t26, t27); hora, fechas, días, meses, estaciones (t20); números cardinales (t20); deletrear (solo en una conversación); ç solo como -çons (t07); liaison y nasales solo en FUT («Phonétique», sin lección). | Alfabeto y deletreo; vocales, consonantes, acentos, cedilla, nasales, liaison, elisión y letras mudas como sección de fonética (ya prevista en F2/F5 del plan); puntuación francesa (espacio antes de ? ! : ;); ordinales; colores; calendario como tema. Auditoría completa tema por tema antes de redactar. | F2 (auditoría y lecciones A1) |
+| F-10 | **Auditoría de fundamentos A1** | Saludos y presentación (t22, t23); consignas (t26, t27); hora, fechas, días, meses, estaciones (t20); números cardinales (t20); deletrear (solo en una conversación); ç solo como -çons (t07); liaison y nasales solo en FUT («Phonétique», sin lección). | Lo fonético (alfabeto, deletreo, vocales, consonantes, acentos, cedilla, nasales, liaison, elisión, letras mudas) **pasa a F-17**; puntuación francesa (espacio antes de ? ! : ;); ordinales; colores; calendario como tema. Auditoría completa tema por tema antes de redactar. | F2 (auditoría y lecciones A1) |
 | F-11 | **«Les mots transparents et les faux amis»:** patrones -ción/-tion, -dad/-té, -mente/-ment, -able; excepciones; falsos amigos. | Nada. | Lección + elementos `cognate` y `false-friend` (ya previstos en F-07). | Lección F2; elementos del catálogo F5 (vocabulario, C-12) |
 | F-12 | **Bloques acumulativos de 100 palabras:** IPA, audio, traducción, técnica de memorización, flashcards, ejercicios. | Vocabulario disperso en las tablas de los temas, sin ids propios. | Biblioteca de vocabulario con ids estables; bloques como **colecciones ordenadas de ids** (no copias); lista y orden validados por ChatGPT. | Datos, biblioteca y bloques F5 (C-12); cartas sobre FSRS de F4 |
 | F-13 | **Integración** de F-09 a F-12 con «À mémoriser» (F-07) y las fichas imprimibles (F-05, F-06). | — | Cada elemento nuevo lleva nivel, tema, `tags` (FIA-1) y prioridad, para aparecer en el centro, las fichas y el cuadernillo. | Según el elemento; centro y cuadernillo F5 |
@@ -130,6 +130,40 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 5. Verificación de **rendimiento, legibilidad y navegación** (5 grupos, sin desbordes a 390 px, `prefers-reduced-motion` y transparencia reducida respetados).
 6. **Preservación íntegra** del progreso, respaldos, ids, contenido y funcionalidades: todas las suites existentes en verde.
 
+### F-17 · «Phonétique transversale» (2026-12-15; aprobado, sin implementar)
+Resuelve la fonética dentro de C-11 (opción A). **Vinculado a F-10**: F-10 conserva la auditoría de fundamentos A1 y remite aquí todo lo fonético; no se duplica contenido.
+
+**Auditoría de lo existente (1.1.2, se reutiliza):** leyenda de pronunciación (nasales õ/ã/ẽ, liaison *nous‿avons*, *ils‿ont* ≠ *ils sont*); 14 aproximaciones `pron`; elisión *je/ne → j'/n'* (t01, laboratorio, etiqueta de error `elision`); TTS del navegador; tema futuro **f15 «Phonétique»** (solo una línea). El id `f15` se conserva como ancla (alias hacia los nuevos ids de F-17) y su estado guardado no se toca. Riesgo R-01 (toda h tratada como muda) se resuelve aquí con la marca de h aspirada.
+
+**Temas estudiados en clase → estado declarado «En cours»** (declaración del usuario del 2026-12-15; **no** es dominio demostrado; se crean así en F2 sin tocar el progreso existente):
+1. G dura: GA, GO, GU.
+2. G suave: GE, GI.
+3. GN, y GU delante de E/I.
+4. Sonido Z.
+5. H muette y H aspirée.
+6. Liaison y sus restricciones.
+7. Elisión y apóstrofo.
+8. Terminaciones verbales mudas, en especial *-ent*.
+
+**Vocabulario trabajado en clase** (elementos del catálogo, ids estables; la clasificación de la h y las transcripciones las valida ChatGPT antes de F2): gare, gomme, gamine, légumes, gagner, gorille, guépard, garage, garçon, guitare, zoo, ongle, hôpital, histoire, heure, homme, horloge, hôtel, haricot, héros, hibou, handicap.
+- Propuesta para validar: h muette = hôpital, histoire, heure, homme, horloge, hôtel; h aspirée = haricot, héros, hibou, handicap (sin liaison ni elisión: *les | haricots*, *le héros*).
+
+**Catálogo fonético A1, a completar progresivamente (estado «Non étudié» hasta que haya evidencia o declaración del usuario):** alfabeto y deletreo, vocales, consonantes, acentos, vocales nasales, U/OU, É/È/Ê, E muda, R francesa, consonantes finales.
+
+**Cada tema incluye:** regla sencilla; IPA (/fonológico/ y [fonético]) y aproximación para hispanohablantes con la leyenda única; pronunciación quebequense cuando corresponda (documentada, sin inventar); audio, ejemplos y ejercicios; técnica de memorización; recuadro «À mémoriser» (F-15); integración con flashcards y fichas imprimibles editoriales.
+
+**Audio:** el audio humano validado es un **objetivo de calidad**; su falta **no bloquea por sí sola** las lecciones de F2. TTS solo para práctica, nunca para evaluación fonética (C-9). Sin audio humano validado, ningún ejercicio se presenta como evaluación de pronunciación.
+
+| Fase | Alcance de F-17 |
+|---|---|
+| F1 | Arquitectura, catálogo e ids: tipo de elemento `phon` (ya previsto en F-07), marca `h` muette/aspirée en el vocabulario, alias desde `f15`, campos IPA/aproximación/`qc`/audio. |
+| F2 | Lecciones: alfabeto, sonidos, vocales nasales, liaison, elisión, letras mudas, IPA, audio y particularidades de Québec; primero los 8 temas de clase. Corrección de R-01. |
+| F3 | Integración con verbos y conjugaciones (terminaciones mudas, liaison con pronombres, *-ent*). |
+| F4 | Integración con flashcards y FSRS. |
+| F5 | Integración con el centro global «À mémoriser», el vocabulario acumulativo y los cuadernillos. |
+
+Presentación con Crystal (única identidad, C-13); fichas editoriales sin efectos.
+
 ### Decisiones tomadas (2026-12-14)
 - **C-1 ✅ · Impresión.** CSS de impresión (`@media print`, `@page`) en formatos **A4 y Letter**, que se pueden elegir. Como alternativa, exportar la ficha en **HTML** (permiso de descargas dentro de Claude) para abrirla e imprimirla. **Sin librerías PDF pesadas**: el PDF lo genera el navegador al imprimir.
 - **C-2 ✅ · Estado de memorización calculado**, nunca manual. Se deriva del dominio demostrado (reglas de Maîtrisé y À réviser) y del estado FSRS de las cartas del elemento: por memorizar = sin evidencia o cartas nuevas; practicando = en aprendizaje o con repaso vencido; memorizado = Maîtrisé y cartas en repaso maduro. Los umbrales concretos los define ChatGPT.
@@ -144,6 +178,7 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - **C-10 ✅ (2026-12-14) · -tu quebequense.** Obligatorio en **reconocimiento**; opcional en **producción oral informal**; excluido de la **escritura formal** (y de sus correcciones). Pendiente (ChatGPT): validar restricciones y usos, incluidos los casos con nous/vous, **sin prohibiciones absolutas** no comprobadas.
 - **C-11 ✅ (2026-12-14) · Reparto por fases.** Fundamentos y fonética en **F2**; ~~biblioteca de vocabulario y bloques en F4; FSRS y cartas en F5~~ (sustituido por C-12); centro «À mémoriser» en **F5**.
 - **C-12 ✅ (2026-12-15) · Orden F4/F5.** **F4:** FSRS, flashcards e infraestructura de repaso (con mazos y bandeja de selección). **F5:** vocabulario acumulativo (biblioteca y bloques de 100 palabras), centro global «À mémoriser» y cuadernillos. Las cartas de vocabulario se crean en F5 sobre FSRS ya existente (sin migrarlas dos veces).
+- **C-11 · Fonética ✅ (2026-12-15) · Opción A:** fonética transversal F1–F5 → **F-17**.
 - **C-13 ✅ (2026-12-15, decisión definitiva del usuario) · Opción A.** Crystal es la única identidad visual; Seyès y la estética de libreta se eliminan por completo (ver F-16).
 
 ### Memorización (provisional, F5)
@@ -154,11 +189,11 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - C-9: fuente de audio humano validado (ChatGPT/usuario).
 - C-10: validación de las restricciones del -tu, también con nous/vous.
 - F-14: fase del tipo de ejercicio verdadero/falso (propuesta: F2).
-- **Fonética en C-12:** la propuesta de C-12 la ponía en F5; C-11 la sitúa en F2. Opciones: a) lecciones de fonética en F2 y sus elementos memorizables y repasos en F5 (recomendada); b) toda en F5. **Pendiente de decisión; hasta entonces rige C-11 (F2).**
 
 ### Dependencias
 - F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06, F-15 (esquema de recuadros) y F-16 (tokens y `prefs` de tema).
 - F2 (navegación de 5 grupos) → implementación visual de F-16.
+- F-17 → F1 (tipo `phon`, marca h), F2 (lecciones), F3/F4/F5 (integraciones); depende de C-9 solo para evaluación, no para lecciones.
 - F3 (motor por modelos) → F-01, F-03, F-04 y *lire* (F-08).
 - F4 (FSRS + bandeja de selección) → cartas y repasos de F-07, F-12 y F-15.
 - F5 (vocabulario, centro, cuadernillos) → F-06, F-07, F-12.
@@ -183,7 +218,7 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
 
 ## Riesgos
-- R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada.
+- R-01: la elisión trata toda *h* como muda. Antes de añadir vocabulario hace falta la marca de h aspirada. → Se resuelve en F-17 (marca en F1, corrección en F2).
 - R-02 (= A-05): la sincronización con Claude reemplaza el estado entero (gana el último). Puede perder progreso entre dispositivos. Fase 1: fusión por elemento.
 - R-03: cada origen (artifact, archivo local, otro dominio) tiene su propio almacenamiento. Hay que mantener el mismo slug del artifact.
 - R-04: formas verbales escritas a mano; al crecer, posibles erratas. Fase 3: motor + referencias.
@@ -200,6 +235,7 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
 - F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.
 - F-07: fuente de frecuencia; listas de cognados y falsos amigos; prioridades pedagógicas.
+- F-17: validar IPA, aproximaciones, h muette/aspirée de las 22 palabras de clase, restricciones de la liaison y variantes de Québec.
 - F-15: auditoría retrospectiva de los 27 temas; contenido de cada recuadro y su prioridad (esencial/importante/complementaria).
 - F-08: contenido de las lecciones nuevas (tiempo, horas aproximadas, avant/pendant/après, aller + preposiciones y chez, demostrativos, habitual vs. puntual).
 - Fase 4: inventario de usos de los artículos y sus excepciones.
