@@ -2,6 +2,24 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-b rev3 · 2026-12-15 · F1 · D2 Puntos finales de la auditoría D2 rev2 (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Copia dañada de la cuenta:**
+  - solo se sobrescribe si su cuarentena local queda verificada;
+  - si no, la cuenta queda bloqueada para escritura, con aviso y «Reintentar».
+- **«Usar la versión de este dispositivo»:** solo con una copia verificada de la versión de la cuenta. Sin ella no se ofrece y, aunque se fuerce, no se envía nada.
+- **Visor:**
+  - «Escrito en este navegador (puede no conservarse al cerrar)»;
+  - aviso visible mientras haya cambios sin confirmar en la cuenta.
+- **Progreso → Copia de seguridad:**
+  - nota de guardado dinámica y veraz;
+  - en el navegador normal, el mismo texto que la 1.1.2.
+### Pruebas
+- `d2-persistence` 66/66 (P-29v, P-30…P-36). Contraprueba: con la compilación rev2, 46/66.
+- `d1-golden` 26/26: nueva GD documenta la única diferencia intencionada del DOM (`id="bknote"`).
+### No probado
+- Visor real (AI-01b real), requisito previo a la publicación.
+
 ## 1.2.0-b rev2 · 2026-12-15 · F1 · D2 Correcciones de la auditoría D2 (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Confirmación por contenido:** se relee y compara el estado completo en forma canónica (claves ordenadas), no solo `savedAt`. La revisión se identifica por una huella de contenido.

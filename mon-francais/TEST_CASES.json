@@ -1487,6 +1487,160 @@
       "then": "matriz de 21 combinaciones local × cuenta para texto y aviso"
     },
     {
+      "id": "P-29v",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "matriz de 21 combinaciones en el visor: escrito ≠ duradero, aviso con pendientes"
+    },
+    {
+      "id": "P-30a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuarentena de la copia dañada no verificada: la cuenta no se sobrescribe; aviso grave; sin afirmar copia intacta"
+    },
+    {
+      "id": "P-30b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuenta bloqueada: practicar, volver la red o cerrar no escriben"
+    },
+    {
+      "id": "P-30c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "Reintentar sin cuarentena posible: sigue bloqueada"
+    },
+    {
+      "id": "P-30d",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuarentena verificada al reintentar: se envía la local y se confirma"
+    },
+    {
+      "id": "P-31",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuarentena verificada al primer intento; versión reparada aplicada y confirmada"
+    },
+    {
+      "id": "P-32a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "divergencia sin copia verificada: no se ofrece usar la versión local; se ofrece Reintentar"
+    },
+    {
+      "id": "P-32b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "keepLocal forzado sin copia: no se envía nada"
+    },
+    {
+      "id": "P-32c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "divergencia sin copia: practicar no sobrescribe la cuenta"
+    },
+    {
+      "id": "P-32d",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "con copia verificada se puede elegir y se confirma"
+    },
+    {
+      "id": "P-33",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuenta más antigua no confirmada y copia fallida: divergencia sin envío"
+    },
+    {
+      "id": "P-34a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "visor tras practicar: escrito pero no duradero, aviso visible"
+    },
+    {
+      "id": "P-34b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "aviso mientras el envío está en curso"
+    },
+    {
+      "id": "P-34c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "confirmado: duradero y sin aviso"
+    },
+    {
+      "id": "P-34d",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "reapertura en el visor con cambios no confirmados: aviso durante la comprobación"
+    },
+    {
+      "id": "P-35a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cierre durante el envío con escritura llegada: se recupera de la cuenta sin localStorage"
+    },
+    {
+      "id": "P-35b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cierre antes de que llegue la escritura en el visor sin localStorage: riesgo residual, avisado"
+    },
+    {
+      "id": "P-36a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "Progreso: navegador normal, mismo texto que la 1.1.2"
+    },
+    {
+      "id": "P-36b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "Progreso: almacenamiento lleno, no afirma guardado"
+    },
+    {
+      "id": "P-36c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "Progreso: visor con cuenta, pendiente y actualización en vivo al confirmar"
+    },
+    {
+      "id": "P-36d",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "Progreso: visor sin cuenta, lo dice"
+    },
+    {
+      "id": "GD",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "d1-golden: única diferencia intencionada del DOM (id=\"bknote\") documentada"
+    },
+    {
       "id": "D2-VISOR",
       "kind": "technical",
       "suite": "manual",

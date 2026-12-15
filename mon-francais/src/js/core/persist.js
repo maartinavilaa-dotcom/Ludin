@@ -6,10 +6,12 @@
    PS.viewer true si la app corre dentro del visor de artifacts: allí localStorage NO es duradero (I-01).
    D2 rev2: la revisión se identifica por el CONTENIDO (representación canónica con claves ordenadas), no por savedAt.
    Nunca se muestra «sincronizado» sin una escritura confirmada por relectura del contenido completo,
-   y nunca se afirma que hay copia en este navegador si la escritura local no está verificada. */
+   y nunca se afirma que hay copia en este navegador si la escritura local no está verificada.
+   D2 rev3: «escrito» (escritura local verificada) no es «duradero» (se conserva tras cerrar): en el visor solo lo es lo confirmado en la cuenta.
+   PS.hold='damaged': la copia dañada de la cuenta no se pudo apartar (cuarentena) de forma verificada → nada se escribe en la cuenta. */
 const SYNC_KEY='monfrancais-v1-sync';   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
 const PS={local:'ok',remote:'off',viewer:!!(window.claude&&typeof window.claude.use==='function'),
-  lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,why:'',est:'',open:false};
+  lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,divData:null,divNote:'',hold:'',holdRaw:null,holdWhy:'',why:'',est:'',open:false};
 const RETRY_MS=[2000,4000,8000];   // 3 reintentos con espera creciente; después se detiene y lo dice
 /* representación canónica: claves ordenadas, sin depender del orden en que el servidor devuelva los campos */
 function canon(v){
@@ -47,12 +49,23 @@ function safeCopy(data,note){
     const a=JSON.parse(JSON.stringify(r.data)),b=JSON.parse(JSON.stringify(data));delete a.savedAt;delete b.savedAt;   // storePre no duplica una copia igual salvo la hora
     return canon(a)===canon(b)}
   catch(e){return false}}
-/* anota un cambio local y lo encola para la cuenta. En 'diverged' no se envía nada salvo que el usuario lo elija (force) */
+/* cuarentena VERIFICADA de una copia remota dañada (usa stashDamaged de la carga, sin adelantar D3): solo devuelve true si BAD_KEY
+   contiene exactamente ese original al releerlo. Si falla, no se anuncia «se conservó una copia intacta» */
+function quarantineRemote(raw,why){const prev=loadIssue;stashDamaged(raw,why);let ok=false;
+  try{const t=localStorage.getItem(BAD_KEY);ok=t!==null&&JSON.parse(t).raw===raw}catch(e){}
+  if(!ok)loadIssue=prev;return ok}
+function retryHold(){if(PS.hold!=='damaged')return true;if(!quarantineRemote(PS.holdRaw,PS.holdWhy))return false;
+  PS.hold='';PS.why='';if(!st.savedAt)adoptState(repairState(JSON.parse(PS.holdRaw)).state);PS.holdRaw=null;return true}
+/* sustituye el estado en memoria y lo escribe; devuelve true solo si quedó escrito y verificado en este navegador */
+function adoptState(next){st=next;const okL=writeLocal();if(!okL)retryLocal();lab=Object.assign({},LAB0,st.prefs.lab||{});updSpeed();route();return okL}
+/* hay cambios locales que la cuenta no ha confirmado */
+function localDirty(){return st.savedAt>0&&stHash(st)!==syncMark().confirmed}
+/* anota un cambio local y lo encola para la cuenta. En 'diverged' no se envía nada salvo que el usuario lo elija (force) Y exista copia verificada de la cuenta; con PS.hold, nunca */
 function noteChange(force,ms){
   if(!rdoc&&PS.remote!=='checking')return;   // sin cuenta en este entorno
   const m=syncMark();m.pending=stHash(st);setMark(m);
-  if(!rdoc)return;   // conexión inicial en curso: remote.js decide al terminar, con este cambio incluido
-  if(PS.remote==='diverged'&&!force)return;
+  if(!rdoc||PS.hold)return;   // conexión inicial en curso (remote.js decide al terminar, con este cambio incluido) o cuenta bloqueada
+  if(PS.remote==='diverged'&&!(force&&PS.divCopy))return;
   PS.remote='pending';PS.rTries=0;scheduleRemote(ms)}
 /* punto único de guardado (sustituye al save() silencioso de la 1.1.2); devuelve true si la escritura local quedó verificada */
 function persistNow(){
@@ -63,7 +76,7 @@ function scheduleRemote(ms){if(!rdoc)return;clearTimeout(PS.rTimer);PS.rTimer=se
 /* envío a la cuenta: escribir → releer → comparar el CONTENIDO COMPLETO (canónico). Solo entonces «confirmado».
    Si el estado cambió durante el envío, lo confirmado es la versión enviada y lo nuevo sigue pendiente */
 async function pushRemote(){
-  if(!rdoc||PS.remote==='diverged')return;
+  if(!rdoc||PS.remote==='diverged'||PS.hold)return;
   if(PS.remote==='confirmed'&&PS.confirmedHash===stHash(st))return;   // ya confirmado: no se repite la escritura
   if(PS.rBusy){PS.rAgain=true;return}
   if(typeof navigator.onLine==='boolean'&&!navigator.onLine){PS.remote='pending';PS.why='sin conexión: se enviará al volver la red';showPersist();return}   // no gasta intentos
@@ -81,23 +94,28 @@ async function pushRemote(){
     else PS.remote='failed'}
   if(PS.rAgain){PS.rAgain=false;if(PS.remote==='pending')scheduleRemote(0)}
   showPersist()}
-function retryAll(){PS.lTries=0;PS.rTries=0;if(PS.local==='fail'&&!writeLocal())retryLocal();if(!PS.markOK&&(rdoc||PS.remote==='checking'))setMark(Object.assign(syncMark(),{pending:stHash(st)}));
+function retryAll(){PS.lTries=0;PS.rTries=0;if(PS.local==='fail'&&!writeLocal())retryLocal();
+  if(PS.hold&&!retryHold()){showPersist();return}
+  if(PS.remote==='diverged'&&!PS.divCopy&&PS.divData)PS.divCopy=safeCopy(PS.divData,PS.divNote);if(!PS.markOK&&(rdoc||PS.remote==='checking'))setMark(Object.assign(syncMark(),{pending:stHash(st)}));
   if(rdoc&&PS.remote!=='confirmed'&&PS.remote!=='diverged'){PS.remote='pending';scheduleRemote(0)}showPersist()}
-function keepLocal(){if(!rdoc||PS.remote!=='diverged')return;PS.remote='pending';noteChange(true,0);showPersist()}   // el usuario elige la versión de este dispositivo
+function keepLocal(){if(!rdoc||PS.remote!=='diverged')return false;   // el usuario elige la versión de este dispositivo
+  if(!PS.divCopy&&PS.divData)PS.divCopy=safeCopy(PS.divData,PS.divNote);
+  if(!PS.divCopy){toast('No se envió nada: antes hace falta una copia verificada de la versión de tu cuenta.');showPersist();return false}
+  PS.remote='pending';noteChange(true,0);showPersist();return true}
 /* texto de estado (pie): todas las combinaciones local × cuenta. Solo dice «guardado en este navegador» si PS.local==='ok' */
 function persistText(){
-  const L=PS.local,R=PS.remote;
+  const L=PS.local,R=PS.remote,here=PS.viewer?'Escrito en este navegador (puede no conservarse al cerrar)':'Progreso guardado en este navegador';
   if(R==='off'){
     if(L==='none')return 'Tu progreso no se puede guardar en este navegador.';
     if(L==='fail')return 'No se pudo guardar tu progreso en este navegador.';
     return PS.viewer?'Progreso guardado solo en este navegador: puede perderse al cerrar.':'Progreso guardado en este navegador.'}
   if(R==='ready')return 'Conectado con tu cuenta: tu progreso se guardará allí.'+(L==='ok'?'':L==='none'?' Este navegador no permite guardar.':' No se pudo guardar en este navegador.');
   if(L==='ok')switch(R){
-    case 'checking':return 'Progreso guardado en este navegador · comprobando la copia de tu cuenta…';
-    case 'pending':return 'Progreso guardado en este navegador · enviando a tu cuenta…';
+    case 'checking':return here+' · comprobando la copia de tu cuenta…';
+    case 'pending':return here+' · enviando a tu cuenta…';
     case 'confirmed':return 'Progreso sincronizado con tu cuenta.';
-    case 'failed':return 'No se pudo guardar en tu cuenta: tu progreso está solo en este navegador.';
-    case 'diverged':return 'Progreso guardado en este navegador · tu cuenta tiene otra versión (no se envió nada).';}
+    case 'failed':return 'No se pudo guardar en tu cuenta: tu progreso está solo en este navegador'+(PS.viewer?', que puede no conservarlo al cerrar.':'.');
+    case 'diverged':return here+' · tu cuenta tiene otra versión (no se envió nada).';}
   const l=L==='none'?'Este navegador no permite guardar':'No se pudo guardar en este navegador';
   switch(R){
     case 'checking':return l+' · comprobando la copia de tu cuenta…';
@@ -109,16 +127,27 @@ function persistText(){
 function persistAlert(){   // null = nada que avisar
   const lf=PS.local==='fail'||PS.local==='none',why=PS.why?'Motivo: '+PS.why+'. ':'',est=PS.est?PS.est+'. ':'';
   if(lf&&(PS.remote==='failed'||PS.remote==='off'))return{lvl:'bad',t:'Tu progreso no se está guardando'+(PS.remote==='failed'?' ni en este navegador ni en tu cuenta':'')+'.',d:why+est+'Exporta una copia de emergencia ahora y no cierres la app.',retry:PS.local==='fail'||PS.remote==='failed'};
-  if(lf&&PS.remote!=='confirmed')return{lvl:'bad',t:'No se pudo guardar en este navegador.',d:why+est+'Tu cuenta aún no tiene la última versión: exporta una copia de emergencia.',retry:true,keep:PS.remote==='diverged'};
+  if(lf&&PS.remote!=='confirmed')return{lvl:'bad',t:'No se pudo guardar en este navegador.',d:why+est+'Tu cuenta aún no tiene la última versión: exporta una copia de emergencia.',retry:true,keep:PS.remote==='diverged'&&PS.divCopy};
+  if(PS.hold==='damaged')return{lvl:'bad',t:'La copia de tu cuenta está dañada y no se pudo apartar de forma segura.',d:why+'Para no perderla, no se envía nada a tu cuenta. Tu progreso sigue en este dispositivo: exporta una copia de emergencia y pulsa «Reintentar».',retry:true};
   if(PS.remote==='failed')return{lvl:'bad',t:'No se pudo guardar en tu cuenta.',d:why+'Se intentó 4 veces. Tu progreso está solo en este navegador'+(PS.viewer?', que puede no conservarlo al cerrar':'')+'.',retry:true};
-  if(PS.remote==='diverged')return{lvl:'warn',t:'Tu cuenta tiene otra versión de tu progreso.',d:'Tiene la misma hora de guardado que la de este dispositivo pero otro contenido. Sigues usando la de este dispositivo y no se envió nada a tu cuenta. '+(PS.divCopy?'La versión de tu cuenta quedó guardada en Progreso → copias automáticas.':'No se pudo guardar una copia de la versión de tu cuenta: si eliges la de este dispositivo, la de tu cuenta se sustituirá.'),retry:false,keep:true};
+  if(PS.remote==='diverged')return{lvl:'warn',t:'Tu cuenta tiene otra versión de tu progreso.',d:'Tiene la misma hora de guardado que la de este dispositivo pero otro contenido. Sigues usando la de este dispositivo y no se envió nada a tu cuenta. '+(PS.divCopy?'La versión de tu cuenta quedó guardada en Progreso → copias automáticas.':'No se pudo guardar una copia verificada de la versión de tu cuenta, así que no se puede sustituir todavía. Pulsa «Reintentar» o exporta una copia de emergencia.'),retry:!PS.divCopy,keep:PS.divCopy};
   if(PS.local==='fail'&&PS.remote==='confirmed')return{lvl:'warn',t:'Tu progreso está en tu cuenta, pero no en este navegador.',d:why+est+'Si se pierde la conexión, los próximos cambios no tendrán copia: exporta una copia de emergencia.',retry:true};
   if(!PS.markOK&&PS.local==='ok'&&(rdoc||PS.remote==='checking')&&PS.remote!=='confirmed')return{lvl:'warn',t:'No se pudo anotar qué cambios faltan por enviar a tu cuenta.',d:'Tu progreso está guardado en este navegador, pero si cierras antes de que se confirme el envío no se garantiza recuperarlo automáticamente. Exporta una copia de emergencia.',retry:true};
+  if(PS.viewer&&PS.local==='ok'&&(PS.remote==='pending'||(PS.remote==='checking'&&localDirty())))return{lvl:'warn',t:'Hay cambios que aún no están confirmados en tu cuenta.',d:'Están escritos en este navegador, pero el visor puede no conservarlos al cerrar. Espera a «Progreso sincronizado con tu cuenta» antes de cerrar, o exporta una copia de emergencia.',retry:false};
   if(PS.remote==='off'&&PS.viewer&&rState==='done')return{lvl:'warn',t:'Tu progreso se guarda solo en este navegador.',d:'Aquí no hay copia en tu cuenta y el navegador puede borrarlo al cerrar. Exporta una copia de seguridad con frecuencia.',retry:false};
   return null}
+/* nota de Progreso → Copia de seguridad (D2 rev3): dinámica y veraz. En el navegador normal sin incidencias coincide con la 1.1.2 */
+function persistNote(){const L=PS.local,R=PS.remote;let t;
+  if(R==='off')t=L!=='ok'?'Tu progreso no se está guardando en este navegador: exporta una copia de emergencia':PS.viewer?'Tu progreso se guarda solo en este navegador, que puede borrarlo al cerrar':'Tu progreso se guarda en este navegador';
+  else if(R==='confirmed'&&PS.confirmedHash===stHash(st))t=L!=='ok'?'Tu progreso está guardado en tu cuenta, pero no en este navegador':PS.viewer?'Tu progreso está guardado en tu cuenta':'Tu progreso está guardado en este navegador y en tu cuenta';
+  else t='Estado del guardado: '+persistText().replace(/[.…]+$/,'');
+  return t+'. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.'}
+/* duradero tras cerrar: confirmado en la cuenta, o escrito en un navegador normal (fuera del visor) */
+function persistDurable(){return(PS.remote==='confirmed'&&PS.confirmedHash===stHash(st))||(!PS.viewer&&PS.local==='ok')}
 let rState='idle';   // idle · checking · done (lo actualiza remote.js)
 function showPersist(){
   try{setSync(persistText())}catch(e){}
+  try{const n=document.getElementById('bknote');if(n)n.textContent=persistNote()}catch(e){}
   const a=persistAlert();let el=document.getElementById('persist');
   if(!a){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='persist';el.setAttribute('role','alert');const v=document.getElementById('view');v.parentNode.insertBefore(el,v)}

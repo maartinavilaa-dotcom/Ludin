@@ -261,7 +261,7 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Pruebas manuales diferidas de AI-01b** (B3-iOS, B6 en escritorio real, B5 pasiva): requisito obligatorio antes de publicar en el principal. No superadas.
 - **Etiqueta remota `v1.1.2`: pendiente.** Commit congelado `5de0ba8…d0d54`, `index.html` sha256 `6ae3d3f2…96db`.
 - **D1:** auditoría favorable condicionada; la condición de `d1-golden` (40 frente a 19 pulsaciones, fallos silenciados) se atendió en D2.
-- **D2 (1.2.0-b):** A-02 e I-01 resueltos en el código; solo en el artifact privado. Auditoría D2: 7 hallazgos, corregidos en **D2 rev2** (`F1_PLAN.md` §5.2). **En auditoría. D3 no empieza sin nueva autorización.**
+- **D2 (1.2.0-b):** A-02 e I-01 resueltos en el código; solo en el artifact privado. Auditoría D2: 7 hallazgos, corregidos en **D2 rev2** (`F1_PLAN.md` §5.2); puntos finales de la auditoría rev2 resueltos en **D2 rev3** (§5.3). **En auditoría. D3 no empieza sin nueva autorización.**
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.

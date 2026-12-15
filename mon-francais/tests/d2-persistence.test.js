@@ -13,7 +13,8 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(C.ls==='quota')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1'&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.ls==='lie')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1'&&!window.__lsFixed)return;return set0.call(this,k,v)};
   if(C.ls==='markfail')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1-sync')throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
-  if(C.ls==='prefail')Storage.prototype.setItem=function(k,v){if(k.startsWith('monfrancais-v1-prerestore'))throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.ls==='badfail')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1-damaged'&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.ls==='prefail')Storage.prototype.setItem=function(k,v){if(k.startsWith('monfrancais-v1-prerestore')&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.ls==='throw')Object.defineProperty(window,'localStorage',{get(){throw new DOMException('denegado','SecurityError')}});
   window.__syncLog=[];new MutationObserver(()=>{const s=document.getElementById('sync');if(s)window.__syncLog.push(s.textContent)}).observe(document,{subtree:true,childList:true,characterData:true});
   if(!C.viewer)return;
@@ -195,10 +196,10 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
  const s2=await open({viewer:true,db:true,seed:ls},ctrl);await settle(s2.p,100);const c=await S(s2.p);
  ok('P-28b',c.remote==='confirmed'&&storeN(ctrl)===2&&ctrl.setCalls===2,'cerrada antes de que la escritura llegara: al reabrir se reenvía y confirma (2 ejercicios)');await s2.ctx.close()}
 // P-29 · (H5) matriz texto/aviso: local ok|fail|none × cuenta off|checking|ready|pending|confirmed|failed|diverged
-{const s=await open({});const M=await s.p.evaluate(()=>{const out=[];for(const local of ['ok','fail','none'])for(const remote of ['off','checking','ready','pending','confirmed','failed','diverged']){
-   window.__mf._ps.set({local,remote,markOK:true,divCopy:true,why:''});const a=window.__mf._ps.alert();out.push({local,remote,t:window.__mf._ps.text(),a:a&&a.lvl,keep:!!(a&&a.keep),exp:true})}
-   window.__mf._ps.set({local:'ok',remote:'off'});return out}).catch(()=>[]);
- const CLAIM=/guardado (solo )?en este navegador|está solo en este navegador/i,bad=[];
+for(const viewer of [false,true]){const s=await open({});const M=await s.p.evaluate(viewer=>{const out=[];for(const local of ['ok','fail','none'])for(const remote of ['off','checking','ready','pending','confirmed','failed','diverged']){
+   window.__mf._ps.set({viewer,local,remote,markOK:true,divCopy:true,why:'',hold:''});const a=window.__mf._ps.alert();out.push({local,remote,t:window.__mf._ps.text(),a:a&&a.lvl,keep:!!(a&&a.keep),exp:true})}
+   window.__mf._ps.set({viewer:false,local:'ok',remote:'off'});return out},viewer).catch(()=>[]);
+ const CLAIM=/guardado (solo )?en este navegador|está solo en este navegador|escrito en este navegador/i,bad=[];
  for(const m of M){const k=m.local+'×'+m.remote;
    if(m.local!=='ok'&&CLAIM.test(m.t))bad.push(k+': afirma una copia local no verificada «'+m.t+'»');
    if(m.local==='ok'&&!['ready','confirmed'].includes(m.remote)&&!CLAIM.test(m.t))bad.push(k+': omite que la copia está en este navegador «'+m.t+'»');
@@ -207,6 +208,66 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
    if(m.local!=='ok'&&m.remote!=='confirmed'&&m.a!=='bad')bad.push(k+': falta aviso grave');
    if(m.remote==='failed'&&m.a!=='bad')bad.push(k+': falta aviso de cuenta fallida');
    if(m.remote==='diverged'&&!m.keep)bad.push(k+': falta la elección de versión');
-   if(m.local==='ok'&&['checking','ready','pending','confirmed'].includes(m.remote)&&m.a)bad.push(k+': aviso innecesario')}
- ok('P-29',M.length===21&&!bad.length,'21 combinaciones local × cuenta: copia local solo si está verificada, «sincronizado» solo si confirmado, aviso donde hace falta'+(bad.length?' · '+bad.join(' | '):''));await s.ctx.close()}
+   if(viewer&&m.local==='ok'&&m.remote==='pending'&&m.a!=='warn')bad.push(k+': visor con cambios pendientes sin aviso de no durabilidad');
+   if(viewer&&m.local==='ok'&&!['ready','confirmed','off'].includes(m.remote)&&!/puede no conservar/.test(m.t))bad.push(k+': visor sin distinguir escrito de duradero «'+m.t+'»');
+   if(m.local==='ok'&&['checking','ready','confirmed'].concat(viewer?[]:['pending']).includes(m.remote)&&m.a)bad.push(k+': aviso innecesario')}
+ ok('P-29'+(viewer?'v':''),M.length===21&&!bad.length,'21 combinaciones local × cuenta'+(viewer?' en el VISOR (escrito ≠ duradero; aviso mientras haya pendientes)':'')+': copia local solo si está verificada, «sincronizado» solo si confirmado, aviso donde hace falta'+(bad.length?' · '+bad.join(' | '):''));await s.ctx.close()}
+// ===== D2 rev3 · regresiones de la auditoría D2 rev2 =====
+const tapP=(p,k)=>p.click('#persist [data-p="'+k+'"]',{timeout:3000}).catch(()=>{});   // tolerante: permite la contraprueba con compilaciones anteriores
+const BAD='monfrancais-v1-damaged',DMG=JSON.stringify({state:{status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:7},hist:'dañado',cards:{},prefs:{slow:false},savedAt:1200}});
+// P-30 · (1) la cuarentena de la copia dañada de la cuenta no se puede verificar: nada sobrescribe la cuenta hasta que se pueda
+{const ctrl={store:{[DOC]:DMG}};const s=await open({viewer:true,db:true,ls:'badfail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p),bn=await banner(s.p),bad=await s.p.evaluate(k=>localStorage.getItem(k),BAD);
+ await s.p.goto(s.p.url().replace(/#.*/,'')+'#progreso');await settle(s.p,50);const prog=await s.p.$eval('#view',e=>e.innerText);
+ ok('P-30a',c.hold==='damaged'&&c.remote==='failed'&&ctrl.setCalls===0&&ctrl.store[DOC]===DMG&&bad===null&&bn&&/bad/.test(bn.cls)&&/dañada/.test(bn.txt)&&/Reintentar/.test(bn.txt)&&!/copia intacta/.test(prog),'cuarentena no verificada: la cuenta no se sobrescribe, aviso grave y Progreso no afirma «se conservó una copia intacta»');
+ await s.p.goto(s.p.url().replace(/#.*/,'')+'#practica');await settle(s.p,50);await answer(s.p,1);await settle(s.p,3000);await s.p.evaluate(()=>window.dispatchEvent(new Event('online')));await s.p.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await settle(s.p,20000);
+ ok('P-30b',ctrl.setCalls===0&&ctrl.store[DOC]===DMG,'seguir practicando, volver la red o cerrar no escriben en la cuenta bloqueada ('+ctrl.setCalls+' escrituras)');
+ await tapP(s.p,'retry');await settle(s.p,50);const c1=await S(s.p);
+ ok('P-30c',c1.hold==='damaged'&&ctrl.setCalls===0,'«Reintentar» sin poder apartarla todavía: sigue bloqueada, sin escrituras');
+ await s.p.evaluate(()=>{window.__lsFixed=true});await tapP(s.p,'retry');await settle(s.p,200);const c2=await S(s.p),q=await s.p.evaluate(k=>{const t=localStorage.getItem(k);return t?JSON.parse(t).raw:null},BAD);
+ ok('P-30d',c2.hold===''&&q===JSON.stringify(JSON.parse(DMG).state)&&c2.remote==='confirmed'&&storeN(ctrl)===5,'con la cuarentena verificada (original intacto en '+BAD+') se envía la versión local (5) y se confirma');await s.ctx.close()}
+// P-31 · (1) control: cuarentena verificada al primer intento; copia de la cuenta vacía en este dispositivo → se repara y se envía
+{const ctrl={store:{[DOC]:DMG}};const s=await open({viewer:true,db:true},ctrl);await settle(s.p,200);const c=await S(s.p),q=await s.p.evaluate(k=>{const t=localStorage.getItem(k);return t?JSON.parse(t).raw:null},BAD),n=await N(s.p);
+ ok('P-31',c.hold===''&&q===JSON.stringify(JSON.parse(DMG).state)&&n===7&&c.remote==='confirmed'&&storeN(ctrl)===7,'cuarentena verificada: original dañado guardado intacto; versión reparada (7) aplicada y confirmada');await s.ctx.close()}
+// P-32 · (2) divergencia sin copia verificada de la cuenta: «Usar la versión de este dispositivo» queda bloqueado
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p),bn=await banner(s.p),hasKeep=!!(await s.p.$('#persist [data-p="keep"]'));
+ const forced=await s.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'sin keepLocal');await settle(s.p,3000);const c1=await S(s.p);
+ ok('P-32a',c.remote==='diverged'&&!c.divCopy&&!hasKeep&&/Reintentar/.test(bn.txt)&&/no se puede sustituir todavía/.test(bn.txt),'sin copia verificada no se ofrece «Usar la versión de este dispositivo»; se ofrece Reintentar');
+ ok('P-32b',forced===false&&c1.remote==='diverged'&&ctrl.setCalls===0&&storeN(ctrl)===9,'incluso forzado (keepLocal) no envía nada: la cuenta conserva su versión (9)');
+await answer(s.p,1);await settle(s.p,3000);
+ ok('P-32c',ctrl.setCalls===0&&storeN(ctrl)===9,'seguir practicando tampoco la sobrescribe');
+ await s.p.evaluate(()=>{window.__lsFixed=true});await tapP(s.p,'retry');await settle(s.p,50);const c2=await S(s.p),pre=await PRE(s.p);
+ await tapP(s.p,'keep');await settle(s.p,200);const c3=await S(s.p);
+ ok('P-32d',c2.divCopy&&pre[0].ok&&pre[0].n===9&&c3.remote==='confirmed'&&storeN(ctrl)===5,'con la copia verificada (9 en copias automáticas) ya se puede elegir: se envía la local (5) y se confirma');await s.ctx.close()}
+// P-33 · (2) divergencia por cuenta más antigua no confirmada y copia fallida: tampoco se sustituye
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1000))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p);const forced=await s.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'sin keepLocal');await settle(s.p,2000);
+ ok('P-33',c.remote==='diverged'&&!c.divCopy&&forced===false&&ctrl.setCalls===0&&storeN(ctrl)===9,'local más nueva pero sin copia verificada de la cuenta: queda en divergencia y no se envía nada');await s.ctx.close()}
+// P-34 · (3) visor: aviso visible mientras haya cambios escritos pero no confirmados; escrito ≠ duradero
+{const g=gate();const ctrl={gates:[g]};const s=await open({viewer:true,db:true},ctrl);await answer(s.p,1);const a=await S(s.p),bnA=await banner(s.p);
+ await settle(s.p,2100);const b=await S(s.p),bnB=await banner(s.p);g.open();await settle(s.p,100);const c=await S(s.p),bnC=await banner(s.p);
+ ok('P-34a',a.local==='ok'&&a.written&&!a.durable&&/puede no conservarse/.test(a.text)&&bnA&&/warn/.test(bnA.cls)&&/aún no están confirmados/.test(bnA.txt),'tras practicar en el visor: escrito pero no duradero; aviso visible aunque PS.local=ok');
+ ok('P-34b',b.remote==='pending'&&!!bnB&&/aún no están confirmados/.test(bnB.txt),'el aviso sigue mientras el envío está en curso');
+ ok('P-34c',c.remote==='confirmed'&&c.durable&&!bnC,'confirmado en la cuenta: duradero y el aviso desaparece');await s.ctx.close()}
+{const g=gate();const ctrl={getGate:g,store:{}};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,50);const c=await S(s.p),bn=await banner(s.p);ctrl.getGate=null;g.open();await settle(s.p,200);
+ ok('P-34d',c.remote==='checking'&&!c.durable&&bn&&/aún no están confirmados/.test(bn.txt),'al reabrir en el visor con cambios no confirmados, el aviso aparece ya mientras se comprueba la cuenta');await s.ctx.close()}
+// P-35 · (3) cierre durante un envío en el visor, que NO conserva localStorage al reabrir
+{const pg=gate();const ctrl={postGate:pg};const s=await open({viewer:true,db:true},ctrl);await answer(s.p,2);await settle(s.p,2100);const bn=await banner(s.p),m=await S(s.p);
+ await s.p.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await settle(s.p,50);await s.ctx.close();ctrl.postGate=null;
+ const s2=await open({viewer:true,db:true},ctrl);await settle(s2.p,200);const c=await S(s2.p),n=await N(s2.p);
+ ok('P-35a',!!bn&&/aún no están confirmados/.test(bn.txt)&&!m.durable&&n===2&&c.remote==='confirmed','escritura llegada pero sin confirmar al cerrar (aviso visible): al reabrir sin localStorage se recupera de la cuenta (2)');await s2.ctx.close()}
+{const g=gate();const ctrl={gates:[g]};const s=await open({viewer:true,db:true},ctrl);await answer(s.p,2);await settle(s.p,2100);const bn=await banner(s.p),m=await S(s.p);
+ await s.ctx.close();const s2=await open({viewer:true,db:true},ctrl);await settle(s2.p,200);const n=await N(s2.p);
+ ok('P-35b',!!bn&&/aún no están confirmados/.test(bn.txt)&&!m.durable&&n===0,'escritura que no llegó: el visor sin localStorage no conserva nada (0) — es el riesgo residual documentado y estaba avisado al cerrar');await s2.ctx.close()}
+// P-36 · (4) Progreso: nota de guardado dinámica y veraz
+{const note=p=>p.evaluate(()=>{location.hash='#progreso';return new Promise(r=>setTimeout(()=>r((document.getElementById('bknote')||{}).textContent||''),30))});
+ const s=await open({});await settle(s.p,50);const t1=await note(s.p);await s.ctx.close();
+ const s2=await open({ls:'quota'});await answer(s2.p,1);const t2=await note(s2.p);await s2.ctx.close();
+ const s3=await open({viewer:true,db:true});await answer(s3.p,1);const t3=await note(s3.p);await settle(s3.p,2200);const t4=await s3.p.$eval('#bknote',e=>e.textContent).catch(()=>'');await s3.ctx.close();
+ const s4=await open({viewer:true,db:false});await settle(s4.p,50);const t5=await note(s4.p);await s4.ctx.close();
+ ok('P-36a',t1==='Tu progreso se guarda en este navegador. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.','navegador normal: mismo texto que la 1.1.2 («'+t1+'»)');
+ ok('P-36b',/no se está guardando/.test(t2)&&!/se guarda en este navegador/.test(t2),'almacenamiento lleno: no afirma guardado («'+t2+'»)');
+ ok('P-36c',/Estado del guardado/.test(t3)&&/enviando/.test(t3)&&!/en tu cuenta\./.test(t3)&&/guardado en tu cuenta/.test(t4),'visor con cuenta: «enviando» mientras está pendiente y se actualiza en vivo a «guardado en tu cuenta» al confirmar');
+ ok('P-36d',/solo en este navegador, que puede borrarlo al cerrar/.test(t5),'visor sin cuenta: lo dice («'+t5+'»)')}
 await (await b0).close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();

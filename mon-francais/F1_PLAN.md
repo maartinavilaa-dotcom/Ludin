@@ -4,7 +4,7 @@ Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
-- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; **corregidos en D2 rev2 (§5.2) y detenida de nuevo para auditoría.** D3 no se inicia. El artifact principal no se modifica.
+- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, **resueltos en D2 rev3 (§5.3) y detenida de nuevo para auditoría.** D3 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -354,7 +354,27 @@ La auditoría D2 (ZIP íntegro, 75/75 hashes, ejecuciones idénticas) dejó la a
 
 **Contraprueba:** las pruebas nuevas ejecutadas contra la compilación rev1 (`MF_FILE=…`) dan 32/45. Fallan, entre otras, P-19, P-23, P-24, P-25a/b, P-26, P-27 y P-29; P-10, P-14b, P-20, P-21b y P-22a fallan por la nueva semántica de textos o marca. Registro en la evidencia (`logs/contraprueba-rev1.txt`).
 
-**Observación sin cambio:** la vista Progreso dice «Tu progreso se guarda en este navegador y en tu cuenta» como texto descriptivo de la 1.1.2 (`progress.js`, fuera de D2). Se deja para la auditoría; cambiarla afecta a `d1-golden`.
+**Observación (resuelta en rev3, §5.3):** la vista Progreso decía «Tu progreso se guarda en este navegador y en tu cuenta» como texto fijo de la 1.1.2.
+
+### 5.3 D2 rev3 · Puntos finales de la auditoría D2 rev2
+La auditoría D2 rev2 confirmó 79/79 hashes, el SHA-256 del ZIP y los registros A y B idénticos, y consideró las correcciones sustancialmente satisfactorias. Pidió resolver 5 puntos.
+Cambian `persist.js`, `remote.js` y, nuevo en BD-06, `progress.js`.
+
+| # | Punto | Solución | Pruebas |
+|---|---|---|---|
+| 1 | `stashDamaged` no confirma y silencia fallos | `quarantineRemote()` llama a `stashDamaged` de la carga **sin modificarla** (la cuarentena completa es D3) y verifica releyendo `BAD_KEY`: debe contener exactamente el original. Si falla: `PS.hold='damaged'`, no se escribe nada en la cuenta (ni al practicar, ni al volver la red, ni al cerrar) y aparece un aviso grave. Tampoco se anuncia «se conservó una copia intacta» (`loadIssue` se restaura). «Reintentar» vuelve a intentar la cuarentena y solo con ella verificada continúa (si no hay nada local, aplica la versión reparada) | P-30a/b/c/d, P-31 |
+| 2 | `keepLocal` con `divCopy=false` | `keepLocal()` reintenta la copia verificada y, si no la logra, no envía nada (devuelve `false` y avisa). El botón «Usar la versión de este dispositivo» solo aparece con copia verificada; sin ella se ofrece «Reintentar». `noteChange(force)` tampoco sustituye sin copia (cubre restaurar copias). Vale también para la divergencia por cuenta más antigua no confirmada | P-32a/b/c/d, P-33 |
+| 3 | Visor: escrito ≠ duradero | En el visor, el pie dice «Escrito en este navegador (puede no conservarse al cerrar)». Mientras haya cambios pendientes (o al reabrir con cambios no confirmados durante la comprobación), aviso visible aunque `PS.local='ok'`. `__mf.persist()` expone `written` (escritura verificada) y `durable` (confirmado en la cuenta, o navegador normal con escritura verificada) | P-29v, P-34a/b/c/d, P-35a/b |
+| 4 | Afirmación fija en Progreso | `persistNote()` dinámica y veraz en `<p id="bknote">`, actualizada en vivo por `showPersist()`. En el navegador normal sin incidencias, el texto es idéntico a la 1.1.2. `d1-golden` documenta la diferencia: retira `id="bknote"` antes de comparar y la cuenta en **GD** | P-36a/b/c/d; `d1-golden` GD + GV |
+| 5 | Regresiones | 21 pruebas nuevas, entre ellas cuarentena fallida, copia divergente fallida y cierre durante el envío en el visor sin `localStorage` | `d2-persistence` 66/66 |
+
+**Contraprueba:** las pruebas de rev3 contra la compilación rev2 dan 46/66; fallan 20 de las 21 nuevas. P-32c ya se cumplía en rev2.
+
+**Riesgo residual (P-35b, documentado y no evitable en D2):** si el visor no conserva `localStorage` y la app se cierra antes de que la escritura llegue a la cuenta, lo pendiente se pierde. Ahora el usuario ve un aviso explícito mientras ese riesgo existe.
+
+**Coordinación con D3:**
+- rev3 no cambia `stashDamaged` ni la carga.
+- D3 sustituirá la cuarentena de un solo hueco (`BAD_KEY`) por la cuarentena no destructiva completa (A-03). Debe conservar el contrato «verificada o no se sobrescribe».
 
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
@@ -622,6 +642,7 @@ Cada entrega incluye:
 - Requisitos: resolver A-02 e I-01; estados local, remoto confirmado, pendiente y fallido; nada de «sincronizado» sin confirmación; cambios pendientes protegidos; reintentos limitados y exportación de emergencia; fallos locales, remotos y simultáneos probados; conservar comportamiento, contenidos, ids y progreso.
 - **Implementada (§5.1); detenida para auditoría. D3 no se inicia.**
 - **Auditoría D2 (ChatGPT, 2026-12-15):** ZIP íntegro, 75/75 hashes, registros de ambas ejecuciones idénticos; aprobación pendiente de 7 hallazgos. **Corregidos en D2 rev2 (§5.2)**, con 16 regresiones nuevas (P-19…P-29), dos suites completas y paquete `audit/mon-francais-1.2.0-b-evidencia-D2-rev2.zip`. Detenida para auditoría.
+- **Auditoría D2 rev2:** 79/79 hashes, ZIP coincidente, registros A y B idénticos; correcciones sustancialmente satisfactorias. 5 puntos finales **resueltos en D2 rev3 (§5.3)**, con paquete `audit/mon-francais-1.2.0-b-evidencia-D2-rev3.zip`. Detenida para auditoría; D3 no se inicia hasta su aprobación.
 - Publicada solo en el artifact privado de prueba (`29e117fc-…`). El principal sigue en `1797270253-3e65`.
 - Requisitos previos a publicar en el principal (pendientes, no superados): AI-01b real (B3-iOS, B6 en escritorio real, B5 pasiva) y etiqueta remota `v1.1.2`.
 

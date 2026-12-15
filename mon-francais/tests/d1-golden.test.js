@@ -7,6 +7,12 @@ const OLD=path.join(os.tmpdir(),'mf-golden-v1.1.2.html');   // se sobrescribe en
 fs.writeFileSync(OLD,cp.execFileSync('git',['show','5de0ba8:mon-francais/index.html'],{cwd:ROOT,maxBuffer:1<<26}));
 const NEW=path.join(ROOT,'index.html');
 const S=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.2.json'),'utf8'));
+// DIFERENCIA INTENCIONADA (D2 rev3, auditoría D2 rev2 punto 4): en Progreso → Copia de seguridad, la frase fija de la 1.1.2
+// «Tu progreso se guarda en este navegador[ y en tu cuenta]. …» pasa a ser dinámica y veraz (persistNote) en <p id="bknote">.
+// En el navegador normal sin incidencias (el entorno de esta prueba) el TEXTO es idéntico al de la 1.1.2; la única diferencia del DOM
+// es el atributo id="bknote", que se retira de la versión nueva antes de comparar y se cuenta en GD (exactamente 1 por vista de Progreso).
+// Fuera de este caso (visor, cuenta, fallos de guardado) el texto difiere a propósito; lo prueban P-35a…d en d2-persistence.
+const INTENDED=/ id="bknote"/g;
 const KEY='monfrancais-v1',T0=new Date('2026-12-01T15:00:00-05:00');
 const seed=`(()=>{let a=12345;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`;
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
@@ -22,7 +28,8 @@ async function snapshot(file,state,w){
   const url='file://'+file;await p.goto(url);await p.evaluate(([k,s])=>{localStorage.clear();if(s)localStorage.setItem(k,s)},[KEY,state]);
   const out={dom:{},png:{},errs};
   for(const r of ROUTES){await p.goto(url+'#'+r);await p.reload();await p.waitForTimeout(60);await p.evaluate(()=>document.fonts.ready);
-    out.dom[r]=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());return c.innerHTML.replace(/\s+/g,' ')});
+    {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());return c.innerHTML.replace(/\s+/g,' ')});
+     out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.dom[r]=d.replace(INTENDED,'')}
     if(SHOTS.includes(r)){await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());  // el foco automático (práctica) hace variar la captura incluso en la 1.1.2
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
   // interacción: exactamente 40 pulsaciones en el laboratorio (cada una vuelve a dibujar) y 8 modos de práctica con 3 respuestas cada uno
@@ -64,6 +71,8 @@ for(const [g0n,g0s] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]]){cons
 for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])for(const w of [390,1280]){
   const a=await snapshot(OLD,state,w),c=await snapshot(NEW,state,w);
   const dd=ROUTES.filter(r=>a.dom[r]!==c.dom[r]);
+  const pv=ROUTES.filter(r=>/<p id="bknote">|Tu progreso se guarda en este navegador/.test(a.dom[r])).length;
+  ok(`GD-${name}-${w}`,(a.intended||0)===0&&c.intended===pv&&pv>0,`diferencia intencionada documentada: id="bknote" en ${c.intended||0} vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)`);
   ok(`GV-${name}-${w}`,dd.length===0,`DOM idéntico en ${ROUTES.length} vistas (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):''));
   const pd=[];for(const r of Object.keys(a.png))if(!(await sameShot(a,c,state,w,r)))pd.push(r);
   ok(`GP-${name}-${w}`,pd.length===0,`capturas idénticas píxel a píxel en ${Object.keys(a.png).length} vistas`+(pd.length?' · difieren: '+pd.join(','):''));
