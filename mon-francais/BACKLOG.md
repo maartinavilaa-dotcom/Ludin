@@ -231,7 +231,18 @@ Presentación con Crystal (única identidad, C-13); fichas editoriales sin efect
 | A-05 | La sincronización reemplaza el estado completo. | Abierto = **R-02**. | F1 (fusión por elemento). |
 
 ## F1 · plan técnico
-Plan detallado en `F1_PLAN.md` (entregables D1–D10, dependencias, criterios de aceptación, reversión). Requisitos obligatorios de F1: **A-02, A-03 y A-05/R-02**, más la arquitectura de F-15, F-16 y F-17. **Sin iniciar hasta la autorización explícita del usuario.** Decisiones previas: D-1 (herramienta de compilación), D-2 (etiqueta `v1.1.2`), D-3 (artifact privado de prueba).
+Plan en `F1_PLAN.md` **rev. 2**: arquitectura **aprobada conceptualmente** por la revisión (2026-12-15), con sus precisiones incorporadas:
+- D2/D3: cuarentena no destructiva (si falla, el original no se toca), reparación explícita y exportable, reintentos limitados.
+- D4: ids en cuatro niveles (lexema, significado, elemento pedagógico, tarjeta); alias inmutables sin ciclos ni colisiones; no se deduplica solo por texto.
+- D5: conservación campo por campo, idempotencia, recuperación ante interrupciones, exportación inversa con los ids originales, rollback con progreso nuevo.
+- D6: generaciones de reinicio, tombstones, Lamport con desempate determinista, desfase de reloj, deviceId duplicado; pruebas de convergencia y sin resurrección.
+- D7: sin cambio visual.
+- D8: fonema, grafema, contexto, realización (región, registro, fuente), aproximación y audio separados; h por lexema; liaison contextual; TTS no evalúa.
+- D9: bloques memo, comprendre, pratiquer y astuces; tres ejes de estado (declarado, dominio, memorización).
+- **D11 (nuevo): taxonomía de errores** con 11 categorías, ids permanentes y alias de las etiquetas actuales; la fonética no se diagnostica con TTS.
+- D10: pruebas por entrega (almacenamiento, aislamiento, migración interrumpida, sincronización tras reinicios).
+
+Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones recomendadas por la revisión y **pendientes de confirmación del usuario**: D-1 esbuild con versión fija y lockfile; D-2 etiqueta `v1.1.2` en `5de0ba8`; D-3 artifact privado obligatorio, con aislamiento verificado. **D1 no empieza sin autorización explícita del usuario.**
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
@@ -249,7 +260,7 @@ Plan detallado en `F1_PLAN.md` (entregables D1–D10, dependencias, criterios de
 - P2 Fases 3–9.
 
 ## Esperando a ChatGPT (por fase)
-- Fase 1: taxonomía de errores ampliada; esquema de bloques de lección (Claude propone el borrador).
+- Fase 1: subcategorías de la taxonomía de errores (D11, borrador de Claude); revisión de los esquemas fonético (D8) y de bloques (D9).
 - Fase 2: leyenda de pronunciación definitiva; ser/estar por complemento; revisión de todas las traducciones a «ustedes».
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
 - F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.
