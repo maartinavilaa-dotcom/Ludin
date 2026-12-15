@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Ejecuta todas las pruebas de la fase 0 y guarda el resultado en tests/results/phase0-results.txt
-# Requisitos: node ≥18 con playwright (+ chromium), python3 (jsonschema opcional), git.
+# Requisitos: node ≥18 con playwright (+ chromium), `npm ci` (esbuild fijado en package-lock.json), python3 (jsonschema opcional), git.
 cd "$(dirname "$0")/.." || exit 1
 OUT=tests/results/phase0-results.txt; mkdir -p tests/results; status=0
 {
-echo "# Mon Français · resultados fase 0 + R-RESET (app $(grep -o "APP_VERSION='[0-9.]*'" index.html | cut -d"'" -f2))"
+echo "# Mon Français · resultados (F0 + F1·D1) (app $(grep -oE "APP_VERSION=[\"'][0-9.]+" index.html | grep -oE '[0-9.]+$'))"
 echo "commit: $(git rev-parse --short HEAD)$(git diff --quiet HEAD -- index.html || echo ' (index.html con cambios sin confirmar)')"
 echo "index.html sha256: $(sha256sum index.html | cut -c1-16)…"
 echo "node $(node -v) · playwright $(node -p "require('playwright/package.json').version" 2>/dev/null) · chromium $(node -e "require('playwright').chromium.launch().then(async b=>{console.log(b.version());await b.close()})") · $(python3 --version) · jsonschema $(python3 -c 'import importlib.metadata as m;print(m.version("jsonschema"))' 2>/dev/null || echo 'no instalado')"
 echo
-for t in b11-restore r-reset phase0-backup-export phase0-compat diagnosis-ui engine-exhaustive; do
+echo "== build --check (D1: reconstrucción exacta, determinismo, tamaño, index.html = dist)"; node build/build.mjs --check || status=1; echo
+for t in d1-golden b11-restore r-reset phase0-backup-export phase0-compat diagnosis-ui engine-exhaustive; do
   echo "== $t"; node tests/$t.test.js 2>&1 | grep -E "^(PASS|FAIL|KNOWN|GONE)|PASS$|^errors|^bad|^undef|scrollWidth|sw " ; [ "${PIPESTATUS[0]}" = 0 ] || status=1; echo
 done
 for f in samples/backup-sample-anon-v1.1.2.json samples/backup-sample-anon-v1.1.1.json samples/backup-sample-anon-v1.1.0.json; do

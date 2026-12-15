@@ -2,9 +2,36 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-a · 2026-12-15 · F1 · D1 Arquitectura modular (en auditoría; no publicada en el artifact principal)
+### Cambios
+- El `index.html` de la 1.1.2 se divide sin pérdidas en `src/`: 4 archivos HTML/CSS y 20 de JS, con ámbito compartido y el mismo orden.
+- `build/build.mjs` lo compila con **esbuild 0.28.2** (versión fija, `package-lock.json`): solo elimina espacios; no renombra ni reordena.
+- `index.html` es ahora el resultado compilado (201 448 B, sha256 `f38834a8…0b30`).
+- Comportamiento, contenidos, interfaz y progreso: **sin cambios**.
+- `APP_VERSION` sigue en `1.1.2`, porque el formato de respaldo 1 la valida y compara. La etiqueta `1.2.0-a` aparece solo en un comentario HTML.
+- Pruebas:
+  - `make-sample.js` y `run-all.sh` aceptan `APP_VERSION` con comillas dobles (esbuild cambia el estilo de comillas);
+  - `run-all.sh` ejecuta también `build --check` y `d1-golden`.
+- Etiqueta `v1.1.2` creada localmente en `5de0ba8`; subida rechazada por el proxy (HTTP 403), pendiente de que la cree el usuario.
+- Artifact privado de prueba `29e117fc-…bbaf4bb` (versión `1797354178-84d4`), sin capacidades declaradas.
+- Precisiones D6, D8, D9 y D11 registradas en `F1_PLAN.md`.
+### Probado
+- `build --check` 5/5 (BD-01 reconstrucción byte a byte de la 1.1.2, BD-02 determinismo, BD-03 tamaño 98,3 %, BD-04, BD-05).
+- `d1-golden` 21/21 (1.1.2 congelada frente a la compilada):
+  - DOM de 32 vistas;
+  - capturas de 6 vistas;
+  - laboratorio y 8 modos de práctica;
+  - estado y respaldo;
+  - consola;
+  - con datos de ejemplo y vacíos, en 390 y 1280 px.
+- Suites de F0 contra la compilada: b11-restore 32/32, r-reset 43/43, phase0-backup-export 21/21, phase0-compat 39/39, diagnosis-ui, engine-exhaustive, verificador Python con 3 ejemplos y regeneración byte a byte. Dos ejecuciones completas en verde.
+### No probado
+- **AI-01, parte `localStorage`:** requiere el protocolo manual del usuario (`F1_PLAN.md` §4.2). La parte de la copia de la cuenta (`db`) está aislada por construcción.
+- Safari/iOS y la cuota real (pendientes de F0, sin cambios).
+
 ## Estado · 2026-12-15
 - **F0 cerrada.** Auditoría independiente satisfactoria. **1.1.2 congelada** como referencia estable (código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`). Pendiente de validación real: Safari/iOS y cuota real.
-- F1 planificada (`F1_PLAN.md`), sin iniciar.
+- F1 planificada (`F1_PLAN.md`). D1 en auditoría (ver 1.2.0-a).
 
 ## 1.1.2 · 2026-12-14 · R-RESET (reinicio de estadísticas seguro)
 

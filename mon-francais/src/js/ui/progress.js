@@ -1,0 +1,38 @@
+/* ============ progreso ============ */
+const MNAME=Object.fromEntries(MODES.map(m=>[m[0],m[1]]).concat([['lec','Lección']]));
+function hasPre(){try{return localStorage.getItem(PRE_KEY)!==null}catch(e){return false}}
+function renderProgress(){
+  const S=st.stats,cnt=k=>TOPICS.filter(t=>topicSt(t.id)===k).length,acc=S.n?Math.round(100*S.ok/S.n):0;
+  const days=new Set(st.hist.map(h=>new Date(h.d).toDateString())).size;
+  const tags=Object.entries(S.tags).filter(([k])=>tagInfo(k)).sort((a,b)=>b[1]-a[1]);
+  const verbs=Object.entries(S.verbs).filter(([k,v])=>v.n>=2&&V[k]).map(([k,v])=>[k,v.ok/v.n,v.n]).sort((a,b)=>a[1]-b[1]).slice(0,8);
+  const conf=Object.entries(S.conf||{}).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const now=Date.now(),dueCards=deck().filter(c=>st.cards[c.id]&&st.cards[c.id].d<=now).length;
+  const recs=[];tags.slice(0,3).forEach(([k])=>{const g=tagInfo(k);recs.push(`<li>Refuerza <b>${esc(g[0])}</b>: <a href="#tema-${g[1]}">repasar la lección</a> · <button class="lnk" data-practice="${g[2]==='all'?'auto':g[2]}">practicar</button></li>`)});
+  TOPICS.filter(t=>topicSt(t.id)==='apr'&&!(S.topics[t.id]&&S.topics[t.id].n>=10)).slice(0,3).forEach(t=>recs.push(`<li>Tema en aprendizaje con poca práctica: <a href="#tema-${t.id}">${esc(t.es)}</a></li>`));
+  if(dueCards)recs.push(`<li>Tienes <b>${dueCards}</b> flashcards para repasar hoy: <button class="lnk" data-gomode="cards">abrir flashcards</button></li>`);
+  TOPICS.filter(t=>{const s=S.topics[t.id];return s&&s.n>=15&&s.ok/s.n>=.85&&topicSt(t.id)!=='dom'}).forEach(t=>recs.push(`<li>Con tus resultados, <a href="#tema-${t.id}">${esc(t.es)}</a> podría marcarse como dominado.</li>`));
+  if(!recs.length)recs.push('<li>Empieza con una sesión de <button class="lnk" data-gomode="transform">Transformación</button> enfocada en tus errores: así el panel aprende qué reforzar.</li>');
+  $('#view').innerHTML=`<h1>Mi progreso</h1><p class="mut">Un tema solo cuenta como dominado cuando tú lo marcas; consultar una lección no lo cambia.</p>
+  <div class="kpis sec"><div class="kpi"><b>${cnt('dom')}<small style="font-size:18px"> / ${TOPICS.length}</small></b><span>temas dominados</span></div><div class="kpi"><b>${cnt('apr')}</b><span>en aprendizaje</span></div><div class="kpi"><b>${cnt('est')}</b><span>estudiados</span></div><div class="kpi"><b>${cnt('pen')}</b><span>pendientes</span></div><div class="kpi"><b>${S.n?acc+' %':'—'}</b><span>aciertos (${S.n} ejercicios)</span></div><div class="kpi"><b>${days}</b><span>días con práctica</span></div></div>
+  <div class="grid2 sec">
+   <div class="panel"><h2>Recomendaciones de repaso</h2><ul class="why">${recs.join('')}</ul></div>
+   <div class="panel"><h2>Errores frecuentes</h2>${tags.length?tags.slice(0,8).map(([k,n])=>`<div class="hrow"><a href="#tema-${tagInfo(k)[1]}">${esc(tagInfo(k)[0])}</a><div class="bar"><i style="width:${Math.round(100*n/tags[0][1])}%;background:var(--chg)"></i></div><span class="num">${n}</span></div>`).join(''):'<p class="mut">Todavía no hay errores registrados.</p>'}</div>
+  </div>
+  <div class="grid2 sec">
+   <div class="panel"><h2>Verbos que necesito reforzar</h2>${verbs.length?verbs.map(([k,r,n])=>`<div class="hrow"><span class="fr">${esc(V[k].inf)}</span><div class="bar"><i style="width:${Math.round(100*r)}%"></i></div><span class="num">${Math.round(100*r)} %</span></div>`).join('')+'<p class="mut" style="font-size:14px">Porcentaje de aciertos (mínimo 2 intentos). Los verbos con más errores aparecen más en la práctica.</p>':'<p class="mut">Se mostrarán cuando practiques con al menos 2 ejercicios por verbo.</p>'}</div>
+   <div class="panel"><h2>Reglas y formas que confundo</h2>${conf.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Escribiste → correcto</th><th>Veces</th></tr></thead><tbody>'+conf.map(([k,n])=>`<tr><td class="fr">${esc(k)}</td><td>${n}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Aquí aparecerán pares como «peut → peux» o «pouvons → pourrions» cuando los confundas.</p>'}</div>
+  </div>
+  <div class="sec panel"><h2>Progreso por tema</h2>${TOPICS.map(t=>{const s=S.topics[t.id],a=s&&s.n?Math.round(100*s.ok/s.n):0;return `<div class="hrow"><a href="#tema-${t.id}">${esc(t.es)}</a><div class="bar"><i style="width:${a}%"></i></div><span class="num">${s&&s.n?a+' %':'—'}</span></div>`}).join('')}</div>
+  <div class="sec panel"><h2>Historial de práctica</h2>${st.hist.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Fecha</th><th>Modo</th><th>Ejercicio</th><th>Resultado</th></tr></thead><tbody>'+st.hist.slice(0,30).map(h=>`<tr><td style="white-space:nowrap">${new Date(h.d).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(MNAME[h.m]||h.m)}</td><td class="fr">${esc(h.q)}</td><td class="${h.ok?'es':'chg'}">${h.ok?'Correcto':'Incorrecto'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="mut">Sin ejercicios todavía.</p>'}</div>
+  <details class="card"${BK.open||loadIssue?' open':''}><summary>Copia de seguridad y reinicio</summary><div>
+   ${loadIssue?`<p class="chg" role="alert"><b>Al abrir la app se encontraron datos dañados</b> (${esc(loadIssue)}). Se conservó una copia intacta del original. Puedes descargarla o restaurar un respaldo.</p><div class="row" style="margin-bottom:10px"><button class="btn sm" id="bkbad">Descargar los datos originales dañados</button></div>`:''}
+   <p>Tu progreso se guarda en este navegador${rdoc?' y en tu cuenta':''}. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.</p>
+   <div class="row"><button class="btn sm" id="bkfile">Descargar copia (.json)</button><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
+   <p class="mut" style="font-size:14px;margin:8px 0 0">El archivo incluye los estados de los temas, las estadísticas, el historial, las flashcards y tus preferencias. Guárdalo fuera del navegador (correo, nube o computadora).</p>
+   <textarea id="bkin" placeholder="Pega aquí una copia de seguridad para restaurarla" style="margin-top:10px"></textarea>
+   ${BK.msg?`<div id="bkres" role="status" style="margin-top:8px"><p class="${BK.ok?'':'chg'}" style="margin:0"><b>${esc(BK.msg)}</b></p>${BK.errs.length?`<ul style="margin:4px 0 0;font-size:14px">${BK.errs.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}${BK.errs.length>8?`<li>… y ${BK.errs.length-8} más</li>`:''}</ul>`:''}</div>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn sm" id="bkload">Restaurar</button>${hasPre()?'<button class="btn sm" id="bkundo">Deshacer la última operación</button>':''}<button class="btn sm" id="rsask">Reiniciar estadísticas…</button><span id="rsconf" class="hide"><b class="chg">¿Seguro? Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).</b> <button class="btn sm" id="rsyes">Sí, reiniciar</button> <button class="btn sm" id="rsno">Cancelar</button></span></div>
+   ${(()=>{const L=preList();return L.length?`<h3 style="margin:16px 0 4px;font-size:17px">Copias automáticas</h3><p class="mut" style="font-size:14px;margin:0 0 6px">Se guardan antes de restaurar, deshacer o reiniciar. Se conservan las 3 más recientes.</p>${L.map(c=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--rule);padding:6px 0;gap:8px"><span style="font-size:14px">${esc(c.when||'—')} · ${esc(c.note||'')}${c.sum?` · ${c.sum.exercises} ejercicios, ${c.sum.topicStatuses} temas`:''}${c.ok?'':' · <b class="chg">no válida</b>'}</span><span class="row" style="gap:6px">${c.ok?`<button class="btn sm" data-prer="${c.i}">Restaurar</button>`:''}<button class="btn sm" data-pred="${c.i}">Descargar</button></span></div>`).join('')}`:''})()}
+  </div></details>`;
+}

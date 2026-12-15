@@ -1,0 +1,31 @@
+{
+  "note": "Orden de unión. js: dentro de un único bloque { … } (mismo ámbito que la 1.1.2). Generado por build/split-from-1.1.2.mjs.",
+  "head": "html/head.html",
+  "css": [
+    "styles/app.css"
+  ],
+  "body": "html/body.html",
+  "js": [
+    "js/core/utils.js",
+    "js/core/backup.js",
+    "js/data/verbs.js",
+    "js/engine/sentence.js",
+    "js/data/topics.js",
+    "js/core/state.js",
+    "js/ui/audio.js",
+    "js/ui/components.js",
+    "js/ui/lab.js",
+    "js/ui/lessons.js",
+    "js/engine/check.js",
+    "js/engine/generators.js",
+    "js/core/record.js",
+    "js/ui/exercise.js",
+    "js/ui/practice.js",
+    "js/ui/progress.js",
+    "js/ui/future.js",
+    "js/ui/search.js",
+    "js/ui/nav.js",
+    "js/core/remote.js"
+  ],
+  "end": "html/end.html"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "mon-francais",
+  "private": true,
+  "description": "Mon Français: fuente modular y compilación a un único HTML autónomo",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

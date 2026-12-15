@@ -40,6 +40,16 @@
       "file": "tests/r-reset.test.js",
       "run": "node tests/r-reset.test.js",
       "expect": "43/43 PASS"
+    },
+    "build-check": {
+      "file": "build/build.mjs",
+      "run": "npm ci && node build/build.mjs --check",
+      "expect": "5/5 PASS (BD-01…BD-05)"
+    },
+    "d1-golden": {
+      "file": "tests/d1-golden.test.js",
+      "run": "node tests/d1-golden.test.js",
+      "expect": "21/21 PASS (G0 + GV/GP/GI/GS/GE × ejemplo/vacío × 390/1280)"
     }
   },
   "cases": [
@@ -1026,6 +1036,90 @@
       "suite": "r-reset",
       "status": "pass",
       "then": "si el reinicio falla, nunca se sube un estado reiniciado"
+    },
+    {
+      "id": "BD-01",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "la unión sin compilar de src/ es idéntica byte a byte al index.html de 5de0ba8"
+    },
+    {
+      "id": "BD-02",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "dos compilaciones dan el mismo sha256"
+    },
+    {
+      "id": "BD-03",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "tamaño compilado ≤ 115 % de la 1.1.2"
+    },
+    {
+      "id": "BD-04",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "index.html = dist/index.html"
+    },
+    {
+      "id": "BD-05",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "ningún recurso externo nuevo"
+    },
+    {
+      "id": "G0",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "la 1.1.2 contra sí misma es determinista (Math.random con semilla y reloj fijos)"
+    },
+    {
+      "id": "GV",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "DOM normalizado idéntico en 32 vistas"
+    },
+    {
+      "id": "GP",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "capturas idénticas en 6 vistas"
+    },
+    {
+      "id": "GI",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "interacción idéntica en el laboratorio y en 8 modos de práctica"
+    },
+    {
+      "id": "GS",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "estado y respaldo (data y checksum) idénticos"
+    },
+    {
+      "id": "GE",
+      "kind": "technical",
+      "suite": "d1-golden",
+      "status": "pass",
+      "then": "sin errores de consola"
+    },
+    {
+      "id": "AI-01",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "known",
+      "then": "el artifact privado de prueba no comparte datos con el principal: la copia de la cuenta (db) está aislada por construcción (sin capacidades); localStorage pendiente del protocolo manual de F1_PLAN §4.2"
     }
   ]
 }

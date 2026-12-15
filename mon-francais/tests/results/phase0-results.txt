@@ -1,7 +1,40 @@
-# Mon Français · resultados fase 0 + R-RESET (app 1.1.2)
-commit: dadc53f
-index.html sha256: 6ae3d3f21c7f3288…
+# Mon Français · resultados (F0 + F1·D1) (app 1.1.2)
+commit: 4acb56e (index.html con cambios sin confirmar)
+index.html sha256: f38834a8cc40c4b8…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
+
+== build --check (D1: reconstrucción exacta, determinismo, tamaño, index.html = dist)
+PASS BD-01 unir src/ en bruto reconstruye la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 f38834a8cc40c4b8…)
+PASS BD-03 tamaño 201448 B = 98.3 % de la 1.1.2 (límite 115 %)
+PASS BD-04 index.html publicado = dist/index.html
+PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
+
+5/5 PASS
+
+== d1-golden
+PASS G0-base control: la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
+PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
+PASS GI-ejemplo-390 interacción idéntica: laboratorio (19 pulsaciones) y práctica (24 pasos en 8 modos)
+PASS GS-ejemplo-390 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GE-ejemplo-390 sin errores de consola 
+PASS GV-ejemplo-1280 DOM idéntico en 32 vistas (ejemplo, 1280px)
+PASS GP-ejemplo-1280 capturas idénticas píxel a píxel en 6 vistas
+PASS GI-ejemplo-1280 interacción idéntica: laboratorio (19 pulsaciones) y práctica (24 pasos en 8 modos)
+PASS GS-ejemplo-1280 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GE-ejemplo-1280 sin errores de consola 
+PASS GV-vacio-390 DOM idéntico en 32 vistas (vacio, 390px)
+PASS GP-vacio-390 capturas idénticas píxel a píxel en 6 vistas
+PASS GI-vacio-390 interacción idéntica: laboratorio (19 pulsaciones) y práctica (24 pasos en 8 modos)
+PASS GS-vacio-390 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GE-vacio-390 sin errores de consola 
+PASS GV-vacio-1280 DOM idéntico en 32 vistas (vacio, 1280px)
+PASS GP-vacio-1280 capturas idénticas píxel a píxel en 6 vistas
+PASS GI-vacio-1280 interacción idéntica: laboratorio (19 pulsaciones) y práctica (24 pasos en 8 modos)
+PASS GS-vacio-1280 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GE-vacio-1280 sin errores de consola 
+21/21 PASS
 
 == b11-restore
 PASS DF-ALL 73/73 casos: app y verificador independiente coinciden con lo esperado (9 válidos, 64 inválidos)
@@ -85,7 +118,7 @@ PASS RY-02 si el reinicio falla, nunca se sube un estado reiniciado
 43/43 PASS
 
 == phase0-backup-export
-PASS nombre de archivo mon-francais-respaldo-2026-12-14.json
+PASS nombre de archivo mon-francais-respaldo-2026-12-15.json
 PASS cabecera del respaldo
 PASS data idéntico a localStorage
 PASS campo conservado: status
@@ -103,7 +136,7 @@ PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
 PASS restaurar formato antiguo (texto copiado)
 PASS sin scroll horizontal a 390 px
 PASS sin errores de consola 
-PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-14.json
+PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-15.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
 21/21 PASS

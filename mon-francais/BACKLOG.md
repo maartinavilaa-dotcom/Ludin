@@ -242,7 +242,15 @@ Plan en `F1_PLAN.md` **rev. 2**: arquitectura **aprobada conceptualmente** por l
 - **D11 (nuevo): taxonomía de errores** con 11 categorías, ids permanentes y alias de las etiquetas actuales; la fonética no se diagnostica con TTS.
 - D10: pruebas por entrega (almacenamiento, aislamiento, migración interrumpida, sincronización tras reinicios).
 
-Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones recomendadas por la revisión y **pendientes de confirmación del usuario**: D-1 esbuild con versión fija y lockfile; D-2 etiqueta `v1.1.2` en `5de0ba8`; D-3 artifact privado obligatorio, con aislamiento verificado. **D1 no empieza sin autorización explícita del usuario.**
+Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas por el usuario (2026-12-15)**: D-1 esbuild con versión fija y lockfile; D-2 etiqueta `v1.1.2` en `5de0ba8`; D-3 artifact privado obligatorio, con aislamiento verificado.
+
+**Estado:**
+- **D1 (1.2.0-a) implementada y detenida para auditoría** (`F1_PLAN.md` §4.1).
+- **Pendientes del usuario:**
+  - crear en GitHub la etiqueta `v1.1.2` (el proxy de la sesión rechazó la subida);
+  - ejecutar el protocolo manual AI-01 (§4.2).
+- Precisiones D6, D8, D9 y D11 registradas en el plan, sin bloquear D1.
+- **D2 no empieza sin nueva autorización.**
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.

@@ -5,7 +5,7 @@ const path=require('path'),fs=require('fs');const {chromium}=require('playwright
 const APP='file://'+path.resolve(__dirname,'..','index.html');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({acceptDownloads:true,timezoneId:'America/Toronto',locale:'es-MX'});const p=await ctx.newPage();
 await p.goto(APP);
-const ver=(fs.readFileSync(path.resolve(__dirname,'..','index.html'),'utf8').match(/APP_VERSION='([\d.]+)'/)||[])[1];
+const ver=(fs.readFileSync(path.resolve(__dirname,'..','index.html'),'utf8').match(/APP_VERSION=["']([\d.]+)["']/)||[])[1];
 const OUT=path.resolve(__dirname,'..','samples','backup-sample-anon-v'+ver+'.json');
 const ids=await p.evaluate(()=>{const M=window.__mf;return {topics:M.TOPICS.map(t=>t.id),verbs:Object.keys(M.V),cards:M.deck().map(c=>c.id)}});
 const D=(day,h,m)=>Date.UTC(2026,10,day,h,m);              // noviembre 2026, fechas ficticias

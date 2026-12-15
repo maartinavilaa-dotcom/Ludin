@@ -1,8 +1,9 @@
-# Plan técnico de F1 · Infraestructura · rev. 2 (propuesta, sin implementar)
+# Plan técnico de F1 · Infraestructura · rev. 3
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
-- **Pendiente de autorización explícita del usuario antes de comenzar D1.**
+- **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
+- **D1 implementada y detenida para auditoría** (§4.1). D2 no se inicia sin nueva autorización. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -14,11 +15,11 @@ Estado:
 4. **Ids permanentes e inmutables.** Para reorganizar se usan alias, sin ciclos ni colisiones.
 5. **Una sola fuente de datos.** No se deduplica solo por texto.
 
-## 1. Decisiones (recomendadas por la revisión; pendientes de confirmación del usuario)
+## 1. Decisiones (confirmadas por el usuario el 2026-12-15)
 | Id | Decisión | Detalle |
 |---|---|---|
 | D-1 | **esbuild** con versión fija y `package-lock.json` | Dependencia solo de desarrollo; el HTML publicado no la necesita |
-| D-2 | Etiqueta git **`v1.1.2`** en el commit `5de0ba8` | Se crea y se sube solo tras la confirmación del usuario |
+| D-2 | Etiqueta git **`v1.1.2`** en el commit `5de0ba8` | Creada localmente (anotada) en `5de0ba8`. **La subida a GitHub fue rechazada por el proxy de la sesión (HTTP 403)**: la debe crear el usuario (§4.1) |
 | D-3 | **Artifact privado de prueba obligatorio** | Antes de usarlo se verifica que su almacenamiento está realmente aislado del artifact principal (prueba AI-01, §8) |
 
 ## 2. Situación de partida (auditada en 1.1.2)
@@ -67,6 +68,59 @@ build/build.mjs → dist/index.html  (un solo HTML; sin red; determinista)  → 
 - Dos compilaciones son idénticas byte a byte.
 - Tamaño ≤ 1,15 × el actual.
 - Aislamiento del artifact de prueba verificado (AI-01).
+
+### 4.1 D1 · Implementación (1.2.0-a)
+**Método: modularización por archivos con ámbito compartido.** El script de la 1.1.2 es un único bloque `{ … }`. Se divide por sus propias cabeceras de sección en 20 archivos y `build.mjs` los vuelve a unir en el mismo orden, dentro del mismo bloque. El ámbito, el orden de evaluación y la semántica son exactamente los de la 1.1.2. La separación en módulos con `import`/`export` reales (estructura objetivo de arriba) se hará en cada entrega que toque esa parte (D2 `core/storage`, D4 `data/`…), nunca en D1.
+
+```
+src/html/        head.html · body.html · end.html
+src/styles/      app.css
+src/js/core/     utils · backup · state · record · remote
+src/js/data/     verbs · topics
+src/js/engine/   sentence · check · generators
+src/js/ui/       audio · components · lab · lessons · exercise · practice · progress · future · search · nav
+src/manifest.json  orden de concatenación
+build/split-from-1.1.2.mjs  herramienta de una sola vez (ya ejecutada)
+build/build.mjs  → dist/index.html → index.html   (npm run build · npm run check)
+```
+
+- **esbuild 0.28.2** fijado con `--save-exact` y `package-lock.json`; solo `transform` con `minifyWhitespace`, sin renombrar identificadores ni reordenar código.
+- **`APP_VERSION` sigue siendo `'1.1.2'`.** El formato de respaldo 1 exige versión `x.y.z` y la compara al restaurar. Cambiarla alteraría exportación, restauración y compatibilidad, y D1 no debe cambiar comportamiento. La etiqueta de compilación `1.2.0-a` aparece solo en un comentario HTML. La versión de la app cambia en D5 (estado v2).
+- **Resultado:** `index.html` 201 448 B (98,3 % de la 1.1.2), sha256 `f38834a8…0b30`.
+- **Artifact privado de prueba:** slug `29e117fc-ee1a-4f64-99cd-7c102fbaf4bb`, versión `1797354178-84d4`, sin capacidades declaradas (§4.2).
+- **Etiqueta `v1.1.2`:** creada localmente; subida rechazada por el proxy. El usuario debe crearla: GitHub → Releases → *Draft a new release* → etiqueta `v1.1.2` sobre el commit `5de0ba85c78254e378d41a02f71ed2ce9c7d0d54`, o bien `git tag -a v1.1.2 5de0ba8 -m "1.1.2 congelada" && git push origin v1.1.2` desde su equipo.
+
+| Prueba | Qué demuestra |
+|---|---|
+| BD-01 | La unión sin compilar de `src/` es idéntica byte a byte a la 1.1.2 (división sin pérdidas) |
+| BD-02 | Dos compilaciones idénticas byte a byte |
+| BD-03 | Tamaño ≤ 115 % |
+| BD-04 | `index.html` = `dist/index.html` |
+| BD-05 | Ningún recurso externo nuevo |
+| G0 | Control: la 1.1.2 contra sí misma es determinista (semilla de `Math.random` y reloj fijos) |
+| GV | DOM normalizado idéntico en 32 vistas (labo, temario, t01–t27, futuro, práctica, progreso) |
+| GP | Capturas idénticas píxel a píxel en 6 vistas |
+| GI | Interacción idéntica: laboratorio y 8 modos de práctica con respuestas |
+| GS | Estado y respaldo (mismo `data` y checksum) idénticos tras la interacción |
+| GE | Sin errores de consola |
+
+Las variantes GV, GP, GI, GS y GE se ejecutan con datos de ejemplo y vacíos, en 390 px y 1280 px. Además, todas las suites de F0 se ejecutan contra el HTML compilado.
+
+### 4.2 AI-01 · Aislamiento del artifact de prueba
+| Vía de datos | Artifact principal | Artifact de prueba | Aislamiento |
+|---|---|---|---|
+| Copia de la cuenta (`db`, `data/users/<id>/progress`) | declarada (`db`, `user`, `dictation`, `downloads`) | **sin ninguna capacidad**: `remote.js` sale al no tener `db`/`user` | **Verificado por construcción**: no puede leer ni escribir la copia de la cuenta. Además, la base de datos de un artifact es propia de su slug |
+| `localStorage` (`monfrancais-v1` y copias) | origen del marco del principal | origen del marco del de prueba | **Pendiente de verificación manual** del usuario (no se puede comprobar desde esta sesión, porque depende del origen real del visor) |
+
+**Protocolo manual AI-01** (en el navegador habitual):
+1. En el artifact principal, exportar un respaldo (Progreso → Exportar).
+2. Abrir el artifact de prueba. **PASS** si muestra el estado inicial vacío. **FAIL** si muestra el progreso real: en ese caso, cerrarlo sin tocar nada.
+3. En el de prueba, responder un ejercicio. Recargar el principal: sus contadores no cambian.
+4. Recargar el de prueba: conserva su respuesta.
+
+Hasta que AI-01 dé PASS, el artifact de prueba no se usa con datos reales. Aun en el peor caso, el código de D1 es funcionalmente idéntico a la 1.1.2 (GS/GI), así que no escribiría nada distinto de lo que ya escribe la app principal.
+
+Sin `downloads`, la exportación en el artifact de prueba usa la vía alternativa de la 1.1.2 (copiar). Declarar las mismas capacidades que el principal queda para después de la auditoría y solo si el usuario lo autoriza.
 
 ## 5. D2, D3 · Persistencia y carga estricta
 **D2 (A-02):**
@@ -199,6 +253,13 @@ Resuelve el bloqueo de RV-04/RV-05 sin perder el original.
 - Relojes desfasados ±1 año.
 - deviceId duplicado.
 
+**Precisiones pendientes (registradas el 2026-12-15; se resuelven antes de D5/D6, sin bloquear D1):**
+- **Colisión de deviceId antes de detectarla:** definir qué ocurre con los incrementos hechos por dos dispositivos con el mismo id entre la colisión y su detección por nonce (atribución, posible doble conteo, reparación).
+- **Reinicios concurrentes:** reinicio en A y en B sin sincronizar entre ellos; regla de fusión de generaciones, con resultado determinista.
+- **Práctica offline sin conocimiento del reinicio:** un dispositivo practica durante días sin haber recibido el reinicio; definir si esa práctica sobrevive, se descarta o se conserva aparte, y cómo se informa al usuario.
+- **Lamport no demuestra cronología real** entre eventos concurrentes: solo da un orden total determinista. La política debe decir explícitamente qué decisiones se toman con ese orden y cuáles requieren preguntar al usuario o conservar ambas versiones.
+- **Política escrita y casos de prueba de todo lo anterior antes de implementar D5/D6.**
+
 ## 9. D7 · Preferencias Crystal (sin cambio visual)
 - `tokens.css`, atributo `data-theme`, modo Auto, preferencias del sistema (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`), `@supports` y `print.css`, **asignados al estilo actual**.
 - `prefs.ui` persiste tras recargar, exportar, restaurar y sincronizar.
@@ -219,6 +280,11 @@ Entidades separadas:
 - **Liaison contextual:** `liaison[] = { context (sintáctico y léxico), class: obligatoire|facultative|interdite, examples[], source }`; se evalúa por par de palabras en contexto, no por palabra aislada.
 - **El TTS no evalúa la pronunciación:** ningún esquema permite marcar un ejercicio de audio TTS como evaluación.
 - **Aceptación:** se rechaza una variante sin fuente; se rechaza un elemento fonético que mezcle niveles; carga la h de las 10 palabras.
+
+**Precisiones (2026-12-15):**
+- **Ids independientes del IPA:** `phon:zh` / `gra:ge`… son claves estables; el símbolo IPA es un campo y puede corregirse sin cambiar el id.
+- **Varias pronunciaciones válidas** por palabra o contexto, sin una única «correcta».
+- Tres niveles separados: **referencia fonológica** (/ /), **realizaciones regionales** ([ ], con región, registro y fuente) y **aproximaciones** para hispanohablantes (leyenda).
 
 ## 11. D9 · Bloques de lección y estados pedagógicos
 **Lección:**
@@ -244,6 +310,12 @@ La interfaz los mostrará por separado (F2). Ningún eje cambia otro de forma au
 - Una lección de prueba con referencias inexistentes es rechazada.
 - La prueba confirma que marcar un estado declarado no altera el dominio calculado, y al revés.
 
+**Precisiones (2026-12-15):**
+- **Orden pedagógico** explícito de los bloques y de las lecciones.
+- **Referencias** (no copias) a técnicas de traducción, pronunciación y memorización.
+- **Detección de prerrequisitos circulares**: un ciclo invalida el catálogo.
+- **Selección de bloques imprimibles** por lección (no solo `onlyMemo`).
+
 ## 12. D11 · Taxonomía de errores
 - **Categorías:** conjugación, concordancia, artículos, pronombres, negación, sintaxis, ortografía, fonética, vocabulario, comprensión, producción.
 - **Error:** `{ id: "err:conj/modal-de", category, sub, refs[] (elementos y lecciones), legacy: ["modal-de"] }`.
@@ -251,6 +323,24 @@ La interfaz los mostrará por separado (F2). Ningún eje cambia otro de forma au
 - **La fonética no se diagnostica con TTS.** La categoría fonética solo admite errores escritos (por ejemplo, elisión `j'`/`je`) o evaluados con audio humano validado.
 - Contenido de subcategorías: borrador de Claude, validación de ChatGPT.
 - **Aceptación:** todas las etiquetas de la 1.1.2 se resuelven; ninguna categoría fonética se dispara desde audio TTS.
+
+**Subcategorías (registradas el 2026-12-15):**
+| Categoría | Subcategorías |
+|---|---|
+| Conjugación | raíz, terminación, persona, tiempo, modo, auxiliar, irregularidad |
+| Concordancia | género, número, sujeto-verbo, participio |
+| Artículos | definido, indefinido, partitivo, contracción, omisión |
+| Pronombres | sujeto, reflexivo, COD, COI, y, en, posición |
+| Negación | partículas, posición, alcance, artículo |
+| Sintaxis | orden, interrogación, preposición, conector, estructura |
+| Ortografía | acento, apóstrofo, elisión escrita, cedilla, letras, puntuación |
+| Fonética | vocales, consonantes, nasales, liaison, enchaînement, H, ritmo, entonación |
+| Vocabulario | significado, falso amigo, selección léxica, expresión, registro |
+| Comprensión | información explícita, inferencia, contexto, intención |
+| Producción | omisión, coherencia, adecuación, fluidez, consigna |
+
+- Se admite **error no identificado** (`err:unknown`).
+- Se admiten **diagnósticos múltiples justificados** para una misma respuesta, **sin duplicar las estadísticas del ejercicio**: el ejercicio cuenta una vez y cada diagnóstico se registra aparte.
 
 ## 13. D10 · Pruebas por entrega
 | Entrega | Pruebas obligatorias (más todas las anteriores) |
@@ -293,7 +383,8 @@ Cada entrega incluye:
 7. Aislamiento del artifact de prueba verificado; reversión a 1.1.2 probada.
 8. Paquete de auditoría por entrega; aprobación de ChatGPT y autorización del usuario antes del slug principal.
 
-## 16. Antes de empezar D1
-- Confirmación del usuario de D-1, D-2 y D-3.
-- **Autorización explícita del usuario para comenzar D1.**
-- En paralelo, sin bloquear D1: ChatGPT valida las subcategorías de errores (D11) y revisa los esquemas D8 y D9.
+## 16. Estado de autorizaciones
+- D-1, D-2 y D-3 confirmadas; D1 autorizada e implementada (2026-12-15). **Detenido para auditoría.**
+- **D2 requiere nueva autorización explícita.** No se publica en el artifact principal.
+- Pendientes del usuario: crear la etiqueta `v1.1.2` en GitHub y ejecutar el protocolo manual AI-01 (§4.2).
+- En paralelo, sin bloquear: ChatGPT revisa las precisiones de D6, D8, D9 y D11.
