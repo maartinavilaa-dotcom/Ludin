@@ -31,4 +31,4 @@
     showPersist();
   }catch(e){rState='done';PS.why=String(e&&(e.code||e.message)||e).slice(0,80);PS.remote=rdoc?'failed':'off';showPersist()}
 })();
-window.__mf={preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairState,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,persist:()=>({local:PS.local,remote:PS.remote,viewer:PS.viewer,rTries:PS.rTries,lTries:PS.lTries,why:PS.why,mark:syncMark(),alert:persistAlert(),text:persistText()})};
+window.__mf={preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairState,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),persist:()=>({local:PS.local,remote:PS.remote,viewer:PS.viewer,rTries:PS.rTries,lTries:PS.lTries,why:PS.why,mark:syncMark(),alert:persistAlert(),text:persistText()})};

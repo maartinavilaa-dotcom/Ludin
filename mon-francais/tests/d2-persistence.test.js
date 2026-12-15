@@ -124,4 +124,8 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
 {const s=await open({viewer:true,db:true});await answer(s.p,2);await settle(s.p,2100);
  const r=await s.p.evaluate(()=>{const st=window.__mf.getState(),b=window.__mf.makeBackup();return{keys:Object.keys(st).sort().join(),v:window.__mf.validateState(st).length,bk:Object.keys(b).sort().join(),app:b.appVersion,sync:JSON.stringify(b).includes('pending')}});
  ok('P-17',r.keys==='cards,future,hist,prefs,savedAt,stats,status'&&r.v===0&&r.app==='1.1.2'&&!r.sync&&r.bk==='app,appVersion,checksum,data,dataVersion,exportedAt,exportedAtLocal,format,schemaVersion,storageKey,summary','estado v1 y respaldo con los mismos campos que la 1.1.2; la marca de sincronización queda fuera');await s.ctx.close()}
+// P-18 · save() devuelve el resultado de la escritura local verificada
+{const s=await open({});const a=await s.p.evaluate(()=>window.__mf.save());await s.ctx.close();
+ const s2=await open({ls:'quota'});const b=await s2.p.evaluate(()=>window.__mf.save());await s2.ctx.close();
+ ok('P-18',a===true&&b===false,'save() devuelve true si la escritura quedó verificada y false si falló ('+a+'/'+b+')')}
 await (await b0).close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();

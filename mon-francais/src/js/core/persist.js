@@ -21,11 +21,11 @@ function retryLocal(){
   if(PS.local==='ok'||PS.local==='none')return;
   if(PS.lTries>=RETRY_MS.length){showPersist();return}
   clearTimeout(PS.lTimer);PS.lTimer=setTimeout(()=>{PS.lTries++;if(!writeLocal())retryLocal();showPersist()},RETRY_MS[PS.lTries])}
-/* punto único de guardado (sustituye al save() silencioso de la 1.1.2) */
+/* punto único de guardado (sustituye al save() silencioso de la 1.1.2); devuelve true si la escritura local quedó verificada */
 function persistNow(){
-  if(!writeLocal())retryLocal();
+  const okL=writeLocal();if(!okL)retryLocal();
   if(rdoc){const m=syncMark();m.pending=st.savedAt;setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(2000)}
-  showPersist()}
+  showPersist();return okL}
 function scheduleRemote(ms){if(!rdoc)return;clearTimeout(PS.rTimer);PS.rTimer=setTimeout(pushRemote,ms)}
 /* envío a la cuenta: escribir → releer → comparar savedAt. Solo entonces «confirmado» */
 async function pushRemote(){

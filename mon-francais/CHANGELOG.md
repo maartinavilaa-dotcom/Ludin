@@ -2,6 +2,35 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-b · 2026-12-15 · F1 · D2 Capa de persistencia (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Estado de guardado visible y veraz (A-02, I-01):**
+  - escritura local verificada;
+  - estados local ok / fallo / no disponible y remoto comprobando / listo / pendiente / confirmado / fallido;
+  - «Progreso sincronizado con tu cuenta.» **solo tras escribir y releer**.
+- **Reintentos limitados:** remoto, 4 intentos (2, 4 y 8 s); local, 3; «Reintentar» manual. Sin conexión no se gasta ningún intento.
+- **Protección de cambios pendientes:**
+  - envío inmediato al ocultar o cerrar la app;
+  - marca persistente `monfrancais-v1-sync`;
+  - envío al reabrir;
+  - si la cuenta trae una versión más nueva, copia automática de los cambios locales sin confirmar.
+- **Aviso con «Exportar copia de emergencia»:** capacidad del visor, descarga o texto + Copiar. Incluye el motivo y el uso estimado.
+- **I-01:** en el visor sin copia de cuenta, aviso permanente de almacenamiento no duradero.
+- **Fuera del visor, sin incidencias, la app es idéntica a la 1.1.2:** mismo DOM, interacción, estado y respaldo (`d1-golden` 22/22). `APP_VERSION` sigue en `1.1.2`.
+### Pruebas y herramientas
+- `tests/d2-persistence.test.js`: 29/29 (fallos locales, remotos y simultáneos; desconexión; cierre; reapertura; exportación).
+- `d1-golden`:
+  - corrige la discrepancia de la auditoría: 40 pulsaciones reales (antes 19) y respuestas escritas en la práctica (antes ninguna);
+  - los fallos de interacción ya no se silencian;
+  - espera determinista tras cada acción;
+  - G0 con ambos estados.
+- `build --check`: BD-01 sobre las fuentes de D1 (`db225a8`); BD-06 nuevo (solo cambian los archivos declarados).
+- Visor emulado: con y sin `db`, estados y aviso correctos.
+### No probado
+- Visor real (iPhone y escritorio): AI-01b real, requisito previo a la publicación.
+- Cuota real de Safari/iOS.
+- Concurrencia entre dispositivos (D6).
+
 ## 1.2.0-a · 2026-12-15 · F1 · D1 Arquitectura modular (en auditoría; no publicada en el artifact principal)
 ### Cambios
 - El `index.html` de la 1.1.2 se divide sin pérdidas en `src/`: 4 archivos HTML/CSS y 20 de JS, con ámbito compartido y el mismo orden.
@@ -17,7 +46,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 - Precisiones D6, D8, D9 y D11 registradas en `F1_PLAN.md`.
 ### Probado
 - `build --check` 5/5 (BD-01 reconstrucción byte a byte de la 1.1.2, BD-02 determinismo, BD-03 tamaño 98,3 %, BD-04, BD-05).
-- `d1-golden` 21/21 (1.1.2 congelada frente a la compilada):
+- `d1-golden` 21/21 (1.1.2 congelada frente a la compilada). *Corrección posterior (auditoría): la interacción del laboratorio hacía 19 pulsaciones, no 40, y la práctica no escribía respuestas; corregido en 1.2.0-b.*
   - DOM de 32 vistas;
   - capturas de 6 vistas;
   - laboratorio y 8 modos de práctica;

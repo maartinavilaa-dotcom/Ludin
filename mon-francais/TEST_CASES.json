@@ -44,12 +44,12 @@
     "build-check": {
       "file": "build/build.mjs",
       "run": "npm ci && node build/build.mjs --check",
-      "expect": "5/5 PASS (BD-01…BD-05)"
+      "expect": "6/6 PASS (BD-01…BD-06)"
     },
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
-      "expect": "21/21 PASS (G0 + GV/GP/GI/GS/GE × ejemplo/vacío × 390/1280)"
+      "expect": "22/22 PASS (G0 ×2 + GV/GP/GI/GS/GE × ejemplo/vacío × 390/1280); GI: 40/40 pulsaciones, 8 modos, 24 pasos, 0 fallos de interacción"
     },
     "ai01-persistence": {
       "file": "tests/ai01-persistence.test.js",
@@ -60,6 +60,11 @@
       "file": "tests/ai01b-reopen.test.js",
       "run": "node tests/ai01b-reopen.test.js",
       "expect": "10/10 PASS (RB-01…05 × 1.1.2/D1)"
+    },
+    "d2-persistence": {
+      "file": "tests/d2-persistence.test.js",
+      "run": "node tests/d2-persistence.test.js",
+      "expect": "29/29 PASS (P-01…P-18)"
     }
   },
   "cases": [
@@ -1052,7 +1057,7 @@
       "kind": "technical",
       "suite": "build-check",
       "status": "pass",
-      "then": "la unión sin compilar de src/ es idéntica byte a byte al index.html de 5de0ba8"
+      "then": "las fuentes de D1 (db225a8) unidas en bruto son idénticas byte a byte al index.html de 5de0ba8"
     },
     {
       "id": "BD-02",
@@ -1087,7 +1092,7 @@
       "kind": "technical",
       "suite": "d1-golden",
       "status": "pass",
-      "then": "la 1.1.2 contra sí misma es determinista (Math.random con semilla y reloj fijos)"
+      "then": "la 1.1.2 contra sí misma es determinista, con datos de ejemplo y vacíos (G0-ejemplo, G0-vacio)"
     },
     {
       "id": "GV",
@@ -1108,7 +1113,7 @@
       "kind": "technical",
       "suite": "d1-golden",
       "status": "pass",
-      "then": "interacción idéntica en el laboratorio y en 8 modos de práctica"
+      "then": "interacción idéntica: exactamente 40 pulsaciones en el laboratorio y 8 modos × 3 pasos en la práctica con respuestas escritas; cualquier fallo de interacción hace fallar la prueba"
     },
     {
       "id": "GS",
@@ -1235,6 +1240,146 @@
       "suite": "manual",
       "status": "known",
       "then": "persistencia en el visor real del iPhone: no realizada; validación final antes de publicar en el principal"
+    },
+    {
+      "id": "BD-06",
+      "kind": "technical",
+      "suite": "build-check",
+      "status": "pass",
+      "then": "respecto a D1 solo cambian los archivos declarados en manifest.changedSinceD1"
+    },
+    {
+      "id": "P-01",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "navegador normal: mismo texto que la 1.1.2, sin aviso"
+    },
+    {
+      "id": "P-02",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "I-01: visor sin db → aviso de almacenamiento no duradero; nunca «sincronizado»"
+    },
+    {
+      "id": "P-03",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "conectar sin datos → listo; practicar → pendiente; «sincronizado» solo tras escribir y releer"
+    },
+    {
+      "id": "P-04",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "relectura que no coincide → 4 intentos, fallido, nunca «sincronizado»"
+    },
+    {
+      "id": "P-05",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "servidor caído: reintentos a 2, 4 y 8 s, se detiene tras 4 intentos; «Reintentar» recupera"
+    },
+    {
+      "id": "P-06",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "fallo transitorio → confirmado al tercer intento"
+    },
+    {
+      "id": "P-07",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuota local llena: aviso con motivo, 3 reintentos locales, recuperación"
+    },
+    {
+      "id": "P-08",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "escritura local no verificable = fallo visible"
+    },
+    {
+      "id": "P-09",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "fallo simultáneo local y remoto: aviso y exportación de emergencia"
+    },
+    {
+      "id": "P-10",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "local lleno y cuenta confirmada: «sincronizado» veraz"
+    },
+    {
+      "id": "P-11",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "localStorage inaccesible: la app funciona y avisa"
+    },
+    {
+      "id": "P-12",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "exportación de emergencia válida por descarga, capacidad del visor o texto + Copiar"
+    },
+    {
+      "id": "P-13",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "ocultar o cerrar con cambios pendientes → envío inmediato"
+    },
+    {
+      "id": "P-14",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "sin conexión → pendiente sin gastar intentos; envío al volver la red o al reabrir"
+    },
+    {
+      "id": "P-15",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "versión remota más nueva con cambios locales pendientes → copia automática recuperable"
+    },
+    {
+      "id": "P-16",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "cuenta al día → confirmado sin escribir"
+    },
+    {
+      "id": "P-17",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "estado v1 y respaldo con los mismos campos que la 1.1.2"
+    },
+    {
+      "id": "P-18",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "save() devuelve el resultado de la escritura verificada"
+    },
+    {
+      "id": "D2-VISOR",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "known",
+      "then": "visor real (iPhone y escritorio) con D2: no probado; forma parte de AI-01b real, requisito previo a publicar en el principal"
     }
   ]
 }

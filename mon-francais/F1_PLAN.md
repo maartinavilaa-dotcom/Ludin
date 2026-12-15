@@ -1,9 +1,10 @@
-# Plan técnico de F1 · Infraestructura · rev. 3
+# Plan técnico de F1 · Infraestructura · rev. 4
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
-- **D1 implementada y detenida para auditoría** (§4.1). D2 no se inicia sin nueva autorización. El artifact principal no se modifica.
+- **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
+- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado; implementada y detenida para auditoría** (§5.1). D3 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -105,6 +106,18 @@ build/build.mjs  → dist/index.html → index.html   (npm run build · npm run 
 | GE | Sin errores de consola |
 
 Las variantes GV, GP, GI, GS y GE se ejecutan con datos de ejemplo y vacíos, en 390 px y 1280 px. Además, todas las suites de F0 se ejecutan contra el HTML compilado.
+
+**Corrección tras la auditoría de D1 (aplicada en D2):**
+- El paquete D1 rev3 describía «hasta 40 botones del laboratorio». En realidad el bucle se cortaba en la pulsación 19, porque el número de botones visibles baja a 12, y cada pulsación fallida se silenciaba con `.catch`.
+- Además, en la práctica no se escribía ninguna respuesta: el selector `input[type=text]` no encontraba `#exin`.
+- **Ahora:**
+  - exactamente 40 pulsaciones, con índice cíclico;
+  - escritura real en `#exin`;
+  - cada acción se cuenta (pulsaciones, modos, escritas, opciones, comprobar, siguiente) y todo fallo de interacción hace fallar GI;
+  - espera determinista tras cada acción (`hashchange` y redibujado), en lugar de 10–15 ms fijos, que producía una carrera intermitente;
+  - el control G0 se ejecuta con datos de ejemplo y vacíos;
+  - en un FAIL se informa la primera diferencia.
+- Resultado contra la 1.1.2: 22/22. Cada caso da 40/40 pulsaciones, 8 modos y 24 pasos, con 12–13 respuestas escritas y 0 fallos.
 
 ### 4.2 AI-01 · Aislamiento del artifact de prueba
 | Vía de datos | Artifact principal | Artifact de prueba | Aislamiento |
@@ -242,6 +255,72 @@ Niveles de evidencia:
   - Nunca se afirma «guardado» si solo se ha escrito en un almacenamiento no duradero.
   - Si `db` falla durante la sesión (lectura o escritura), se pasa a «no duradera» y se avisa; nunca en silencio.
   - **Pruebas D2:** escenarios AP-A/B/C de `ai01-persistence` más `db` que falla al leer, `db` que falla al escribir y `localStorage` que lanza. En cada caso, la clasificación y el aviso deben ser correctos.
+
+### 5.1 D2 · Implementación (1.2.0-b)
+**Archivos:**
+- nuevo `src/js/core/persist.js`;
+- cambian `state.js` (`save()` delega en la capa y devuelve el resultado), `remote.js`, `app.css` y `manifest.json`.
+- BD-06 comprueba que ningún otro archivo cambia respecto a D1.
+- `APP_VERSION` sigue en `1.1.2`; el estado v1 y el formato de respaldo 1 no cambian (P-17).
+
+**Estados:**
+| Eje | Valores | Texto del pie |
+|---|---|---|
+| Local | `ok` (escrito **y releído**) · `fail` · `none` (el navegador no permite guardar) | «No se pudo guardar tu progreso en este navegador.» / «… no se puede guardar en este navegador.» |
+| Remoto | `off` (sin copia de cuenta) · `checking` · `ready` (conectado, nada guardado aún) · `pending` · `confirmed` · `failed` | `off`: «Progreso guardado en este navegador.» (igual que la 1.1.2) o, en el visor, «… solo en este navegador: puede perderse al cerrar.»; `checking`/`pending`: «… comprobando / enviando a tu cuenta…»; `ready`: «Conectado con tu cuenta: tu progreso se guardará allí.»; `confirmed`: «Progreso sincronizado con tu cuenta.»; `failed`: «No se pudo guardar en tu cuenta: tu progreso está solo en este navegador.» |
+
+**Reglas:**
+- **«Sincronizado» solo con confirmación:** escribir (`set`), releer (`get`) y comparar `savedAt`.
+  - Al reabrir, también cuenta como confirmación leer de la cuenta exactamente la versión local.
+  - Al conectar sin nada guardado no se afirma «sincronizado» (`ready`).
+- **Reintentos limitados:**
+  - remoto: 1 intento y 3 reintentos, a 2, 4 y 8 s; después, estado `failed` y aviso;
+  - local: 3 reintentos;
+  - «Reintentar» manual reinicia el contador;
+  - sin conexión no se gasta ningún intento: queda `pending` hasta el evento `online`;
+  - no se repite una escritura ya confirmada.
+- **Cambios pendientes:**
+  - `monfrancais-v1-sync = {pending, confirmed}` guarda lo que falta por confirmar. No forma parte del estado ni del respaldo.
+  - Al ocultar la app (`visibilitychange`) o cerrarla (`pagehide`), lo pendiente se envía en el acto.
+  - Al reabrir, lo pendiente se envía.
+  - Si la cuenta trae una versión más nueva y hay cambios locales sin confirmar, se guarda primero una **copia automática recuperable** (ranuras de R-RESET) y después se aplica la de la cuenta. Si esa copia falla, no se aplica nada.
+- **Aviso visible** (solo cuando hace falta actuar), con el motivo y el uso estimado (`navigator.storage.estimate()`), «Exportar copia de emergencia» y «Reintentar».
+  - **Exportación de emergencia**, en este orden: capacidad `downloads` del visor; si no, descarga del navegador; si no, texto seleccionable con «Copiar».
+- **I-01:**
+  - en el visor sin `db`, aviso permanente de almacenamiento no duradero;
+  - fuera del visor sin `db`, sin aviso, como en la 1.1.2;
+  - `navigator.storage.persist()` se pide al arrancar.
+- **Concurrencia entre dispositivos:** sin cambios respecto a la 1.1.2 (gana el último que escribe). Es D6; D2 solo impide que el progreso se descarte o se dé por guardado en silencio.
+
+**Pruebas (`tests/d2-persistence.test.js`, 29/29):** reloj acelerado y servicios simulados, solo con datos ficticios.
+| Id | Escenario |
+|---|---|
+| P-01 | Navegador normal: mismo texto que la 1.1.2, sin aviso |
+| P-02 | I-01: visor sin db → aviso; nunca «sincronizado» |
+| P-03a/b/c | Conectar sin datos → `ready`; practicar → `pending`; confirmado solo tras escribir y releer |
+| P-04 | La escritura responde pero la relectura no coincide → 4 intentos, `failed`, nunca «sincronizado» |
+| P-05a/b/c | Servidor caído: intentos a ≈2, 4, 8 y 16 s; ninguno más en 1 min; «Reintentar» recupera |
+| P-06 | Fallo transitorio → confirmado al 3.er intento |
+| P-07a/b/c | Cuota local llena: aviso con el motivo, 3 reintentos locales, recuperación con «Reintentar» |
+| P-08 | Escritura local no verificable = fallo visible |
+| P-09 | Fallo simultáneo local y remoto |
+| P-10 | Local lleno, cuenta confirmada |
+| P-11 | `localStorage` inaccesible |
+| P-12a/b/c | Exportación de emergencia: descarga del navegador, capacidad del visor, texto + Copiar (copia válida con `parseBackup`) |
+| P-13a/b | Ocultar o cerrar con cambios pendientes → envío inmediato |
+| P-14a/b/c | Sin conexión → pendiente sin gastar intentos; al volver la red, envío; cerrada sin conexión → marca guardada → envío al reabrir |
+| P-15 | Reabrir con cambios locales sin confirmar y una versión más nueva en la cuenta → copia automática válida de los locales |
+| P-16 | Cuenta al día → confirmado sin escribir |
+| P-17 | Estado v1 y respaldo con los mismos campos; la marca no entra en el respaldo |
+| P-18 | `save()` devuelve el resultado |
+
+**Visor de artifacts emulado** (contrato 0.2.110):
+- **con `db`:** «Conectado…» → «enviando…» → «sincronizado» tras la confirmación; al reabrir sin `localStorage`, se recupera;
+- **sin `db`:** aviso I-01 desde el inicio; al reabrir sin `localStorage`, el progreso se pierde, pero el usuario estaba avisado.
+
+**Regresión:** `d1-golden` (1.1.2 frente a D2, fuera del visor) 22/22; el comportamiento, los contenidos, los ids y el progreso no cambian.
+
+**No probado:** visor real del iPhone y del escritorio (AI-01b real, requisito previo a la publicación); cuota real de Safari/iOS.
 
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
@@ -497,6 +576,20 @@ Cada entrega incluye:
 8. Paquete de auditoría por entrega; aprobación de ChatGPT y autorización del usuario antes del slug principal.
 
 ## 16. Estado de autorizaciones
+**Auditoría D1 rev3 (ChatGPT, 2026-12-15): favorable condicionada.**
+- Verificó:
+  - 67/67 hashes del manifiesto;
+  - la reconstrucción exacta de la 1.1.2 (205 017 B) y el HTML compilado (201 448 B);
+  - 3 respaldos con el verificador Python;
+  - 179/179 pruebas cuantificadas.
+- **Condición:** corregir la discrepancia de 40 frente a 19 pulsaciones y no silenciar fallos de interacción en `d1-golden`. Atendida (§4.1).
+
+**D2 (1.2.0-b) autorizada exclusivamente en el entorno privado:**
+- Requisitos: resolver A-02 e I-01; estados local, remoto confirmado, pendiente y fallido; nada de «sincronizado» sin confirmación; cambios pendientes protegidos; reintentos limitados y exportación de emergencia; fallos locales, remotos y simultáneos probados; conservar comportamiento, contenidos, ids y progreso.
+- **Implementada (§5.1); detenida para auditoría. D3 no se inicia.**
+- Publicada solo en el artifact privado de prueba (`29e117fc-…`). El principal sigue en `1797270253-3e65`.
+- Requisitos previos a publicar en el principal (pendientes, no superados): AI-01b real (B3-iOS, B6 en escritorio real, B5 pasiva) y etiqueta remota `v1.1.2`.
+
 **Decisiones del usuario (2026-12-15, tras AI-01b automatizada):**
 - **Pruebas manuales de AI-01b diferidas** al final de F1, como requisito obligatorio antes de publicar en el principal (§15.7).
 - Durante F1, automatizar todas las pruebas posibles.

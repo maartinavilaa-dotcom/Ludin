@@ -134,6 +134,6 @@ function bkRestore(txt,origin){
 const S0=()=>({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:false},savedAt:0});
 let st=load();
 let rdoc=null;
-function save(){st.savedAt=Date.now();persistNow()}   // D2: escritura verificada, estado visible y envío confirmado (persist.js)
+function save(){st.savedAt=Date.now();return persistNow()}   // D2: devuelve si la escritura local quedó verificada; estado visible y envío confirmado (persist.js)
 function setSync(m){$('#sync').textContent=m}
 const topicSt=id=>st.status[id]||TBY[id].st;

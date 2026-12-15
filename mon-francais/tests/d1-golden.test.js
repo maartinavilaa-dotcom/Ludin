@@ -25,7 +25,7 @@ async function snapshot(file,state,w){
     out.dom[r]=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());return c.innerHTML.replace(/\s+/g,' ')});
     if(SHOTS.includes(r)){await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());  // el foco automático (práctica) hace variar la captura incluso en la 1.1.2
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
-  // interacción: los primeros 40 botones del laboratorio (cada pulsación vuelve a dibujar) y cada modo de práctica con 3 respuestas
+  // interacción: exactamente 40 pulsaciones en el laboratorio (cada una vuelve a dibujar) y 8 modos de práctica con 3 respuestas cada uno
   const view=()=>p.$eval('#view',e=>e.innerText);
   // cada acción se cuenta y todo fallo de interacción queda registrado (antes se silenciaba con .catch y el bucle se cortaba en 19 pulsaciones)
   out.act={lab:0,mode:0,fill:0,opt:0,check:0,next:0};out.clickErr=[];

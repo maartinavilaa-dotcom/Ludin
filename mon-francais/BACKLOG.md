@@ -225,7 +225,7 @@ Presentación con Crystal (única identidad, C-13); fichas editoriales sin efect
 | Id | Hallazgo | Estado | Fase y dependencia |
 |---|---|---|---|
 | A-01 | «Reiniciar estadísticas» borraba sin respaldo. | ✅ Resuelto en la 1.1.2 (R-RESET). | — |
-| A-02 | `save()` silencia los errores de persistencia (almacenamiento lleno = el progreso de la sesión no se guarda y no se avisa). | Abierto. **No** se tocó en la 1.1.2 (alcance). | F1: capa de persistencia con errores visibles y reintento. |
+| A-02 | `save()` silencia los errores de persistencia (almacenamiento lleno = el progreso de la sesión no se guarda y no se avisa). | **Resuelto en 1.2.0-b (D2), pendiente de auditoría.** Solo en el artifact privado. | F1 · D2: `persist.js`, `tests/d2-persistence` 29/29. |
 | A-03 | `repairState` no valida todos los valores internos (p. ej. `hist[].ok:1` sobrevive a la carga). | Abierto. Interacción con la 1.1.2: si el estado guardado tiene un valor así, la copia previa no supera `parseBackup` y **Restaurar y Reiniciar se rechazan** sin cambiar nada (se avisa y se propone «Copiar copia de seguridad»). Seguro, pero bloqueante para ese usuario. | F1: validación estricta en la carga con cuarentena; depende de la migración v1→v2. |
 | A-04 | `restoreData` no validaba la copia previa con `parseBackup`. | ✅ Resuelto en la 1.1.2: Restaurar, Deshacer y Reiniciar comparten la misma transacción (`applyAtomic`), que valida la copia previa antes de cualquier cambio. Se declara aquí porque amplía el arreglo a Restaurar. | — |
 | A-05 | La sincronización reemplaza el estado completo. | Abierto = **R-02**. | F1 (fusión por elemento). |
@@ -260,7 +260,8 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Debilidad heredada, incorporada a D2/A-02 (`F1_PLAN.md` §5):** sin `db` y sin `localStorage` duradero, la app pierde el progreso sin avisar. D2 debe clasificar la durabilidad y mostrar un aviso visible.
 - **Pruebas manuales diferidas de AI-01b** (B3-iOS, B6 en escritorio real, B5 pasiva): requisito obligatorio antes de publicar en el principal. No superadas.
 - **Etiqueta remota `v1.1.2`: pendiente.** Commit congelado `5de0ba8…d0d54`, `index.html` sha256 `6ae3d3f2…96db`.
-- **D1 en auditoría** (paquete rev3). **D2 no empieza sin nueva autorización.**
+- **D1:** auditoría favorable condicionada; la condición de `d1-golden` (40 frente a 19 pulsaciones, fallos silenciados) se atendió en D2.
+- **D2 (1.2.0-b):** A-02 e I-01 resueltos en el código; solo en el artifact privado. **En auditoría. D3 no empieza sin nueva autorización.**
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
