@@ -173,15 +173,46 @@ Sin `downloads`, la exportación en el artifact de prueba usa la vía alternativ
   - `index.html` sin cambios: misma cabecera de compilación y 195 partes; fuente local sha256 `f38834a8…0b30`.
 - **Protocolo AI-01b (usuario, solo datos ficticios):** ver «Instrucciones AI-01b» en `EVIDENCIA.md` y la tabla de resultados que sigue (se completa con lo que informe el usuario).
 
-| Paso | Esperado | Resultado |
-|---|---|---|
-| B1 · D1 al abrirlo | 0 ejercicios | pendiente |
-| B2 · practicar 5 ejercicios ficticios en D1 | aparece «Progreso sincronizado con tu cuenta.» | pendiente |
-| B3 · cerrar D1 por completo y reabrirlo desde su enlace | conserva los 5 ejercicios | pendiente |
-| B4 · abrir el principal | sin cambios (29 ejercicios, 66 %) | pendiente |
-| B5 · practicar 1 ejercicio en el principal y volver a D1 | D1 no cambia | pendiente |
-| B6 · repetir B3 en el escritorio | D1 conserva sus ejercicios | pendiente |
-| B7 · comprobación del servidor (Claude, `db_usage`) | principal 1 documento; prueba 1 documento | pendiente |
+**AI-01b automatizada (2026-12-15).** El usuario decidió no hacer más pruebas manuales. Todo se ejecutó con datos ficticios, sin leer ni escribir el progreso real.
+
+Niveles de evidencia:
+- **[S] servidor real** de artifacts: herramientas `db_*`, como el usuario propietario.
+- **[V] visor de artifacts** ejecutable en la sesión: el visor oficial con sus servicios sustituidos, en Chromium; contrato `0.2.110` y las mismas capacidades.
+- **[A] app** compilada y 1.1.2 en Chromium, con `db` simulado que sirve el documento devuelto por el servidor real.
+
+| Paso | Comprobación | Evidencia | Resultado |
+|---|---|---|---|
+| B1 · D1 empieza vacío | db de prueba con 0 documentos y sin `progress` antes de escribir; en el visor, 0 ejercicios al abrir | [S] `servidor.json` S1 · [V] `visor.json` `a_n` | **PASS** ([S], [V]) |
+| B2 · sincroniza al practicar | aparece «Progreso sincronizado con tu cuenta.» y `db` se resuelve en el marco del visor con las capacidades declaradas | [V] `a_sync`, `a_n_tras_practicar` 3 · [A] RB-02 | **PASS** ([V], [A]) |
+| B3 · persiste al cerrar y reabrir | el servidor guarda y devuelve el documento idéntico (versión 1); la app lo recupera con `localStorage` vacío (5/5) y conserva lo nuevo tras otra reapertura (6 → 6); en el visor, 3 → 3 tras `localStorage.clear()` y reapertura | [S] S2, S3 · [A] RB-01/03/04 ×2 versiones ×2 ejecuciones · [V] `b_n_reabierto_sin_localStorage` | **PASS** ([S], [A], [V]) |
+| B4 · escribir en la prueba no cambia el principal | `db_usage` del principal antes y después de escribir: 1 documento, 2 922 B | [S] S4 | **PASS** ([S]) |
+| B5 · escribir en el principal no cambia la prueba | requiere que el principal escriba: no se hace con datos reales | — | **NO REALIZADA** (pendiente pasiva, ver abajo) |
+| B6 · escritorio | visor en Chromium (motor de escritorio) | [V] | **PASS en el visor emulado**; navegador real de escritorio no probado |
+| B7 · documentos separados en el servidor | principal 1 documento (sin cambios); prueba 1 documento (el ficticio) | [S] | **PASS** ([S]) |
+| B3-iOS · persistencia en el visor real del iPhone (WebKit, sesión del usuario) | no se puede ejecutar desde esta sesión | — | **NO REALIZADA** (pendiente) |
+
+**Qué sigue pendiente y por qué:**
+1. **B3-iOS / B6-real:** solo se puede comprobar en el visor real con la sesión del usuario.
+   - Riesgo bajo: el principal, con la misma declaración, ya conserva el progreso en ese iPhone (29 ejercicios tras I-01).
+   - Diferencia conocida: el contrato de ejecución de la prueba es `0.2.110` y el del principal `0.2.103`.
+2. **B5, pendiente pasiva, sin pruebas manuales:**
+   - Se registró la versión del documento ficticio (versión 1, `updatedAt` 2026-12-15T19:32:00Z).
+   - Cuando el usuario use el principal con normalidad, Claude comprobará con `db_get`/`db_usage` que el documento de la prueba sigue en la versión 1 y que el principal tiene su propio documento.
+   - No exige acción del usuario.
+
+**Alternativa segura para seguir el desarrollo sin comprometer el progreso original:**
+- **El principal no se toca en todo F1.** Sigue en la 1.1.2, versión `1797270253-3e65`.
+- **Todo el desarrollo y la verificación de F1 usan:**
+  - las suites automáticas, incluidas `ai01-persistence` y `ai01b-reopen`;
+  - el visor emulado;
+  - el artifact privado de prueba, solo con datos ficticios escritos por Claude con `db_write`.
+- **La validación en dispositivo real (B3-iOS) se agrupa en un único paso, al final de F1 y antes de cualquier publicación en el principal.** Ese paso:
+  - lo hace el usuario con su uso normal en el artifact de prueba, sin protocolo;
+  - va precedido de exportar un respaldo del principal;
+  - tiene vuelta atrás: republicar la 1.1.2 (`v1.1.2`).
+- **Las migraciones de D5 nunca sobrescriben `monfrancais-v1` ni el documento remoto de v1** (§14).
+- **En D2, el aviso de persistencia no duradera (§5) cubre el riesgo de I-01** en cualquier entorno.
+- **El documento ficticio permanece en el db de prueba** (5 ejercicios) como referencia de B5. Si el usuario abre el artifact de prueba, verá ese progreso ficticio, no el suyo.
 
 **Consecuencia para D2 (A-02), registrada sin implementarla:**
 - En el visor, `localStorage` no es una copia duradera.
@@ -466,7 +497,10 @@ Cada entrega incluye:
 - D-1, D-2 y D-3 confirmadas; D1 autorizada e implementada (2026-12-15). **Detenido para auditoría.**
 - **D2 requiere nueva autorización explícita.** No se publica en el artifact principal.
 - **AI-01 no superada** (incidencia I-01, §4.3): aislamiento correcto; persistencia fallida por un artifact de prueba sin `db` en un visor sin `localStorage` duradero. El código de D1 no es la causa. D1 sigue abierta.
-- Solución de I-01 autorizada y aplicada solo en el artifact de prueba (capacidades declaradas, aislamiento de los db verificado). **AI-01b pendiente de ejecución por el usuario.**
+- Solución de I-01 autorizada y aplicada solo en el artifact de prueba (capacidades declaradas, aislamiento de los db verificado).
+- **AI-01b automatizada** (§4.3):
+  - B1, B2, B3, B4 y B7 superadas en servidor, visor emulado y app;
+  - **B5 y B3-iOS no realizadas** (pendiente pasiva y validación final en dispositivo antes de publicar en el principal).
 - Pendiente del usuario: crear la etiqueta `v1.1.2`.
 - I-01 incorporada al requisito de persistencia de D2 (§5).
 - En paralelo, sin bloquear: ChatGPT revisa las precisiones de D6, D8, D9 y D11.

@@ -1,5 +1,5 @@
 # Mon Français · resultados (F0 + F1·D1) (app 1.1.2)
-commit: 4acb56e (index.html con cambios sin confirmar)
+commit: 801c0a7
 index.html sha256: f38834a8cc40c4b8…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -13,7 +13,7 @@ PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
 5/5 PASS
 
 == d1-golden
-PASS G0-base control: la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS G0-base control: la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-ejemplo-390 interacción idéntica: laboratorio (19 pulsaciones) y práctica (24 pasos en 8 modos)
@@ -35,6 +35,30 @@ PASS GI-vacio-1280 interacción idéntica: laboratorio (19 pulsaciones) y práct
 PASS GS-vacio-1280 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
 PASS GE-vacio-1280 sin errores de consola 
 21/21 PASS
+
+== ai01-persistence
+PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-1.1.2 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-1.1.2 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-A-D1 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-D1 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-D1 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-EQ la 1.1.2 y D1 se comportan igual en los tres escenarios: {"A1":6,"errA":0,"A2":6,"B1":6,"B2":0,"C1":6,"sync1":"Progreso sincronizado con tu cuenta.","C2":6,"errC":0}
+PASS AP-ISO la app solo escribe en data/users/<id>/progress del db de su propio artifact
+8/8 PASS
+
+== ai01b-reopen
+PASS RB-01-1.1.2 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-1.1.2 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-1.1.2 la vista Progreso muestra el recuento recuperado
+PASS RB-04-1.1.2 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-1.1.2 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+PASS RB-01-D1 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-D1 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-D1 la vista Progreso muestra el recuento recuperado
+PASS RB-04-D1 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-D1 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+10/10 PASS
 
 == b11-restore
 PASS DF-ALL 73/73 casos: app y verificador independiente coinciden con lo esperado (9 válidos, 64 inválidos)

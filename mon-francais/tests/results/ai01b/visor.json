@@ -1,0 +1,12 @@
+{
+  "herramienta": "visor de artifacts ejecutable en la sesión (emulador oficial de claude.ai), Chromium, sin red; servicios del visor sustituidos por los del emulador",
+  "configuracion": {"contract": "0.2.110", "caps": ["db", "dictation", "downloads", "user"], "uuid": "29e117fc-ee1a-4f64-99cd-7c102fbaf4bb", "origen_del_marco": "http://29e117fc-ee1a-4f64-99cd-7c102fbaf4bb.frame.localhost:5714", "pagina": "index.html compilado, sha256 f38834a8…0b30"},
+  "resultado": {
+    "a_ready": true, "a_app": true, "a_n": 0, "a_sync": "Progreso sincronizado con tu cuenta.", "a_localStorage": true,
+    "a_n_tras_practicar": 3,
+    "accion": "localStorage.clear() en el marco y reapertura completa del visor",
+    "b_ready": true, "b_n_reabierto_sin_localStorage": 3, "b_sync": "Progreso sincronizado con tu cuenta.",
+    "errores": []
+  },
+  "datos": "ficticios (3 respuestas «ficticio»); el db del emulador es local y efímero, no toca ningún artifact real"
+}

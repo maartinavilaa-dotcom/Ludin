@@ -55,6 +55,11 @@
       "file": "tests/ai01-persistence.test.js",
       "run": "node tests/ai01-persistence.test.js",
       "expect": "8/8 PASS (AP-A/B/C × 1.1.2/D1, AP-EQ, AP-ISO)"
+    },
+    "ai01b-reopen": {
+      "file": "tests/ai01b-reopen.test.js",
+      "run": "node tests/ai01b-reopen.test.js",
+      "expect": "10/10 PASS (RB-01…05 × 1.1.2/D1)"
     }
   },
   "cases": [
@@ -1166,7 +1171,70 @@
       "kind": "technical",
       "suite": "manual",
       "status": "known",
-      "then": "capacidades declaradas solo en el artifact de prueba y aislamiento de los db verificado (principal 1 documento, prueba 0, mismo id de usuario). Pendiente: el usuario ejecuta B1–B7 con datos ficticios en iPhone y escritorio"
+      "then": "automatizada: B1, B2, B3, B4, B7 PASS (servidor real, visor emulado, app). NO realizadas: B5 (pendiente pasiva) y B3-iOS (visor real del usuario, validación final antes de publicar en el principal)"
+    },
+    {
+      "id": "RB-01",
+      "kind": "technical",
+      "suite": "ai01b-reopen",
+      "status": "pass",
+      "then": "con localStorage vacío, la app recupera el documento real del servidor (5/5) (1.1.2 y D1)"
+    },
+    {
+      "id": "RB-02",
+      "kind": "technical",
+      "suite": "ai01b-reopen",
+      "status": "pass",
+      "then": "aviso «Progreso sincronizado con tu cuenta.» visible (1.1.2 y D1)"
+    },
+    {
+      "id": "RB-03",
+      "kind": "technical",
+      "suite": "ai01b-reopen",
+      "status": "pass",
+      "then": "la vista Progreso muestra el recuento recuperado (1.1.2 y D1)"
+    },
+    {
+      "id": "RB-04",
+      "kind": "technical",
+      "suite": "ai01b-reopen",
+      "status": "pass",
+      "then": "practicar, cerrar y reabrir conserva lo nuevo (1.1.2 y D1)"
+    },
+    {
+      "id": "RB-05",
+      "kind": "technical",
+      "suite": "ai01b-reopen",
+      "status": "pass",
+      "then": "la app escribe solo su documento data/users/<id>/progress (1.1.2 y D1)"
+    },
+    {
+      "id": "AI-01b-S",
+      "kind": "technical",
+      "suite": "ai01b",
+      "status": "pass",
+      "then": "servidor real: escritura ficticia en el db de prueba, relectura idéntica, principal sin cambios (1 documento, 2 922 B)"
+    },
+    {
+      "id": "AI-01b-V",
+      "kind": "technical",
+      "suite": "ai01b",
+      "status": "pass",
+      "then": "visor emulado (contrato 0.2.110, mismas capacidades): db disponible, sincroniza y conserva el progreso tras borrar localStorage y reabrir"
+    },
+    {
+      "id": "AI-01b-B5",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "known",
+      "then": "escribir en el principal no cambia la prueba: pendiente pasiva (documento de prueba versión 1)"
+    },
+    {
+      "id": "AI-01b-iOS",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "known",
+      "then": "persistencia en el visor real del iPhone: no realizada; validación final antes de publicar en el principal"
     }
   ]
 }

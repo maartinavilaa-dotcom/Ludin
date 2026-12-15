@@ -253,7 +253,10 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Incidencia I-01:** AI-01 no superada en el iPhone.
   - El aislamiento es correcto; la persistencia falla.
   - Causa: el artifact de prueba no tiene `db` y el visor no conserva `localStorage`. No es el código de D1.
-  - Solución autorizada y aplicada solo en el artifact de prueba. **AI-01b pendiente de ejecución por el usuario.** D1 sigue abierta.
+  - Solución autorizada y aplicada solo en el artifact de prueba.
+  - **AI-01b automatizada:** B1, B2, B3, B4 y B7 superadas.
+  - **No realizadas:** B5 (pendiente pasiva) y B3-iOS (validación final en dispositivo antes de publicar en el principal).
+  - D1 sigue abierta.
 - **Debilidad heredada, incorporada a D2/A-02 (`F1_PLAN.md` §5):** sin `db` y sin `localStorage` duradero, la app pierde el progreso sin avisar. D2 debe clasificar la durabilidad y mostrar un aviso visible.
 - **D2 no empieza sin nueva autorización.**
 

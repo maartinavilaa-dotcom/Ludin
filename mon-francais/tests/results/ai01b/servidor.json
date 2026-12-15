@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-12-15",
+  "metodo": "herramientas db_* del servidor de artifacts, como el usuario propietario; el progreso real del principal NO se leyó (solo db_usage)",
+  "S1_antes": {"principal": {"documents": 1, "bytes": 2922}, "prueba": {"documents": 0, "progress_existe": false}, "user_id_ambos": "u_rxGX…XPOw"},
+  "S2_escritura_ficticia_en_prueba": {"op": "set", "path": "data/users/<id>/progress", "version": 1, "bytes_db": 1037, "contenido": "tests/fixtures/ai01b-servidor.json (5 ejercicios ficticios, validateState sin errores)"},
+  "S3_relectura": {"exists": true, "version": 1, "identico_a_lo_escrito": true},
+  "S4_principal_tras_escribir_en_prueba": {"documents": 1, "bytes": 2922, "sin_cambios": true}
+}

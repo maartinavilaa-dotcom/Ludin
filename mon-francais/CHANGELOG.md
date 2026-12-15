@@ -41,8 +41,15 @@ Formato: versión · fecha · cambios · probado · no probado.
   - principal: 1 documento; prueba: 0;
   - son almacenes separados por artifact.
 - I-01 incorporada al requisito de persistencia de D2: clasificación duradera / solo local / ninguna, y aviso visible.
+### AI-01b automatizada (sin pruebas manuales; solo datos ficticios)
+- **Servidor real:**
+  - escritura ficticia en el db de prueba y relectura idéntica (versión 1);
+  - el principal sigue con 1 documento y 2 922 B antes y después.
+- **Visor emulado** (contrato 0.2.110, mismas capacidades): `db` disponible, aviso de sincronización y progreso conservado tras borrar `localStorage` y reabrir (3 → 3).
+- **App:** `tests/ai01b-reopen.test.js` 10/10 en dos ejecuciones. La 1.1.2 y D1 recuperan el documento real del servidor con `localStorage` vacío.
 ### No probado
-- AI-01b: pendiente de ejecución por el usuario.
+- **B5 (escribir en el principal no cambia la prueba):** pendiente pasiva; se comprobará con `db_get` tras el uso normal del principal.
+- **B3-iOS / escritorio real:** visor real con la sesión del usuario. Se agrupa en una validación final antes de publicar en el principal (`F1_PLAN.md` §4.3).
 - Safari/iOS y la cuota real (pendientes de F0, sin cambios).
 
 ## Estado · 2026-12-15

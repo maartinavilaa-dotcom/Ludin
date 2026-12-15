@@ -1,0 +1,26 @@
+# ejecución 1
+PASS RB-01-1.1.2 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-1.1.2 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-1.1.2 la vista Progreso muestra el recuento recuperado
+PASS RB-04-1.1.2 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-1.1.2 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+PASS RB-01-D1 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-D1 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-D1 la vista Progreso muestra el recuento recuperado
+PASS RB-04-D1 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-D1 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+
+10/10 PASS
+# ejecución 2
+PASS RB-01-1.1.2 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-1.1.2 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-1.1.2 la vista Progreso muestra el recuento recuperado
+PASS RB-04-1.1.2 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-1.1.2 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+PASS RB-01-D1 reabrir con localStorage vacío recupera el documento del servidor: 5/5 ejercicios
+PASS RB-02-D1 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
+PASS RB-03-D1 la vista Progreso muestra el recuento recuperado
+PASS RB-04-D1 practicar, cerrar y reabrir de nuevo: 6 → 6
+PASS RB-05-D1 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+
+10/10 PASS
