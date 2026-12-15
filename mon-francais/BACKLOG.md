@@ -250,6 +250,11 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
   - crear en GitHub la etiqueta `v1.1.2` (el proxy de la sesión rechazó la subida);
   - ejecutar el protocolo manual AI-01 (§4.2).
 - Precisiones D6, D8, D9 y D11 registradas en el plan, sin bloquear D1.
+- **Incidencia I-01:** AI-01 no superada en el iPhone.
+  - El aislamiento es correcto; la persistencia falla.
+  - Causa: el artifact de prueba no tiene `db` y el visor no conserva `localStorage`. No es el código de D1.
+  - Solución propuesta y pendiente de autorización en `F1_PLAN.md` §4.3. D1 sigue abierta.
+- **Debilidad heredada (para D2/A-02):** sin `db` y sin `localStorage` duradero, la app pierde el progreso sin avisar; hace falta un aviso visible.
 - **D2 no empieza sin nueva autorización.**
 
 ## Pendiente menor

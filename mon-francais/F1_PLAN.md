@@ -122,6 +122,51 @@ Hasta que AI-01 dé PASS, el artifact de prueba no se usa con datos reales. Aun 
 
 Sin `downloads`, la exportación en el artifact de prueba usa la vía alternativa de la 1.1.2 (copiar). Declarar las mismas capacidades que el principal queda para después de la auditoría y solo si el usuario lo autoriza.
 
+### 4.3 Incidencia I-01 · AI-01 no superada: el artifact de prueba no conserva el progreso
+**Resultado manual del usuario (iPhone, 2026-12-15):**
+| Paso | Resultado |
+|---|---|
+| Principal antes de la prueba | 29 ejercicios, 66 %, 2 días |
+| D1 al abrirlo | 0 ejercicios |
+| D1 tras practicar | 6 ejercicios, 17 %, 1 día |
+| Principal después | 29 ejercicios, 66 % (sin cambios) |
+| D1 al reabrirlo desde su enlace | **0 ejercicios** |
+
+- **Aislamiento: correcto.** D1 empezó vacío y el principal no cambió.
+- **Persistencia: falla.**
+
+**Diagnóstico** (`tests/ai01-persistence.test.js`, 8/8 en dos ejecuciones; solo datos ficticios). La 1.1.2 congelada y D1 se ejecutan en tres escenarios de visor:
+| Escenario | 1.1.2 | D1 |
+|---|---|---|
+| A · `localStorage` persistente, sin capacidades | 6 → 6 | 6 → 6 |
+| B · `localStorage` no persistente, sin capacidades (= D1 en el iPhone) | **6 → 0** | **6 → 0** |
+| C · `localStorage` no persistente, con `db` + `user` (= principal) | 6 → 6 | 6 → 6 |
+
+**Causa:**
+1. **No es el código compilado.** D1 y la 1.1.2 dan resultados idénticos en los tres escenarios (AP-EQ). El síntoma del iPhone se reproduce exactamente con la 1.1.2.
+2. **Almacenamiento del visor.** En el iPhone, el `localStorage` del marco del artifact no sobrevive a cerrar y reabrir. La guía de la plataforma lo advierte: puede faltar o fallar, y no sirve para un estado que deba durar. Desde esta sesión no se puede saber si se debe a la partición de almacenamiento de WebKit en marcos de terceros o a un origen efímero; para el diagnóstico no cambia nada.
+3. **Capacidades del artifact (causa directa).** El principal conserva el progreso porque tiene `db` + `user`: al abrirse, `remote.js` recupera `data/users/<id>/progress` de la base de datos del artifact. El de prueba se publicó **sin capacidades** (decisión de AI-01 para aislar la copia de la cuenta), así que su única persistencia es ese `localStorage` no duradero.
+
+**Solución propuesta (pendiente de autorización; no toca el principal ni el código de D1):**
+1. Declarar en el **artifact de prueba** las mismas capacidades que el principal: `db`, `user`, `dictation`, `downloads`.
+   - La base de datos de un artifact es propia de su slug. Las herramientas `db_*` del servidor se dirigen por slug, así que D1 tendrá su propio `data/users/<id>/progress`, vacío, sin acceso al del principal.
+   - Es un republish del artifact de prueba con el mismo `index.html` (sha256 `f38834a8…0b30`).
+2. Repetir AI-01 como **AI-01b**, con datos ficticios, en el iPhone y en el escritorio:
+   1. D1 empieza vacío.
+   2. Practicar; debe aparecer «Progreso sincronizado con tu cuenta.».
+   3. Cerrar D1 por completo y reabrirlo desde su enlace: conserva los ejercicios.
+   4. El principal no cambia.
+   5. Practicar en el principal no altera D1.
+3. Si AI-01b falla, se suspende el uso del artifact de prueba y se analiza la base de datos de D1 con las herramientas `db_*` (solo lectura).
+
+**Consecuencia para D2 (A-02), registrada sin implementarla:**
+- En el visor, `localStorage` no es una copia duradera.
+- La capa de persistencia debe:
+  - tratar `db` como la copia duradera cuando exista;
+  - detectar un entorno sin `db` y sin almacenamiento local que sobreviva;
+  - mostrar un **aviso visible**: el progreso no se conservará al cerrar; exporta un respaldo.
+- Hoy, la 1.1.2 en esas condiciones pierde el progreso sin avisar. Es una debilidad heredada de F0, no introducida por D1.
+
 ## 5. D2, D3 · Persistencia y carga estricta
 **D2 (A-02):**
 - `save()` devuelve el resultado.
@@ -346,7 +391,7 @@ La interfaz los mostrará por separado (F2). Ningún eje cambia otro de forma au
 | Entrega | Pruebas obligatorias (más todas las anteriores) |
 |---|---|
 | D1 | suites existentes contra `dist`; instantáneas DOM; compilación determinista; **AI-01: aislamiento del artifact de prueba** (escribir en el de prueba no cambia el principal, y al revés) |
-| D2 | cuota, escritura fallida, verificación fallida, reintentos limitados, aviso visible |
+| D2 | cuota, escritura fallida, verificación fallida, reintentos limitados, aviso visible; **entorno sin `db` y con `localStorage` no duradero → aviso visible (I-01)** |
 | D3 | estado inválido → cuarentena; **cuarentena fallida → original intacto**; reparación explícita, exportable y confirmada |
 | D4 | esquema del catálogo; alias sin ciclos ni colisiones; resolución de cartas de la 1.1.2; homógrafos no fusionados; `ids.lock` |
 | D5 | conservación campo por campo; idempotencia; **migración interrumpida en cada fase**; fallos inyectados; rollback con progreso nuevo; verificador v2 |
@@ -386,5 +431,6 @@ Cada entrega incluye:
 ## 16. Estado de autorizaciones
 - D-1, D-2 y D-3 confirmadas; D1 autorizada e implementada (2026-12-15). **Detenido para auditoría.**
 - **D2 requiere nueva autorización explícita.** No se publica en el artifact principal.
-- Pendientes del usuario: crear la etiqueta `v1.1.2` en GitHub y ejecutar el protocolo manual AI-01 (§4.2).
+- **AI-01 no superada** (incidencia I-01, §4.3): aislamiento correcto; persistencia fallida por un artifact de prueba sin `db` en un visor sin `localStorage` duradero. El código de D1 no es la causa. D1 sigue abierta.
+- Pendientes del usuario: crear la etiqueta `v1.1.2` y autorizar (o no) la solución de §4.3 y la repetición AI-01b.
 - En paralelo, sin bloquear: ChatGPT revisa las precisiones de D6, D8, D9 y D11.

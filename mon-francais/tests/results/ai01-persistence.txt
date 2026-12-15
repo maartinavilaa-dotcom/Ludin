@@ -1,0 +1,22 @@
+# ejecución 1
+PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-1.1.2 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-1.1.2 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-A-D1 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-D1 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-D1 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-EQ la 1.1.2 y D1 se comportan igual en los tres escenarios: {"A1":6,"errA":0,"A2":6,"B1":6,"B2":0,"C1":6,"sync1":"Progreso sincronizado con tu cuenta.","C2":6,"errC":0}
+PASS AP-ISO la app solo escribe en data/users/<id>/progress del db de su propio artifact
+
+8/8 PASS
+# ejecución 2
+PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-1.1.2 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-1.1.2 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-A-D1 localStorage persistente: 6 ejercicios → tras reabrir 6
+PASS AP-B-D1 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
+PASS AP-C-D1 visor sin localStorage persistente, con db+user: 6 → 6 («Progreso sincronizado con tu cuenta.»)
+PASS AP-EQ la 1.1.2 y D1 se comportan igual en los tres escenarios: {"A1":6,"errA":0,"A2":6,"B1":6,"B2":0,"C1":6,"sync1":"Progreso sincronizado con tu cuenta.","C2":6,"errC":0}
+PASS AP-ISO la app solo escribe en data/users/<id>/progress del db de su propio artifact
+
+8/8 PASS

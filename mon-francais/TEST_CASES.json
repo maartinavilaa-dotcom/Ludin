@@ -50,6 +50,11 @@
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
       "expect": "21/21 PASS (G0 + GV/GP/GI/GS/GE × ejemplo/vacío × 390/1280)"
+    },
+    "ai01-persistence": {
+      "file": "tests/ai01-persistence.test.js",
+      "run": "node tests/ai01-persistence.test.js",
+      "expect": "8/8 PASS (AP-A/B/C × 1.1.2/D1, AP-EQ, AP-ISO)"
     }
   },
   "cases": [
@@ -1118,8 +1123,50 @@
       "id": "AI-01",
       "kind": "technical",
       "suite": "manual",
+      "status": "fail",
+      "then": "aislamiento correcto; persistencia fallida en iPhone (I-01): el artifact de prueba sin db y el visor sin localStorage duradero → vuelve a 0 al reabrir. Causa ajena al código (AP-EQ). Solución propuesta: capacidades en el artifact de prueba + AI-01b"
+    },
+    {
+      "id": "AP-A",
+      "kind": "technical",
+      "suite": "ai01-persistence",
+      "status": "pass",
+      "then": "con localStorage persistente, el progreso sobrevive al reabrir (1.1.2 y D1)"
+    },
+    {
+      "id": "AP-B",
+      "kind": "technical",
+      "suite": "ai01-persistence",
+      "status": "pass",
+      "then": "sin localStorage persistente ni capacidades, el progreso se pierde (reproduce I-01, 1.1.2 y D1 por igual)"
+    },
+    {
+      "id": "AP-C",
+      "kind": "technical",
+      "suite": "ai01-persistence",
+      "status": "pass",
+      "then": "sin localStorage persistente pero con db+user, el progreso se recupera de la base de datos (1.1.2 y D1)"
+    },
+    {
+      "id": "AP-EQ",
+      "kind": "technical",
+      "suite": "ai01-persistence",
+      "status": "pass",
+      "then": "1.1.2 y D1 dan resultados idénticos en los tres escenarios"
+    },
+    {
+      "id": "AP-ISO",
+      "kind": "technical",
+      "suite": "ai01-persistence",
+      "status": "pass",
+      "then": "la app solo escribe en data/users/<id>/progress de la base de datos de su propio artifact"
+    },
+    {
+      "id": "AI-01b",
+      "kind": "technical",
+      "suite": "manual",
       "status": "known",
-      "then": "el artifact privado de prueba no comparte datos con el principal: la copia de la cuenta (db) está aislada por construcción (sin capacidades); localStorage pendiente del protocolo manual de F1_PLAN §4.2"
+      "then": "tras declarar db/user/dictation/downloads en el artifact de prueba: D1 conserva el progreso al reabrir en iPhone y escritorio, y sigue aislado del principal (pendiente de autorización)"
     }
   ]
 }

@@ -25,8 +25,15 @@ Formato: versión · fecha · cambios · probado · no probado.
   - consola;
   - con datos de ejemplo y vacíos, en 390 y 1280 px.
 - Suites de F0 contra la compilada: b11-restore 32/32, r-reset 43/43, phase0-backup-export 21/21, phase0-compat 39/39, diagnosis-ui, engine-exhaustive, verificador Python con 3 ejemplos y regeneración byte a byte. Dos ejecuciones completas en verde.
+### Incidencia I-01 · AI-01 no superada (iPhone, 2026-12-15)
+- **Aislamiento correcto; persistencia fallida:** el artifact de prueba vuelve a 0 ejercicios al reabrirlo.
+- **Causa:** el artifact de prueba no tiene la capacidad `db` y el visor del iPhone no conserva `localStorage`. El principal sobrevive gracias a `db`.
+- **No es el código:** `tests/ai01-persistence.test.js` (8/8, dos ejecuciones) reproduce el síntoma con la 1.1.2 congelada y con D1 por igual.
+- **Solución propuesta**, pendiente de autorización (`F1_PLAN.md` §4.3): declarar `db`, `user`, `dictation` y `downloads` solo en el artifact de prueba, y repetir la prueba como AI-01b con datos ficticios.
+- **Para D2:** aviso visible cuando no haya almacenamiento duradero.
+- D1 sigue abierta.
 ### No probado
-- **AI-01, parte `localStorage`:** requiere el protocolo manual del usuario (`F1_PLAN.md` §4.2). La parte de la copia de la cuenta (`db`) está aislada por construcción.
+- AI-01b (tras la solución de I-01).
 - Safari/iOS y la cuota real (pendientes de F0, sin cambios).
 
 ## Estado · 2026-12-15
