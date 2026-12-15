@@ -21,11 +21,12 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 
 ## 3. Presentación
 - Colores fijos: francés **azul**, español **verde**, pronunciación **morado**, cambios y correcciones **rojo**.
-- Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y resumen para la libreta. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
-- Identidad: cuaderno Seyès, Québec, diseño adaptable. *(En revisión por F-16 «Crystal», conflicto C-13; propuesta: Crystal general + Seyès solo en libreta y fichas.)*
-- **Sistema visual «Crystal» (F-16, pendiente de aprobar la propuesta):** cristal translúcido inspirado en iOS 26, navegación inferior flotante con los 5 grupos, modos Crystal Light / Dark / Auto, iPhone primero. Obligatorio: colores pedagógicos intactos, contraste AA medido sobre el cristal, `prefers-reduced-motion`, `prefers-reduced-transparency` + interruptor propio, alternativa sin `backdrop-filter`, impresión sin efectos, tokens CSS y componentes reutilizables. No cambia contenido, ids, progreso ni respaldos.
+- Teoría: extremadamente sencilla, desplegable, con fórmulas, ejemplos y un resumen breve para apuntes. En la teoría, la traducción y la pronunciación son visibles; en la práctica y en la cara frontal de las cartas están ocultas, con botones independientes para mostrarlas.
+- **Identidad: Crystal, única** (C-13 = A, decisión definitiva del usuario). Sin estética Seyès ni de libreta escolar: sin cuadrículas, renglones, texturas de papel ni tipografías manuscritas. Se aplica a módulos, lecciones, bibliotecas, ejercicios y apuntes digitales.
+- **Sistema visual «Crystal» (F-16, aprobado conceptualmente):** cristal translúcido inspirado en iOS 26, navegación inferior flotante con los 5 grupos, modos Crystal Light / Dark / Auto, iPhone primero, compatible con iPad y escritorio. Obligatorio: colores pedagógicos intactos; WCAG AA (4,5:1 texto normal, 3:1 grande) medido sobre el cristal; validación real en Safari (iPhone, iPad, escritorio); teclado, VoiceOver y áreas seguras de iOS; `prefers-reduced-motion` y transparencia reducida (+ interruptor propio); alternativa sin `backdrop-filter`; preferencias visuales persistentes; rendimiento verificado; progreso, ids, contenido y funciones intactos. Tokens CSS y componentes reutilizables.
+- **Fichas imprimibles:** diseño editorial minimalista, fondo blanco, tipografía moderna, colores pedagógicos; sin efectos de cristal ni elementos de libreta.
 - Tablas de conjugación en 6 filas (Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles); imperativo e impersonales con sus filas propias; los 9 pronombres siguen separados en el motor y los ejercicios (BACKLOG F-01, aprobado para F3; concordancia de on según su referente, liaison según el contexto fonético).
-- **Recuadro «À mémoriser» (F-15, transversal):** en cada lección, después del título, solo lo imprescindible (reglas, fórmulas, terminaciones, conjugaciones, vocabulario esencial, excepciones), con prioridad esencial/importante/complementaria. Secciones separadas «À mémoriser», «À comprendre», «À pratiquer». Aparece en las fichas imprimibles (con opción de imprimir solo eso) y se centraliza automáticamente en el centro «À mémoriser» y el cuadernillo acumulativo. «Por memorizar» nunca significa «memorizado». Una única fuente de datos (ids del catálogo) para lecciones, fichas, biblioteca, flashcards y centro global, sin copias. Reparto por fases en BACKLOG F-15 (orden F4/F5 pendiente: C-12).
+- **Recuadro «À mémoriser» (F-15, transversal):** en cada lección, después del título, solo lo imprescindible (reglas, fórmulas, terminaciones, conjugaciones, vocabulario esencial, excepciones), con prioridad esencial/importante/complementaria. Secciones separadas «À mémoriser», «À comprendre», «À pratiquer». Aparece en las fichas imprimibles (con opción de imprimir solo eso) y se centraliza automáticamente en el centro «À mémoriser» y el cuadernillo acumulativo. «Por memorizar» nunca significa «memorizado». Una única fuente de datos (ids del catálogo) para lecciones, fichas, biblioteca, flashcards y centro global, sin copias. Reparto por fases en BACKLOG F-15 (orden F4/F5 según C-12).
 - Navegación en 5 grupos: Aujourd'hui · Parcours · Bibliothèque (verbos, artículos, gramática, vocabulario, pronunciación) · Pratique (laboratorio, ejercicios, conversaciones, exámenes, cartas) · Progression.
 
 ## 4. Aprendizaje y evaluación
@@ -81,8 +82,8 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 | 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas; esquema y metadatos de F-15; arquitectura del sistema visual F-16 (tokens, componentes, modos, `prefs`) | Pendiente de autorización expresa |
 | 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09, F-14), auditoría de fundamentos A1 y fonética (F-10, C-11), mots transparents (F-11), ficha imprimible de tema (F-05); recuadros «À mémoriser» por lección y auditoría de los 27 temas (F-15); rediseño Crystal y navegación (F-16) | — |
 | 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01); recuadros de verbos y modelos (F-15) | — |
-| 4 | Biblioteca de artículos + laboratorio de artículos + biblioteca de vocabulario y bloques de 100 palabras (F-12); vocabulario esencial acumulativo (F-15) | — |
-| 5 | Mazos personalizados + FSRS + bandeja de selección + centro «À mémoriser» (F-07) + cuadernillo imprimible (F-06); repasos y flashcards de F-15 | — |
+| 4 | Biblioteca y laboratorio de artículos + FSRS, flashcards, mazos personalizados, bandeja de selección e infraestructura de repaso (C-12); conexión con los elementos memorizables (F-15) | — |
+| 5 | Biblioteca de vocabulario y bloques de 100 palabras (F-12), vocabulario acumulativo (F-15), centro global «À mémoriser» (F-07), cuadernillos imprimibles (F-06) (C-12) | — |
 | 6 | A2 progresivo, un módulo por entrega | — |
 | 7 | Laboratorio avanzado (pronominales, COD/COI, y, en) | — |
 | 8 | Exámenes, diagnóstico, conversaciones rediseñadas | — |
@@ -90,7 +91,7 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 
 Desde F3, todo módulo nuevo usa los componentes y tokens de F-16.
 
-Orden de prioridades: proteger el progreso → infraestructura → corregir A1 → verbos y artículos → mazos → A2 progresivo.
+Orden de prioridades: proteger el progreso → infraestructura → corregir A1 (+ Crystal) → verbos → artículos y repaso (FSRS) → vocabulario y memorización → A2 progresivo.
 
 ## 9. Archivos del proyecto
 - `index.html`: la app (v1.1.2).

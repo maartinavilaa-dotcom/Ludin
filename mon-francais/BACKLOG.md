@@ -57,11 +57,11 @@ Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin 
 
 | F-09 | **Contenidos FIA-1 recientes** (ampliar temas existentes; no crear duplicados) | Partitivos du/de la/de l'/des (t04) y su cambio en negativa (t12); déjeuner/dîner/souper (t25); où/quand/comment (t14); entonación, est-ce que, inversión (t13); -tu de Québec (t13, solo una nota); au/aux (t04); «lundi» vs «le lundi» (habitual/puntual, una tabla). | Bebidas como vocabulario; collation, apéro, grignoter; lugares, actividades, tareas domésticas; «avec qui», «à quelle heure» (t14); **ejercicio de audio afirmación vs. pregunta**; restricciones del -tu (lección); posición de las expresiones de tiempo; habitual vs. puntual con artículos **y demostrativos** (enlaza con F-08). | F2 (lecciones); ejercicio de audio F2, ver C-9 |
 | F-10 | **Auditoría de fundamentos A1** | Saludos y presentación (t22, t23); consignas (t26, t27); hora, fechas, días, meses, estaciones (t20); números cardinales (t20); deletrear (solo en una conversación); ç solo como -çons (t07); liaison y nasales solo en FUT («Phonétique», sin lección). | Alfabeto y deletreo; vocales, consonantes, acentos, cedilla, nasales, liaison, elisión y letras mudas como sección de fonética (ya prevista en F2/F5 del plan); puntuación francesa (espacio antes de ? ! : ;); ordinales; colores; calendario como tema. Auditoría completa tema por tema antes de redactar. | F2 (auditoría y lecciones A1) |
-| F-11 | **«Les mots transparents et les faux amis»:** patrones -ción/-tion, -dad/-té, -mente/-ment, -able; excepciones; falsos amigos. | Nada. | Lección + elementos `cognate` y `false-friend` (ya previstos en F-07). | Lección F2; elementos del catálogo F4 |
-| F-12 | **Bloques acumulativos de 100 palabras:** IPA, audio, traducción, técnica de memorización, flashcards, ejercicios. | Vocabulario disperso en las tablas de los temas, sin ids propios. | Biblioteca de vocabulario con ids estables; bloques como **colecciones ordenadas de ids** (no copias); lista y orden validados por ChatGPT. | Datos y biblioteca F4; cartas y ejercicios F5 |
+| F-11 | **«Les mots transparents et les faux amis»:** patrones -ción/-tion, -dad/-té, -mente/-ment, -able; excepciones; falsos amigos. | Nada. | Lección + elementos `cognate` y `false-friend` (ya previstos en F-07). | Lección F2; elementos del catálogo F5 (vocabulario, C-12) |
+| F-12 | **Bloques acumulativos de 100 palabras:** IPA, audio, traducción, técnica de memorización, flashcards, ejercicios. | Vocabulario disperso en las tablas de los temas, sin ids propios. | Biblioteca de vocabulario con ids estables; bloques como **colecciones ordenadas de ids** (no copias); lista y orden validados por ChatGPT. | Datos, biblioteca y bloques F5 (C-12); cartas sobre FSRS de F4 |
 | F-13 | **Integración** de F-09 a F-12 con «À mémoriser» (F-07) y las fichas imprimibles (F-05, F-06). | — | Cada elemento nuevo lleva nivel, tema, `tags` (FIA-1) y prioridad, para aparecer en el centro, las fichas y el cuadernillo. | Según el elemento; centro y cuadernillo F5 |
 
-| F-14 | **Contenidos de clase recientes** (auditados en la 1.1.2, sin duplicar) | *il faut* + infinitivo: ya existe (t16 «formes impersonnelles», t17 «obligations…»; 18 apariciones). Imperativo (t21). | **Receta:** instrucciones (imperativo/infinitivo) y comprensión auditiva; **vocabulario culinario** (ingredientes, utensilios, acciones); **cantidades** (une poignée de, une cuillère de, une pincée de… + *de* sin artículo, enlaza con t04); **antónimos** y el **prefijo inversivo dé-** (faire/défaire, couvrir/découvrir; con excepciones: no todo *dé-* es inversivo); **ejercicio verdadero/falso** (tipo nuevo). Solo se añade *il faut* como ejemplos de receta en t16/t17. | Lecciones F2; vocabulario culinario como elementos del catálogo F4; verdadero/falso: propuesta F2 |
+| F-14 | **Contenidos de clase recientes** (auditados en la 1.1.2, sin duplicar) | *il faut* + infinitivo: ya existe (t16 «formes impersonnelles», t17 «obligations…»; 18 apariciones). Imperativo (t21). | **Receta:** instrucciones (imperativo/infinitivo) y comprensión auditiva; **vocabulario culinario** (ingredientes, utensilios, acciones); **cantidades** (une poignée de, une cuillère de, une pincée de… + *de* sin artículo, enlaza con t04); **antónimos** y el **prefijo inversivo dé-** (faire/défaire, couvrir/découvrir; con excepciones: no todo *dé-* es inversivo); **ejercicio verdadero/falso** (tipo nuevo). Solo se añade *il faut* como ejemplos de receta en t16/t17. | Lecciones F2; vocabulario culinario como elementos del catálogo F5 (C-12); verdadero/falso: propuesta F2 |
 
 **Regla transversal:** que un contenido se haya presentado en clase no lo marca como estudiado ni dominado. La etiqueta FIA-1 es curricular, no un estado.
 
@@ -91,8 +91,10 @@ Se aplica a **todos los temas existentes y futuros**.
 
 Relación: amplía F-05, F-06, F-07 y F-13; no los sustituye.
 
-### F-16 · Rediseño visual «Crystal» (inspirado en el cristal líquido de iOS 26) (2026-12-15; registrado, sin implementar; propuesta visual pendiente de aprobación: https://claude.ai/artifact/2joEc8WAkvpJJbZLvUiJk7)
+### F-16 ✅ aprobado (conceptualmente) · Sistema visual «Crystal», única identidad de Mon Français (inspirado en el cristal líquido de iOS 26) (2026-12-15; sin implementar). Propuesta: https://claude.ai/artifact/2joEc8WAkvpJJbZLvUiJk7 · maqueta HTML: `audit/mon-francais-crystal-maqueta-F16.html`
 Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya prevista: la implementa visualmente.
+
+**Identidad única (C-13 = A, decisión definitiva del usuario):** Crystal es la **única** identidad visual. Se elimina por completo la estética Seyès / libreta escolar: sin cuadrículas, renglones, márgenes rojos de cuaderno, texturas de papel ni tipografías manuscritas. Crystal se aplica a todos los módulos, lecciones, bibliotecas, ejercicios y apuntes digitales. (La 1.1.x sigue con su estilo actual hasta F2; no se toca código antes.)
 
 **Sistema visual**
 - Superficies de cristal translúcido (desenfoque, profundidad, reflejos sutiles, bordes redondeados) sobre fondos degradados sobrios.
@@ -111,14 +113,22 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - `prefers-reduced-motion`: sin animaciones de desplazamiento ni giro (transiciones instantáneas o fundidos breves).
 - `prefers-reduced-transparency` y `prefers-contrast: more`: superficies opacas. Como el soporte de estas preferencias es desigual entre navegadores, también un **interruptor en la app** («Reducir transparencia»).
 - CSS reutilizable: variables (tokens de color, radio, sombra, desenfoque, espaciado, movimiento), componentes modulares; alternativa sin `backdrop-filter` (`@supports not`) con superficies opacas equivalentes.
-- Impresión: `@media print` sin transparencias, desenfoques, sombras ni fondos; fichas limpias en blanco (C-1, F-05).
+- **Fichas imprimibles: diseño editorial minimalista** — fondo blanco, tipografía moderna sin serifa, jerarquía clara, bordes finos, colores pedagógicos; sin cristal, transparencias, desenfoques, sombras, degradados ni elementos de libreta (C-1, F-05, F-06).
 - Se conservan funciones, contenido, ids, progreso, respaldos y arquitectura. El tema elegido y «Reducir transparencia» se guardan en `prefs` (cambio de esquema → F1, con migración y valores por defecto; un respaldo sin esos campos sigue siendo válido).
 
 | Fase | Alcance de F-16 |
 |---|---|
 | F1 | Arquitectura del sistema visual: tokens, capas, componentes, modos, alternativas; campos de `prefs`. Sin cambio visible obligatorio. |
-| F2 | Implementación del rediseño y de la navegación de 5 grupos (ya prevista en F2), con pruebas de contraste, movimiento reducido, transparencia reducida, impresión y sin desbordes a 390 px. |
+| F2 | Implementación del rediseño y de la navegación de 5 grupos (ya prevista en F2); **retirada completa del estilo Seyès actual** de la app (renglones, margen rojo, tinta, cuaderno); fichas editoriales; pruebas de contraste, movimiento reducido, transparencia reducida, impresión y sin desbordes a 390 px. |
 | F3–F9 | Cada módulo nuevo usa los mismos componentes y tokens. |
+
+**Criterios de aceptación de F-16** (todos obligatorios para cerrar F2):
+1. Contraste **WCAG AA**: 4,5:1 texto normal, 3:1 texto grande (y componentes de interfaz), medido sobre el cristal en el peor fondo, en Light y Dark.
+2. **Validación visual real en Safari** de iPhone, iPad y escritorio (no solo Chromium automatizado).
+3. **Teclado, VoiceOver y áreas seguras de iOS** (`env(safe-area-inset-*)`, barra flotante sobre el indicador de inicio).
+4. **Persistencia de las preferencias visuales** (modo y «Reducir transparencia») tras recargar, exportar y restaurar.
+5. Verificación de **rendimiento, legibilidad y navegación** (5 grupos, sin desbordes a 390 px, `prefers-reduced-motion` y transparencia reducida respetados).
+6. **Preservación íntegra** del progreso, respaldos, ids, contenido y funcionalidades: todas las suites existentes en verde.
 
 ### Decisiones tomadas (2026-12-14)
 - **C-1 ✅ · Impresión.** CSS de impresión (`@media print`, `@page`) en formatos **A4 y Letter**, que se pueden elegir. Como alternativa, exportar la ficha en **HTML** (permiso de descargas dentro de Claude) para abrirla e imprimirla. **Sin librerías PDF pesadas**: el PDF lo genera el navegador al imprimir.
@@ -132,7 +142,9 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 ### Conflictos pendientes
 - **C-9 ✅ (2026-12-14) · Audio de entonación.** Solo **audio humano validado** sirve para *evaluar* afirmación vs. pregunta. La voz sintética (TTS) no validada solo se usa para *practicar*, y se indica. Pendiente: fuente del audio humano (licencia) — sin ella, el ejercicio no evalúa.
 - **C-10 ✅ (2026-12-14) · -tu quebequense.** Obligatorio en **reconocimiento**; opcional en **producción oral informal**; excluido de la **escritura formal** (y de sus correcciones). Pendiente (ChatGPT): validar restricciones y usos, incluidos los casos con nous/vous, **sin prohibiciones absolutas** no comprobadas.
-- **C-11 ✅ (2026-12-14) · Reparto por fases.** Fundamentos y fonética en **F2**; biblioteca de vocabulario y bloques de 100 palabras en **F4**; FSRS, cartas y centro «À mémoriser» en **F5**.
+- **C-11 ✅ (2026-12-14) · Reparto por fases.** Fundamentos y fonética en **F2**; ~~biblioteca de vocabulario y bloques en F4; FSRS y cartas en F5~~ (sustituido por C-12); centro «À mémoriser» en **F5**.
+- **C-12 ✅ (2026-12-15) · Orden F4/F5.** **F4:** FSRS, flashcards e infraestructura de repaso (con mazos y bandeja de selección). **F5:** vocabulario acumulativo (biblioteca y bloques de 100 palabras), centro global «À mémoriser» y cuadernillos. Las cartas de vocabulario se crean en F5 sobre FSRS ya existente (sin migrarlas dos veces).
+- **C-13 ✅ (2026-12-15, decisión definitiva del usuario) · Opción A.** Crystal es la única identidad visual; Seyès y la estética de libreta se eliminan por completo (ver F-16).
 
 ### Memorización (provisional, F5)
 - **Memorizado** = dominio demostrado (≥10 respuestas, ≥90 % de aciertos, ≥3 días, ≥3 producciones correctas) **y** FSRS: retención estimada ≥90 %, estabilidad ≥21 días, sin repaso vencido.
@@ -142,18 +154,14 @@ Apariencia de app nativa premium. **No** sustituye F-15 ni la navegación ya pre
 - C-9: fuente de audio humano validado (ChatGPT/usuario).
 - C-10: validación de las restricciones del -tu, también con nous/vous.
 - F-14: fase del tipo de ejercicio verdadero/falso (propuesta: F2).
-- **C-12 · Orden F4/F5 (conflicto abierto por F-15).** F-15 pone FSRS y flashcards en **F4** y el vocabulario acumulativo en **F5**. C-11 y el plan de fases ponen la biblioteca de vocabulario y los bloques en **F4** (con los artículos) y FSRS en **F5**. Opciones:
-  - A) adelantar FSRS y flashcards a F4 en todo el plan, y el vocabulario a F5 (las cartas de vocabulario se crearían en F5 sobre FSRS ya existente, sin migrarlas dos veces);
-  - B) mantener C-11 y aplicar a F-15 el orden del plan.
-  **Hasta decidir, el plan de fases de PROJECT_MASTER no cambia**; la tabla de F-15 refleja la precisión aprobada.
-- **C-13 · Identidad visual (conflicto abierto por F-16).** PROJECT_MASTER §3 fija la identidad «cuaderno Seyès, Québec». F-16 la sustituye por el cristal. Opciones: A) Crystal reemplaza a Seyès; B) Crystal como sistema general y la cuadrícula Seyès solo como textura de la libreta / fichas «À mémoriser»; C) mantener Seyès. **Propuesta: B.** Hasta decidir, §3 no cambia.
-- **F-16 · Aprobación de la propuesta visual** antes de F1/F2.
+- **Fonética en C-12:** la propuesta de C-12 la ponía en F5; C-11 la sitúa en F2. Opciones: a) lecciones de fonética en F2 y sus elementos memorizables y repasos en F5 (recomendada); b) toda en F5. **Pendiente de decisión; hasta entonces rige C-11 (F2).**
 
 ### Dependencias
 - F1 (catálogo, ids, `tags`, tipos de elemento, migración) → F-02, F-07, F-06, F-15 (esquema de recuadros) y F-16 (tokens y `prefs` de tema).
 - F2 (navegación de 5 grupos) → implementación visual de F-16.
 - F3 (motor por modelos) → F-01, F-03, F-04 y *lire* (F-08).
-- F5 (FSRS + bandeja de selección) → F-06 y F-07.
+- F4 (FSRS + bandeja de selección) → cartas y repasos de F-07, F-12 y F-15.
+- F5 (vocabulario, centro, cuadernillos) → F-06, F-07, F-12.
 - F-05 de tema puede ir en F2 (no depende del motor).
 
 ## Correcciones de documentos propios
