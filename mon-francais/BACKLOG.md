@@ -3,15 +3,23 @@
 Prioridad: P0 bloqueante · P1 siguiente fase · P2 posterior.
 Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüístico).
 
-## Validación pendiente (antes de F1)
+## F0 · cerrada (2026-12-15)
+**Auditoría independiente de F0 satisfactoria** dentro del alcance acordado: ZIP de evidencia y 55/55 archivos del manifiesto, hash de `index.html`, copia previa idéntica al progreso, conservación de estados y preferencias, reinicio, persistencia, Deshacer y almacenamiento lleno por comparación directa de JSON, 135/135 comprobaciones en dos ejecuciones, resultado global OK.
+**1.1.2 congelada como referencia estable:** código del commit `5de0ba8`, `index.html` sha256 `6ae3d3f21c7f3288c3a13e9b9769d28d0fd100a74692fa974bda3f574d3196db`, artifact versión `1797270253-3e65`. Evidencia: `audit/mon-francais-1.1.2-evidencia-F0.zip`.
+
+### Pendiente de validación real (no bloquea F1)
+- [ ] Pruebas reales en **Safari de iPhone, iPad y Mac** (restaurar, reiniciar, deshacer, descargar el respaldo dentro de Claude).
+- [ ] **Cuota real de almacenamiento** en Safari/iOS (hasta ahora simulada con `QuotaExceededError`).
+
+## Validación (histórico de F0)
 - **Decisión del usuario (2026-12-14):** el respaldo real **deja de ser requisito bloqueante**. Se mantienen todas las protecciones de persistencia (copia previa validada, atomicidad, reversión, rotación) y las pruebas con **respaldos sintéticos**. F1 sigue necesitando autorización expresa.
 - [ ] P2 (recomendado, no bloqueante) El usuario descarga un respaldo real y lo guarda fuera del navegador.
 - [ ] P2 (recomendado, no bloqueante) Comprobar en su dispositivo que la descarga funciona dentro de Claude; si no, «Copiar copia de seguridad».
-- [ ] **P0** ChatGPT audita BACKUP_SCHEMA.json (rev. 2), BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados.
+- [x] **P0** ChatGPT audita BACKUP_SCHEMA.json, BACKUP_SPEC.md, TEST_CASES.json, el respaldo de ejemplo y los resultados (cubierto por la auditoría de F0).
 - [x] **P0** Decisión B-11: crítico y bloqueante de F0. Corregido en la 1.1.1.
 - [x] **P0** Auditoría independiente de la 1.1.1 (ChatGPT): SHA-256 20/20, HTML idéntico, ejemplos válidos. Pendiente en su lado: pruebas en navegador, compatibilidad histórica, respaldo real.
 - [x] **P0** R-RESET (1.1.2): reinicio de estadísticas con copia previa validada, atómico, con «Deshacer». **1.1.2 autorizada exclusivamente para esta protección; alcance cerrado** (sin funciones nuevas).
-- [ ] **P0** Auditoría de la 1.1.2 (ChatGPT).
+- [x] **P0** Auditoría de la 1.1.2 (ChatGPT): satisfactoria (2026-12-15).
 
 ## Errores confirmados en la v1 (fase 2, salvo que se indique otra)
 | Id | Tipo | Descripción | Origen en el código |
@@ -221,6 +229,9 @@ Presentación con Crystal (única identidad, C-13); fichas editoriales sin efect
 | A-03 | `repairState` no valida todos los valores internos (p. ej. `hist[].ok:1` sobrevive a la carga). | Abierto. Interacción con la 1.1.2: si el estado guardado tiene un valor así, la copia previa no supera `parseBackup` y **Restaurar y Reiniciar se rechazan** sin cambiar nada (se avisa y se propone «Copiar copia de seguridad»). Seguro, pero bloqueante para ese usuario. | F1: validación estricta en la carga con cuarentena; depende de la migración v1→v2. |
 | A-04 | `restoreData` no validaba la copia previa con `parseBackup`. | ✅ Resuelto en la 1.1.2: Restaurar, Deshacer y Reiniciar comparten la misma transacción (`applyAtomic`), que valida la copia previa antes de cualquier cambio. Se declara aquí porque amplía el arreglo a Restaurar. | — |
 | A-05 | La sincronización reemplaza el estado completo. | Abierto = **R-02**. | F1 (fusión por elemento). |
+
+## F1 · plan técnico
+Plan detallado en `F1_PLAN.md` (entregables D1–D10, dependencias, criterios de aceptación, reversión). Requisitos obligatorios de F1: **A-02, A-03 y A-05/R-02**, más la arquitectura de F-15, F-16 y F-17. **Sin iniciar hasta la autorización explícita del usuario.** Decisiones previas: D-1 (herramienta de compilación), D-2 (etiqueta `v1.1.2`), D-3 (artifact privado de prueba).
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.

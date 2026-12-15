@@ -2,6 +2,10 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## Estado · 2026-12-15
+- **F0 cerrada.** Auditoría independiente satisfactoria. **1.1.2 congelada** como referencia estable (código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`). Pendiente de validación real: Safari/iOS y cuota real.
+- F1 planificada (`F1_PLAN.md`), sin iniciar.
+
 ## 1.1.2 · 2026-12-14 · R-RESET (reinicio de estadísticas seguro)
 
 ### Cambios en la app

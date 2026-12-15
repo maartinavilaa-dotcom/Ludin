@@ -79,8 +79,8 @@ Plataforma personal de aprendizaje del francés (Québec) para un hispanohablant
 ## 8. Fases
 | Fase | Contenido | Estado |
 |---|---|---|
-| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) + R-RESET (reinicio seguro) | Entregada (1.1.0, 1.1.1, 1.1.2); 1.1.1 auditada; 1.1.2 autorizada solo para R-RESET (alcance cerrado), pendiente de auditoría. El respaldo real ya no bloquea (decisión del usuario); pruebas con respaldos sintéticos |
-| 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas; esquema y metadatos de F-15; tipo `phon`, marca de h aspirada y alias de `f15` (F-17); arquitectura del sistema visual F-16 (tokens, componentes, modos, `prefs`) | Pendiente de autorización expresa |
+| 0 | Exportación JSON en la v1 + corrección crítica B-11 (restauración segura) + R-RESET (reinicio seguro) | **Cerrada (2026-12-15).** Auditoría independiente satisfactoria. **1.1.2 congelada** como referencia estable (commit `5de0ba8`). Pendiente de validación real: Safari/iOS y cuota real (no bloquea F1) |
+| 1 | Infraestructura (incluye A-02 persistencia con errores visibles, A-03 validación estricta en la carga, A-05/R-02 fusión; además `tags`, `priority`, `freq`, `qc` y los tipos de elemento nuevos en el esquema del catálogo): módulos + script que genera el HTML, esquema v2, catálogo, migración, copia de seguridad, importación, suite de pruebas; esquema y metadatos de F-15; tipo `phon`, marca de h aspirada y alias de `f15` (F-17); arquitectura del sistema visual F-16 (tokens, componentes, modos, `prefs`) | Plan técnico en `F1_PLAN.md`; **pendiente de autorización explícita del usuario** |
 | 2 | Corrección de errores A1 confirmados, navegación en 5 grupos, modelo de estados, lecciones de clase que faltan (F-08, F-09, F-14), auditoría de fundamentos A1 (F-10) y lecciones de fonética (F-17, empezando por los 8 temas de clase; corrige R-01), mots transparents (F-11), ficha imprimible de tema (F-05); recuadros «À mémoriser» por lección y auditoría de los 27 temas (F-15); rediseño Crystal y navegación (F-16) | — |
 | 3 | Motor de conjugación por modelos y familias (F-04) + biblioteca y fichas de verbos (F-03), FIA-1 primero (F-02), tablas de 6 filas (F-01); recuadros de verbos y modelos (F-15); fonética de las conjugaciones (F-17) | — |
 | 4 | Biblioteca y laboratorio de artículos + FSRS, flashcards, mazos personalizados, bandeja de selección e infraestructura de repaso (C-12); conexión con los elementos memorizables (F-15) y fonéticos (F-17) | — |
@@ -95,7 +95,8 @@ Desde F3, todo módulo nuevo usa los componentes y tokens de F-16.
 Orden de prioridades: proteger el progreso → infraestructura → corregir A1 (+ Crystal) → verbos → artículos y repaso (FSRS) → vocabulario y memorización → A2 progresivo.
 
 ## 9. Archivos del proyecto
-- `index.html`: la app (v1.1.2).
+- `index.html`: la app (v1.1.2, congelada como referencia estable).
+- `F1_PLAN.md`: plan técnico de F1 (sin iniciar).
 - `BACKUP_SCHEMA.json`: esquema del archivo de respaldo.
 - `CHANGELOG.md`, `BACKLOG.md`, `TEST_CASES.json`.
 - `tests/`: pruebas automáticas (Node + Playwright).
