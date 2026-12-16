@@ -64,12 +64,15 @@ for(const [id,d,init,expectPre] of [['RF-01','almacenamiento lleno (toda escritu
  await p.evaluate(()=>{window.__boom=true});const x=await reset(p);await p.evaluate(()=>{window.__boom=false});const s3=await snap(p);
  ok('RF-05',s3.raw===s2.raw&&s3.p1===s2.p1&&s3.p2===s2.p2&&/no cambió/.test(x.res),'si no se puede desplazar una copia, se aborta: progreso y copias existentes intactos');await ctx.close()}
 
-// RV-04/05 · la copia previa se valida antes de cualquier operación destructiva
-{const bad=clone(USER);bad.hist[0].ok=1;// valor interno no válido que la carga tolerante conserva (A-03)
- const {p,ctx}=await page(bad);const s0=await snap(p);const x=await reset(p);const s1=await snap(p);
- ok('RV-04',s1.raw===s0.raw&&s1.p1===null&&/no supera la validación/.test(x.res)&&/hist\[0\]\.ok/.test(x.res),'si el progreso actual no se puede respaldar de forma válida, el reinicio se rechaza y se explica el motivo');
+// RV-04/05 · D3 (1.2.0-c): un valor interno no válido ya no bloquea reiniciar ni restaurar, y el original no se pierde.
+// Antes (1.1.2–D2) la carga tolerante lo conservaba y la operación se rechazaba (no se podía respaldar). Ahora la carga estricta
+// lo detecta, guarda el original intacto en cuarentena (duradera fuera del visor) y la copia previa es la reparación propuesta (válida).
+const qRaw=p=>p.evaluate(()=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('monfrancais-v1-quarantine-'))return JSON.parse(localStorage.getItem(k)).raw}return null});
+{const bad=clone(USER);bad.hist[0].ok=1;
+ const {p,ctx}=await page(bad);const s0=await snap(p);const q0=await qRaw(p);const x=await reset(p);const s1=await snap(p);
+ ok('RV-04',q0===JSON.stringify(bad)&&s0.raw===JSON.stringify(bad)&&s1.raw!==s0.raw&&s1.p1&&pyOK(s1.p1)&&!JSON.parse(s1.p1).data.hist.some(h=>typeof h.ok!=='boolean')&&(await qRaw(p))===s0.raw&&!/no supera/.test(x.res),'D3: con un valor interno no válido el reinicio ya no se bloquea; el original sigue intacto en cuarentena y la copia previa es válida');
  await restore(p,JSON.stringify(S));const s2=await snap(p);
- ok('RV-05',s2.raw===s0.raw&&s2.p1===null,'lo mismo para «Restaurar» (A-04): no se reemplaza un progreso que no se puede respaldar');await ctx.close()}
+ ok('RV-05',JSON.parse(s2.st).stats.n===S.data.stats.n&&(await qRaw(p))===s0.raw,'D3: «Restaurar» también funciona y el original dañado sigue en cuarentena');await ctx.close()}
 
 // RO · rotación: nunca se sobrescribe una copia recuperable sin desplazarla
 {const {p,ctx}=await page(USER);const u=(await snap(p)).raw;

@@ -59,27 +59,14 @@ function parseBackup(txt){
   const E=validateState(j);
   return E.length?{errors:E.map(x=>'data.'+x)}:{data:j,kind:'copia en texto'};
 }
-/* carga tolerante: nunca descarta datos; si algo está dañado guarda el original intacto en BAD_KEY */
+/* D3: carga estricta (quarantine.js). El progreso válido se carga como en la 1.1.2; el dañado queda en cuarentena y la
+   reparación se PROPONE en memoria (no se guarda hasta que el usuario la confirma). stashDamaged y repairState de la 1.1.x se retiran:
+   la ranura única BAD_KEY se sobrescribía con cada daño nuevo (destructiva) y la reparación se aplicaba sin avisar. */
 let loadIssue=null;
-function stashDamaged(raw,why){try{const prev=localStorage.getItem(BAD_KEY);if(prev===null||JSON.parse(prev).raw!==raw)localStorage.setItem(BAD_KEY,JSON.stringify({savedAt:Date.now(),why,raw}))}catch(e){}loadIssue=why}
-function repairState(j){
-  const d=Object.assign(S0(),j),n=[],D=S0();
-  for(const k of ['status','future','cards','prefs'])if(!isObj(d[k])){n.push(k);d[k]=D[k]}
-  if(!Array.isArray(d.hist)){n.push('hist');d.hist=[]}
-  if(!isInt(d.savedAt)){n.push('savedAt');d.savedAt=0}
-  if(!isObj(d.stats)){n.push('stats');d.stats=D.stats}
-  for(const g of ['topics','verbs','tags','conf'])if(!isObj(d.stats[g])){n.push('stats.'+g);d.stats[g]={}}
-  for(const g of ['ok','n'])if(!isInt(d.stats[g])){n.push('stats.'+g);d.stats[g]=0}
-  return{state:d,notes:n};
-}
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){return S0()}
   if(raw===null)return S0();
-  let j;try{j=JSON.parse(raw)}catch(e){stashDamaged(raw,'el progreso guardado no es JSON válido');return S0()}
-  if(!isObj(j)){stashDamaged(raw,'el progreso guardado no es un objeto');return S0()}
-  const r=repairState(j);
-  if(r.notes.length)stashDamaged(raw,'faltaban o estaban dañados: '+r.notes.join(', '));
-  return r.state;
+  return loadStrict(raw);
 }
 /* restauración atómica: respaldo previo → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión completa */
 const LAB0={pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0};
@@ -98,6 +85,7 @@ function storePre(txt){
 /* transacción atómica común a restaurar, deshacer y reiniciar:
    copia previa validada con parseBackup → guardarla (con rotación) → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión exacta */
 function applyAtomic(cand,origin,verb){
+  if(QS.lock&&!qDurable())return{ok:false,msg:'No se '+verb+' nada: hay datos dañados y todavía no hay una copia duradera y comprobada del original. Descárgalo y pulsa «Reintentar» en el aviso.'};   // D3
   const prevSt=st,prevLab=lab;let prevRaw;
   try{prevRaw=localStorage.getItem(KEY)}catch(e){return{ok:false,msg:'El almacenamiento de este navegador no está disponible. No se cambió nada.'}}
   const preTxt=JSON.stringify(Object.assign(makeBackup(),{note:'Antes de: '+origin}));
@@ -116,6 +104,7 @@ function applyAtomic(cand,origin,verb){
     try{renderProgress()}catch(e){}
     return{ok:false,msg:'La operación falló ('+String(err&&err.message||err).slice(0,80)+') y se deshizo. '+(back?'Tu progreso no cambió.':'Tu progreso sigue en pantalla; no cierres la app y descarga una copia ahora.')};
   }
+  if(QS.lock){QS.done={why:QS.lock.why,n:0,accountQ:QS.lock.accountQ};QS.lock=null;QS.remoteAlt=null}   // D3: el usuario eligió otro estado; el original sigue en cuarentena
   loadIssue=null;updSpeed();PS.local='ok';noteChange(true,2000);showPersist();   // restaurar una copia es una elección explícita: también resuelve 'diverged'
   return{ok:true};
 }

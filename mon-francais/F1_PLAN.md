@@ -1,10 +1,11 @@
-# Plan técnico de F1 · Infraestructura · rev. 4
+# Plan técnico de F1 · Infraestructura · rev. 5
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
-- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, **resueltos en D2 rev3 (§5.3) y detenida de nuevo para auditoría.** D3 no se inicia. El artifact principal no se modifica.
+- **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
+- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4) y detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -376,6 +377,29 @@ Cambian `persist.js`, `remote.js` y, nuevo en BD-06, `progress.js`.
 - rev3 no cambia `stashDamaged` ni la carga.
 - D3 sustituirá la cuarentena de un solo hueco (`BAD_KEY`) por la cuarentena no destructiva completa (A-03). Debe conservar el contrato «verificada o no se sobrescribe».
 
+### 5.4 D3 · Implementación (1.2.0-c)
+Autorizada tras la auditoría D2 rev3 (aprobada con condiciones), exclusivamente en el entorno privado. Nuevo módulo `js/core/quarantine.js` (antes de `state.js`); cambian `state.js`, `persist.js`, `remote.js`, `progress.js` y `nav.js`. Estado v1 y formato de copia 1 sin cambios; `APP_VERSION` sigue en 1.1.2.
+
+| # | Requisito de la autorización | Solución | Pruebas |
+|---|---|---|---|
+| 1 | Cuarentena duradera antes de sobrescribir; la copia temporal del visor no basta | Cada original dañado se guarda **intacto** en una entrada propia, direccionada por su huella de contenido: `monfrancais-v1-quarantine-<huella>` (formato `mon-francais-cuarentena-1`: origen, motivo, fecha, huella, original). Se verifica releyendo. Nunca sobrescribe otra entrada (colisión = no hecha). En el visor la cuarentena local **no cuenta** como duradera: hace falta la de la cuenta (`data/users/<id>/quarantine-<huella>`, verificada). Fuera del visor basta la local verificada. Sin cuarentena duradera no se escribe **nada** en ningún sitio | Q-02a, Q-04a–c, Q-05, Q-06a–c, Q-07a/b, Q-11, Q-12 |
+| 2 | Documento remoto existente con estado ausente, nulo o inválido = dañado | `reconcile()` trata como dañado todo documento existente que no sea un objeto, sin `state`, con `state` nulo, texto, lista o inválido. Primero cuarentena (local y en la cuenta) y solo después se escribe. «No encontrado» leído de la caché = desconocido: no se escribe; se relee automáticamente | Q-09 (6 variantes + bloqueo + vacío local), Q-10, RM-03/03b, P-30a–d, P-31a/b |
+| 3 | Reparación mínima, explícita, exportable y no destructiva | `repairMin()` conserva cada valor válido y solo rellena, sustituye, recorta o descarta lo inválido. Registra cada cambio (campo, valor original, valor reparado, acción), visible en «Ver la reparación propuesta». La reparación se usa **en memoria**; solo se guarda con «Aplicar la reparación» (que re-verifica la cuarentena). «Exportar la reparación» genera una copia de seguridad válida; «Descargar el original» entrega el original exacto. Si hay una copia válida en la cuenta o una copia automática, se ofrecen como alternativa y nunca se eligen solas | Q-02b–h, Q-03, Q-08a/b, Q-13a/b, Q-14 (300 daños aleatorios), LD-01…06 |
+| 4 | Bloqueo de sobrescritura ante fallos de recuperación, incluidos reintentos | Mientras hay datos dañados sin cuarentena duradera (`QS.lock`): `noteChange`, `persistNow`, `pushRemote`, `keepLocal`, Restaurar, Reiniciar y Deshacer (`applyAtomic`) no escriben. «Reintentar» solo reintenta la cuarentena y nunca escribe progreso. Aviso grave permanente con «Descargar el original» y «Reintentar» | Q-04b, Q-07a, Q-09-bloqueo, P-30b/c |
+
+**Cambios de semántica documentados:**
+- LD-01…04: el original va a una entrada de cuarentena y la clave original no se sobrescribe hasta confirmar la reparación. Antes: copia única en `monfrancais-v1-damaged` y sobrescritura inmediata. La ranura `…-damaged` de la 1.1.x se conserva, de solo lectura, y aparece en la lista.
+- RM-03: la reparación de una copia remota dañada ya no se aplica sola: se propone (RM-03b la aplica).
+- RV-04/RV-05: Reiniciar y Restaurar **ya no se bloquean** con un valor interno inválido. El original queda en cuarentena y la copia previa se hace de la versión reparada válida. Resuelve el bloqueo de A-03 sin perder el original.
+- P-30/P-31: la cuarentena exigida para la copia remota dañada es ahora la de la cuenta (duradera), no la ranura local.
+- Progreso → «Datos en cuarentena»: lista las entradas con «Descargar».
+
+**Contraprueba:** `d3-quarantine` contra la compilación D2 rev3 da 2/38 (solo Q-01, sin falsos positivos).
+
+**Reservado:** escrituras concurrentes entre pestañas o dispositivos → D6. Diseño visual de los avisos → F2.
+
+**Limitación conocida:** en el visor sin `db`, la cuarentena del visor no se considera duradera. Por eso no se puede aplicar la reparación ni reiniciar; solo descargar o exportar (Q-05). Es intencionado.
+
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
 2. Si el estado es inválido, se intenta copiar el original **intacto** en cuarentena (`…-damaged`, con rotación propia).
@@ -630,6 +654,12 @@ Cada entrega incluye:
 8. Paquete de auditoría por entrega; aprobación de ChatGPT y autorización del usuario antes del slug principal.
 
 ## 16. Estado de autorizaciones
+**Auditoría D2 rev3: aprobada con condiciones** (SHA-256 coincidente, 79/79 hashes, 251/251 pruebas por ejecución).
+- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado**, con 4 requisitos: cuarentena duradera; documento remoto con estado ausente, nulo o inválido = dañado; reparación mínima, explícita, exportable y no destructiva; bloqueo de sobrescritura ante fallos, incluidos reintentos.
+- **Implementada (§5.4)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3.zip`. **Detenida para auditoría. D4 no se inicia.**
+- Reservado: concurrencia → D6; refinamiento visual de los avisos → F2.
+- Pendientes antes de publicar en el principal (no superados): AI-01b real y etiqueta remota `v1.1.2`.
+
 **Auditoría D1 rev3 (ChatGPT, 2026-12-15): favorable condicionada.**
 - Verificó:
   - 67/67 hashes del manifiesto;

@@ -2,6 +2,22 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-c · 2026-12-16 · F1 · D3 Carga estricta y cuarentena no destructiva (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Carga estricta:** un estado guardado inválido no se sobrescribe. El original se guarda intacto en una **cuarentena** propia, una entrada por contenido y verificada.
+- **Cuarentena duradera:** en el visor solo cuenta la de la cuenta; la copia del navegador del visor no basta. Sin cuarentena duradera no se escribe nada en ningún sitio, ni al practicar, ni al reintentar, ni al restaurar o reiniciar.
+- **Copia de la cuenta dañada** (sin estado, estado nulo, texto, lista o inválido): primero cuarentena y después, si procede, se sustituye. «No encontrado» desde la caché no se trata como vacío.
+- **Reparación mínima:** conserva lo válido; muestra cada cambio (campo, antes, después); se puede exportar; solo se guarda con «Aplicar la reparación». Alternativas: la copia válida de la cuenta y las copias automáticas, nunca elegidas solas.
+- **Progreso → «Datos en cuarentena»:** lista y descarga de los originales.
+- Restaurar y Reiniciar ya no se bloquean por un valor interno inválido (A-03).
+### Pruebas
+- Nueva suite `d3-quarantine` 38/38 (incluye 300 daños aleatorios). Contraprueba: con la compilación D2 rev3, 2/38.
+- Suites adaptadas a la nueva semántica: `b11-restore` 33/33 (LD, RM-03, RM-03b), `r-reset` 43/43 (RV-04/05), `d2-persistence` 67/67 (P-30, P-31a/b).
+### No probado
+- Visor real (AI-01b real), requisito previo a la publicación.
+### Reservado
+- Escrituras concurrentes → D6. Diseño de los avisos → F2.
+
 ## 1.2.0-b rev3 · 2026-12-15 · F1 · D2 Puntos finales de la auditoría D2 rev2 (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Copia dañada de la cuenta:**

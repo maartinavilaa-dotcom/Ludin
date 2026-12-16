@@ -11,7 +11,7 @@
    PS.hold='damaged': la copia dañada de la cuenta no se pudo apartar (cuarentena) de forma verificada → nada se escribe en la cuenta. */
 const SYNC_KEY='monfrancais-v1-sync';   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
 const PS={local:'ok',remote:'off',viewer:!!(window.claude&&typeof window.claude.use==='function'),
-  lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,divData:null,divNote:'',hold:'',holdRaw:null,holdWhy:'',why:'',est:'',open:false};
+  lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,divData:null,divNote:'',hold:'',holdEntry:null,why:'',est:'',open:false};
 const RETRY_MS=[2000,4000,8000];   // 3 reintentos con espera creciente; después se detiene y lo dice
 /* representación canónica: claves ordenadas, sin depender del orden en que el servidor devuelva los campos */
 function canon(v){
@@ -49,19 +49,13 @@ function safeCopy(data,note){
     const a=JSON.parse(JSON.stringify(r.data)),b=JSON.parse(JSON.stringify(data));delete a.savedAt;delete b.savedAt;   // storePre no duplica una copia igual salvo la hora
     return canon(a)===canon(b)}
   catch(e){return false}}
-/* cuarentena VERIFICADA de una copia remota dañada (usa stashDamaged de la carga, sin adelantar D3): solo devuelve true si BAD_KEY
-   contiene exactamente ese original al releerlo. Si falla, no se anuncia «se conservó una copia intacta» */
-function quarantineRemote(raw,why){const prev=loadIssue;stashDamaged(raw,why);let ok=false;
-  try{const t=localStorage.getItem(BAD_KEY);ok=t!==null&&JSON.parse(t).raw===raw}catch(e){}
-  if(!ok)loadIssue=prev;return ok}
-function retryHold(){if(PS.hold!=='damaged')return true;if(!quarantineRemote(PS.holdRaw,PS.holdWhy))return false;
-  PS.hold='';PS.why='';if(!st.savedAt)adoptState(repairState(JSON.parse(PS.holdRaw)).state);PS.holdRaw=null;return true}
 /* sustituye el estado en memoria y lo escribe; devuelve true solo si quedó escrito y verificado en este navegador */
 function adoptState(next){st=next;const okL=writeLocal();if(!okL)retryLocal();lab=Object.assign({},LAB0,st.prefs.lab||{});updSpeed();route();return okL}
 /* hay cambios locales que la cuenta no ha confirmado */
 function localDirty(){return st.savedAt>0&&stHash(st)!==syncMark().confirmed}
 /* anota un cambio local y lo encola para la cuenta. En 'diverged' no se envía nada salvo que el usuario lo elija (force) Y exista copia verificada de la cuenta; con PS.hold, nunca */
 function noteChange(force,ms){
+  if(QS.lock)return;   // D3: datos dañados sin decidir → no se guarda ni se envía nada
   if(!rdoc&&PS.remote!=='checking')return;   // sin cuenta en este entorno
   const m=syncMark();m.pending=stHash(st);setMark(m);
   if(!rdoc||PS.hold)return;   // conexión inicial en curso (remote.js decide al terminar, con este cambio incluido) o cuenta bloqueada
@@ -69,6 +63,7 @@ function noteChange(force,ms){
   PS.remote='pending';PS.rTries=0;scheduleRemote(ms)}
 /* punto único de guardado (sustituye al save() silencioso de la 1.1.2); devuelve true si la escritura local quedó verificada */
 function persistNow(){
+  if(QS.lock){showPersist();return false}   // D3: el original dañado no se sobrescribe hasta aplicar la reparación
   const okL=writeLocal();if(!okL)retryLocal();
   noteChange(false,2000);
   showPersist();return okL}
@@ -76,7 +71,7 @@ function scheduleRemote(ms){if(!rdoc)return;clearTimeout(PS.rTimer);PS.rTimer=se
 /* envío a la cuenta: escribir → releer → comparar el CONTENIDO COMPLETO (canónico). Solo entonces «confirmado».
    Si el estado cambió durante el envío, lo confirmado es la versión enviada y lo nuevo sigue pendiente */
 async function pushRemote(){
-  if(!rdoc||PS.remote==='diverged'||PS.hold)return;
+  if(!rdoc||PS.remote==='diverged'||PS.hold||QS.lock)return;
   if(PS.remote==='confirmed'&&PS.confirmedHash===stHash(st))return;   // ya confirmado: no se repite la escritura
   if(PS.rBusy){PS.rAgain=true;return}
   if(typeof navigator.onLine==='boolean'&&!navigator.onLine){PS.remote='pending';PS.why='sin conexión: se enviará al volver la red';showPersist();return}   // no gasta intentos
@@ -94,16 +89,19 @@ async function pushRemote(){
     else PS.remote='failed'}
   if(PS.rAgain){PS.rAgain=false;if(PS.remote==='pending')scheduleRemote(0)}
   showPersist()}
-function retryAll(){PS.lTries=0;PS.rTries=0;if(PS.local==='fail'&&!writeLocal())retryLocal();
-  if(PS.hold&&!retryHold()){showPersist();return}
+async function retryAll(){PS.lTries=0;PS.rTries=0;
+  if(QS.lock){await retryQuarantine();showPersist();return}   // D3: reintentar solo la cuarentena; nunca escribe el progreso
+  if(PS.local==='fail'&&!writeLocal())retryLocal();
+  if(PS.hold&&rdoc){PS.remote='checking';showPersist();await reconcile(rdoc).catch(e=>{PS.hold=PS.hold||'unread';PS.remote='failed';PS.why=String(e&&(e.code||e.message)||e).slice(0,80)});showPersist();return}   // vuelve a leer y a poner en cuarentena; el bloqueo sigue hasta decidir
   if(PS.remote==='diverged'&&!PS.divCopy&&PS.divData)PS.divCopy=safeCopy(PS.divData,PS.divNote);if(!PS.markOK&&(rdoc||PS.remote==='checking'))setMark(Object.assign(syncMark(),{pending:stHash(st)}));
   if(rdoc&&PS.remote!=='confirmed'&&PS.remote!=='diverged'){PS.remote='pending';scheduleRemote(0)}showPersist()}
-function keepLocal(){if(!rdoc||PS.remote!=='diverged')return false;   // el usuario elige la versión de este dispositivo
+function keepLocal(){if(!rdoc||PS.remote!=='diverged'||QS.lock)return false;   // el usuario elige la versión de este dispositivo
   if(!PS.divCopy&&PS.divData)PS.divCopy=safeCopy(PS.divData,PS.divNote);
   if(!PS.divCopy){toast('No se envió nada: antes hace falta una copia verificada de la versión de tu cuenta.');showPersist();return false}
   PS.remote='pending';noteChange(true,0);showPersist();return true}
 /* texto de estado (pie): todas las combinaciones local × cuenta. Solo dice «guardado en este navegador» si PS.local==='ok' */
 function persistText(){
+  if(QS.lock)return 'Tu progreso no se está guardando: revisa los datos dañados.';
   const L=PS.local,R=PS.remote,here=PS.viewer?'Escrito en este navegador (puede no conservarse al cerrar)':'Progreso guardado en este navegador';
   if(R==='off'){
     if(L==='none')return 'Tu progreso no se puede guardar en este navegador.';
@@ -125,10 +123,16 @@ function persistText(){
     case 'diverged':return l+' · tu cuenta tiene otra versión (no se envió nada).';}
   return l+'.'}
 function persistAlert(){   // null = nada que avisar
+  if(QS.lock){const L=QS.lock,dur=qDurable(),alt=!!QS.remoteAlt&&dur,pre=preList().some(x=>x.ok);
+    return{lvl:'bad',q:true,t:(L.origin==='local'?'Tu progreso guardado':'La copia de tu cuenta')+' tiene datos dañados.',
+      d:'Motivo: '+L.why+'. Mientras no decidas, la app funciona pero no guarda nada. '+(dur?'El original está en cuarentena'+(L.accountQ?' en tu cuenta':' en este navegador')+'. La reparación propuesta cambia '+L.changes.length+' dato(s): revísala antes de aplicarla.'+(alt?' También puedes usar la copia válida de tu cuenta.':'')+(pre?' O restaurar una copia automática (Progreso → Copia de seguridad).':'')
+        :'Todavía no hay una copia duradera del original'+(L.localQ?' (la de este navegador puede no conservarse al cerrar)':'')+', así que no se puede reparar ni sustituir: descarga el original y pulsa «Reintentar».'),
+      retry:!dur,apply:dur,alt}}
   const lf=PS.local==='fail'||PS.local==='none',why=PS.why?'Motivo: '+PS.why+'. ':'',est=PS.est?PS.est+'. ':'';
   if(lf&&(PS.remote==='failed'||PS.remote==='off'))return{lvl:'bad',t:'Tu progreso no se está guardando'+(PS.remote==='failed'?' ni en este navegador ni en tu cuenta':'')+'.',d:why+est+'Exporta una copia de emergencia ahora y no cierres la app.',retry:PS.local==='fail'||PS.remote==='failed'};
   if(lf&&PS.remote!=='confirmed')return{lvl:'bad',t:'No se pudo guardar en este navegador.',d:why+est+'Tu cuenta aún no tiene la última versión: exporta una copia de emergencia.',retry:true,keep:PS.remote==='diverged'&&PS.divCopy};
-  if(PS.hold==='damaged')return{lvl:'bad',t:'La copia de tu cuenta está dañada y no se pudo apartar de forma segura.',d:why+'Para no perderla, no se envía nada a tu cuenta. Tu progreso sigue en este dispositivo: exporta una copia de emergencia y pulsa «Reintentar».',retry:true};
+  if(PS.hold==='unread')return{lvl:'bad',t:'No se pudo leer la copia de tu cuenta.',d:why+'Para no sobrescribirla sin conocerla, no se envía nada. Tu progreso sigue en este dispositivo: pulsa «Reintentar» cuando haya conexión.',retry:true};
+  if(PS.hold==='damaged')return{lvl:'bad',t:'La copia de tu cuenta está dañada y no se pudo poner en cuarentena en tu cuenta.',d:why+'Para no perderla, no se envía nada a tu cuenta. Tu progreso sigue en este dispositivo: exporta una copia de emergencia y pulsa «Reintentar».',retry:true};
   if(PS.remote==='failed')return{lvl:'bad',t:'No se pudo guardar en tu cuenta.',d:why+'Se intentó 4 veces. Tu progreso está solo en este navegador'+(PS.viewer?', que puede no conservarlo al cerrar':'')+'.',retry:true};
   if(PS.remote==='diverged')return{lvl:'warn',t:'Tu cuenta tiene otra versión de tu progreso.',d:'Tiene la misma hora de guardado que la de este dispositivo pero otro contenido. Sigues usando la de este dispositivo y no se envió nada a tu cuenta. '+(PS.divCopy?'La versión de tu cuenta quedó guardada en Progreso → copias automáticas.':'No se pudo guardar una copia verificada de la versión de tu cuenta, así que no se puede sustituir todavía. Pulsa «Reintentar» o exporta una copia de emergencia.'),retry:!PS.divCopy,keep:PS.divCopy};
   if(PS.local==='fail'&&PS.remote==='confirmed')return{lvl:'warn',t:'Tu progreso está en tu cuenta, pero no en este navegador.',d:why+est+'Si se pierde la conexión, los próximos cambios no tendrán copia: exporta una copia de emergencia.',retry:true};
@@ -152,6 +156,11 @@ function showPersist(){
   if(!a){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='persist';el.setAttribute('role','alert');const v=document.getElementById('view');v.parentNode.insertBefore(el,v)}
   el.className='persist '+a.lvl;
+  if(a.q){el.innerHTML='<p><b></b> <span></span></p><div class="row"><button class="btn sm" data-p="qview">'+(QS.open?'Ocultar los cambios':'Ver la reparación propuesta')+'</button>'+(a.apply?'<button class="btn sm" data-p="qapply">Aplicar la reparación</button>':'')+(a.alt?'<button class="btn sm" data-p="qremote">Usar la copia de mi cuenta</button>':'')+'<button class="btn sm" data-p="qexport">Exportar la reparación</button><button class="btn sm" data-p="qorig">Descargar el original</button>'+(a.retry?'<button class="btn sm" data-p="retry">Reintentar</button>':'')+'</div>';
+    el.querySelector('b').textContent=a.t;el.querySelector('span').textContent=a.d;
+    if(QS.open){const ul=document.createElement('ul');ul.className='qchg';for(const c of QS.lock.changes){const li=document.createElement('li');li.textContent=c.path+': '+c.from+' → '+c.to+' ('+c.act+')';ul.appendChild(li)}
+      if(!QS.lock.changes.length){const li=document.createElement('li');li.textContent='Sin cambios en los datos.';ul.appendChild(li)}el.appendChild(ul)}
+    return}
   el.innerHTML='<p><b></b> <span></span></p><div class="row"><button class="btn sm" data-p="export">Exportar copia de emergencia</button>'+(a.retry?'<button class="btn sm" data-p="retry">Reintentar</button>':'')+(a.keep?'<button class="btn sm" data-p="keep">Usar la versión de este dispositivo</button>':'')+'</div>'+(PS.open?'<textarea class="ptxt" readonly aria-label="Copia de emergencia"></textarea><button class="btn sm" data-p="copy">Copiar</button>':'');
   el.querySelector('b').textContent=a.t;el.querySelector('span').textContent=a.d;
   if(PS.open){const ta=el.querySelector('.ptxt');ta.value=JSON.stringify(makeBackup(),null,1)}}
@@ -164,6 +173,8 @@ async function emergencyExport(){
   PS.open=true;showPersist();const ta=document.querySelector('#persist .ptxt');if(ta){ta.focus();ta.select()}toast('Copia el texto y guárdalo como .json.')}
 document.addEventListener('click',e=>{const b=e.target.closest('#persist [data-p]');if(!b)return;const k=b.dataset.p;
   if(k==='export')emergencyExport();else if(k==='retry')retryAll();else if(k==='keep')keepLocal();
+  else if(k==='qview'){QS.open=!QS.open;showPersist()}else if(k==='qapply')qApply();else if(k==='qexport')qExportRepair();else if(k==='qorig')qDownloadCurrent();
+  else if(k==='qremote'&&QS.useRemote)QS.useRemote();
   else if(k==='copy'){const ta=document.querySelector('#persist .ptxt');try{navigator.clipboard.writeText(ta.value).then(()=>toast('Copiado.'),()=>{ta.select();toast('Selecciona el texto y cópialo.')})}catch(err){ta.select()}}});
 /* cierre, desconexión y reapertura: enviar en cuanto se pueda; la marca SYNC_KEY recuerda lo confirmado para la próxima apertura */
 function flushPending(){if(rdoc&&PS.remote==='pending'){clearTimeout(PS.rTimer);pushRemote()}}

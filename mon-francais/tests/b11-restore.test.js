@@ -141,8 +141,10 @@ for(const [id,d,init] of AT){const {p,ctx}=await page(USER,init);const s0=await 
 // ---------- LD: abrir la app con datos dañados ----------
 for(const [id,d,raw] of [['LD-01','estado de B-11 guardado por la 1.1.0',JSON.stringify(Object.assign(clone(USER),{stats:{}}))],['LD-02','almacenamiento con texto no JSON','{roto'],['LD-03','almacenamiento con un número','42'],['LD-04','status como lista y hist como texto',JSON.stringify(Object.assign(clone(USER),{status:[],hist:'x'}))]]){
  const {p,ctx,errs}=await page(raw);for(const h of ['labo','temario','tema-t01','practica','futuro','progreso']){await p.goto(APP+'#'+h);await p.waitForTimeout(60)}
- const bad=await p.evaluate(B=>localStorage.getItem(B),BAD);const notice=await p.isVisible('#bkbad');
- ok(id,errs.length===0&&bad&&JSON.parse(bad).raw===raw&&notice,`${d}: la app abre sin errores, el original se conserva intacto y se avisa `+errs.join('|'));
+ const q=await p.evaluate(()=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('monfrancais-v1-quarantine-'))return localStorage.getItem(k)}return null});const notice=await p.isVisible('#bkbad');
+ const keyNow=await p.evaluate(K=>localStorage.getItem(K),KEY);
+ // D3: el original va a la cuarentena por contenido (la ranura única BAD_KEY de la 1.1.x era destructiva) y la clave original NO se sobrescribe
+ ok(id,errs.length===0&&q&&JSON.parse(q).raw===raw&&keyNow===raw&&notice,`${d}: la app abre sin errores, el original se conserva intacto (en cuarentena y sin sobrescribir) y se avisa `+errs.join('|'));
  if(id==='LD-01'){const s=JSON.parse(await p.evaluate(()=>JSON.stringify(window.__mf.getState())));ok('LD-01b',JSON.stringify(s.status)===JSON.stringify(USER.status)&&s.hist.length===USER.hist.length,'los datos válidos que quedaban (estados, historial) se conservan; solo se rellenan los que faltan')}
  if(id==='LD-01'){const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#bkbad')]);ok('LD-01c',JSON.parse(fs.readFileSync(await dl.path(),'utf8')).raw===raw,'«Descargar los datos originales dañados» entrega el original')}
  await ctx.close()}
@@ -150,14 +152,20 @@ for(const [id,seed] of [['LD-05',USER],['LD-06',S10.data]]){const {p,ctx}=await 
  ok(id,bad===null&&!(await p.isVisible('#bkbad'))&&(await snap(p)).raw===JSON.stringify(seed),'datos válidos: sin falsos positivos, nada se modifica ('+(id==='LD-05'?'estado de usuario':'ejemplo 1.1.0')+')');await ctx.close()}
 
 // ---------- RM: sincronización con la cuenta (Claude db simulado) ----------
-const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)};window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:()=>({get:async()=>({exists:true,data:()=>({state:R})}),set:async v=>{window.__pushed=v}})};return null}}})()`;
+// D3: el servidor simulado distingue rutas (la cuarentena de la cuenta es otro documento: data/users/u1/quarantine-<huella>)
+const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)},DB={'data/users/u1/progress':JSON.stringify({state:R})};window.__db=DB;window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:p=>({get:async()=>({exists:p in DB,data:()=>p in DB?JSON.parse(DB[p]):undefined}),set:async v=>{DB[p]=JSON.stringify(v);if(p.endsWith('/progress'))window.__pushed=v}})};return null}}})()`;
+const qdoc=p=>p.evaluate(()=>{for(const k in window.__db)if(k.includes('/quarantine-'))return JSON.parse(window.__db[k]).q;return null});
 const waitP=async p=>{for(let i=0;i<30;i++){const v=await p.evaluate(()=>window.__pushed);if(v)return v;await p.waitForTimeout(100)}return null};
 {const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(USER,mock(remote));await p.waitForTimeout(400);const pushed=await waitP(p);
  ok('RM-01',(await snap(p)).raw===JSON.stringify(USER)&&pushed&&pushed.state.stats.n===USER.stats.n&&errs.length===0,'copia remota dañada y más reciente: se ignora, se conserva la local y se sube la local');await ctx.close()}
 {const remote=Object.assign(clone(S11.data),{savedAt:1799999999999});const {p,ctx}=await page(USER,mock(remote));await p.waitForTimeout(500);
  ok('RM-02',JSON.parse((await snap(p)).st).stats.n===S11.data.stats.n,'copia remota válida y más reciente: se aplica (comportamiento anterior)');await ctx.close()}
-{const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(null,mock(remote));await p.waitForTimeout(500);const s=JSON.parse((await snap(p)).st);const bad=await p.evaluate(B=>localStorage.getItem(B),BAD);
- ok('RM-03',JSON.stringify(s.status)===JSON.stringify(USER.status)&&bad&&errs.length===0,'navegador vacío y copia remota dañada: se recupera lo válido y se guarda el original');await ctx.close()}
+{const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(null,mock(remote));await p.waitForTimeout(500);const s=JSON.parse((await snap(p)).st);const q=await qdoc(p);
+ const lock=await p.evaluate(()=>window.__mf.quarantine().lock),pushed0=await p.evaluate(()=>window.__pushed);
+ // D3: la reparación ya no se aplica sola: se propone (en memoria), el original queda en cuarentena en la cuenta y no se escribe nada hasta confirmar
+ ok('RM-03',JSON.stringify(s.status)===JSON.stringify(USER.status)&&q&&q.raw===JSON.stringify({state:remote})&&lock&&lock.origin==='remote'&&lock.durable&&pushed0===null&&errs.length===0,'navegador vacío y copia remota dañada: original en cuarentena en la cuenta, reparación propuesta sin guardar');
+ await p.evaluate(()=>window.__mf._q.apply());const pushed=await waitP(p);
+ ok('RM-03b',pushed&&JSON.stringify(pushed.state.status)===JSON.stringify(USER.status)&&!(await p.evaluate(()=>window.__mf.quarantine().lock)),'al confirmar la reparación se guarda y se envía; el original sigue en cuarentena');await ctx.close()}
 
 await b.close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);if(fails)process.exitCode=1;
 })();

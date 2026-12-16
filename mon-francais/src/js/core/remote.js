@@ -3,7 +3,65 @@
    D2 rev2: las versiones se comparan por CONTENIDO (huella canónica), no por savedAt. La decisión se toma después de leer la cuenta,
    con el estado local de ese momento (incluye lo practicado durante la conexión). Ninguna versión se sustituye sin copia recuperable
    verificada; si la copia no se puede verificar, no se sustituye nada. Con igual hora y distinto contenido no se fusiona (eso es D6):
-   se conserva la versión local, se guarda copia de la de la cuenta y no se envía nada hasta que el usuario elija. */
+   se conserva la versión local, se guarda copia de la de la cuenta y no se envía nada hasta que el usuario elija.
+   D3: un documento de la cuenta que existe con estado ausente, nulo o no válido es una copia DAÑADA: se pone en cuarentena en la cuenta
+   (duradera, verificada) antes de sobrescribirla; si no se puede, la cuenta queda bloqueada (también en los reintentos).
+   «No encontrado» leído de la caché no cuenta como vacío: se vuelve a leer y, mientras tanto, no se escribe.
+   reconcile() se puede repetir (Reintentar); mientras PS.hold o QS.lock estén puestos, nada se escribe en la cuenta. */
+async function reconcile(ref){
+  const snap=await ref.get();rdoc=ref;rState='done';
+  if(QS.lock&&!QS.lock.accountQ)QS.lock.accountQ=await qAccount(QS.lock.entry);   // original local dañado: cuarentena duradera en la cuenta
+  const exists=!!(snap&&snap.exists),d=exists?snap.data():null;
+  if(!exists&&snap&&snap.metadata&&snap.metadata.fromCache){   // desconocido, no vacío
+    PS.hold='unread';PS.remote='failed';PS.why='no se pudo leer la copia de tu cuenta';
+    if((PS.uTries||0)<RETRY_MS.length){const ms=RETRY_MS[PS.uTries||0];PS.uTries=(PS.uTries||0)+1;setTimeout(()=>{if(PS.hold==='unread')reconcile(ref).then(showPersist,()=>{})},ms)}
+    showPersist();return}
+  PS.uTries=0;
+  const rs=isObj(d)?d.state:undefined;
+  const damaged=exists&&(!isObj(d)||!isObj(rs)||validateState(rs).length>0);
+  const mk=syncMark(),lh=stHash(st),localDirty=st.savedAt>0&&lh!==mk.confirmed;
+  const push=()=>{PS.hold='';const m=syncMark();m.pending=stHash(st);setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(0)};
+  const applyRemote=adoptState;   // sustituye el estado local por el de la cuenta; true solo si quedó escrito y verificado aquí
+  const confirmedNow=()=>{const h=stHash(st);PS.hold='';PS.remote='confirmed';PS.confirmedHash=h;PS.why=PS.local==='ok'?'':PS.why;setMark({pending:h,confirmed:h})};
+  if(damaged){
+    const raw=JSON.stringify(d===undefined?null:d);
+    const why=!isObj(d)?'el documento de tu cuenta no es un objeto':!('state' in d)?'el documento de tu cuenta no tiene estado':rs===null?'el estado de tu cuenta es nulo':!isObj(rs)?'el estado de tu cuenta no es un objeto':'la copia de tu cuenta tiene datos no válidos';
+    const e=qEntry(raw,'remote',why);const localQ=qLocal(e);   // copia adicional aquí (no basta sola)
+    if(!(await qAccount(e))){PS.hold='damaged';PS.holdEntry=e;PS.remote='failed';PS.why='no se pudo poner en cuarentena la copia dañada de tu cuenta; no se sobrescribió';
+      if(!QS.lock){const m=syncMark();m.pending=stHash(st);setMark(m)}showPersist();return}
+    PS.hold='';PS.why='';
+    if(QS.lock){PS.remote='pending';showPersist();return}   // el progreso local también está dañado: primero se decide la reparación local
+    if(st.savedAt)push();   // se envía la versión local (válida); la dañada queda en cuarentena en tu cuenta
+    else{const r=repairMin(isObj(rs)?rs:undefined,raw);   // nada local que proteger: reparación PROPUESTA, sin guardar hasta confirmar
+      QS.lock={origin:'remote',raw,why,hash:e.hash,entry:e,changes:r.changes,repaired:r.state,localQ,accountQ:true};loadIssue=why;
+      adoptMem(JSON.parse(JSON.stringify(r.state)));PS.remote='pending'}
+    showPersist();return}
+  if(QS.lock){   // progreso local dañado: no se decide en silencio; si la cuenta tiene una copia válida, se ofrece como alternativa
+    QS.remoteAlt=exists?Object.assign(S0(),JSON.parse(JSON.stringify(rs))):null;PS.hold='';PS.remote='pending';showPersist();return}
+  if(!exists){PS.hold='';if(st.savedAt)push();else PS.remote='ready'}   // la cuenta no tiene nada todavía
+  else{
+    const rn=Object.assign(S0(),JSON.parse(JSON.stringify(rs))),rh=stHash(rn),rt=isInt(rs.savedAt)?rs.savedAt:0;
+    PS.hold='';
+    if(rh===lh)confirmedNow();   // la cuenta tiene exactamente esta versión
+    else if(!st.savedAt){applyRemote(rn);confirmedNow()}   // nada guardado en este dispositivo
+    else if(rt>st.savedAt){   // la cuenta es más nueva
+      if(localDirty&&!safeCopy(st,'Cambios de este dispositivo sin sincronizar (sustituidos por la copia más reciente de tu cuenta)')){
+        PS.remote='failed';PS.why='no se pudo guardar una copia verificada de los cambios de este dispositivo; no se aplicó la copia de tu cuenta'}
+      else{if(localDirty)toast('Se guardó una copia de tus cambios sin sincronizar: Progreso → copias automáticas.');applyRemote(rn);confirmedNow()}}
+    else if(rt<st.savedAt){   // este dispositivo es más nuevo
+      const remoteDirty=rh!==mk.confirmed;   // la cuenta tiene algo que este dispositivo nunca confirmó: copia antes de sustituirlo
+      const note='Versión de tu cuenta (sustituida por la de este dispositivo, más reciente)';
+      if(remoteDirty&&!safeCopy(rn,note)){PS.remote='diverged';PS.divCopy=false;PS.divData=rn;PS.divNote=note}
+      else push()}
+    else{   // misma hora, distinto contenido: no se fusiona ni se sobrescribe ninguna versión
+      PS.divNote='Versión de tu cuenta con la misma hora y otro contenido (no se aplicó)';PS.divData=rn;PS.divCopy=safeCopy(rn,PS.divNote);PS.remote='diverged';
+      const m=syncMark();m.pending=lh;setMark(m)}}
+  showPersist()}
+/* D3: usar la copia válida de la cuenta en lugar de reparar el progreso local dañado (solo con el original en cuarentena duradera) */
+QS.useRemote=()=>{if(!QS.lock||!QS.remoteAlt||!qDurable())return false;const L=QS.lock,next=QS.remoteAlt;
+  QS.done={why:L.why,n:0,accountQ:L.accountQ};QS.lock=null;QS.remoteAlt=null;QS.open=false;
+  adoptState(next);const h=stHash(st);PS.remote='confirmed';PS.confirmedHash=h;setMark({pending:h,confirmed:h});showPersist();toast('Se usa la copia de tu cuenta. El original dañado sigue en cuarentena.');return true};
+if(QS.lock)showPersist();   // D3: el aviso de datos dañados aparece desde el inicio, también sin cuenta
 (async()=>{
   try{
     if(!window.claude||typeof window.claude.use!=='function')return;
@@ -13,40 +71,12 @@
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
     if(!db||!user){rState='done';PS.remote='off';showPersist();return}
     const id=await user.id();if(!id){rState='done';PS.remote='off';showPersist();return}
-    const ref=db.doc('data/users/'+id+'/progress');
-    const snap=await ref.get();rdoc=ref;rState='done';
-    const d=snap.exists?snap.data():null,rs=d&&d.state;
-    const mk=syncMark(),lh=stHash(st),localDirty=st.savedAt>0&&lh!==mk.confirmed;
-    const push=()=>{const m=syncMark();m.pending=stHash(st);setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(0)};
-    /* sustituye el estado local por el de la cuenta; devuelve true solo si quedó escrito y verificado en este navegador */
-    const applyRemote=adoptState;
-    const confirmedNow=()=>{const h=stHash(st);PS.remote='confirmed';PS.confirmedHash=h;PS.why=PS.local==='ok'?'':PS.why;setMark({pending:h,confirmed:h})};
-    if(!isObj(rs)){if(st.savedAt)push();else PS.remote='ready'}   // la cuenta no tiene nada todavía
-    else if(validateState(rs).length){   // copia de la cuenta dañada: cuarentena verificada antes de nada; sin ella, no se sobrescribe
-      const raw=JSON.stringify(rs),why='la copia de tu cuenta tenía datos dañados';
-      if(!quarantineRemote(raw,why)){PS.hold='damaged';PS.holdRaw=raw;PS.holdWhy=why;PS.remote='failed';PS.why='no se pudo apartar la copia dañada de tu cuenta; no se sobrescribió';
-        const m=syncMark();m.pending=stHash(st);setMark(m)}
-      else if(!st.savedAt){const r=repairState(JSON.parse(JSON.stringify(rs)));applyRemote(r.state);push()}   // nada local que proteger: versión reparada, aún no está en la cuenta
-      else push()}   // se envía la versión local (válida); la dañada queda en BAD_KEY
-    else{
-      const rn=Object.assign(S0(),JSON.parse(JSON.stringify(rs))),rh=stHash(rn),rt=isInt(rs.savedAt)?rs.savedAt:0;
-      if(rh===lh)confirmedNow();   // la cuenta tiene exactamente esta versión
-      else if(!st.savedAt){applyRemote(rn);confirmedNow()}   // nada guardado en este dispositivo
-      else if(rt>st.savedAt){   // la cuenta es más nueva
-        if(localDirty&&!safeCopy(st,'Cambios de este dispositivo sin sincronizar (sustituidos por la copia más reciente de tu cuenta)')){
-          PS.remote='failed';PS.why='no se pudo guardar una copia verificada de los cambios de este dispositivo; no se aplicó la copia de tu cuenta'}
-        else{if(localDirty)toast('Se guardó una copia de tus cambios sin sincronizar: Progreso → copias automáticas.');applyRemote(rn);confirmedNow()}}
-      else if(rt<st.savedAt){   // este dispositivo es más nuevo
-        const remoteDirty=rh!==mk.confirmed;   // la cuenta tiene algo que este dispositivo nunca confirmó: copia antes de sustituirlo
-        const note='Versión de tu cuenta (sustituida por la de este dispositivo, más reciente)';
-        if(remoteDirty&&!safeCopy(rn,note)){PS.remote='diverged';PS.divCopy=false;PS.divData=rn;PS.divNote=note}
-        else push()}
-      else{   // misma hora, distinto contenido: no se fusiona ni se sobrescribe ninguna versión
-        PS.divNote='Versión de tu cuenta con la misma hora y otro contenido (no se aplicó)';PS.divData=rn;PS.divCopy=safeCopy(rn,PS.divNote);PS.remote='diverged';
-        const m=syncMark();m.pending=lh;setMark(m)}}
-    showPersist();
+    QS.acct=q=>db.doc('data/users/'+id+'/quarantine-'+q);
+    await reconcile(db.doc('data/users/'+id+'/progress'));
   }catch(e){rState='done';PS.why=String(e&&(e.code||e.message)||e).slice(0,80);PS.remote=rdoc?'failed':'off';showPersist()}
 })();
-window.__mf={preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairState,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
+window.__mf={preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairMin,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
   persist:()=>({local:PS.local,remote:PS.remote,viewer:PS.viewer,rTries:PS.rTries,lTries:PS.lTries,why:PS.why,markOK:PS.markOK,divCopy:PS.divCopy,hold:PS.hold,written:PS.local==='ok',durable:persistDurable(),note:persistNote(),hash:stHash(st),mark:syncMark(),alert:persistAlert(),text:persistText()}),
+  quarantine:()=>({lock:QS.lock&&{origin:QS.lock.origin,why:QS.lock.why,hash:QS.lock.hash,changes:QS.lock.changes,localQ:QS.lock.localQ,accountQ:QS.lock.accountQ,durable:qDurable()},remoteAlt:!!QS.remoteAlt,done:QS.done,list:qList(),issue:loadIssue}),
+  _q:{apply:qApply,useRemote:()=>QS.useRemote&&QS.useRemote(),retry:()=>retryAll()},
   _ps:{canon,stHash,set:o=>{Object.assign(PS,o)},text:persistText,alert:persistAlert,note:persistNote,keep:keepLocal}};

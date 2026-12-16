@@ -31,7 +31,9 @@ async function open(cfg,ctrl){   // ctrl: estado del servidor simulado (comparti
   // getGate: retiene la lectura inicial · gates: una puerta por escritura (antes de guardar) · postGate: retiene la respuesta después de guardar
   // tamper: el servidor guarda otro contenido con la MISMA savedAt · reorder: el servidor devuelve las claves en otro orden
   await ctx.exposeBinding('__dbGet',async(_,p)=>{if(ctrl.getGate)await ctrl.getGate;return p in ctrl.store?ctrl.store[p]:null});
-  await ctx.exposeBinding('__dbSet',async(_,p,v)=>{ctrl.setCalls++;if(ctrl.failSet>0){ctrl.failSet--;throw new Error('fallo simulado del servidor')}if(ctrl.mismatch)return;
+  // D3: los documentos de cuarentena (…/quarantine-<huella>) se cuentan aparte (qCalls) y pueden fallar con failQ; setCalls cuenta solo el progreso
+  await ctx.exposeBinding('__dbSet',async(_,p,v)=>{if(p.includes('/quarantine-')){ctrl.qCalls=(ctrl.qCalls||0)+1;if(ctrl.failQ)throw new Error('fallo simulado (cuarentena)');ctrl.store[p]=v;return}
+    ctrl.setCalls++;if(ctrl.failSet>0){ctrl.failSet--;throw new Error('fallo simulado del servidor')}if(ctrl.mismatch)return;
     if(ctrl.gates&&ctrl.gates.length)await ctrl.gates.shift();
     if(ctrl.tamper){const o=JSON.parse(v);o.state.stats.n+=100;v=JSON.stringify(o)}
     if(ctrl.reorder){const o=JSON.parse(v),r={};for(const k of Object.keys(o.state).reverse())r[k]=o.state[k];v=JSON.stringify({state:r})}
@@ -215,20 +217,23 @@ for(const viewer of [false,true]){const s=await open({});const M=await s.p.evalu
 // ===== D2 rev3 · regresiones de la auditoría D2 rev2 =====
 const tapP=(p,k)=>p.click('#persist [data-p="'+k+'"]',{timeout:3000}).catch(()=>{});   // tolerante: permite la contraprueba con compilaciones anteriores
 const BAD='monfrancais-v1-damaged',DMG=JSON.stringify({state:{status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:7},hist:'dañado',cards:{},prefs:{slow:false},savedAt:1200}});
-// P-30 · (1) la cuarentena de la copia dañada de la cuenta no se puede verificar: nada sobrescribe la cuenta hasta que se pueda
-{const ctrl={store:{[DOC]:DMG}};const s=await open({viewer:true,db:true,ls:'badfail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
- const c=await S(s.p),bn=await banner(s.p),bad=await s.p.evaluate(k=>localStorage.getItem(k),BAD);
+// P-30 · (1, D3) la cuarentena de la copia dañada EN LA CUENTA (duradera) falla: nada sobrescribe la cuenta, tampoco al reintentar
+const qDoc=c=>{for(const k in c.store)if(k.includes('/quarantine-'))return JSON.parse(c.store[k]).q;return null};
+{const ctrl={store:{[DOC]:DMG},failQ:true};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p),bn=await banner(s.p);
  await s.p.goto(s.p.url().replace(/#.*/,'')+'#progreso');await settle(s.p,50);const prog=await s.p.$eval('#view',e=>e.innerText);
- ok('P-30a',c.hold==='damaged'&&c.remote==='failed'&&ctrl.setCalls===0&&ctrl.store[DOC]===DMG&&bad===null&&bn&&/bad/.test(bn.cls)&&/dañada/.test(bn.txt)&&/Reintentar/.test(bn.txt)&&!/copia intacta/.test(prog),'cuarentena no verificada: la cuenta no se sobrescribe, aviso grave y Progreso no afirma «se conservó una copia intacta»');
+ ok('P-30a',c.hold==='damaged'&&c.remote==='failed'&&ctrl.setCalls===0&&ctrl.qCalls>=1&&ctrl.store[DOC]===DMG&&!qDoc(ctrl)&&bn&&/bad/.test(bn.cls)&&/dañada/.test(bn.txt)&&/Reintentar/.test(bn.txt)&&!/copia intacta/.test(prog),'cuarentena en la cuenta no verificada: la cuenta no se sobrescribe, aviso grave y Progreso no afirma «copia intacta»');
  await s.p.goto(s.p.url().replace(/#.*/,'')+'#practica');await settle(s.p,50);await answer(s.p,1);await settle(s.p,3000);await s.p.evaluate(()=>window.dispatchEvent(new Event('online')));await s.p.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await settle(s.p,20000);
  ok('P-30b',ctrl.setCalls===0&&ctrl.store[DOC]===DMG,'seguir practicando, volver la red o cerrar no escriben en la cuenta bloqueada ('+ctrl.setCalls+' escrituras)');
- await tapP(s.p,'retry');await settle(s.p,50);const c1=await S(s.p);
- ok('P-30c',c1.hold==='damaged'&&ctrl.setCalls===0,'«Reintentar» sin poder apartarla todavía: sigue bloqueada, sin escrituras');
- await s.p.evaluate(()=>{window.__lsFixed=true});await tapP(s.p,'retry');await settle(s.p,200);const c2=await S(s.p),q=await s.p.evaluate(k=>{const t=localStorage.getItem(k);return t?JSON.parse(t).raw:null},BAD);
- ok('P-30d',c2.hold===''&&q===JSON.stringify(JSON.parse(DMG).state)&&c2.remote==='confirmed'&&storeN(ctrl)===5,'con la cuarentena verificada (original intacto en '+BAD+') se envía la versión local (5) y se confirma');await s.ctx.close()}
-// P-31 · (1) control: cuarentena verificada al primer intento; copia de la cuenta vacía en este dispositivo → se repara y se envía
-{const ctrl={store:{[DOC]:DMG}};const s=await open({viewer:true,db:true},ctrl);await settle(s.p,200);const c=await S(s.p),q=await s.p.evaluate(k=>{const t=localStorage.getItem(k);return t?JSON.parse(t).raw:null},BAD),n=await N(s.p);
- ok('P-31',c.hold===''&&q===JSON.stringify(JSON.parse(DMG).state)&&n===7&&c.remote==='confirmed'&&storeN(ctrl)===7,'cuarentena verificada: original dañado guardado intacto; versión reparada (7) aplicada y confirmada');await s.ctx.close()}
+ const q0=ctrl.qCalls;await tapP(s.p,'retry');await settle(s.p,100);const c1=await S(s.p);
+ ok('P-30c',c1.hold==='damaged'&&ctrl.setCalls===0&&ctrl.qCalls>q0&&ctrl.store[DOC]===DMG,'«Reintentar» vuelve a intentar la cuarentena; si falla otra vez, sigue bloqueada y sin escrituras');
+ ctrl.failQ=false;await tapP(s.p,'retry');await settle(s.p,300);const c2=await S(s.p),q=qDoc(ctrl);
+ ok('P-30d',c2.hold===''&&q&&q.raw===DMG&&q.origin==='remote'&&c2.remote==='confirmed'&&storeN(ctrl)===5,'con la cuarentena verificada en la cuenta (original intacto) se envía la versión local (5) y se confirma');await s.ctx.close()}
+// P-31 · (1, D3) control: cuarentena en la cuenta al primer intento; sin progreso local → la reparación se PROPONE y solo se guarda al confirmarla
+{const ctrl={store:{[DOC]:DMG}};const s=await open({viewer:true,db:true},ctrl);await settle(s.p,300);const c=await S(s.p),n=await N(s.p),Q=await s.p.evaluate(()=>window.__mf.quarantine());
+ ok('P-31a',Q.lock&&Q.lock.origin==='remote'&&Q.lock.durable&&Q.lock.accountQ&&n===7&&ctrl.setCalls===0&&ctrl.store[DOC]===DMG&&qDoc(ctrl).raw===DMG,'original en cuarentena en la cuenta; reparación propuesta en memoria (7) sin escribir nada');
+ await s.p.evaluate(()=>window.__mf._q.apply());await settle(s.p,300);const c2=await S(s.p);
+ ok('P-31b',c2.remote==='confirmed'&&storeN(ctrl)===7&&!(await s.p.evaluate(()=>window.__mf.quarantine().lock)),'al aplicar la reparación se guarda y se confirma (7); el original sigue en cuarentena');await s.ctx.close()}
 // P-32 · (2) divergencia sin copia verificada de la cuenta: «Usar la versión de este dispositivo» queda bloqueado
 {const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
  const c=await S(s.p),bn=await banner(s.p),hasKeep=!!(await s.p.$('#persist [data-p="keep"]'));

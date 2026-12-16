@@ -39,7 +39,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='bkundo'){let t=null;try{t=localStorage.getItem(PRE_KEY)}catch(err){}if(t)bkRestore(t,'deshacer');return}
   {const pr=e.target.closest('[data-prer]');if(pr){let t=null;try{t=localStorage.getItem(PRE_SLOTS[+pr.dataset.prer])}catch(err){}if(t)bkRestore(t,'copia automática');return}
    const pd=e.target.closest('[data-pred]');if(pd){let t=null;try{t=localStorage.getItem(PRE_SLOTS[+pd.dataset.pred])}catch(err){}if(t)saveText(t,'mon-francais-copia-automatica-'+localDate(new Date())+'.json');return}}
-  if(e.target.id==='bkbad'){let t='';try{t=localStorage.getItem(BAD_KEY)||''}catch(err){}if(t)saveText(t,'mon-francais-datos-danados-'+localDate(new Date())+'.json');return}
+  if(e.target.id==='bkbad'){qDownloadCurrent();return}   // D3: el original en cuarentena (o el más reciente de la lista)
   if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
   if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}
   if(e.target.id==='rsyes'){const x=resetStats();BK={open:true,ok:x.ok,errs:x.ok?[]:(x.errs||[]),msg:x.ok?'Estadísticas reiniciadas. Se conservaron los estados de los temas y tus preferencias. Antes se guardó una copia completa: puedes recuperarla con «Deshacer la última operación».':x.msg};try{renderProgress()}catch(err){}toast(x.ok?'Estadísticas reiniciadas (copia guardada).':x.msg);return}
