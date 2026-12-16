@@ -64,12 +64,12 @@
     "d2-persistence": {
       "file": "tests/d2-persistence.test.js",
       "run": "node tests/d2-persistence.test.js",
-      "expect": "67/67 PASS"
+      "expect": "70/70 PASS"
     },
     "d3-quarantine": {
       "file": "tests/d3-quarantine.test.js",
       "run": "node tests/d3-quarantine.test.js",
-      "expect": "38/38 PASS"
+      "expect": "54/54 PASS"
     }
   },
   "cases": [
@@ -1468,7 +1468,7 @@
       "kind": "technical",
       "suite": "d2-persistence",
       "status": "pass",
-      "then": "copia recuperable no verificable: no se sustituye nada"
+      "then": "D3 rev2: en el visor fallan la copia local y la de la cuenta: no se aplica la cuenta ni se escribe en ella; aviso visible"
     },
     {
       "id": "P-27",
@@ -1552,7 +1552,7 @@
       "kind": "technical",
       "suite": "d2-persistence",
       "status": "pass",
-      "then": "divergencia sin copia verificada: no se ofrece usar la versión local; se ofrece Reintentar"
+      "then": "D3 rev2: sin copia verificada (local ni en la cuenta) no se ofrece «Usar la versión de este dispositivo»; se ofrece Reintentar"
     },
     {
       "id": "P-32b",
@@ -1580,7 +1580,7 @@
       "kind": "technical",
       "suite": "d2-persistence",
       "status": "pass",
-      "then": "cuenta más antigua no confirmada y copia fallida: divergencia sin envío"
+      "then": "D3 rev2: local más nueva, sin copia verificada de la cuenta (local ni en la cuenta): queda en divergencia y no se envía nada"
     },
     {
       "id": "P-34a",
@@ -1651,6 +1651,27 @@
       "suite": "d2-persistence",
       "status": "pass",
       "then": "Progreso: visor sin cuenta, lo dice"
+    },
+    {
+      "id": "P-37a",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "D3 rev2 (6): misma hora, copia local verificada pero sin copia en la cuenta: no se ofrece ni se permite sustituir la cuenta (9)"
+    },
+    {
+      "id": "P-37b",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "D3 rev2 (6): cuenta más nueva y cambios locales: con solo la copia local no se aplica la cuenta (sigue 4)"
+    },
+    {
+      "id": "P-37c",
+      "kind": "technical",
+      "suite": "d2-persistence",
+      "status": "pass",
+      "then": "D3 rev2 (6): la copia de la cuenta desaparece antes de elegir: se vuelve a comprobar, se rehace (9) y solo entonces se envía la local (4)"
     },
     {
       "id": "GD",
@@ -1734,21 +1755,28 @@
       "kind": "technical",
       "suite": "d3-quarantine",
       "status": "pass",
-      "then": "no JSON: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores"
+      "then": "no JSON: cuarentena intacta, ninguna reparación automática (no se ofrece «Aplicar»), alternativas explícitas, clave sin tocar, sin errores"
+    },
+    {
+      "id": "Q-03-elegir",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«Empezar de cero» solo por elección explícita; el original sigue en cuarentena"
     },
     {
       "id": "Q-03-número",
       "kind": "technical",
       "suite": "d3-quarantine",
       "status": "pass",
-      "then": "número: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores"
+      "then": "número: cuarentena intacta, ninguna reparación automática (no se ofrece «Aplicar»), alternativas explícitas, clave sin tocar, sin errores"
     },
     {
       "id": "Q-03-nulo",
       "kind": "technical",
       "suite": "d3-quarantine",
       "status": "pass",
-      "then": "nulo: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores"
+      "then": "nulo: cuarentena intacta, ninguna reparación automática (no se ofrece «Aplicar»), alternativas explícitas, clave sin tocar, sin errores"
     },
     {
       "id": "Q-04a",
@@ -1898,11 +1926,18 @@
       "then": "dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista) ({\"ql\":2,\"a\":true,\"b\":true,\"legacy\":true,\"list\":3})"
     },
     {
-      "id": "Q-12",
+      "id": "Q-12-ilegible",
       "kind": "technical",
       "suite": "d3-quarantine",
       "status": "pass",
-      "then": "colisión de huella: la entrada existente no se sobrescribe y la cuarentena cuenta como no hecha (no se aplica nada)"
+      "then": "entrada ilegible en la clave de la cuarentena: se aparta intacta (…-danada-…), la cuarentena se rehace y se verifica; nada se pierde"
+    },
+    {
+      "id": "Q-12-ajena",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "entrada ajena en la clave de la cuarentena: se aparta intacta (…-danada-…), la cuarentena se rehace y se verifica; nada se pierde"
     },
     {
       "id": "Q-13a",
@@ -1923,7 +1958,105 @@
       "kind": "technical",
       "suite": "d3-quarantine",
       "status": "pass",
-      "then": "300 estados dañados al azar: la reparación siempre es válida, solo cambia si había algo inválido y conserva lo válido; un estado válido no cambia"
+      "then": "300 estados dañados al azar: la reparación siempre es válida, solo cambia si había algo inválido y conserva lo válido; un estado válido no cambia (sin reparación posible: 0)"
+    },
+    {
+      "id": "Q-15a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "la cuarentena confirmada desaparece y no se puede rehacer: aplicar, usar la copia de la cuenta, reiniciar y restaurar se niegan; clave, cuenta y copias intactas"
+    },
+    {
+      "id": "Q-15b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "con la cuenta disponible: la cuarentena se rehace (original exacto) justo antes y solo entonces se aplica"
+    },
+    {
+      "id": "Q-16a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "navegador: la cuarentena confirmada se daña después; «Reintentar» la detecta, aparta la dañada y la rehace"
+    },
+    {
+      "id": "Q-16b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "la cuarentena desaparece justo antes de aplicar: se rehace y solo entonces se aplica"
+    },
+    {
+      "id": "Q-16c",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "cuenta: la cuarentena confirmada se daña; «Reintentar» la aparta (…-danada-…) y la rehace, sin escribir el progreso"
+    },
+    {
+      "id": "Q-17-caché",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "caché: la cuarentena de la cuenta no cuenta como duradera; no se aplica ni se escribe nada"
+    },
+    {
+      "id": "Q-17-pendiente",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "pendiente: la cuarentena de la cuenta no cuenta como duradera; no se aplica ni se escribe nada"
+    },
+    {
+      "id": "Q-17-sin-metadatos",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "sin metadatos: la cuarentena de la cuenta no cuenta como duradera; no se aplica ni se escribe nada"
+    },
+    {
+      "id": "Q-17-progreso",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "progreso: una relectura con escritura pendiente no se da por confirmada; al confirmarla el servidor, sí"
+    },
+    {
+      "id": "Q-18a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "sin reparación parcial posible: ninguna reparación automática; el original queda en cuarentena en la cuenta y no se escribe nada"
+    },
+    {
+      "id": "Q-18b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«Empezar de cero» por elección explícita: se guarda y el original sigue en cuarentena"
+    },
+    {
+      "id": "Q-19a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "al reabrir sin nada local: Progreso lista la cuarentena de la cuenta con «Descargar» y «Recuperar»"
+    },
+    {
+      "id": "Q-19b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«Descargar» entrega el original exacto desde la cuenta"
+    },
+    {
+      "id": "Q-19c",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«Recuperar» restaura la reparación mínima con copia previa (se puede deshacer); el original sigue en cuarentena"
     },
     {
       "id": "D2-VISOR",
@@ -1938,6 +2071,13 @@
       "suite": "manual",
       "status": "known",
       "then": "visor real (iPhone y escritorio) con D3: no probado; forma parte de AI-01b real, requisito previo a publicar en el principal"
+    },
+    {
+      "id": "D3-VISOR-EMU",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "pass",
+      "then": "visor emulado (no real): cuarentena en la cuenta con lecturas del servidor, listado tras cerrar sin copia local, descarga exacta y recuperación con copia previa; sin errores (scratch d3_viewer.js, incluido en la evidencia)"
     }
   ]
 }

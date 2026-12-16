@@ -85,7 +85,7 @@ function storePre(txt){
 /* transacción atómica común a restaurar, deshacer y reiniciar:
    copia previa validada con parseBackup → guardarla (con rotación) → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión exacta */
 function applyAtomic(cand,origin,verb){
-  if(QS.lock&&!qDurable())return{ok:false,msg:'No se '+verb+' nada: hay datos dañados y todavía no hay una copia duradera y comprobada del original. Descárgalo y pulsa «Reintentar» en el aviso.'};   // D3
+  if(!qGateOpen())return{ok:false,msg:'No se '+verb+' nada: hay datos dañados y su cuarentena no se ha vuelto a comprobar. Descarga el original y pulsa «Reintentar» en el aviso.'};   // D3 rev2: solo a través de qGuarded
   const prevSt=st,prevLab=lab;let prevRaw;
   try{prevRaw=localStorage.getItem(KEY)}catch(e){return{ok:false,msg:'El almacenamiento de este navegador no está disponible. No se cambió nada.'}}
   const preTxt=JSON.stringify(Object.assign(makeBackup(),{note:'Antes de: '+origin}));
@@ -108,18 +108,18 @@ function applyAtomic(cand,origin,verb){
   loadIssue=null;updSpeed();PS.local='ok';noteChange(true,2000);showPersist();   // restaurar una copia es una elección explícita: también resuelve 'diverged'
   return{ok:true};
 }
-function restoreData(data,origin){return applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró')}
+function restoreData(data,origin){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró'),'restauró')}   // con datos dañados devuelve una promesa
 /* reinicio: conserva estados de temas, temas futuros y preferencias; borra ejercicios, errores, historial y flashcards (comportamiento de la 1.0) */
-function resetStats(){return applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:st.prefs}))),'reiniciar estadísticas','reinició')}
+function resetStats(){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:st.prefs}))),'reiniciar estadísticas','reinició'),'reinició')}
 let BK={open:false,msg:'',ok:false,errs:[]};
 function bkRestore(txt,origin){
   BK={open:true,msg:'',ok:false,errs:[]};
   const r=parseBackup(txt);
   if(r.errors){BK.msg='No se restauró nada: la copia no es válida. Tu progreso no cambió.';BK.errs=r.errors;try{renderProgress()}catch(e){}toast('Copia rechazada: tu progreso no cambió.');return}
-  const x=restoreData(r.data,origin||r.kind);
+  const fin=x=>{
   if(!x.ok){BK.msg=x.msg;BK.errs=x.errs||[];try{renderProgress()}catch(e){}toast(x.msg);return}
-  BK.ok=true;BK.msg='Progreso restaurado ('+r.kind+'). El estado anterior quedó guardado: puedes deshacerlo con «Deshacer la última operación».';renderProgress();toast('Progreso restaurado.');
-}
+  BK.ok=true;BK.msg='Progreso restaurado ('+r.kind+'). El estado anterior quedó guardado: puedes deshacerlo con «Deshacer la última operación».';renderProgress();toast('Progreso restaurado.')};
+  const x=restoreData(r.data,origin||r.kind);return x&&x.then?x.then(fin):fin(x)}   // D3 rev2: con datos dañados, tras re-verificar la cuarentena
 const S0=()=>({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:false},savedAt:0});
 let st=load();
 let rdoc=null;

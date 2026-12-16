@@ -20,7 +20,7 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(!C.viewer)return;
   window.claude={use:async n=>{
     if(n==='user')return C.db?{id:async()=>'u-ficticio'}:null;
-    if(n==='db')return C.db?{doc:p=>({get:async()=>{const v=await window.__dbGet(p);return{exists:v!==null,data:()=>v===null?undefined:JSON.parse(v)}},set:async v=>{await window.__dbSet(p,JSON.stringify(v))}})}:null;
+    if(n==='db')return C.db?{doc:p=>({get:async()=>{const v=await window.__dbGet(p);return{exists:v!==null,metadata:{fromCache:false,hasPendingWrites:false},data:()=>v===null?undefined:JSON.parse(v)}},set:async v=>{await window.__dbSet(p,JSON.stringify(v))}})}:null;
     if(n==='downloads')return C.downloads?{save:async o=>{await window.__dl(o.filename,o.data)}}:null;
     return null}}})()`}
 const b0=chromium.launch();
@@ -179,8 +179,8 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
  ok('P-25b',c2.remote==='diverged'&&ctrl.setCalls===0&&storeN(ctrl)===9,'seguir practicando no sobrescribe la cuenta mientras no se elija');
  await s.p.click('#persist [data-p="keep"]',{timeout:3000}).catch(()=>{});await settle(s.p,100);const c3=await S(s.p);
  ok('P-25c',c3.remote==='confirmed'&&storeN(ctrl)===5&&!(await banner(s.p)),'«Usar la versión de este dispositivo»: se envía y confirma (5); la de la cuenta sigue en copias automáticas');await s.ctx.close()}
-// P-26 · (H7) la copia recuperable no se puede verificar: no se sustituye nada
-{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,T+86400000))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,100);
+// P-26 · (H7) la copia recuperable no se puede verificar: no se sustituye nada (D3 rev2: en el visor fallan la local y la de la cuenta)
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,T+86400000))})},failQ:true};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,100);
  const c=await S(s.p),n=await N(s.p),bn=await banner(s.p),raw=await s.p.evaluate(k=>JSON.parse(localStorage.getItem(k)).stats.n,KEY);
  ok('P-26',n===4&&raw===4&&c.remote==='failed'&&/copia verificada/.test(c.why)&&ctrl.setCalls===0&&storeN(ctrl)===9&&bn&&/bad/.test(bn.cls),'sin copia verificable de los cambios locales: no se aplica la cuenta ni se escribe en ella; aviso visible');await s.ctx.close()}
 // P-27 · (H4) se aplica la copia de la cuenta pero la escritura local falla: confirmado en la cuenta, NO en este navegador
@@ -234,19 +234,19 @@ const qDoc=c=>{for(const k in c.store)if(k.includes('/quarantine-'))return JSON.
  ok('P-31a',Q.lock&&Q.lock.origin==='remote'&&Q.lock.durable&&Q.lock.accountQ&&n===7&&ctrl.setCalls===0&&ctrl.store[DOC]===DMG&&qDoc(ctrl).raw===DMG,'original en cuarentena en la cuenta; reparación propuesta en memoria (7) sin escribir nada');
  await s.p.evaluate(()=>window.__mf._q.apply());await settle(s.p,300);const c2=await S(s.p);
  ok('P-31b',c2.remote==='confirmed'&&storeN(ctrl)===7&&!(await s.p.evaluate(()=>window.__mf.quarantine().lock)),'al aplicar la reparación se guarda y se confirma (7); el original sigue en cuarentena');await s.ctx.close()}
-// P-32 · (2) divergencia sin copia verificada de la cuenta: «Usar la versión de este dispositivo» queda bloqueado
-{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+// P-32 · (2) divergencia sin copia verificada de la cuenta: «Usar la versión de este dispositivo» queda bloqueado (D3 rev2: fallan la local y la de la cuenta)
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})},failQ:true};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
  const c=await S(s.p),bn=await banner(s.p),hasKeep=!!(await s.p.$('#persist [data-p="keep"]'));
  const forced=await s.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'sin keepLocal');await settle(s.p,3000);const c1=await S(s.p);
  ok('P-32a',c.remote==='diverged'&&!c.divCopy&&!hasKeep&&/Reintentar/.test(bn.txt)&&/no se puede sustituir todavía/.test(bn.txt),'sin copia verificada no se ofrece «Usar la versión de este dispositivo»; se ofrece Reintentar');
  ok('P-32b',forced===false&&c1.remote==='diverged'&&ctrl.setCalls===0&&storeN(ctrl)===9,'incluso forzado (keepLocal) no envía nada: la cuenta conserva su versión (9)');
 await answer(s.p,1);await settle(s.p,3000);
  ok('P-32c',ctrl.setCalls===0&&storeN(ctrl)===9,'seguir practicando tampoco la sobrescribe');
- await s.p.evaluate(()=>{window.__lsFixed=true});await tapP(s.p,'retry');await settle(s.p,50);const c2=await S(s.p),pre=await PRE(s.p);
+ await s.p.evaluate(()=>{window.__lsFixed=true});ctrl.failQ=false;await tapP(s.p,'retry');await settle(s.p,50);const c2=await S(s.p),pre=await PRE(s.p);
  await tapP(s.p,'keep');await settle(s.p,200);const c3=await S(s.p);
  ok('P-32d',c2.divCopy&&pre[0].ok&&pre[0].n===9&&c3.remote==='confirmed'&&storeN(ctrl)===5,'con la copia verificada (9 en copias automáticas) ya se puede elegir: se envía la local (5) y se confirma');await s.ctx.close()}
-// P-33 · (2) divergencia por cuenta más antigua no confirmada y copia fallida: tampoco se sustituye
-{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1000))})}};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+// P-33 · (2) divergencia por cuenta más antigua no confirmada y copia fallida: tampoco se sustituye (D3 rev2: fallan la local y la de la cuenta)
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1000))})},failQ:true};const s=await open({viewer:true,db:true,ls:'prefail',seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
  const c=await S(s.p);const forced=await s.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'sin keepLocal');await settle(s.p,2000);
  ok('P-33',c.remote==='diverged'&&!c.divCopy&&forced===false&&ctrl.setCalls===0&&storeN(ctrl)===9,'local más nueva pero sin copia verificada de la cuenta: queda en divergencia y no se envía nada');await s.ctx.close()}
 // P-34 · (3) visor: aviso visible mientras haya cambios escritos pero no confirmados; escrito ≠ duradero
@@ -275,4 +275,16 @@ await answer(s.p,1);await settle(s.p,3000);
  ok('P-36b',/no se está guardando/.test(t2)&&!/se guarda en este navegador/.test(t2),'almacenamiento lleno: no afirma guardado («'+t2+'»)');
  ok('P-36c',/Estado del guardado/.test(t3)&&/enviando/.test(t3)&&!/en tu cuenta\./.test(t3)&&/guardado en tu cuenta/.test(t4),'visor con cuenta: «enviando» mientras está pendiente y se actualiza en vivo a «guardado en tu cuenta» al confirmar');
  ok('P-36d',/solo en este navegador, que puede borrarlo al cerrar/.test(t5),'visor sin cuenta: lo dice («'+t5+'»)')}
+// P-37 · D3 rev2 (6): en el visor, la copia temporal de este navegador NO basta para sustituir una versión válida distinta
+const cDocs=c=>Object.keys(c.store).filter(k=>k.includes('/quarantine-'));
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})},failQ:true};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p),pre=await PRE(s.p),hasKeep=!!(await s.p.$('#persist [data-p="keep"]'));const forced=await s.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'x');await settle(s.p,2000);
+ ok('P-37a',c.remote==='diverged'&&pre[0]&&pre[0].ok&&pre[0].n===9&&!c.divCopy&&!hasKeep&&forced===false&&ctrl.setCalls===0&&storeN(ctrl)===9,'misma hora, copia local verificada pero sin copia en la cuenta: no se ofrece ni se permite sustituir la cuenta (9)');await s.ctx.close()}
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,T+86400000))})},failQ:true};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,300);
+ const c=await S(s.p),n=await N(s.p),pre=await PRE(s.p);
+ ok('P-37b',n===4&&c.remote==='failed'&&/copia verificada/.test(c.why)&&pre[0]&&pre[0].ok&&pre[0].n===4&&ctrl.setCalls===0,'cuenta más nueva y cambios locales: con solo la copia local no se aplica la cuenta (sigue 4)');await s.ctx.close()}
+{const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})}};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500)}},ctrl);await settle(s.p,2100);
+ const c=await S(s.p),d0=cDocs(ctrl);for(const k of d0)delete ctrl.store[k];
+ await tapP(s.p,'keep');await settle(s.p,1500);const c2=await S(s.p),d1=cDocs(ctrl),e=d1.length?JSON.parse(ctrl.store[d1[0]]).q:null;
+ ok('P-37c',c.divCopy&&d0.length===1&&c2.remote==='confirmed'&&storeN(ctrl)===4&&d1.length===1&&e&&e.origin==='sustituida'&&JSON.parse(e.raw).stats.n===9,'la copia de la cuenta desaparece antes de elegir: se vuelve a comprobar, se rehace (9) y solo entonces se envía la local (4)');await s.ctx.close()}
 await (await b0).close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();

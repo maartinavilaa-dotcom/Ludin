@@ -2,6 +2,23 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-c rev2 · 2026-12-16 · F1 · D3 Correcciones de la auditoría D3 (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Verificación central antes de sustituir:** aplicar, usar la copia de la cuenta, reiniciar, restaurar, deshacer y recuperar vuelven a comprobar la cuarentena justo antes de actuar. Lo mismo hace el envío a la cuenta antes de sobrescribir una copia dañada.
+- **«Reintentar» y aplicar re-comprueban las copias ya confirmadas.** Si faltan, se rehacen; si están dañadas, se apartan intactas y se rehacen.
+- **Solo cuenta lo confirmado por el servidor:** nunca una lectura de caché, con escrituras pendientes o sin metadatos. Vale para la cuarentena, las copias de versiones sustituidas y «sincronizado».
+- **Sin vaciado automático:** si no se puede reparar por partes, no se propone ninguna reparación. Alternativas explícitas: descargar el original, «Empezar de cero» (el original se conserva), la copia de la cuenta o las copias automáticas.
+- **Progreso → «Datos en cuarentena»:** también lista las entradas de la cuenta (tras cerrar el visor, sin copia local), con «Descargar» y «Recuperar» (con copia previa; se puede deshacer).
+- **Visor:** para sustituir una versión válida distinta hace falta una copia en la cuenta; la copia temporal del visor no basta.
+### Pruebas
+- `d3-quarantine` 54/54 (Q-03, Q-12 y Q-14 revisadas; Q-15…Q-19 nuevas).
+- `d2-persistence` 70/70 (P-37a/b/c nuevas; P-26, P-32 y P-33 exigen que falle también la copia de la cuenta).
+- Contraprueba con D3 rev1: 34/49 y 67/70.
+- Visor emulado: cuarentena en la cuenta, listado y recuperación tras cerrar.
+### No probado
+- Visor real (AI-01b real), requisito previo a la publicación.
+- Colisión real de huella (no se puede fabricar en una prueba).
+
 ## 1.2.0-c · 2026-12-16 · F1 · D3 Carga estricta y cuarentena no destructiva (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Carga estricta:** un estado guardado inválido no se sobrescribe. El original se guarda intacto en una **cuarentena** propia, una entrada por contenido y verificada.

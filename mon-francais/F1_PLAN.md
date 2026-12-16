@@ -1,11 +1,11 @@
-# Plan técnico de F1 · Infraestructura · rev. 5
+# Plan técnico de F1 · Infraestructura · rev. 6
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
 - **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
-- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4) y detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
+- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4).** Auditoría D3: arquitectura favorable, 7 correcciones **resueltas en D3 rev2 (§5.5) y detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -400,6 +400,31 @@ Autorizada tras la auditoría D2 rev3 (aprobada con condiciones), exclusivamente
 
 **Limitación conocida:** en el visor sin `db`, la cuarentena del visor no se considera duradera. Por eso no se puede aplicar la reparación ni reiniciar; solo descargar o exportar (Q-05). Es intencionado.
 
+### 5.5 D3 rev2 · Correcciones de la auditoría D3
+La auditoría D3 confirmó el SHA-256 del ZIP, los 81/81 hashes, la compilación y los registros A y B idénticos. La arquitectura es favorable; la aprobación queda pendiente de 7 correcciones. Cambian `quarantine.js`, `state.js`, `persist.js`, `remote.js`, `progress.js` y `nav.js` (todos ya declarados en BD-06).
+
+| # | Corrección pedida | Solución | Pruebas |
+|---|---|---|---|
+| 1 | `applyAtomic` y `QS.useRemote` deben re-verificar la cuarentena como `qApply`; garantía centralizada | Punto único `qGuarded(fn)`: con datos dañados, vuelve a comprobar (y si hace falta rehace) la cuarentena duradera y solo entonces ejecuta la sustitución, de forma síncrona y con un pase de un solo uso (`QS.gate`). `applyAtomic` rechaza cualquier llamada sin ese pase. Pasan por él aplicar, empezar de cero, usar la copia de la cuenta, reiniciar, restaurar, deshacer, restaurar copias automáticas y recuperar. Antes de sobrescribir una copia dañada de la cuenta, `pushRemote` vuelve a comprobar su cuarentena (`PS.qPre`) | Q-15a/b, Q-16b |
+| 2 | `retryQuarantine` debe re-comprobar las copias ya confirmadas y recuperarlas | `retryQuarantine` comprueba siempre la copia local y la de la cuenta, también si ya estaban confirmadas. Si una falta se rehace. Si está dañada (ilegible, o con un contenido que no corresponde a su huella) se aparta intacta a `…-danada-<hora>` y se rehace. Un original íntegro distinto con la misma huella (colisión real) nunca se toca y la cuarentena cuenta como no hecha | Q-12-ilegible/ajena, Q-16a/b/c |
+| 3 | Sin durabilidad por caché o escrituras pendientes; bloquear si no se puede verificar | `serverGet`: solo vale una lectura con `metadata.fromCache===false` y `hasPendingWrites===false`, con hasta 3 lecturas. Sin metadatos no se puede verificar y no cuenta. Se aplica a la cuarentena en la cuenta, a las copias de versiones sustituidas y a la confirmación del progreso («sincronizado») | Q-17-caché/pendiente/sin-metadatos/progreso |
+| 4 | Sin vaciado global automático; conservar el original y ofrecer alternativas | `repairMin` ya no devuelve un progreso vacío: si no es posible una reparación parcial válida, devuelve `state:null` («sin reparación automática»). No se ofrece «Aplicar». Se ofrecen, explícitamente, «Descargar el original», «Empezar de cero» (el original se conserva), la copia válida de la cuenta y las copias automáticas. En memoria, la app arranca vacía sin guardar nada | Q-03-no JSON/número/nulo, Q-03-elegir, Q-18a/b, Q-14 |
+| 5 | Localizar, descargar y recuperar las cuarentenas de la cuenta tras cerrar el visor, sin copia local | `qAcctList()` lista los documentos `quarantine-*` de `data/users/<id>`. Progreso → «Datos en cuarentena» muestra las entradas locales y de la cuenta con «Descargar» (original exacto) y «Recuperar». Recuperar restaura el progreso si es válido, o su reparación parcial; usa `restoreData`, así que guarda copia previa y se puede deshacer | Q-19a/b/c; visor emulado |
+| 6 | `safeCopy`: la copia temporal del visor no basta para sustituir versiones divergentes válidas | `durableCopy()`: fuera del visor basta la copia automática verificada (como en D2); en el visor hace falta una copia en la cuenta (`quarantine-*`, origen `sustituida`) verificada con lecturas del servidor. Se usa para la cuenta más nueva con cambios locales, para la cuenta no confirmada más antigua y para la divergencia con la misma hora. `keepLocal` re-comprueba la copia justo antes de enviar y la rehace si falta | P-37a/b/c; P-26, P-32, P-33 |
+| 7 | Regresiones | 22 casos nuevos o reescritos en `d3-quarantine` (54 en total) y 3 en `d2-persistence` (70) | ver arriba |
+
+**Cambios de semántica documentados:**
+- **Q-03:** ya no se propone «progreso vacío»; vaciar solo ocurre con «Empezar de cero».
+- **Q-12:** una entrada dañada en la clave de la cuarentena se aparta intacta y se rehace. Antes se bloqueaba sin recuperarla.
+- **P-26, P-32, P-33:** en el visor, el bloqueo exige que fallen la copia local y la de la cuenta. Con solo la local fallida, la de la cuenta basta.
+- **Simuladores de `db` en las pruebas:** ahora entregan los metadatos del servidor (`fromCache:false, hasPendingWrites:false`), igual que el `db` real del visor. Sin ellos nada se confirmaría: Q-17 prueba precisamente ese caso.
+
+**Contraprueba:** con la compilación D3 rev1, `d3-quarantine` da 34/49 y `d2-persistence` 67/70; fallan todos los casos nuevos de rev2. El total de `d3` es menor porque un error de ejecución detiene su bloque.
+
+**Visor emulado:** con el `db` del visor, la cuarentena del original local queda en la cuenta (duradera) y la clave original no se toca. Al reabrir sin nada local, Progreso la lista; se descarga exacta y «Recuperar» restaura la versión reparada con copia previa. El progreso se confirma con lecturas del servidor. Sin errores.
+
+**Limitación:** la colisión real de huella (64 bits) no se puede fabricar en una prueba. Su rama está en el código, pero no se ejerce.
+
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
 2. Si el estado es inválido, se intenta copiar el original **intacto** en cuarentena (`…-damaged`, con rotación propia).
@@ -656,7 +681,8 @@ Cada entrega incluye:
 ## 16. Estado de autorizaciones
 **Auditoría D2 rev3: aprobada con condiciones** (SHA-256 coincidente, 79/79 hashes, 251/251 pruebas por ejecución).
 - **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado**, con 4 requisitos: cuarentena duradera; documento remoto con estado ausente, nulo o inválido = dañado; reparación mínima, explícita, exportable y no destructiva; bloqueo de sobrescritura ante fallos, incluidos reintentos.
-- **Implementada (§5.4)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3.zip`. **Detenida para auditoría. D4 no se inicia.**
+- **Implementada (§5.4)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3.zip`.
+- **Auditoría D3:** SHA-256 coincidente, 81/81 hashes, compilación verificada, registros A/B idénticos; arquitectura favorable con 7 correcciones. **Resueltas en D3 rev2 (§5.5)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev2.zip`. **Detenida para auditoría. D4 no se inicia.**
 - Reservado: concurrencia → D6; refinamiento visual de los avisos → F2.
 - Pendientes antes de publicar en el principal (no superados): AI-01b real y etiqueta remota `v1.1.2`.
 

@@ -17,7 +17,7 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(!C.viewer)return;
   window.claude={use:async n=>{
     if(n==='user')return C.db?{id:async()=>'u-ficticio'}:null;
-    if(n==='db')return C.db?{doc:p=>({get:async()=>{const r=await window.__dbGet(p);return{exists:r.v!==null,metadata:{fromCache:r.cache},data:()=>r.v===null?undefined:JSON.parse(r.v)}},set:async v=>{await window.__dbSet(p,JSON.stringify(v))}})}:null;
+    if(n==='db')return C.db?{doc:p=>({get:async()=>{const r=await window.__dbGet(p);return{exists:r.v!==null,metadata:r.nm?undefined:{fromCache:r.cache,hasPendingWrites:!!r.pw},data:()=>r.v===null?undefined:JSON.parse(r.v)}},set:async v=>{await window.__dbSet(p,JSON.stringify(v))}}),collection:c=>({get:async()=>{const L=await window.__dbList(c);return{docs:L.map(([id,v])=>({id,exists:true,data:()=>JSON.parse(v)}))}}})}:null;
     if(n==='downloads')return{save:async o=>{await window.__dl(o.filename,o.data)}};
     return null}}})()`}
 const b0=chromium.launch();
@@ -26,7 +26,12 @@ async function open(cfg,ctrl){
   await ctx.clock.install({time:T0});
   ctrl=ctrl||{};ctrl.store=ctrl.store||{};ctrl.setCalls=ctrl.setCalls||0;ctrl.qCalls=ctrl.qCalls||0;ctrl.dl=ctrl.dl||[];
   // cacheMiss: n lecturas del progreso devuelven «no encontrado» desde la caché · failQ: falla la escritura de la cuarentena en la cuenta
-  await ctx.exposeBinding('__dbGet',(_,p)=>{if(p===DOC&&ctrl.cacheMiss>0){ctrl.cacheMiss--;return{v:null,cache:true}}return{v:p in ctrl.store?ctrl.store[p]:null,cache:false}});
+  // qCache: las lecturas de la cuarentena llegan solo de la caché · qPending: con escritura pendiente
+  await ctx.exposeBinding('__dbGet',(_,p)=>{if(p===DOC&&ctrl.cacheMiss>0){ctrl.cacheMiss--;return{v:null,cache:true}}
+    if(ctrl.noMeta)return{v:p in ctrl.store?ctrl.store[p]:null,nm:true};if(p===DOC&&ctrl.progPW)return{v:p in ctrl.store?ctrl.store[p]:null,cache:false,pw:true};
+    const q=p.includes('/quarantine-');if(q&&ctrl.qCache)return{v:p in ctrl.store?ctrl.store[p]:null,cache:true};if(q&&ctrl.qPending)return{v:p in ctrl.store?ctrl.store[p]:null,cache:false,pw:true};
+    return{v:p in ctrl.store?ctrl.store[p]:null,cache:false}});
+  await ctx.exposeBinding('__dbList',(_,c)=>Object.keys(ctrl.store).filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).map(k=>[k.slice(c.length+1),ctrl.store[k]]));
   await ctx.exposeBinding('__dbSet',(_,p,v)=>{if(p.includes('/quarantine-')){ctrl.qCalls++;if(ctrl.failQ)throw new Error('fallo simulado (cuarentena)');ctrl.store[p]=v;return}
     ctrl.setCalls++;if(ctrl.failSet)throw new Error('fallo simulado');ctrl.store[p]=v});
   await ctx.exposeBinding('__dl',(_,f,d)=>{ctrl.dl.push({f,d})});
@@ -40,8 +45,12 @@ const Q=p=>p.evaluate(()=>window.__mf.quarantine?window.__mf.quarantine():{lock:
 const PS=p=>p.evaluate(()=>window.__mf.persist());
 const ST=p=>p.evaluate(()=>window.__mf.getState());
 const LS=(p,k)=>p.evaluate(k=>localStorage.getItem(k),k);
-const qLocal=p=>p.evaluate(QP=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP))o.push(JSON.parse(localStorage.getItem(k)))}return o},QP);
-const qAcct=c=>Object.keys(c.store).filter(k=>k.includes('/quarantine-')).map(k=>JSON.parse(c.store[k]).q);
+const qLocal=p=>p.evaluate(QP=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP)&&!k.includes('-danada-'))o.push(JSON.parse(localStorage.getItem(k)))}return o},QP);
+const qAside=p=>p.evaluate(QP=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP)&&k.includes('-danada-'))o.push(localStorage.getItem(k))}return o},QP);
+const qKey=p=>p.evaluate(QP=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP)&&!k.includes('-danada-'))return k}return null},QP);
+const qDocs=c=>Object.keys(c.store).filter(k=>k.includes('/quarantine-')&&!k.includes('-danada-'));
+const ER=id=>e=>ok(id+'-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140));
+const qAcct=c=>qDocs(c).map(k=>JSON.parse(c.store[k]).q);
 const banner=p=>p.$eval('#persist',e=>({cls:e.className,txt:e.innerText,btn:[...e.querySelectorAll('button')].map(b=>b.dataset.p)})).catch(()=>null);
 const tapP=(p,k)=>p.click('#persist [data-p="'+k+'"]',{timeout:3000}).catch(()=>{});
 const qApply=p=>p.evaluate(()=>window.__mf._q?window.__mf._q.apply():'sin D3').catch(()=>'error');
@@ -73,9 +82,12 @@ try{{const bad=BADS(),raw=JSON.stringify(bad);const x=await open({seed:{[KEY]:ra
  await x.p.reload();await settle(x.p,200);const q3=await Q(x.p);await x.p.evaluate(()=>{location.hash='#progreso'});await settle(x.p,100);
  const listed=await x.p.$$eval('[data-qd]',L=>L.length).catch(()=>0);
  ok('Q-02h',!q3.lock&&q3.list.length===1&&listed===1&&x.errs.length===0,'tras recargar: datos válidos, sin aviso; Progreso lista el original en cuarentena con «Descargar»'+` (${JSON.stringify({lock:!!q3.lock,list:q3.list.length,listed,errs:x.errs})})`);await x.ctx.close()}}catch(e){ok('Q-02-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
-// Q-03 · texto no JSON y número: progreso vacío propuesto, original intacto
-try{{for(const [n,raw] of [['no JSON','{roto'],['número','42'],['nulo','null']]){const x=await open({seed:{[KEY]:raw}});const q=await Q(x.p),ql=await qLocal(x.p);
-  ok('Q-03-'+n,q.lock&&q.lock.changes.length===1&&q.lock.changes[0].path==='(todo)'&&ql[0].raw===raw&&(await LS(x.p,KEY))===raw&&x.errs.length===0,n+': cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores');await x.ctx.close()}}}catch(e){ok('Q-03-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
+// Q-03 · texto no JSON, número, nulo (D3 rev2, punto 4): sin reparación parcial posible NO se propone vaciar; alternativa explícita
+try{{for(const [n,raw] of [['no JSON','{roto'],['número','42'],['nulo','null']]){const x=await open({seed:{[KEY]:raw}});const q=await Q(x.p),ql=await qLocal(x.p),bn=await banner(x.p);
+  ok('Q-03-'+n,q.lock&&q.lock.repaired===false&&q.lock.changes.length===1&&/sin reparación automática/.test(q.lock.changes[0].act)&&bn&&!bn.btn.includes('qapply')&&bn.btn.includes('qfresh')&&bn.btn.includes('qorig')&&ql[0].raw===raw&&(await LS(x.p,KEY))===raw&&x.errs.length===0,n+': cuarentena intacta, ninguna reparación automática (no se ofrece «Aplicar»), alternativas explícitas, clave sin tocar, sin errores');
+  if(n==='no JSON'){await tapP(x.p,'qfresh');await settle(x.p,100);const k=JSON.parse(await LS(x.p,KEY)),q2=await Q(x.p),ql2=await qLocal(x.p);
+   ok('Q-03-elegir',!q2.lock&&k.stats.n===0&&!x.p.isClosed()&&ql2.length===1&&ql2[0].raw===raw,'«Empezar de cero» solo por elección explícita; el original sigue en cuarentena')}
+  await x.ctx.close()}}}catch(e){ok('Q-03-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-04 · la cuarentena no se puede guardar: bloqueo total, también en reintentos y en restaurar / reiniciar
 try{{const bad=BADS(),raw=JSON.stringify(bad);const x=await open({seed:{[KEY]:raw},lsFail:[QP]});const q=await Q(x.p),bn=await banner(x.p);
  ok('Q-04a',q.lock&&!q.lock.localQ&&!q.lock.durable&&bn&&!bn.btn.includes('qapply')&&bn.btn.includes('retry')&&bn.btn.includes('qorig')&&/no se puede reparar/.test(bn.txt),'sin cuarentena: no se ofrece aplicar; se ofrece descargar el original y reintentar');
@@ -125,10 +137,11 @@ try{{const a=JSON.stringify(BADS()),bb=BADS();bb.status.t06='zz';const b2=JSON.s
  const x=await open({seed:{[KEY]:a,[BAD]:legacy}});await qApply(x.p);await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);await x.p.reload();await settle(x.p,200);
  await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);await x.p.reload();await settle(x.p,200);const ql=await qLocal(x.p),q=await Q(x.p);
  ok('Q-11',ql.length===2&&ql.some(e=>e.raw===a)&&ql.some(e=>e.raw===b2)&&(await LS(x.p,BAD))===legacy&&q.list.length===3,'dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista)'+` (${JSON.stringify({ql:ql.length,a:ql.some(e=>e.raw===a),b:ql.some(e=>e.raw===b2),legacy:(await LS(x.p,BAD))===legacy,list:q.list.length})})`);await x.ctx.close()}}catch(e){ok('Q-11-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
-// Q-12 · una entrada de cuarentena existente con otro contenido nunca se sobrescribe
-try{{const raw=JSON.stringify(BADS());const x0=await open({seed:{[KEY]:raw}});const k=await x0.p.evaluate(QP=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP))return k}},QP);await x0.ctx.close();
- const other=JSON.stringify({format:'mon-francais-cuarentena-1',raw:'OTRO ORIGINAL'});const x=await open({seed:{[KEY]:raw,[k]:other}});const q=await Q(x.p);
- ok('Q-12',q.lock&&!q.lock.localQ&&!q.lock.durable&&(await LS(x.p,k))===other&&(await LS(x.p,KEY))===raw,'colisión de huella: la entrada existente no se sobrescribe y la cuarentena cuenta como no hecha (no se aplica nada)');await x.ctx.close()}}catch(e){ok('Q-12-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
+// Q-12 · (D3 rev2, punto 2) una entrada de cuarentena dañada (ilegible o con un contenido que no corresponde a su huella) se aparta intacta y se rehace
+try{{const raw=JSON.stringify(BADS());const x0=await open({seed:{[KEY]:raw}});const k=await qKey(x0.p);await x0.ctx.close();
+ for(const [n,junk] of [['ilegible','{dañada'],['ajena',JSON.stringify({format:'mon-francais-cuarentena-1',raw:'OTRO ORIGINAL'})]]){
+  const x=await open({seed:{[KEY]:raw,[k]:junk}});const q=await Q(x.p),ql=await qLocal(x.p),as=await qAside(x.p);
+  ok('Q-12-'+n,q.lock&&q.lock.localQ&&q.lock.durable&&ql.length===1&&ql[0].raw===raw&&as.length===1&&as[0]===junk&&(await LS(x.p,KEY))===raw,'entrada '+n+' en la clave de la cuarentena: se aparta intacta (…-danada-…), la cuarentena se rehace y se verifica; nada se pierde');await x.ctx.close()}}}catch(e){ok('Q-12-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-13 · la copia automática válida es una alternativa ofrecida, nunca elegida en silencio
 try{{const raw=JSON.stringify(BADS());const preTxt=await (async()=>{const x=await open({seed:{[KEY]:JSON.stringify(USER)}});const t=await x.p.evaluate(()=>JSON.stringify(Object.assign(window.__mf.makeBackup(),{note:'prueba'})));await x.ctx.close();return t})();
  const x=await open({seed:{[KEY]:raw,[PRE]:preTxt}});const q=await Q(x.p),bn=await banner(x.p);
@@ -144,10 +157,52 @@ try{{const x=await open({});const r=await x.p.evaluate(U=>{let seed=7;const rnd=
       try{if(t==='stats.n')s.stats.n=v;else if(t==='stats.topics')s.stats.topics.t01=v;else if(t==='hist[]'&&s.hist.length)s.hist[Math.floor(rnd()*s.hist.length)]=v;
       else if(t==='status.k')s.status['t0'+Math.floor(rnd()*9+1)]=v;else if(t==='cards.k')s.cards['c'+i]=v;else if(t==='prefs.lab')s.prefs.lab=v;else s[t]=v}catch(e){}}   // un daño anterior puede impedir este
     const E=window.__mf.validateState(s),r=window.__mf.repairMin(s);out.n++;
+    if(r.state===null){out.none=(out.none||0)+1;if(!r.changes.some(c=>/sin reparación automática/.test(c.act)))out.bad.push({i,paths,none:true});continue}   // rev2: nunca se vacía en silencio
     const valid=!window.__mf.validateState(r.state).length,changed=r.changes.length>0;
     // lo válido se conserva: cada estado de tema válido del original sigue igual
     let kept=true;if(s.status&&typeof s.status==='object'&&!Array.isArray(s.status))for(const[kk,vv]of Object.entries(s.status))if(/^t\d{2}$/.test(kk)&&['pen','apr','est','dom'].includes(vv)&&r.state.status[kk]!==vv)kept=false;
     if(!valid||changed!==(E.length>0)||!kept)out.bad.push({i,paths,valid,changed,E:E.length,kept})}
   const v=window.__mf.repairMin(U);out.validNoChange=v.changes.length===0&&JSON.stringify(v.state)===JSON.stringify(U);return out},USER);
- ok('Q-14',r.n===300&&!r.bad.length&&r.validNoChange,'300 estados dañados al azar: la reparación siempre es válida, solo cambia si había algo inválido y conserva lo válido; un estado válido no cambia'+(r.bad.length?' · '+JSON.stringify(r.bad.slice(0,3)):''));await x.ctx.close()}}catch(e){ok('Q-14-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
+ ok('Q-14',r.n===300&&!r.bad.length&&r.validNoChange,'300 estados dañados al azar: la reparación siempre es válida, solo cambia si había algo inválido y conserva lo válido; un estado válido no cambia (sin reparación posible: '+(r.none||0)+')'+(r.bad.length?' · '+JSON.stringify(r.bad.slice(0,3)):''));await x.ctx.close()}}catch(e){ok('Q-14-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
+// Q-15 · (D3 rev2, punto 1) TODA sustitución del original dañado vuelve a verificar la cuarentena justo antes: aplicar, usar la copia de la cuenta, reiniciar y restaurar
+try{{const raw=JSON.stringify(BADS()),remote=clone(USER);remote.stats.n=55;const ctrl={store:{[DOC]:JSON.stringify({state:remote})}};
+ const x=await open({viewer:true,db:true,seed:{[KEY]:raw}},ctrl);await settle(x.p,400);const q0=await Q(x.p);
+ for(const k of qDocs(ctrl))delete ctrl.store[k];ctrl.failQ=true;const doc0=ctrl.store[DOC];
+ const ap=await qApply(x.p),ur=await x.p.evaluate(()=>window.__mf._q.useRemote()).catch(()=>'x'),rs=await x.p.evaluate(()=>window.__mf.resetStats()).catch(()=>({ok:'x'}));
+ await x.p.evaluate(()=>{const t=JSON.stringify(window.__mf.makeBackup());location.hash='#progreso';return new Promise(r=>setTimeout(()=>{const i=document.getElementById('bkin'),b=document.getElementById('bkload');if(i&&b){i.value=t;b.click()}r()},30))});await settle(x.p,200);
+ const q1=await Q(x.p);
+ ok('Q-15a',q0.lock&&q0.lock.durable&&q0.remoteAlt&&ap===false&&ur===false&&rs&&rs.ok===false&&q1.lock&&!q1.lock.durable&&(await LS(x.p,KEY))===raw&&ctrl.store[DOC]===doc0&&ctrl.setCalls===0&&(await LS(x.p,PRE))===null,'la cuarentena confirmada desaparece y no se puede rehacer: aplicar, usar la copia de la cuenta, reiniciar y restaurar se niegan; clave, cuenta y copias intactas');
+ ctrl.failQ=false;const ap2=await qApply(x.p);await settle(x.p,300);const qa=qAcct(ctrl),k=JSON.parse(await LS(x.p,KEY));
+ ok('Q-15b',ap2===true&&qa.length===1&&qa[0].raw===raw&&!k.status.t05&&!(await Q(x.p)).lock,'con la cuenta disponible: la cuarentena se rehace (original exacto) justo antes y solo entonces se aplica');await x.ctx.close()}}catch(e){ER('Q-15')(e)}
+// Q-16 · (D3 rev2, punto 2) «Reintentar» y aplicar vuelven a comprobar las copias YA confirmadas y las recuperan si desaparecieron o se dañaron
+try{{const raw=JSON.stringify(BADS());const x=await open({seed:{[KEY]:raw}});const k=await qKey(x.p);
+ await x.p.evaluate(k=>localStorage.setItem(k,'{dañada después'),k);await x.p.evaluate(()=>window.__mf._q.retry());await settle(x.p,50);const ql=await qLocal(x.p),as=await qAside(x.p),q=await Q(x.p);
+ ok('Q-16a',q.lock&&q.lock.durable&&ql.length===1&&ql[0].raw===raw&&as.includes('{dañada después'),'navegador: la cuarentena confirmada se daña después; «Reintentar» la detecta, aparta la dañada y la rehace');
+ await x.p.evaluate(k=>localStorage.removeItem(k),k);const ap=await qApply(x.p);const ql2=await qLocal(x.p);
+ ok('Q-16b',ap===true&&ql2.length===1&&ql2[0].raw===raw,'la cuarentena desaparece justo antes de aplicar: se rehace y solo entonces se aplica');await x.ctx.close()}
+ {const raw=JSON.stringify(BADS());const ctrl={};const x=await open({viewer:true,db:true,seed:{[KEY]:raw}},ctrl);await settle(x.p,300);const d=qDocs(ctrl)[0],bad=JSON.stringify({q:{raw:'x'}});ctrl.store[d]=bad;
+ await x.p.evaluate(()=>window.__mf._q.retry());await settle(x.p,300);const aside=Object.keys(ctrl.store).filter(k=>k.includes('-danada-')),q=await Q(x.p);
+ ok('Q-16c',q.lock&&q.lock.accountQ&&qAcct(ctrl)[0].raw===raw&&aside.length===1&&JSON.stringify(JSON.parse(ctrl.store[aside[0]]).damaged)===JSON.stringify(JSON.parse(bad))&&ctrl.setCalls===0,'cuenta: la cuarentena confirmada se daña; «Reintentar» la aparta (…-danada-…) y la rehace, sin escribir el progreso');await x.ctx.close()}}catch(e){ER('Q-16')(e)}
+// Q-17 · (D3 rev2, punto 3) una confirmación solo de caché, con escrituras pendientes o sin metadatos del servidor NO es duradera
+try{{const raw=JSON.stringify(BADS());for(const [n,c] of [['caché',{qCache:true}],['pendiente',{qPending:true}],['sin metadatos',{noMeta:true}]]){
+  const ctrl=Object.assign({},c);const x=await open({viewer:true,db:true,seed:{[KEY]:raw}},ctrl);await settle(x.p,3000);const q=await Q(x.p),bn=await banner(x.p),ap=await qApply(x.p);await settle(x.p,2000);
+  ok('Q-17-'+n,q.lock&&!q.lock.accountQ&&!q.lock.durable&&bn&&!bn.btn.includes('qapply')&&ap===false&&(await LS(x.p,KEY))===raw&&ctrl.setCalls===0,n+': la cuarentena de la cuenta no cuenta como duradera; no se aplica ni se escribe nada');await x.ctx.close()}
+ const ctrl={progPW:true};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,300);await answer(x.p,1);await settle(x.p,20000);const a=await PS(x.p),L=await x.p.evaluate(()=>window.__syncLog||[]).catch(()=>[]);
+ ctrl.progPW=false;await x.p.evaluate(()=>window.__mf._q.retry());await settle(x.p,3000);const b=await PS(x.p);
+ ok('Q-17-progreso',a.remote!=='confirmed'&&!a.durable&&!/sincronizado/i.test(a.text)&&b.remote==='confirmed','progreso: una relectura con escritura pendiente no se da por confirmada; al confirmarla el servidor, sí');await x.ctx.close()}}catch(e){ER('Q-17')(e)}
+// Q-18 · (D3 rev2, punto 4) copia de la cuenta irreparable y nada local: no se propone vaciar; alternativas explícitas
+try{{const ctrl={store:{[DOC]:JSON.stringify({state:'texto'})}};const x=await open({viewer:true,db:true},ctrl);await settle(x.p,400);const q=await Q(x.p),bn=await banner(x.p);
+ ok('Q-18a',q.lock&&q.lock.origin==='remote'&&q.lock.repaired===false&&bn&&!bn.btn.includes('qapply')&&bn.btn.includes('qfresh')&&ctrl.setCalls===0&&qAcct(ctrl)[0].raw===JSON.stringify({state:'texto'}),'sin reparación parcial posible: ninguna reparación automática; el original queda en cuarentena en la cuenta y no se escribe nada');
+ await tapP(x.p,'qfresh');await settle(x.p,400);const ps=await PS(x.p);
+ ok('Q-18b',ps.remote==='confirmed'&&JSON.parse(ctrl.store[DOC]).state.stats.n===0&&qAcct(ctrl)[0].raw===JSON.stringify({state:'texto'}),'«Empezar de cero» por elección explícita: se guarda y el original sigue en cuarentena');await x.ctx.close()}}catch(e){ER('Q-18')(e)}
+// Q-19 · (D3 rev2, punto 5) tras cerrar el visor y sin copia local: localizar, descargar y recuperar la cuarentena de la cuenta
+try{{const bad=BADS(),raw=JSON.stringify(bad);const ctrl={};const x=await open({viewer:true,db:true,seed:{[KEY]:raw}},ctrl);await settle(x.p,300);await x.ctx.close();
+ const y=await open({viewer:true,db:true},ctrl);await settle(y.p,400);await y.p.evaluate(()=>{location.hash='#progreso'});await settle(y.p,200);
+ const opn=()=>y.p.evaluate(()=>{const d=[...document.querySelectorAll('details')].find(e=>/Copia de seguridad/.test(e.querySelector('summary').textContent));if(d)d.open=true});await opn();
+ const q=await Q(y.p),ql=await qLocal(y.p),btn=await y.p.$$eval('[data-qd^="a:"],[data-qr^="a:"]',b=>b.map(e=>e.dataset.qd?'d':'r')).catch(()=>[]);
+ ok('Q-19a',!q.lock&&ql.length===0&&q.acct&&q.acct.length===1&&q.acct[0].origin==='local'&&btn.includes('d')&&btn.includes('r'),'al reabrir sin nada local: Progreso lista la cuarentena de la cuenta con «Descargar» y «Recuperar»');
+ const n0=ctrl.dl.length;await y.p.click('[data-qd^="a:"]',{timeout:3000}).catch(()=>{});await settle(y.p,100);const dl=ctrl.dl[n0];let e=null;try{e=JSON.parse(dl.d)}catch(err){}
+ ok('Q-19b',!!e&&e.raw===raw,'«Descargar» entrega el original exacto desde la cuenta');
+ await opn();await y.p.click('[data-qr^="a:"]',{timeout:3000}).catch(()=>{});await settle(y.p,400);const st=await ST(y.p),k=await LS(y.p,KEY),pre=await LS(y.p,PRE);
+ ok('Q-19c',!!k&&!JSON.parse(k).status.t05&&JSON.parse(k).status.t01===bad.status.t01&&st.hist.length===bad.hist.length-1&&!!pre&&qAcct(ctrl)[0].raw===raw,'«Recuperar» restaura la reparación mínima con copia previa (se puede deshacer); el original sigue en cuarentena');await y.ctx.close()}}catch(e){ER('Q-19')(e)}
 await (await b0).close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();

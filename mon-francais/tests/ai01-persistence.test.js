@@ -12,7 +12,7 @@ const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);
 // caps=false → claude.use() resuelve null para todo (artifact sin capacidades declaradas, como el de prueba D1).
 const stub=caps=>`window.claude={use:async n=>{await new Promise(r=>setTimeout(r,20));if(!${caps})return null;
   if(n==='user')return{id:async()=>'u-ficticio'};
-  if(n==='db')return{doc:p=>({get:async()=>{const v=await window.__dbGet(p);return{exists:v!==null,data:()=>v===null?undefined:JSON.parse(v)}},
+  if(n==='db')return{doc:p=>({get:async()=>{const v=await window.__dbGet(p);return{exists:v!==null,metadata:{fromCache:false,hasPendingWrites:false},data:()=>v===null?undefined:JSON.parse(v)}},
     set:async v=>{await window.__dbSet(p,JSON.stringify(v))}})};return null}};`;
 (async()=>{
 const b=await chromium.launch();

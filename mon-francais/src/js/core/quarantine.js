@@ -7,42 +7,76 @@
    - Reparación mínima (solo rellena o descarta lo inválido), con la lista de cambios, exportable y aplicada SOLO
      cuando el usuario la confirma. Mientras tanto la app funciona en memoria y no guarda nada (ni aquí ni en la cuenta).
    - Ante cualquier fallo de la cuarentena, incluidos los reintentos, no se sobrescribe nada.
+   D3 rev2: toda sustitución destructiva pasa por qGuarded() (re-verifica la cuarentena justo antes); retryQuarantine() vuelve a
+   comprobar las copias ya confirmadas y las recupera si desaparecieron o se dañaron; en la cuenta solo cuenta una lectura del
+   servidor (ni caché ni escrituras pendientes); sin reparación parcial posible no se propone vaciar nada.
    La protección frente a escrituras concurrentes es D6. */
 const Q_PREFIX='monfrancais-v1-quarantine-',Q_FORMAT='mon-francais-cuarentena-1';
 const IN_VIEWER=!!(window.claude&&typeof window.claude.use==='function');
-const QS={lock:null,remoteAlt:null,useRemote:null,acct:null,open:false,done:null};
+const QS={lock:null,remoteAlt:null,useRemote:null,acct:null,acctCol:null,acctList:null,gate:null,open:false,done:null};
    // lock: {origin:'local'|'remote', raw, why, hash, entry, changes, repaired, localQ, accountQ}
 function qId(h){return String(h).replace(/[^a-z0-9]/gi,'-')}
 function qEntry(raw,origin,why){return{format:Q_FORMAT,origin,why,at:new Date().toISOString(),hash:canonHash(String(raw)),raw:String(raw)}}
-/* cuarentena en este navegador, verificada por relectura; nunca sustituye una entrada con otro contenido */
+/* ¿la entrada guardada es este original? · ¿es otro original íntegro con la misma huella (colisión real: no se toca)? */
+const qSame=(x,e)=>isObj(x)&&x.raw===e.raw,qOther=(x,e)=>isObj(x)&&typeof x.raw==='string'&&canonHash(x.raw)===e.hash;
+/* cuarentena en este navegador, verificada por relectura. Si falta se escribe; si está dañada se aparta intacta (…-danada-<hora>) y se rehace */
 function qLocal(e){const k=Q_PREFIX+qId(e.hash);
   try{const prev=localStorage.getItem(k);
-    if(prev!==null){let p=null;try{p=JSON.parse(prev)}catch(x){}return!!p&&p.raw===e.raw}   // ya está (mismo original) · o colisión: no se toca
-    localStorage.setItem(k,JSON.stringify(e));const back=JSON.parse(localStorage.getItem(k));return!!back&&back.raw===e.raw}
+    if(prev!==null){let p=null;try{p=JSON.parse(prev)}catch(x){}
+      if(qSame(p,e))return true;if(qOther(p,e))return false;
+      const a=k+'-danada-'+Date.now();localStorage.setItem(a,prev);if(localStorage.getItem(a)!==prev)return false}
+    const t=JSON.stringify(e);localStorage.setItem(k,t);return localStorage.getItem(k)===t}
   catch(err){return false}}
-function qLocalCheck(e){try{const t=localStorage.getItem(Q_PREFIX+qId(e.hash));return t!==null&&JSON.parse(t).raw===e.raw}catch(err){return false}}
-/* cuarentena en la cuenta (duradera), verificada por relectura; nunca sustituye un documento con otro contenido */
+function qLocalCheck(e){try{const t=localStorage.getItem(Q_PREFIX+qId(e.hash));return t!==null&&qSame(JSON.parse(t),e)}catch(err){return false}}
+/* lectura confirmada por el servidor: ni caché ni escrituras pendientes. Sin esos metadatos no se puede verificar: no cuenta */
+const serverSnap=s=>!!(s&&s.metadata&&s.metadata.fromCache===false&&s.metadata.hasPendingWrites===false);
+async function serverGet(ref){for(let i=0;i<3;i++){const s=await ref.get();if(serverSnap(s))return s;await new Promise(r=>setTimeout(r,250*(i+1)))}return null}
+/* cuarentena en la cuenta (duradera): igual que la local, comprobada siempre con lecturas del servidor */
 async function qAccount(e){if(!QS.acct)return false;
-  try{const ref=QS.acct(qId(e.hash)),s0=await ref.get();
-    if(s0&&s0.exists){const d=s0.data();return!!(d&&isObj(d.q)&&d.q.raw===e.raw)}
-    await ref.set({q:e});const s=await ref.get(),d=s&&s.exists?s.data():null;return!!(d&&isObj(d.q)&&d.q.raw===e.raw)}
+  try{const id=qId(e.hash),ref=QS.acct(id),s0=await serverGet(ref);if(!s0)return false;
+    if(s0.exists){const d=s0.data(),x=isObj(d)?d.q:null;if(qSame(x,e))return true;if(qOther(x,e))return false;
+      const a=QS.acct(id+'-danada-'+Date.now()),body={damaged:JSON.parse(JSON.stringify(d===undefined?null:d))};
+      await a.set(body);const sa=await serverGet(a);if(!sa||!sa.exists||canon(sa.data())!==canon(body))return false}
+    await ref.set({q:e});return qAccountCheck(e)}
   catch(err){return false}}
-async function qAccountCheck(e){if(!QS.acct)return false;try{const s=await QS.acct(qId(e.hash)).get(),d=s&&s.exists?s.data():null;return!!(d&&isObj(d.q)&&d.q.raw===e.raw)}catch(err){return false}}
+async function qAccountCheck(e){if(!QS.acct)return false;try{const s=await serverGet(QS.acct(qId(e.hash))),d=s&&s.exists?s.data():null;return qSame(isObj(d)?d.q:null,e)}catch(err){return false}}
 function qDurable(){const l=QS.lock;return!!l&&(l.accountQ||(l.localQ&&!IN_VIEWER))}
-async function retryQuarantine(){const L=QS.lock;if(!L)return;if(!L.localQ)L.localQ=qLocal(L.entry);if(!L.accountQ&&QS.acct)L.accountQ=await qAccount(L.entry)}
+/* vuelve a comprobar TODAS las copias (también las ya confirmadas) y recupera las que faltan o se dañaron */
+async function retryQuarantine(){const L=QS.lock;if(!L)return;L.localQ=qLocal(L.entry);L.accountQ=QS.acct?await qAccount(L.entry):false}
+/* punto único antes de sustituir un original dañado: re-verifica la cuarentena duradera y solo entonces ejecuta fn (síncrona) */
+function qGuarded(fn,verb){const L=QS.lock;if(!L)return fn();
+  return retryQuarantine().then(()=>{
+    if(QS.lock!==L||!qDurable()){showPersist();return{ok:false,msg:'No se '+verb+' nada: no hay una copia duradera y comprobada del original dañado. Descárgalo y pulsa «Reintentar» en el aviso.'}}
+    QS.gate=L;try{return fn()}finally{QS.gate=null}})}
+const qGateOpen=()=>!QS.lock||QS.gate===QS.lock;
 /* lista de originales en cuarentena en este navegador (incluye la ranura heredada BAD_KEY de la 1.1.x, que no se toca) */
 function qList(){const L=[];
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(Q_PREFIX))continue;
-      try{const e=JSON.parse(localStorage.getItem(k));L.push({key:k,origin:e.origin,why:e.why,at:e.at,hash:e.hash,size:String(e.raw||'').length})}catch(x){L.push({key:k,origin:'?',why:'entrada ilegible',at:'',size:0})}}
+      try{const e=JSON.parse(localStorage.getItem(k));L.push({key:k,origin:e.origin,why:e.why,at:e.at,hash:e.hash,size:String(e.raw||'').length})}catch(x){L.push({key:k,origin:'?',why:'entrada dañada (apartada)',at:'',size:0})}}
     const b=localStorage.getItem(BAD_KEY);if(b!==null){let e={};try{e=JSON.parse(b)}catch(x){}L.push({key:BAD_KEY,origin:'local',why:e.why||'',at:e.savedAt?new Date(e.savedAt).toISOString():'',legacy:true,size:String(e.raw||'').length})}}
   catch(err){}
   return L.sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
+/* cuarentenas de la cuenta (también tras cerrar el visor, aunque aquí no quede copia local) */
+async function qAcctList(){if(!QS.acctCol)return null;
+  try{const s=await QS.acctCol().get(),L=[];for(const d of s.docs){if(!d.id.startsWith('quarantine-'))continue;const x=d.data(),e=isObj(x)&&isObj(x.q)?x.q:null;
+      L.push({id:d.id,origin:e?e.origin:'?',why:e?e.why:'entrada dañada (apartada)',at:e?e.at:''})}
+    QS.acctList=L.sort((a,b)=>String(b.at).localeCompare(String(a.at)))}catch(err){QS.acctList=null}
+  if(location.hash==='#progreso')try{renderProgress()}catch(e){}return QS.acctList}
+async function qGetEntry(src,key){try{if(src==='a'){const s=await QS.acct(key.slice(11)).get(),d=s&&s.exists?s.data():null;return isObj(d)?(isObj(d.q)?d.q:d):null}
+  const t=localStorage.getItem(key);if(t===null)return null;try{return JSON.parse(t)}catch(x){return{damagedText:t}}}catch(e){return null}}
+async function qDownload(src,key){let t=null;if(src==='l'){try{t=localStorage.getItem(key)}catch(x){}}else{const e=await qGetEntry(src,key);if(e)t=JSON.stringify(e,null,1)}   // local: el texto guardado, byte a byte
+  if(t!==null)saveText(t,'mon-francais-cuarentena-'+localDate(new Date())+'.json');else toast('No se pudo leer esa entrada.')}
+/* recuperar una entrada: si es un progreso válido se restaura; si no, su reparación parcial. Con copia previa (se puede deshacer) */
+async function qRecover(src,key){const e=await qGetEntry(src,key);let j=null;try{j=JSON.parse(e.raw)}catch(x){}
+  let cand=null,n=0;if(isObj(j)&&!validateState(j).length)cand=Object.assign(S0(),j);else{const r=repairMin(isObj(j)?j:undefined,e&&e.raw);cand=r.state;n=r.changes.length}
+  if(!cand){toast('Esta entrada no se puede recuperar automáticamente: descárgala.');return false}
+  const x=await Promise.resolve(restoreData(cand,'cuarentena'));toast(x.ok?'Recuperado'+(n?' con '+n+' dato(s) reparado(s)':'')+'. Puedes deshacerlo.':x.msg);try{renderProgress()}catch(err){}return x.ok}
 /* reparación mínima: cada entrada se comprueba con la misma regla que validateState; solo se rellena o descarta lo inválido */
 function repairMin(j,rawForMsg){
   const C=[],sh=v=>{if(v===undefined)return '(ausente)';try{return String(JSON.stringify(v)).slice(0,80)}catch(e){return String(v).slice(0,80)}};
   const ch=(path,from,to,act)=>C.push({path,from:sh(from),to:to===undefined?'—':sh(to),act});
   const okIn=o=>!validateState(Object.assign(S0(),o)).length;   // ¿es válida esta pieza dentro de un estado mínimo?
-  if(!isObj(j)){ch('(todo)',j===undefined?String(rawForMsg).slice(0,80):j,'progreso vacío','sustituido');return{state:S0(),changes:C}}
+  if(!isObj(j)){ch('(todo)',j===undefined?String(rawForMsg).slice(0,80):j,undefined,'sin reparación automática');return{state:null,changes:C}}   // rev2: nunca se propone vaciar
   const d=JSON.parse(JSON.stringify(j)),D=S0(),act=k=>k?'sustituido':'rellenado';
   for(const k of ['status','future','cards','prefs'])if(!isObj(d[k])){ch(k,d[k],D[k],act(k in d));d[k]=D[k]}
   if(!Array.isArray(d.hist)){ch('hist',d.hist,[],act('hist' in d));d.hist=[]}
@@ -66,7 +100,7 @@ function repairMin(j,rawForMsg){
   if('slow' in P&&typeof P.slow!=='boolean'){ch('prefs.slow',P.slow,undefined,'descartado');delete P.slow}
   if('lab' in P){if(!isObj(P.lab)){ch('prefs.lab',P.lab,undefined,'descartado');delete P.lab}
     else for(const[k,v]of Object.entries(P.lab))if(!okIn({prefs:{lab:{[k]:v}}})){ch('prefs.lab.'+k,v,undefined,'descartado');delete P.lab[k]}}
-  if(validateState(d).length){ch('(todo)',j,'progreso vacío','sustituido (no se pudo reparar por partes)');return{state:S0(),changes:C}}
+  if(validateState(d).length){ch('(todo)',j,undefined,'sin reparación automática (no se pudo reparar por partes)');return{state:null,changes:C}}
   return{state:d,changes:C}}
 /* carga estricta del progreso local: válido → tal cual (como la 1.1.2); dañado → cuarentena + reparación PROPUESTA en memoria */
 function loadStrict(raw){
@@ -76,22 +110,18 @@ function loadStrict(raw){
   const r=repairMin(isObj(j)?j:undefined,raw),e=qEntry(raw,'local',why);
   QS.lock={origin:'local',raw,why,hash:e.hash,entry:e,changes:r.changes,repaired:r.state,localQ:qLocal(e),accountQ:false};
   loadIssue=why;
-  return JSON.parse(JSON.stringify(r.state))}
+  return r.state?JSON.parse(JSON.stringify(r.state)):S0()}   // sin reparación: en memoria se empieza vacío, sin guardar nada
 /* el estado en memoria cambia sin escribir nada (reparación propuesta, aún no confirmada) */
 function adoptMem(next){st=next;lab=Object.assign({},LAB0,st.prefs.lab||{});updSpeed();route()}
-/* aplicar la reparación: solo con cuarentena duradera, verificada de nuevo justo antes de sobrescribir */
-async function qApply(){const L=QS.lock;if(!L)return false;
-  if(!qDurable())await retryQuarantine();
-  const okQ=qDurable()&&(L.accountQ?await qAccountCheck(L.entry):qLocalCheck(L.entry));
-  if(!okQ||QS.lock!==L){toast('No se aplicó nada: todavía no hay una copia duradera y comprobada del original.');showPersist();return false}
-  QS.lock=null;QS.remoteAlt=null;QS.open=false;QS.done={why:L.why,n:L.changes.length,accountQ:L.accountQ};
-  st.savedAt=Date.now();const okL=writeLocal();if(!okL)retryLocal();
-  noteChange(true,0);route();showPersist();toast('Reparación aplicada. El original sigue en cuarentena.');return true}
+/* aplicar la reparación (o, sin reparación posible, empezar de cero si el usuario lo elige): por qGuarded, como todo lo destructivo */
+async function qApply(fresh){const L=QS.lock;if(!L||!L.repaired===!fresh)return false;
+  const x=await qGuarded(()=>{QS.lock=null;QS.remoteAlt=null;QS.open=false;QS.done={why:L.why,n:fresh?0:L.changes.length,accountQ:L.accountQ,fresh:!!fresh};
+    st.savedAt=Date.now();const okL=writeLocal();if(!okL)retryLocal();noteChange(true,0);route();return{ok:true}},'aplicó');
+  showPersist();toast(x.ok?(fresh?'Empiezas de cero.':'Reparación aplicada.')+' El original sigue en cuarentena.':x.msg);return x.ok}
 function qIssueNote(){const L=QS.lock;
   if(!L)return QS.done?'Se aplicó la reparación; el original sigue en cuarentena'+(QS.done.accountQ?' en tu cuenta.':' en este navegador.'):'Se conservó una copia intacta del original.';
   if(qDurable())return 'El original está en cuarentena'+(L.accountQ?' en tu cuenta':' en este navegador')+'. Mientras no apliques la reparación propuesta (aviso de arriba), no se guarda nada.';
   return L.localQ?'Se guardó una copia del original solo en este navegador, que puede no conservarla al cerrar: descárgala.':'No se pudo guardar una copia del original: descárgalo ahora y no cierres la app.'}
-function qDownload(key){let t=null;try{t=localStorage.getItem(key)}catch(e){}if(t!==null)saveText(t,'mon-francais-cuarentena-'+localDate(new Date())+'.json')}
-function qDownloadCurrent(){const L=QS.lock;if(L){saveText(JSON.stringify(L.entry,null,1),'mon-francais-original-danado-'+localDate(new Date())+'.json');return}const q=qList();if(q.length)qDownload(q[0].key)}
+function qDownloadCurrent(){const L=QS.lock;if(L){saveText(JSON.stringify(L.entry,null,1),'mon-francais-original-danado-'+localDate(new Date())+'.json');return}const q=qList();if(q.length)qDownload('l',q[0].key)}
 function qExportRepair(){saveText(JSON.stringify(backupOf(st,'Reparación propuesta de datos dañados (sin aplicar)'),null,1),'mon-francais-reparacion-'+localDate(new Date())+'.json')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-qd]');if(b)qDownload(b.dataset.qd)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qd],[data-qr]');if(!b)return;const[s,...k]=(b.dataset.qd||b.dataset.qr).split(':');(b.dataset.qd?qDownload:qRecover)(s,k.join(':'))});

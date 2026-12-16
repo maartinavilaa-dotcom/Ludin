@@ -42,7 +42,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='bkbad'){qDownloadCurrent();return}   // D3: el original en cuarentena (o el más reciente de la lista)
   if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
   if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}
-  if(e.target.id==='rsyes'){const x=resetStats();BK={open:true,ok:x.ok,errs:x.ok?[]:(x.errs||[]),msg:x.ok?'Estadísticas reiniciadas. Se conservaron los estados de los temas y tus preferencias. Antes se guardó una copia completa: puedes recuperarla con «Deshacer la última operación».':x.msg};try{renderProgress()}catch(err){}toast(x.ok?'Estadísticas reiniciadas (copia guardada).':x.msg);return}
+  if(e.target.id==='rsyes'){const fin=x=>{BK={open:true,ok:x.ok,errs:x.ok?[]:(x.errs||[]),msg:x.ok?'Estadísticas reiniciadas. Se conservaron los estados de los temas y tus preferencias. Antes se guardó una copia completa: puedes recuperarla con «Deshacer la última operación».':x.msg};try{renderProgress()}catch(err){}toast(x.ok?'Estadísticas reiniciadas (copia guardada).':x.msg)},x=resetStats();if(x&&x.then)x.then(fin);else fin(x);return}
   const sp=e.target.closest('#speed [data-s]');if(sp){st.prefs.slow=sp.dataset.s==='s';save();updSpeed();return}
   const sr=e.target.closest('#sres button');if(sr){$('#sres').hidden=true;$('#q').value='';if(sr.dataset.lab){lab={...lab,verb:sr.dataset.lab,modal:sr.dataset.lab==='vouloir'?'':lab.modal,ci:0};if(V[sr.dataset.lab].modal){lab.modal=sr.dataset.lab;lab.verb='parler'}st.prefs.lab=lab;save();if(location.hash==='#labo'||!location.hash)renderLab();else location.hash='labo'}else location.hash=sr.dataset.h.slice(1);return}
   if(!e.target.closest('.srch'))$('#sres').hidden=true;

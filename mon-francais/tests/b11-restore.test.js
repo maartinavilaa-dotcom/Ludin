@@ -153,7 +153,7 @@ for(const [id,seed] of [['LD-05',USER],['LD-06',S10.data]]){const {p,ctx}=await 
 
 // ---------- RM: sincronización con la cuenta (Claude db simulado) ----------
 // D3: el servidor simulado distingue rutas (la cuarentena de la cuenta es otro documento: data/users/u1/quarantine-<huella>)
-const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)},DB={'data/users/u1/progress':JSON.stringify({state:R})};window.__db=DB;window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:p=>({get:async()=>({exists:p in DB,data:()=>p in DB?JSON.parse(DB[p]):undefined}),set:async v=>{DB[p]=JSON.stringify(v);if(p.endsWith('/progress'))window.__pushed=v}})};return null}}})()`;
+const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)},DB={'data/users/u1/progress':JSON.stringify({state:R})};window.__db=DB;window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:p=>({get:async()=>({exists:p in DB,metadata:{fromCache:false,hasPendingWrites:false},data:()=>p in DB?JSON.parse(DB[p]):undefined}),set:async v=>{DB[p]=JSON.stringify(v);if(p.endsWith('/progress'))window.__pushed=v}})};return null}}})()`;
 const qdoc=p=>p.evaluate(()=>{for(const k in window.__db)if(k.includes('/quarantine-'))return JSON.parse(window.__db[k]).q;return null});
 const waitP=async p=>{for(let i=0;i<30;i++){const v=await p.evaluate(()=>window.__pushed);if(v)return v;await p.waitForTimeout(100)}return null};
 {const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(USER,mock(remote));await p.waitForTimeout(400);const pushed=await waitP(p);
