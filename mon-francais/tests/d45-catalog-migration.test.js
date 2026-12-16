@@ -17,6 +17,7 @@ const S110=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-an
 function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(C.seed&&window.name!=='mf-sembrado'){for(const[k,v]of Object.entries(C.seed))localStorage.setItem(k,v);window.name='mf-sembrado'}
   if(C.fault)window.__mfMigFault=C.fault;
+  if(C.phash)window.__mfPHash=()=>C.phash;   // colisión de huella simulada (solo pruebas)
   const set0=Storage.prototype.setItem;
   if(C.lsFail)Storage.prototype.setItem=function(k,v){if(!window.__lsFixed&&C.lsFail.some(p=>k===p||k.startsWith(p+'-')))throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.lsSilent)Storage.prototype.setItem=function(k,v){if(C.lsSilent.includes(k))return;return set0.call(this,k,v)};   // acepta sin guardar (sin excepción)
@@ -32,7 +33,7 @@ async function guard(id,fn){try{await fn()}catch(e){ok(id+'-error',false,'la pru
 async function open(cfg,ctrl,file){const b=await b0;const ctx=await b.newContext({viewport:{width:390,height:900},acceptDownloads:true});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
   ctrl=ctrl||{};ctrl.store=ctrl.store||{};ctrl.writes=ctrl.writes||[];ctrl.dl=ctrl.dl||[];
   await ctx.exposeBinding('__dbGet',(_,p)=>p in ctrl.store?ctrl.store[p]:null);
-  await ctx.exposeBinding('__dbSet',(_,p,v)=>{ctrl.writes.push(p);ctrl.store[p]=v});
+  await ctx.exposeBinding('__dbSet',(_,p,v)=>{if(ctrl.failSet&&ctrl.failSet.includes(p))throw new Error('escritura rechazada (simulada)');ctrl.writes.push(p);ctrl.store[p]=v});
   await ctx.exposeBinding('__dbList',(_,c)=>Object.keys(ctrl.store).filter(k=>k.startsWith(c+'/')).map(k=>[k.slice(c.length+1),ctrl.store[k]]));
   await ctx.exposeBinding('__dl',(_,f,d)=>{ctrl.dl.push({f,d})});
   await ctx.addInitScript(init(cfg));const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -183,6 +184,13 @@ await guard('bloque-12',async()=>{
 });
 await guard('I-13',async()=>{const x=await open({seed:{[K1]:V1T},lsSilent:[K2]});const k=await keys(x.p),ps=await PS(x.p);await practice(x.p,1);const k1=await keys(x.p),ps1=await PS(x.p);
  ok('I-13',ps.local==='fail'&&!ps.written&&/actualización del formato/.test(ps.why)&&!(K2 in k)&&k[K1]===V1T&&(MIG in k)&&ps1.local==='fail'&&!ps1.written&&k1[K1]===V1T,'el almacenamiento acepta v2 sin guardarlo (sin excepción): la verificación lo detecta, no se cierra el diario, no se declara guardado y v1 sigue intacto (también al practicar)');await x.ctx.close()});
+await guard('I-14',async()=>{const X='{"otra":"copia previa"}',Y='{"otra":"copia con la misma huella"}';
+ const x=await open({seed:{[K1]:V1T,[PREM]:X,[PREM+'-fijo']:Y},phash:'fijo'});const k=await keys(x.p);
+ ok('I-14',k[PREM]===X&&k[PREM+'-fijo']===Y&&k[PREM+'-fijo-2']===V1T&&k[K2]===EXP&&!(MIG in k)&&k[K1]===V1T,'copia permanente con la clave base ocupada y COLISIÓN de huella en la alternativa: ninguna copia se sobrescribe; la nueva va a -2 (verificada) y la migración se completa');await x.ctx.close()
+ const y=await open({seed:{[K1]:V1T,[PREM]:X,[PREM+'-fijo']:Y,[PREM+'-fijo-2']:V1T},phash:'fijo'});const k2=await keys(y.p);
+ ok('I-14b',k2[PREM]===X&&k2[PREM+'-fijo']===Y&&k2[PREM+'-fijo-2']===V1T&&!(PREM+'-fijo-3' in k2)&&k2[K2]===EXP,'si una alternativa ya guarda exactamente ese v1, se reutiliza: no se duplica ni se sobrescribe nada');await y.ctx.close()});
+await guard('I-15',async()=>{const Z='{"descartado":"anterior"}';const x=await open({seed:{[K1]:V1T,[MIG]:'{"fase":"escribiendo v2"}',[K2]:'{"roto":',[K2+'-descartado']:Z},phash:'h'});const k=await keys(x.p);
+ ok('I-15',k[K2+'-descartado']===Z&&k[K2+'-descartado-h']==='{"roto":'&&k[K2]===EXP,'una copia descartada anterior no se sobrescribe: la nueva se guarda aparte');await x.ctx.close()});
 // v1 dañado: cuarentena del original (intacto) + reparación propuesta, migrada
 await guard('bloque-13',async()=>{
 {const bad=clone(V1);bad.status.t05='zz';const raw=JSON.stringify(bad);const x=await open({seed:{[K1]:raw}});const q=await x.p.evaluate(()=>window.__mf.quarantine());const k=await keys(x.p);
@@ -223,9 +231,19 @@ await guard('bloque-16',async()=>{
 });
 await guard('bloque-17',async()=>{
 {const ctrl={store:{[DOC1]:JSON.stringify({state:V1})}};const mark={pending:'',confirmed:''};
- const x0=await open({});const h1=await x0.p.evaluate(v=>window.__mf._ps.stHash(v),V1);await x0.ctx.close();mark.pending=h1;mark.confirmed=h1;
- const x=await open({viewer:true,seed:{[K1]:V1T,'monfrancais-v1-sync':JSON.stringify(mark)}},ctrl);const ps=await PS(x.p);
- ok('A-05',ps.remote==='confirmed'&&ps.mark.confirmed===ps.hash&&!ctrl.writes.length,'lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (misma versión): sin divergencias ni escrituras');await x.ctx.close()}
+ const x0=await open({});const h1=await x0.p.evaluate(v=>window.__mf._ps.stHash(v),V1);await x0.ctx.close();mark.pending=h1;mark.confirmed=h1;const MK=JSON.stringify(mark);
+ // A-05: la marca de la 1.1.2 no se hereda; v2 se confirma solo tras escribir y releer progress-v2
+ const x=await open({viewer:true,seed:{[K1]:V1T,'monfrancais-v1-sync':MK}},ctrl);await x.p.waitForTimeout(2600);const ps=await PS(x.p),d2=JSON.parse(ctrl.store[DOC2]||'null'),hd=d2&&await x.p.evaluate(v=>window.__mf._ps.stHash(v),d2.state);
+ ok('A-05',d2&&ctrl.writes.includes(DOC2)&&!ctrl.writes.includes(DOC1)&&ps.remote==='confirmed'&&ps.mark.confirmed===hd&&hd===ps.hash&&(await LS(x.p,'monfrancais-v1-sync'))===MK,'cuenta con solo el documento de la 1.1.2 ya confirmado: NO se hereda la confirmación; se escribe progress-v2 y solo entonces queda confirmado (marca = huella del documento v2 releído); la marca y el documento de la 1.1.2 no cambian');await x.ctx.close()
+ // A-06: si progress-v2 no se puede escribir, nada queda confirmado
+ const c2={store:{[DOC1]:JSON.stringify({state:V1})},failSet:[DOC2]};const y=await open({viewer:true,seed:{[K1]:V1T,'monfrancais-v1-sync':MK}},c2);await y.p.waitForTimeout(2600);const p2=await PS(y.p);
+ ok('A-06',!(DOC2 in c2.store)&&p2.remote!=='confirmed'&&p2.mark.confirmed!==p2.hash&&!/sincronizado/.test(p2.text),'si progress-v2 no se puede escribir, no aparece «sincronizado» ni se marca confirmado aunque el documento de la 1.1.2 coincida ('+p2.remote+')');await y.ctx.close()
+ // A-07: cambios posteriores a la migración (práctica con la migración pendiente) nunca heredan la confirmación del v1
+ const z=await open({seed:{[K1]:V1T,'monfrancais-v1-sync':MK},fault:'copia'});await z.p.evaluate(()=>{window.__mfMigFault=undefined});await practice(z.p,1);const kz=await keys(z.p),sz=await ST(z.p),mz=JSON.parse(kz['monfrancais-v2-sync']||'{"pending":"","confirmed":""}'),pz=await PS(z.p);
+ ok('A-07',kz[K2]===JSON.stringify(sz)&&sz.stats.n===V1.stats.n+1&&mz.confirmed===''&&pz.mark.confirmed===''&&kz['monfrancais-v1-sync']===MK,'práctica mientras la migración estaba pendiente y migración completada después: la marca v2 queda sin confirmar (no hereda la del v1)');await z.ctx.close()
+ // A-08: migración local sin cambios: tampoco hereda (la cuenta no tiene progress-v2)
+ const w=await open({seed:{[K1]:V1T,'monfrancais-v1-sync':MK}});const mw=JSON.parse((await LS(w.p,'monfrancais-v2-sync'))||'{"pending":"","confirmed":""}');
+ ok('A-08',mw.confirmed==='',"migración sin cambios y sin cuenta: la marca v2 no hereda la confirmación del v1 (nada confirma aún progress-v2)");await w.ctx.close()}
 });
 
 // ================= D5 · respaldos y copias =================

@@ -28,7 +28,9 @@ async function reconcile(ref){
   const mk=syncMark(),lh=stHash(st),localDirty=st.savedAt>0&&lh!==mk.confirmed;
   const push=()=>{PS.hold='';const m=syncMark();m.pending=stHash(st);setMark(m);PS.remote='pending';PS.rTries=0;scheduleRemote(0)};
   const applyRemote=adoptState;   // sustituye el estado local por el de la cuenta; true solo si quedó escrito y verificado aquí
-  const confirmedNow=()=>{const h=stHash(st);PS.hold='';PS.remote='confirmed';PS.confirmedHash=h;PS.why=PS.local==='ok'?'':PS.why;setMark({pending:h,confirmed:h})};
+  /* D4+D5 rev2: un documento de la 1.1.2 no confirma nada del formato 2. Si la cuenta solo tiene ese documento (fromV1), lo que coincide o se
+     adopta se ENVÍA a progress-v2 y solo cuenta como confirmado tras escribirlo y releerlo del servidor (sendRemote) */
+  const confirmedNow=()=>{if(fromV1)return push();const h=stHash(st);PS.hold='';PS.remote='confirmed';PS.confirmedHash=h;PS.why=PS.local==='ok'?'':PS.why;setMark({pending:h,confirmed:h})};
   if(damaged){
     const raw=JSON.stringify(d===undefined?null:d);
     const why=!isObj(d)?'el documento de tu cuenta no es un objeto':!('state' in d)?'el documento de tu cuenta no tiene estado':rs===null?'el estado de tu cuenta es nulo':!isObj(rs)?'el estado de tu cuenta no es un objeto':'la copia de tu cuenta tiene datos no válidos';

@@ -2,6 +2,11 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-d rev2 · 2026-12-16 · F1 · Correcciones de la auditoría D4+D5 (solo en el artifact privado)
+- La confirmación de sincronización de la 1.1.2 ya no se hereda: el formato 2 solo cuenta como sincronizado tras escribir y releer `progress-v2`.
+- Las copias permanentes y descartadas nunca se sobrescriben, ni ante colisiones de huella.
+- Pruebas: `d45-catalog-migration` 81/81 (A-05…A-08, I-14, I-14b, I-15); contraprueba contra la compilación auditada 75/81. Nuevo `tests/run-n1.sh` (N1).
+
 ## 1.2.0-d · 2026-12-16 · F1 · D4 + D5 Catálogo central, ids permanentes y estado v2 (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Catálogo central** con 624 ids permanentes en 4 niveles (27 temas, 15 lexemas, 255 elementos, 327 tarjetas) y 328 alias de la 1.1.2 (`ids.lock.json`). Sin cambios visibles: el DOM es el de la 1.1.2.

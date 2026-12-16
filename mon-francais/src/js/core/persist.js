@@ -9,7 +9,7 @@
    y nunca se afirma que hay copia en este navegador si la escritura local no está verificada.
    D2 rev3: «escrito» (escritura local verificada) no es «duradero» (se conserva tras cerrar): en el visor solo lo es lo confirmado en la cuenta.
    PS.hold='damaged': la copia dañada de la cuenta no se pudo apartar (cuarentena) de forma verificada → nada se escribe en la cuenta. */
-const SYNC_KEY='monfrancais-v2-sync';   // D5: la marca del v1 ('monfrancais-v1-sync') no se toca; migCommit traslada lo confirmado   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
+const SYNC_KEY='monfrancais-v2-sync';   // D5: la marca del v1 ('monfrancais-v1-sync') no se toca ni se hereda (rev2): v2 se confirma solo con progress-v2   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
 const PS={local:'ok',remote:'off',viewer:!!(window.claude&&typeof window.claude.use==='function'),
   lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,divData:null,divNote:'',divEntry:null,qPre:null,hold:'',holdEntry:null,why:'',est:'',open:false};
 const RETRY_MS=[2000,4000,8000];   // 3 reintentos con espera creciente; después se detiene y lo dice

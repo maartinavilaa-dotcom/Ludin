@@ -1,0 +1,48 @@
+# Mon Français · N1 núcleo (app 1.2.0)
+commit: f549771 (con cambios sin confirmar)
+index.html sha256: 827c271f1bcfe398…
+
+== build --check
+PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 827c271f1bcfe398…)
+PASS BD-03 presupuesto: 258799 B (gzip -9 87628 B ≤ 256000 B); código 160170 B, +5.2 % sobre d788c7d (152220 B; orientativo +8 %); datos 98629 B sin límite
+PASS BD-04 index.html publicado = dist/index.html
+PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
+PASS BD-06 cambios respecto a d788c7d (manifest.json, js/core/backup.js, js/data/catalog-ids.js, js/data/catalog.js, js/core/migrate.js, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/lab.js, js/ui/practice.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
+
+6/6 PASS
+
+== d45-catalog-migration
+INFO candidatos a revisión manual (mismo texto en temas distintos; no se fusionan): voc:t16:il-faut / voc:t17:il-faut · rule:t02:je-suis-faim / rule:t21:je-suis-faim · rule:t11:je-ne-peux-parler-pas / rule:t12:je-ne-peux-parler-pas
+81/81 PASS
+
+== d2-persistence
+70/70 PASS
+
+== d3-quarantine
+68/68 PASS
+
+== b11-restore
+33/33 PASS
+
+== r-reset
+43/43 PASS
+
+== phase0-backup-export
+22/22 PASS
+
+== phase0-compat
+39/39 PASS
+
+== engine-exhaustive
+errors []
+bad 0 []
+undef 0 []
+
+== verify_backup.py · samples/backup-sample-anon-v1.2.0.json
+PASS válido contra BACKUP_SCHEMA_V2.json
+
+== verify_backup.py · samples/backup-sample-anon-v1.1.2.json
+PASS válido contra BACKUP_SCHEMA.json
+
+RESULTADO N1: OK

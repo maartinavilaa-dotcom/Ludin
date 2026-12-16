@@ -9,6 +9,15 @@
 const KEY1='monfrancais-v1',MIG_KEY='monfrancais-v2-migrating',PREMIG_KEY='monfrancais-v1-premigration';
 const V1_FIELDS=['status','future','stats','hist','cards','prefs','savedAt'];
 let MIG=null;   // migración pendiente de escribir: {raw1, h1}
+/* copia que nunca sobrescribe: si la clave base o la alternativa por huella ya guardan OTRO contenido (incluida una colisión de huella),
+   se usa el siguiente sufijo libre (-2, -3…). Devuelve la clave que guarda exactamente raw (verificada). Huella inyectable SOLO en pruebas */
+const pHash=r=>typeof window.__mfPHash==='function'?String(window.__mfPHash(r)):canonHash(r);
+function keepCopy(base,raw){const g=k=>localStorage.getItem(k);
+  const put=k=>{localStorage.setItem(k,raw);if(g(k)!==raw)throw new Error('no se pudo verificar '+k);return k};
+  const b=g(base);if(b===raw)return base;if(b===null)return put(base);
+  const h=base+'-'+pHash(raw).replace(/[^a-z0-9]/gi,'-');
+  for(let i=1;i<=50;i++){const k=i===1?h:h+'-'+i,v=g(k);if(v===raw)return k;if(v===null)return put(k)}
+  throw new Error('demasiadas copias distintas en '+base)}
 /* inyección controlada de fallos SOLO para pruebas de interrupción (window.__mfMigFault = fase) */
 function migFault(p){if(window.__mfMigFault===p)throw new Error('interrupción simulada: '+p)}
 function migrateV1(d){const s=JSON.parse(JSON.stringify(d)),extra={},orph={};
@@ -45,15 +54,14 @@ function migCommit(){if(!MIG)return true;const M=MIG,ver=(k,t)=>{if(localStorage
   try{
     if(!M.probed){probeViews();route();M.probed=true}migFault('vistas');   // todas las vistas se dibujan con v2 antes de escribir (una vez: no en medio de un ejercicio)
     migFault('copia');
-    const prev=localStorage.getItem(PREMIG_KEY);
-    if(prev===null){localStorage.setItem(PREMIG_KEY,M.raw1);ver(PREMIG_KEY,M.raw1)}
-    else if(prev!==M.raw1){const k=PREMIG_KEY+'-'+canonHash(M.raw1).replace(/[^a-z0-9]/gi,'-');if(localStorage.getItem(k)!==M.raw1){localStorage.setItem(k,M.raw1);ver(k,M.raw1)}}
+    keepCopy(PREMIG_KEY,M.raw1);
     migFault('diario');
     const jt=JSON.stringify({fase:'escribiendo v2',de:1,a:2,at:Date.now(),v1:canonHash(M.raw1)});localStorage.setItem(MIG_KEY,jt);ver(MIG_KEY,jt);
     const t=JSON.stringify(st);localStorage.setItem(KEY,t);migFault('escrito');ver(KEY,t);
     localStorage.removeItem(MIG_KEY);if(localStorage.getItem(MIG_KEY)!==null)throw new Error('no se pudo cerrar el diario');
   }catch(e){PS.local=PS.local==='none'?'none':'fail';PS.why='no se pudo completar la actualización del formato ('+String(e&&e.message||e).slice(0,60)+'); tu progreso de la 1.1.2 sigue intacto';return false}
   MIG=null;PS.local='ok';
-  try{const m1=JSON.parse(localStorage.getItem(KEY1+'-sync')||'null');   // lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (mismo contenido)
-    if(isObj(m1)&&m1.confirmed===M.h1){const h=stHash(st);setMark({pending:h,confirmed:h})}}catch(e){}
+  /* D4+D5 rev2: la marca de sincronización de la 1.1.2 NO se hereda. Confirmaba el documento v1, no progress-v2, y el estado puede tener ya
+     cambios posteriores (práctica mientras la migración estaba pendiente). La marca v2 empieza vacía y solo se confirma con una escritura
+     real de progress-v2 releída del servidor */
   return true}

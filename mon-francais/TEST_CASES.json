@@ -74,12 +74,17 @@
     "d45-catalog-migration": {
       "file": "tests/d45-catalog-migration.test.js",
       "run": "node tests/d45-catalog-migration.test.js",
-      "expect": "75/75 PASS (C-01…C-12 catálogo/ids/alias; M-01…M-05 migración por 9 casos de corpus; I-01…I-13 interrupciones y fallos; X-01/X-02 reversión a la 1.1.2 congelada; A-01…A-05 cuenta; B-01…B-05 respaldos)"
+      "expect": "81/81 PASS (C-01…C-12; M-01…M-05 × 9 casos de corpus; I-01…I-15; X-01/X-02; A-01…A-08; B-01…B-05)"
     },
     "perf-budget": {
       "file": "tests/perf-budget.test.js",
       "run": "node tests/perf-budget.test.js",
       "expect": "3/3 PASS: mediana de 5 cargas con CPU ×4 ≤ 1000 ms (sin progreso, con progreso v2, primera apertura con migración)"
+    },
+    "n1": {
+      "file": "tests/run-n1.sh",
+      "run": "tests/run-n1.sh",
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador)"
     }
   },
   "cases": [
@@ -2654,7 +2659,7 @@
       "kind": "technical",
       "suite": "d45-catalog-migration",
       "status": "pass",
-      "then": "lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (misma versión): sin divergencias ni escrituras"
+      "then": "cuenta con solo el documento de la 1.1.2 ya confirmado: NO se hereda la confirmación; se escribe progress-v2 y solo entonces queda confirmado"
     },
     {
       "id": "B-01",
@@ -2746,6 +2751,48 @@
       "suite": "d45-catalog-migration",
       "status": "pass",
       "then": "el almacenamiento acepta v2 sin guardarlo (sin excepción): la verificación lo detecta, no se cierra el diario, no se declara guardado y v1 sigue intacto (también al practicar)"
+    },
+    {
+      "id": "A-06",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "si progress-v2 no se puede escribir, no aparece «sincronizado» ni se marca confirmado aunque el documento de la 1.1.2 coincida"
+    },
+    {
+      "id": "A-07",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "práctica con la migración pendiente: la marca v2 queda sin confirmar (no hereda la del v1)"
+    },
+    {
+      "id": "A-08",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración sin cambios y sin cuenta: la marca v2 no hereda la confirmación del v1"
+    },
+    {
+      "id": "I-14",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "colisión de huella en la copia alternativa: ninguna copia se sobrescribe; la nueva va a -2"
+    },
+    {
+      "id": "I-14b",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "una alternativa con exactamente ese v1 se reutiliza"
+    },
+    {
+      "id": "I-15",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "una copia descartada anterior no se sobrescribe"
     }
   ]
 }
