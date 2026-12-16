@@ -7,9 +7,9 @@
    - aproximación ('ap:…'): la leyenda única para hispanohablantes (la de la 1.1.2);
    - lexema ('lex:…'): palabras trabajadas en clase; la h (muette/aspirée) va en el lexema, no en una regla;
    - liaison ('lia:…'): por contexto (par de palabras), con clase obligatoire|facultative|interdite y fuente;
-   - tema fonético ('ptema:…'): los 8 temas de la clase del 2026-12-15, anclados en f15 (id de la 1.1.2, se conserva).
+   - tema fonético ('ptema:…'): los 8 temas de la clase del 2026-12-14 (declarados el 2026-12-15; id del registro: clase:2026-12-15), anclados en f15 (id de la 1.1.2, se conserva).
    Audio: humano = objetivo de calidad (vacío); TTS solo para práctica, nunca para evaluar. Los IPA de fonemas son BORRADOR (revisión ChatGPT). */
-const PH_SRC={clase1215:'Clase de francización del 2026-12-15 (declaración del usuario; F-17 aprobado)',hAprob:'Clasificación de las 10 palabras con H aprobada (BACKLOG F-17)',app112:'Leyenda de pronunciación de la 1.1.2'};
+const PH_SRC={clase1215:'Clase de francización del 2026-12-14 (declarada por el usuario el 2026-12-15; F-17 aprobado)',hAprob:'Clasificación de las 10 palabras con H aprobada (BACKLOG F-17)',app112:'Leyenda de pronunciación de la 1.1.2'};
 const PH_AUDIO={tts:'practice-only',human:[]};
 function PH_ALL(){const R=[],a=(id,lvl,x)=>R.push(Object.assign({id,lvl},x));
   /* aproximaciones: leyenda única (la de la 1.1.2) */
@@ -36,5 +36,5 @@ function PH_ALL(){const R=[],a=(id,lvl,x)=>R.push(Object.assign({id,lvl},x));
   [['g-dura','G dura: GA, GO, GU',['gra:g-a-o-u','phon:g']],['g-suave','G suave: GE, GI',['gra:g-e-i','phon:zh']],['gn-gu','GN, y GU delante de E/I',['gra:gn','gra:gu-e-i']],
    ['sonido-z','Sonido Z',['gra:z','gra:s-intervocalica','phon:z']],['h','H muette y H aspirée',['gra:h']],['liaison','Liaison y sus restricciones',['lia:pronombre-verbo-vocal','lia:determinante-h-aspiree']],
    ['elision','Elisión y apóstrofo',['gra:apostrofo']],['terminaciones-mudas','Terminaciones verbales mudas (-ent)',['gra:ent-verbal']]]
-   .forEach(([k,es,refs],i)=>a('ptema:'+k,'tema',{kind:'fonetica',es,refs,order:i+1,ancla:'f15',declarado:{valor:'cours',fecha:'2026-12-15'}}));
+   .forEach(([k,es,refs],i)=>a('ptema:'+k,'tema',{kind:'fonetica',es,refs,order:i+1,ancla:'f15',declarado:{valor:'cours',fecha:'2026-12-14'}}));
   return R}

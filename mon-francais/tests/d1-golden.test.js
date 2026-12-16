@@ -24,6 +24,10 @@ const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);
 const TOPICS=[...Array(27)].map((_,i)=>'tema-t'+String(i+1).padStart(2,'0'));
 const ROUTES=['labo','temario',...TOPICS,'futuro','practica','progreso'];
 const SHOTS=['labo','temario','tema-t04','practica','progreso','futuro'];
+// F2 (Crystal, 1.3.0-a): el marco de la página (barra, navegación de 5 grupos, pie) y las vistas Temario, temas y Más adelante cambian A PROPÓSITO.
+// Siguen exigiéndose: G0 (control), contenido idéntico de las vistas que F2 no reestructura (GV), interacción idéntica (GI) y
+// estado y respaldo para la 1.1.2 idénticos (GS). La comparación de capturas (GP) se retira: la sustituye tests/f2-crystal.test.js.
+const SAME=['labo','practica','progreso'];
 (async()=>{
 const b=await chromium.launch();
 async function snapshot(file,state,w){
@@ -33,7 +37,7 @@ async function snapshot(file,state,w){
   const url='file://'+file;await p.goto(url);await p.evaluate(([k,s])=>{localStorage.clear();if(s)localStorage.setItem(k,s)},[KEY,state]);
   const out={dom:{},png:{},errs};
   for(const r of ROUTES){await p.goto(url+'#'+r);await p.reload();await p.waitForTimeout(60);await p.evaluate(()=>document.fonts.ready);
-    {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());return c.innerHTML.replace(/\s+/g,' ')});
+    {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());const v=c.querySelector('#view');return v?v.innerHTML.replace(/\s+/g,' '):''});   // F2: solo el contenido de la vista (el marco cambia con Crystal)
      out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.intended5=(out.intended5||0)+(d.match(INTENDED5)||[]).length;out.dom[r]=d.replace(INTENDED,'').replace(INTENDED5,'')}
     if(SHOTS.includes(r)){await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());  // el foco automático (práctica) hace variar la captura incluso en la 1.1.2
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
@@ -76,12 +80,11 @@ for(const [g0n,g0s] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]]){cons
  ok('G0-'+g0n,nd.length===0&&x.clickErr.length===0&&x.act.lab===40&&JSON.stringify(x.labo)===JSON.stringify(y.labo)&&JSON.stringify(x.prac)===JSON.stringify(y.prac),'control ('+g0n+'): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas)'+firstDiff(x,y)+(np.length?' · capturas con ruido de renderizado en esta ejecución: '+np.join(','):' · capturas sin ruido en esta ejecución'))}
 for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])for(const w of [390,1280]){
   const a=await snapshot(OLD,state,w),c=await snapshot(NEW,state,w);
-  const dd=ROUTES.filter(r=>a.dom[r]!==c.dom[r]);
+  const dd=SAME.filter(r=>a.dom[r]!==c.dom[r]),changed=ROUTES.filter(r=>!SAME.includes(r)&&a.dom[r]!==c.dom[r]);
   const pv=ROUTES.filter(r=>/<p id="bknote">|Tu progreso se guarda en este navegador/.test(a.dom[r])).length;
   ok(`GD-${name}-${w}`,(a.intended||0)===0&&c.intended===pv&&pv>0&&(a.intended5||0)===0&&c.intended5===pv,`diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en ${c.intended||0}/${c.intended5||0} vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)`);
-  ok(`GV-${name}-${w}`,dd.length===0,`DOM idéntico en ${ROUTES.length} vistas (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):''));
-  const pd=[];for(const r of Object.keys(a.png))if(!(await sameShot(a,c,state,w,r)))pd.push(r);
-  ok(`GP-${name}-${w}`,pd.length===0,`capturas idénticas píxel a píxel en ${Object.keys(a.png).length} vistas`+(pd.length?' · difieren: '+pd.join(','):''));
+  ok(`GV-${name}-${w}`,dd.length===0,`contenido (#view) idéntico en las ${SAME.length} vistas que F2 no reestructura: ${SAME.join(', ')} (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):'')+` · reestructuradas a propósito (F2): ${changed.length}`);
+  R.push(`INFO GP-${name}-${w} comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal`);
   ok(`GI-${name}-${w}`,a.act.lab===40&&a.prac.length===24&&a.act.mode===8&&a.clickErr.length===0&&c.clickErr.length===0&&JSON.stringify(a.act)===JSON.stringify(c.act)&&JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac),`interacción idéntica: laboratorio ${a.act.lab}/40 pulsaciones; práctica ${a.act.mode} modos, ${a.prac.length} pasos (escritas ${a.act.fill}, opciones ${a.act.opt}, comprobar ${a.act.check}, siguiente ${a.act.next}); fallos de interacción ${a.clickErr.length+c.clickErr.length}`+(a.clickErr.length+c.clickErr.length?' · '+[...a.clickErr,...c.clickErr].slice(0,3).join(' | '):'')+firstDiff(a,c));
   ok(`GS-${name}-${w}`,a.state===c.state&&a.backup===c.backup&&c.lost===0,'estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)');
   ok(`GE-${name}-${w}`,a.errs.length===0&&c.errs.length===0,'sin errores de consola '+[...a.errs,...c.errs].join('|'))}

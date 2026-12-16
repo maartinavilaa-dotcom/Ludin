@@ -1,21 +1,30 @@
-</head>
 <body>
-<header class="top">
+<a class="skip" href="#view">Saltar al contenido</a>
+<header class="top glass">
   <div class="hd">
-    <a class="brand" href="#labo" aria-label="Mon Français, inicio">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><path d="M12 1.5c2.6 3 2.7 7.4 0 11.5-2.7-4.1-2.6-8.5 0-11.5z"/><path d="M11.2 13.2C8 13.4 3.8 12.3 3.3 8.6c-.2-1.6 1.6-2.4 2.7-1.2-1 1-.1 2.7 1.5 2.7 1.7 0 3.2 1.1 3.7 3.1z"/><path d="M12.8 13.2c3.2.2 7.4-.9 7.9-4.6.2-1.6-1.6-2.4-2.7-1.2 1 1 .1 2.7-1.5 2.7-1.7 0-3.2 1.1-3.7 3.1z"/><rect x="6.8" y="13.4" width="10.4" height="2" rx=".7"/><path d="M10.7 15.6h2.6c.3 2.2 1.6 3.7 3.6 4.6-2 .7-3.8.1-4.9-1.5-1.1 1.6-2.9 2.2-4.9 1.5 2-.9 3.3-2.4 3.6-4.6z"/></g></svg>
+    <a class="brand" href="#hoy" aria-label="Mon Français, inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M12 1.5c2.6 3 2.7 7.4 0 11.5-2.7-4.1-2.6-8.5 0-11.5z"/><path d="M11.2 13.2C8 13.4 3.8 12.3 3.3 8.6c-.2-1.6 1.6-2.4 2.7-1.2-1 1-.1 2.7 1.5 2.7 1.7 0 3.2 1.1 3.7 3.1z"/><path d="M12.8 13.2c3.2.2 7.4-.9 7.9-4.6.2-1.6-1.6-2.4-2.7-1.2 1 1 .1 2.7-1.5 2.7-1.7 0-3.2 1.1-3.7 3.1z"/><rect x="6.8" y="13.4" width="10.4" height="2" rx=".7"/><path d="M10.7 15.6h2.6c.3 2.2 1.6 3.7 3.6 4.6-2 .7-3.8.1-4.9-1.5-1.1 1.6-2.9 2.2-4.9 1.5 2-.9 3.3-2.4 3.6-4.6z"/></g></svg>
       <span><b>Mon Français</b><small>Mon parcours de francisation au Québec</small></span>
     </a>
     <div class="srch"><input id="q" type="search" placeholder="Buscar tema, verbo o regla…" autocomplete="off" aria-label="Buscar"><div id="sres" class="sres" hidden></div></div>
   </div>
-  <nav class="nav" id="nav" aria-label="Secciones">
-    <a href="#labo">Laboratorio</a><a href="#temario">Temario</a><a href="#practica">Práctica</a><a href="#progreso">Progreso</a><a href="#futuro">Más adelante</a>
-  </nav>
 </header>
+<nav class="nav glass" id="nav" aria-label="Secciones">
+  <a href="#hoy" data-grp="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>Aujourd’hui</span></a>
+  <a href="#temario" data-grp="parcours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5c2.5 0 3-3 6-3s3.5 3 8 3M5 4.5h4.5a2.5 2.5 0 0 1 0 5H8a2.5 2.5 0 0 0 0 5h8"/><circle cx="18.5" cy="14.5" r="1.6"/><circle cx="5" cy="4.5" r="1.6"/></svg><span>Parcours</span></a>
+  <a href="#biblio" data-grp="biblio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4v15h-4zM10 4.5h4v15h-4zM15.6 5.4l3.8-1 3.1 14.6-3.8 1z"/></svg><span>Bibliothèque</span></a>
+  <a href="#practica" data-grp="pratique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg><span>Pratique</span></a>
+  <a href="#progreso" data-grp="progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M11 16.5V7.5M15.5 16.5v-7M20 16.5V4.5"/></svg><span>Progression</span></a>
+</nav>
+<div class="shell">
+<div id="subnav" class="subnav" hidden></div>
 <main id="view"><p class="mut">Cargando Mon Français…</p></main>
 <footer>
   <div class="legend"><span class="fr">Francés</span><span class="es">Traducción</span><span class="ph">Pronunciación</span><span class="chg">Cambio gramatical</span></div>
   <div class="row">Audio: <span class="seg" id="speed"><button data-s="n">Normal</button><button data-s="s">Lento</button></span></div>
+  <div class="row">Apariencia: <span class="seg" id="uitheme" role="group" aria-label="Apariencia"><button data-ui-theme="auto">Automática</button><button data-ui-theme="light">Clara</button><button data-ui-theme="dark">Oscura</button></span></div>
+  <div class="row">Transparencia: <span class="seg" id="uitransp" role="group" aria-label="Transparencia"><button data-ui-transp="normal">Normal</button><button data-ui-transp="reduce">Reducida</button></span></div>
   <div id="sync">Progreso guardado en este navegador.</div>
 </footer>
-<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div></body>

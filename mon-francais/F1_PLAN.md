@@ -893,3 +893,28 @@ Autorizado tras la auditoría D4+D5 (2026-12-16), junto con la revisión lingü�
 - N1 en dos ejecuciones (A y B en clon limpio) más `d1-golden` y `d8911-pedagogy`.
 - Presupuesto: código +3,8 % sobre `fb581fb`; datos sin límite; gzip ≈ 94 KB.
 
+
+## 19. F2 Crystal · 1.3.0-a (2026-12-16)
+Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en privado». Bloque pedagógico 1.2.0-e **cerrado**.
+
+### 19.1 Implementado
+- **Vidrio** solo en `.top` y `.nav` (≤ 2 superficies con `backdrop-filter`); tarjetas, tablas, avisos, búsqueda y pie opacos. `@supports` sin desenfoque → fondo opaco. Transparencia reducida (preferencia o `prefers-reduced-transparency` / `prefers-contrast`) → opaco.
+- **Temas:** tokens con `[data-theme]` y `prefers-color-scheme` para Automática. Un script previo al pintado aplica `prefs.ui` sin parpadeo.
+- **Texto sobre vidrio:** siempre `--ink`; la sección activa es una cápsula opaca (`--nav-sel`). Peor caso medido: 5,39:1 (claro) y 5,48:1 (oscuro).
+- **Navegación:** 5 grupos con subsecciones (`#subnav`): ≤ 600 px barra inferior; 601–1024 px barra flotante superior; ≥ 1025 px barra lateral de 240 px. Ruta por defecto: Aujourd’hui (`#hoy`). Rutas e ids existentes conservados.
+- **Bloques** en el orden À comprendre → À mémoriser → Astuces → À pratiquer (`BLOCK_TYPES`, validado por `validateLessons`). «En pocas palabras» visible; «Para qué sirve», comparaciones y astuces extra en `details` cerrados.
+- **Estado «En cours»:** `futSt(i)` = valor guardado, si no `ref` (FST «En cours») cuando el tema figura en `CLASS_LOG`, si no el valor por defecto. Etiquetas STS / FST en el eje declarado. Nada se escribe al mostrar.
+- **Clase de fonética:** fecha corregida a 2026-12-14 (`fecha`), id bloqueado `clase:2026-12-15` intacto (`declaradoEl` 2026-12-15).
+- **Significados** (`senses.js`): campo, tipo, definición, registro, Québec, nota y temas; `validateSenses` exige definición y distinción en las identidades polisémicas. Ids `sense:<slug>:<n>` reutilizados; +17 nuevos.
+- **`prefs.ui`** (`theme` auto/light/dark, `transparency` normal/reduce) en `vState`, `repairMin` y `BACKUP_SCHEMA_V2.json`. `APP_VERSION` sigue en 1.2.0 (sin cambio de formato).
+
+### 19.2 Desviaciones declaradas
+- **Presupuesto de código** +19,5 % sobre `041fc49` (orientativo +8 %): 4 vistas nuevas (Aujourd’hui, Clases, lección, Bibliothèque), navegación adaptable y CSS reescrito. El contenido de la lección se movió a datos (`lessons-f2.js`). gzip 108 738 B ≤ 256 000 B.
+- **`d1-golden`:** GP (DOM completo frente a la 1.1.2) retirado; GV compara solo `#view` en labo, práctica y progreso. G0, GD, GI y GS siguen.
+- Fórmulas: un «!» dentro de una pieza marca solo esa palabra en rojo (en la 1.1.2 aparecía literal).
+- Contenido de `lec-fppc` y definiciones de significados: borrador de Claude, **pendiente de revisión de ChatGPT**.
+
+### 19.3 Pruebas
+- `f2-crystal` 37/37 (C-01…C-25, a 390 / 820 / 1280 px, claro y oscuro), con contraste en `tests/results/f2-contraste.json` y 49 capturas a escala 2.
+- N1 en dos ejecuciones (A en el repositorio, B en clon limpio).
+- No superado (pendiente): N3 en Safari / iPad / iPhone / VoiceOver, AI-01b real, etiqueta remota `v1.1.2`, garantías D6, R-06, R-07.

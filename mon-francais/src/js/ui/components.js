@@ -1,5 +1,6 @@
 /* ============ componentes ============ */
-function formulaHtml(f){return '<div class="formula">'+f.split('||').map(r=>'<div class="frow">'+r.trim().split(' + ').map((p,i)=>(i?'<span class="fop">+</span>':'')+(p.startsWith('!')?'<span class="fbox c">'+p.slice(1)+'</span>':'<span class="fbox">'+p+'</span>')).join('')+'</div>').join('')+'</div>'}
+/* F2: «!» dentro de una pieza (le = !au) marca en rojo solo la forma que cambia; la 1.1.2 lo mostraba literal */
+function formulaHtml(f){return '<div class="formula">'+f.split('||').map(r=>'<div class="frow">'+r.trim().split(' + ').map((p,i)=>(i?'<span class="fop">+</span>':'')+(p.startsWith('!')?'<span class="fbox c">'+p.slice(1)+'</span>':'<span class="fbox">'+p.replace(/!(\S+)/g,'<b class="chg">$1</b>')+'</span>')).join('')+'</div>').join('')+'</div>'}
 function conjTable(ck,tense,hp){
   let rows;
   if(ck==='faut')rows=[['il','faut','fo','hay que'],['il','faudrait','fodré','habría que']].map(r=>`<tr class="${(tense==='cond')===(r[1]==='faudrait')?'hl':''}"><td class="fr">${r[0]}</td><td class="fr"><b>${r[1]}</b></td><td class="ph">il ${r[2]}</td><td class="es">${r[3]}</td></tr>`);

@@ -620,6 +620,25 @@
          "minimum": 0
         }
        }
+      },
+      "ui": {
+       "type": "object",
+       "description": "Apariencia (F2 Crystal, D7). Campos ausentes = valores por defecto (theme auto, transparency normal). La 1.1.2 lo ignora (prefs admite campos adicionales).",
+       "properties": {
+        "theme": {
+         "enum": [
+          "auto",
+          "light",
+          "dark"
+         ]
+        },
+        "transparency": {
+         "enum": [
+          "normal",
+          "reduce"
+         ]
+        }
+       }
       }
      }
     },

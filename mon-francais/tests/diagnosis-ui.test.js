@@ -3,7 +3,8 @@ const {chromium}=require('playwright');
 (async()=>{
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
-await p.goto(__APP+'');await p.waitForTimeout(400);
+await p.goto(__APP+'#labo');   // F2: la portada es Aujourd’hui; el laboratorio está en Pratique › Laboratorio
+await p.waitForTimeout(400);
 const d=await p.evaluate(()=>{const M=window.__mf;const T=(o,u)=>{const b=M.build(o);const it={o,ans:b.fr,acc:[b.fr],isFr:true};const r=M.checkText(u,it);return u+' -> '+(r.ok?'OK':'NO')+(r.warn?' [warn]':'')+' | '+(r.good||[]).join('; ').replace(/<[^>]+>/g,'')+' || '+(r.bad||[]).map(x=>x.tag+': '+x.m.replace(/<[^>]+>/g,'')).join('; ')};
  const o={verb:'parler',pron:'je',modal:'pouvoir',tense:'pres',neg:false,q:null,ci:0};
  return [T(o,'Je peux de parler français.'),T(o,'Je peut parler français.'),T(o,'je peux parler francais'),T(o,'Je peux parler français'),T({...o,neg:true},'Je ne peux parler pas français.'),T({...o,tense:'cond'},'Je peux parler français.'),T({...o,pron:'on'},'On pouvons parler français.'),

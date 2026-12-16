@@ -376,11 +376,11 @@ q:[{q:"Je reste à la maison ___ je suis malade.",o:["mais","parce que","donc"],
 TOPICS.forEach(t=>{if(!t.voc&&t.tb&&t.tb.r&&t.tb.k&&t.tb.k[0]==='fr'&&t.tb.k[1]==='es')t.voc=t.tb.r.map(r=>[strip(r[0]),strip(r[1])]);
   if(t.id==='t24')t.voc=t.tb.r.flatMap(r=>[[r[0],r[1]],[r[2],r[3]]]);if(t.id==='t25')t.voc=t.tb.r.map(r=>[r[0],r[2]])});
 const TBY=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
-const STS=[['est','Estudiado'],['apr','En aprendizaje'],['pen','Pendiente'],['dom','Dominado']];
+const STS=[['est','Étudié'],['apr','En cours'],['pen','Non étudié'],['dom','Dominado (declarado)']];   // F2: etiquetas del eje declarado (D9); los valores guardados no cambian
 const FUT=[
 ['Futur proche','Je vais parler.','Voy a hablar.','aller conjugado + infinitivo. Para planes cercanos.','pend'],
 ['Passé récent','Je viens de parler.','Acabo de hablar.','venir de + infinitivo. Algo que acaba de pasar.','conf'],
-['Présent progressif','Je suis en train de parler.','Estoy hablando.','être en train de + infinitivo. Acción en curso.','conf'],
+['Présent continu','Je suis en train de parler.','Estoy hablando.','être en train de + infinitivo. Acción en curso.','conf'],
 ['Passé composé',"J'ai parlé.",'Hablé / He hablado.','avoir o être + participio pasado.','pend'],
 ['Auxiliaires au passé composé',"Je suis allée. / J'ai mangé.",'Fui. / Comí.','être con verbos de movimiento y pronominales; avoir con el resto.','pend'],
 ['Participes passés','parlé, fini, pris','hablado, terminado, tomado','-er → -é; -ir → -i; irregulares: pris, fait, eu, été.','pend'],
@@ -394,7 +394,7 @@ const FUT=[
 ['Conjonctions','mais, parce que, donc, et, ou','pero, porque, entonces, y, o','Unen ideas: Je reste parce que je suis malade.','ref'],
 ['Verbes pronominaux',"Je me lève. / Je m'habille.",'Me levanto. / Me visto.','Pronombre reflexivo (me, te, se, nous, vous, se) + verbo.','ref'],
 ['Phonétique','les‿amis, bon, pain, ils parlent','—','Liaison, vocales nasales y letras finales mudas.','ref']];
-const FST=[['pend','Pendiente'],['conf','Por confirmar'],['ref','Reforzar'],['est','Estudiado']];
+const FST=[['pend','Non étudié'],['conf','En cours (por confirmar)'],['ref','En cours'],['est','Étudié']];   // F2: eje declarado; valores sin cambio
 const TAGS={'modal-de':["No añadir «de» entre el modal y el infinitivo",'t11','modal'],'inf':['Infinitivo después del modal','t11','modal'],'neg-place':['Colocar ne… pas alrededor del verbo conjugado','t12','neg'],'neg-de':['un / une / du → de en negativo','t12','neg'],'pres-cond':['Distinguir presente y condicional','t09','cond'],'conj':['Conjugar con la persona correcta','t06','modal'],'on':['on se conjuga como il','t01','on'],'ec':['Preguntas con est-ce que','t13','q'],'elision':["Elisión: j', n', qu'",'t01','q'],'imp':['Imperativo (sin sujeto, tu sin -s)','t10','imp'],'order':['Orden de las palabras','t01','all'],'tense-id':['Reconocer el tiempo o el modo','t09','cond'],'form-id':['Reconocer afirmativa / negativa / interrogativa','t13','q'],'cer-ger':['Verbos en -cer / -ger','t07','cer-ger'],'qword':['Palabras interrogativas','t14','qword'],'trad':['Traducción al español','t27','all'],'vocab':['Vocabulario','t24','all'],'accent':['Acentos','t27','all'],'faut':['il faut / il ne faut pas','t17','faut']};
 
 const FTAG={modal:'conj',cond:'pres-cond',neg:'neg-place',q:'ec',qword:'qword',on:'on',imp:'imp',faut:'faut','etre-avoir':'conj','cer-ger':'cer-ger',pres:'conj'};

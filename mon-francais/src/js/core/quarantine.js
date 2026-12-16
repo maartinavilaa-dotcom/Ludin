@@ -123,6 +123,8 @@ function repairMin(j,rawForMsg,VS){const VAL=VS||validateState,v2=VAL===validate
   if('slow' in P&&typeof P.slow!=='boolean'){ch('prefs.slow',P.slow,undefined,'descartado');delete P.slow}
   if('lab' in P){if(!isObj(P.lab)){ch('prefs.lab',P.lab,undefined,'descartado');delete P.lab}
     else for(const[k,v]of Object.entries(P.lab))if(!okIn({prefs:{lab:{[k]:v}}})){ch('prefs.lab.'+k,v,undefined,'descartado');delete P.lab[k]}}
+  if('ui' in P){if(!isObj(P.ui)){ch('prefs.ui',P.ui,undefined,'descartado');delete P.ui}
+    else for(const[k,v]of Object.entries(P.ui))if(!okIn({prefs:{ui:{[k]:v}}})){ch('prefs.ui.'+k,v,undefined,'descartado');delete P.ui[k]}}
   if(VAL(d).length){ch('(todo)',j,undefined,'sin reparación automática (no se pudo reparar por partes)');return{state:null,changes:C}}
   return{state:d,changes:C}}
 /* carga estricta del progreso local: válido → tal cual (como la 1.1.2); dañado → cuarentena + reparación PROPUESTA en memoria */

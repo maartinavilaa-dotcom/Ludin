@@ -1,13 +1,16 @@
 /* ============ navegación ============ */
 function route(){
-  const h=(location.hash||'#labo').slice(1);
-  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('tema-')&&a.getAttribute('href')==='#temario')));
+  const h=(location.hash||'#hoy').slice(1);navSync(h);   // F2: 5 grupos (Aujourd'hui · Parcours · Bibliothèque · Pratique · Progression); las rutas de la 1.1.2 se conservan
   if(h.startsWith('tema-'))renderTopic(h.slice(5));
   else if(h==='temario')renderTemario();
   else if(h==='practica')renderPractice();
   else if(h==='progreso')renderProgress();
   else if(h==='futuro')renderFuture();
-  else renderLab();
+  else if(h==='labo')renderLab();
+  else if(h==='clases')renderClases();
+  else if(h==='lec-fppc')renderLesson();
+  else if(h.startsWith('biblio'))renderBiblio(h.slice(7));
+  else{if(h!=='hoy')navSync('hoy');renderHoy()}
 }
 function goPractice(f,mode){P.focus=f||'auto';P.mode=mode||(['recog','conj','transform','translate','fix','order','mix'].includes(P.mode)?P.mode:'transform');P.sess={ok:0,n:0};if(location.hash==='#practica')renderPractice();else location.hash='practica';window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -49,10 +52,10 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('.srch'))$('#sres').hidden=true;
 });
 document.addEventListener('change',e=>{
-  const s=e.target.closest('select[data-st]');if(s){st.status[s.dataset.st]=s.value;s.dataset.v=s.value;save();toast('Estado actualizado: '+STS.find(x=>x[0]===s.value)[1]+'.');if(location.hash==='#temario')renderTemario();return}
+  const s=e.target.closest('select[data-st]');if(s){st.status[s.dataset.st]=s.value;s.dataset.v=s.value;save();toast('Estado actualizado: '+STS.find(x=>x[0]===s.value)[1]+'.');if(location.hash==='#temario')renderTemario();return}   // etiquetas del eje declarado (D9)
   const f=e.target.closest('select[data-fst]');if(f){st.future[f.dataset.fst]=f.value;f.dataset.v=f.value;save();return}
 });
 $('#q').addEventListener('input',e=>{const R=search(e.target.value),b=$('#sres');if(!e.target.value.trim()){b.hidden=true;return}b.innerHTML=R.length?R.map(r=>`<button ${r.lab?`data-lab="${r.lab}"`:`data-h="${esc(r.h)}"`}>${esc(r.t)}<small>${esc(r.s)}</small></button>`).join(''):'<p class="mut" style="padding:8px;margin:0">Sin resultados. Prueba con «pouvoir», «négation» o «de».</p>';b.hidden=false});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sres').hidden=true}if(e.key==='Enter'){const f=$('#sres button');if(f)f.click()}});
-function updSpeed(){$$('#speed [data-s]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='s')===!!st.prefs.slow))}
+function updSpeed(){$$('#speed [data-s]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='s')===!!st.prefs.slow));applyUi()}   // F2: también la apariencia (tras restaurar o sincronizar)
 updSpeed();route();

@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), documented_weakness (comportamiento real aceptado hasta F1; la prueba confirma que ocurre), known_bug (error; la suite lo reproduce o está pendiente), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
   "suites": {
     "phase0-backup-export": {
@@ -14,7 +14,7 @@
     "diagnosis-ui": {
       "file": "tests/diagnosis-ui.test.js",
       "run": "node tests/diagnosis-ui.test.js",
-      "expect": "13 PASS (DG-01…DG-13), errors [], scrollWidth 390 en móvil"
+      "expect": "13 PASS (DG-01…DG-13), errors [], scrollWidth 390 en móvil · desde 1.3.0-a abre #labo explícitamente (la ruta por defecto es Aujourd’hui)"
     },
     "phase0-compat": {
       "file": "tests/phase0-compat.test.js",
@@ -44,12 +44,12 @@
     "build-check": {
       "file": "build/build.mjs",
       "run": "npm ci && node build/build.mjs --check",
-      "expect": "6/6 PASS (BD-01…BD-06): BD-03 gzip ≤ 256000 B bloqueante y código +8 % orientativo; BD-06 lista declarada 1.2.0-d"
+      "expect": "6/6 PASS (BD-01…BD-06): BD-03 gzip ≤ 256000 B bloqueante y código +8 % orientativo (1.3.0-a: +19,5 %, justificado en la evidencia); BD-06 lista declarada 1.3.0-a"
     },
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
-      "expect": "26/26 PASS (la 1.1.2 congelada frente a la actual; GS compara el formato 1 con «Exportar para 1.1.2»)"
+      "expect": "22/22 PASS desde 1.3.0-a (F2): G0, GD, GI y GS se mantienen; GV compara solo #view en labo, practica y progreso (vistas sin rediseño de contenido); GP (DOM completo) retirado por el rediseño Crystal y listado como INFO"
     },
     "ai01-persistence": {
       "file": "tests/ai01-persistence.test.js",
@@ -84,12 +84,17 @@
     "n1": {
       "file": "tests/run-n1.sh",
       "run": "tests/run-n1.sh",
-      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden"
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal"
     },
     "d8911-pedagogy": {
       "file": "tests/d8911-pedagogy.test.js",
       "run": "node tests/d8911-pedagogy.test.js",
-      "expect": "26/26 PASS (L-01…L-08 revisión lingüística; P-01…P-06 D8; E-01…E-05 D11; D-01…D-06 D9; U-01)"
+      "expect": "26/26 PASS (L-01…L-08 revisión lingüística; P-01…P-06 D8; E-01…E-05 D11; D-01…D-06 D9; U-01) · L-01 y L-08 ajustados en 1.3.0-a"
+    },
+    "f2-crystal": {
+      "file": "tests/f2-crystal.test.js",
+      "run": "node tests/f2-crystal.test.js (SHOTS=<dir> genera además las capturas)",
+      "expect": "37/37 PASS (C-01…C-25; C-02…C-06 a 390, 820 y 1280 px)"
     }
   },
   "cases": [
@@ -2804,7 +2809,7 @@
       "kind": "linguistic",
       "suite": "d8911-pedagogy",
       "status": "pass",
-      "then": "«il faut»: expresión válida reutilizable (una identidad ling:il-faut ligada a falloir, un significado) en dos contextos pedagógicos distintos (t16, t17) que siguen siendo elementos separados"
+      "then": "«il faut»: expresión válida reutilizable (una identidad ling:il-faut ligada a falloir) en dos contextos pedagógicos distintos (t16, t17) que siguen siendo elementos separados y comparten el significado de obligación general (desde 1.3.0-a la identidad puede tener ≥ 1 significados)"
     },
     {
       "id": "L-02",
@@ -2853,7 +2858,7 @@
       "kind": "linguistic",
       "suite": "d8911-pedagogy",
       "status": "pass",
-      "then": "ids.lock.json registra los 495 ids nuevos (1.2.0-e) sin cambiar ninguno anterior; catálogo = lock (1119)"
+      "then": "ids.lock.json registra los ids nuevos (495 en 1.2.0-e, 17 significados en 1.3.0-a) sin cambiar ninguno anterior; catálogo = lock (1136)"
     },
     {
       "id": "P-01",
@@ -2980,6 +2985,265 @@
       "suite": "d8911-pedagogy",
       "status": "pass",
       "then": "sin errores de página"
+    },
+    {
+      "id": "F2-C-01-light",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "contraste ≥ 4,5:1 (texto normal) en 24 pares del tema claro: texto, colores pedagógicos y estados sobre tarjetas opacas, y navegación sobre el vidrio con fondo blanco, negro o el de la app"
+    },
+    {
+      "id": "F2-C-01-dark",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "contraste ≥ 4,5:1 (texto normal) en 24 pares del tema oscuro: texto, colores pedagógicos y estados sobre tarjetas opacas, y navegación sobre el vidrio con fondo blanco, negro o el de la app"
+    },
+    {
+      "id": "F2-C-02-390",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 390px"
+    },
+    {
+      "id": "F2-C-03-390",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin estética de libreta: ningún fondo con renglones (repeating-linear-gradient) en 40 vistas a 390px"
+    },
+    {
+      "id": "F2-C-04-390",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin desbordes horizontales en 40 vistas a 390px"
+    },
+    {
+      "id": "F2-C-05-390",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "objetivos táctiles ≥ 44 px (navegación, subsecciones, pie, botones, chips, selectores, opciones y desplegables) a 390px"
+    },
+    {
+      "id": "F2-C-06-390",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin peticiones externas (fuentes del sistema, sin Google Fonts) y sin errores de JavaScript a 390px"
+    },
+    {
+      "id": "F2-C-02-820",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 820px"
+    },
+    {
+      "id": "F2-C-03-820",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin estética de libreta: ningún fondo con renglones (repeating-linear-gradient) en 40 vistas a 820px"
+    },
+    {
+      "id": "F2-C-04-820",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin desbordes horizontales en 40 vistas a 820px"
+    },
+    {
+      "id": "F2-C-05-820",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "objetivos táctiles ≥ 44 px (navegación, subsecciones, pie, botones, chips, selectores, opciones y desplegables) a 820px"
+    },
+    {
+      "id": "F2-C-06-820",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin peticiones externas (fuentes del sistema, sin Google Fonts) y sin errores de JavaScript a 820px"
+    },
+    {
+      "id": "F2-C-02-1280",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 1280px"
+    },
+    {
+      "id": "F2-C-03-1280",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin estética de libreta: ningún fondo con renglones (repeating-linear-gradient) en 40 vistas a 1280px"
+    },
+    {
+      "id": "F2-C-04-1280",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin desbordes horizontales en 40 vistas a 1280px"
+    },
+    {
+      "id": "F2-C-05-1280",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "objetivos táctiles ≥ 44 px (navegación, subsecciones, pie, botones, chips, selectores, opciones y desplegables) a 1280px"
+    },
+    {
+      "id": "F2-C-06-1280",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin peticiones externas (fuentes del sistema, sin Google Fonts) y sin errores de JavaScript a 1280px"
+    },
+    {
+      "id": "F2-C-07",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "5 grupos (Aujourd’hui"
+    },
+    {
+      "id": "F2-C-08",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "diseño adaptable: iPhone (390) barra inferior flotante; iPad (820) barra flotante arriba y centrada; escritorio (1280) barra lateral fija"
+    },
+    {
+      "id": "F2-C-09",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "modo automático sigue al sistema (oscuro → superficie #1c1c1e) y «Clara» lo fija (superficie blanca)"
+    },
+    {
+      "id": "F2-C-10",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "«Transparencia: Reducida» vuelve opaca la navegación (sin desenfoque; fondo rgb(255, 255, 255))"
+    },
+    {
+      "id": "F2-C-11",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "apariencia guardada en prefs.ui y aplicada tras recargar (antes del primer pintado); el estado sigue siendo válido"
+    },
+    {
+      "id": "F2-C-12",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "la apariencia viaja en la copia (formato 2 y «Exportar para 1.1.2», válida para la 1.1.2) y al restaurar se aplica la de la copia"
+    },
+    {
+      "id": "F2-C-13",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "prefs.ui no válido: la validación lo detecta y la reparación descarta solo ese campo"
+    },
+    {
+      "id": "F2-C-14",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "movimiento reducido sin transiciones (0s); el primer Tab muestra «Saltar al contenido»; foco visible (contorno solid) en la navegación"
+    },
+    {
+      "id": "F2-C-15",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "impresión editorial: sin navegación, sin sombras ni degradados, sin ejercicios interactivos"
+    },
+    {
+      "id": "F2-C-16",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "los 27 temas y la lección de clase siguen el orden À comprendre → À mémoriser → Astuces → À pratiquer, con «En pocas palabras» visible, 68 explicaciones desplegables cerradas al abrir y 89 ejercicios «¿Qué está mal?» (la forma incorrecta solo como ejercicio, corrección desplegable); el esquema D9 valida el nuevo orden"
+    },
+    {
+      "id": "F2-C-17",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "contraprueba: una lección con À pratiquer antes de À mémoriser no valida"
+    },
+    {
+      "id": "F2-C-18b",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "progreso existente respetado: con f0 = Étudié y f2 = ref ya guardados (ejemplo anonimizado), se muestran esos valores, sin insignia de clase"
+    },
+    {
+      "id": "F2-C-18",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "recorrer las 40 vistas no escribe nada en el progreso (byte a byte)"
+    },
+    {
+      "id": "F2-C-19",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin elección guardada: futur proche y présent continu (clase del 12-16-2026) y los 8 temas fonéticos (clase del 12-14-2026) aparecen «En cours» en Aujourd’hui, Parcours y Bibliothèque; eje declarado = cours con fuente en el registro de clase"
+    },
+    {
+      "id": "F2-C-20",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "la elección guardada manda sobre el registro de clase (f0 = Étudié, sin insignia) y no se escribe nada en f2"
+    },
+    {
+      "id": "F2-C-21",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "los ejercicios de la lección cuentan en f0 / f2 (acierto y error), el error suma a una etiqueta existente (elision) y el estado sigue válido en v2 y exportado para la 1.1.2"
+    },
+    {
+      "id": "F2-C-22",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "sin errores de JavaScript en el recorrido"
+    },
+    {
+      "id": "F2-C-23",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "176 significados con campo y tipo semánticos (14 campos), 79 con definición, 16 identidades polisémicas con sentidos distintos, 20 propios de Québec; alors ≠ donc aunque ambos se traducen «entonces»; il ne faut pas lleva el falso amigo; validateSenses sin errores; todos los ids en ids.lock.json"
+    },
+    {
+      "id": "F2-C-24",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "Bibliothèque › Vocabulaire agrupa por campo semántico (14 grupos) y muestra definiciones, marcas de Québec (20) y falsos amigos (1)"
+    },
+    {
+      "id": "F2-C-25",
+      "kind": "technical",
+      "suite": "f2-crystal",
+      "status": "pass",
+      "then": "la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y sin perder datos (la reversión sigue siendo posible)"
     }
   ]
 }

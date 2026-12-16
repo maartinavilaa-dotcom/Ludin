@@ -2,7 +2,7 @@
  "note": "Ids permanentes de Mon Français. Generado una vez desde la 1.1.2 congelada (5de0ba8) por build/gen-catalog-d4.mjs. Nunca se borra ni se cambia un id o un alias; solo se añaden.",
  "generatedFrom": "5de0ba85c78254e378d41a02f71ed2ce9c7d0d54",
  "counts": {
-  "ids": 1119,
+  "ids": 1136,
   "aliases": 328,
   "cards": 327
  },
@@ -4482,6 +4482,74 @@
   "lec:futur-proche-present-continu": {
    "lvl": "leccion",
    "since": "1.2.0-e"
+  },
+  "sense:on:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:vous:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:il-y-a:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:il-faut:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:devoir:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:pouvoir:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:pouvoir:3": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:dans:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:a-gauche-de-a-droite-de:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:chez:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:j-ai-faim-soif:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:j-ai-froid-chaud:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:bonjour-bonsoir:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:salut:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:allo:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:excusez-moi-pardon:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
+  },
+  "sense:bienvenue:2": {
+   "lvl": "significado",
+   "since": "1.3.0-a"
   }
  },
  "aliases": {

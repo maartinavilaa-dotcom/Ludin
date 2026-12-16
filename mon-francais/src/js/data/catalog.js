@@ -41,11 +41,11 @@ function catalog(){const C=[],by={},it=(id,lvl,x)=>{const r=Object.assign({id,lv
     if(!by[el])it(el,'elemento',{kind:c.k,topic:c.t,lex:c.k==='conj'?el.split(':')[1]:null,ling:null,ctx:c.k==='conj'?{topic:null,rol:'conjugacion'}:null});
     it(c.id,'tarjeta',{kind:c.k,el,topic:c.t})});
   const ling=(text,kind)=>{const k=lslug(text),id='ling:'+k;return by[id]||it(id,'identidad',{text:strip(text).trim(),kind,valid:true,lex:LING_LEX[k]||null})};
-  const nsense={};
-  TOPICS.forEach(t=>{(t.voc||[]).forEach(v=>{const e=by['voc:'+t.id+':'+(CAT_VOC[t.id]||{})[v[0]]];if(!e)return;const L=ling(v[0],'voc'),es=strip(v[1]||'');
-      let sid=Object.keys(nsense).find(k=>nsense[k].ling===L.id&&nsense[k].es===es);
-      if(!sid){const n=C.filter(x=>x.lvl==='significado'&&x.ling===L.id).length+1;sid='sense:'+L.id.slice(5)+':'+n;nsense[sid]={ling:L.id,es};it(sid,'significado',{ling:L.id,es})}
-      Object.assign(e,{ling:L.id,sense:sid,lex:L.lex||e.lex,ctx:{topic:t.id,rol:'vocabulario'}})});
+  /* F2: significados SEMÁNTICOS (senses.js): unidades de sentido con campo, tipo y definición; la traducción es un dato más */
+  TOPICS.forEach(t=>{(t.voc||[]).forEach(v=>{const e=by['voc:'+t.id+':'+(CAT_VOC[t.id]||{})[v[0]]];if(!e)return;const L=ling(v[0],'voc'),sl=L.id.slice(5);
+      const S=semOf(sl,t.id,strip(v[1]||'')).map((x,i)=>by['sense:'+sl+':'+(i+1)]||it('sense:'+sl+':'+(i+1),'significado',Object.assign({ling:L.id},x)));
+      const u=S.filter(x=>x.temas&&x.temas.includes(t.id)),use=u.length?u:[S[0]];   // sentidos que el elemento usa en ESTE tema
+      Object.assign(e,{ling:L.id,sense:use[0].id,senses:use.map(x=>x.id),lex:L.lex||e.lex,ctx:{topic:t.id,rol:'vocabulario'}})});
     (t.e||[]).forEach(r=>{const e=by['rule:'+t.id+':'+(CAT_RULE[t.id]||{})[r[0]]];if(!e)return;const L=ling(r[1],'frase');
       Object.assign(e,{ling:L.id,ctx:{topic:t.id,rol:'correccion',incorrecta:r[0],explicacion:r[2]||''}})})});
   (typeof PH_ALL==='function'?PH_ALL():[]).forEach(x=>it(x.id,x.lvl,x));

@@ -5,6 +5,7 @@ function isObj(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
 function isInt(x){return Number.isInteger(x)&&x>=0}
 function validateV1(d){return vState(d,1)}
 function validateState(d){return vState(d,2)}
+const UI_THEMES=['auto','light','dark'],UI_TRANSP=['normal','reduce'];
 const CARD_ID=/^card:[a-z]+:[a-z0-9:-]+$/;
 function vState(d,ver){
   const E=[],e=(p,m)=>{if(E.length<40)E.push(p+': '+m)};
@@ -43,7 +44,9 @@ function vState(d,ver){
       const en=(k,a)=>{if(k in L&&!a.includes(L[k]))e('prefs.lab.'+k,'valor no válido')};
       en('pron',['je','tu','il','elle','on','nous','vous','ils','elles']);en('verb',Object.keys(V));en('modal',['','pouvoir','vouloir','devoir',ver===2?'falloir':'faut']);en('tense',['pres','cond','imp']);en('qt',['ec','int','inv']);
       for(const k of ['neg','q'])if(k in L&&typeof L[k]!=='boolean')e('prefs.lab.'+k,'debe ser verdadero o falso');
-      if('ci' in L&&!isInt(L.ci))e('prefs.lab.ci','debe ser un entero ≥ 0')}}}
+      if('ci' in L&&!isInt(L.ci))e('prefs.lab.ci','debe ser un entero ≥ 0')}}
+    if('ui' in P){const U=P.ui;if(!isObj(U))e('prefs.ui','no es un objeto');   // F2 · D7: apariencia (Crystal); campos ausentes = valores por defecto
+      else{if('theme' in U&&!UI_THEMES.includes(U.theme))e('prefs.ui.theme','valor no válido');if('transparency' in U&&!UI_TRANSP.includes(U.transparency))e('prefs.ui.transparency','valor no válido')}}}
   return E;
 }
 /* lectura de un respaldo pegado: no modifica nada; devuelve {data (siempre v2),kind,v1} o {errors}. D5: acepta formato 1 (se migra) y 2; rechaza versiones futuras */

@@ -269,7 +269,13 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Revisión lingüística pendiente (ChatGPT):** candidatos con el mismo texto en temas distintos, no fusionados: `il faut` (t16/t17), `je suis faim` (t02/t21), `je ne peux parler pas` (t11/t12).
 - Hallazgo: defecto latente de la 1.1.2 con un verbo modal guardado como verbo del laboratorio; corregido solo en ejecución (§17.4).
 
-**Bloque pedagógico F1 (1.2.0-e, 2026-12-16):** D8 + D9 + D11 y revisión lingüística, en el entorno privado (`F1_PLAN.md` §18); detenido para auditoría.
+**Bloque pedagógico F1 (1.2.0-e, 2026-12-16):** D8 + D9 + D11 y revisión lingüística (`F1_PLAN.md` §18). **Aprobado y cerrado (2026-12-16).**
+
+**F2 Crystal (1.3.0-a, 2026-12-16):** implementado en el entorno privado (`F1_PLAN.md` §19); detenido para auditoría.
+- Pendiente de F2 (no implementado): lecciones de fonética con control del usuario (F-17), selector A4/Carta de impresión (C-1 / F-05), corrección de errores A1 (B-01…B-09), lecciones que faltan (F-08, F-09, F-14), auditoría de los 27 temas (F-10, F-15).
+- Pendiente de validación real (N3, no superado): Safari iOS/iPadOS, VoiceOver, safe-area y vidrio en dispositivo.
+- **Variedad del español (contenido de los temas, sin tocar en 1.3.0-a):** quedan formas peninsulares que deben pasar a México/Latinoamérica: «el móvil», «el coche», «vosotros», «bolígrafo», formas como «habláis», la referencia a «la ll rioplatense».
+- **Validación ChatGPT pendiente:** contenido de la lección `lec-fppc` (aproximaciones, fichas, ejercicios), significados y definiciones de `senses.js`, IPA, `DECL_OF`, categorías de error.
 
 ### Revisión lingüística (ChatGPT, 2026-12-16) → aplicada en el catálogo (ids y progreso intactos)
 - **il faut:** expresión válida reutilizable → una identidad `ling:il-faut` (lexema `falloir`) usada en dos contextos pedagógicos (t16, t17), que siguen siendo elementos distintos.

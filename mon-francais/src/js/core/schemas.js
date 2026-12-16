@@ -17,6 +17,21 @@ function validatePhon(R,audio){const E=[],ids=new Set();
     if(lvl==='tema')(x.refs||[]).forEach(r=>{if(!ids.has(r))E.push(x.id+': referencia inexistente '+r)})}
   if(audio&&audio.tts!=='practice-only')E.push('el TTS solo puede ser de práctica');
   return E}
+/* F2 · significados semánticos: campo y tipo siempre; definición en los polisémicos, en los propios de Québec y en los falsos amigos;
+   sentidos distintos de una identidad = claves y definiciones distintas; cada sentido usado por un elemento existe y es de su identidad */
+function validateSenses(C){const E=[],by={},per={};C.forEach(x=>by[x.id]=x);
+  C.filter(x=>x.lvl==='significado').forEach(s=>{(per[s.ling]=per[s.ling]||[]).push(s);
+    if(!s.campo||!s.tipo)E.push(s.id+': sin campo o tipo semántico');
+    if((s.qc||s.nota)&&!s.def)E.push(s.id+': sentido de Québec o con falso amigo sin definición');
+    if(!/^sense:[a-z0-9-]+:[1-9]\d*$/.test(s.id))E.push(s.id+': id no válido')});
+  for(const[l,S]of Object.entries(per)){if(S.length<2)continue;
+    if(S.some(s=>!s.def))E.push(l+': identidad con varios sentidos y alguno sin definición');
+    if(new Set(S.map(s=>s.k)).size!==S.length)E.push(l+': claves de sentido repetidas');
+    if(new Set(S.map(s=>s.def)).size!==S.length)E.push(l+': definiciones repetidas (no se distinguen)')}
+  C.filter(x=>x.lvl==='elemento'&&x.kind==='voc').forEach(e=>(e.senses||[e.sense]).forEach(id=>{const s=by[id];
+    if(!s||s.lvl!=='significado'||s.ling!==e.ling)E.push(e.id+': sentido '+id+' inexistente o de otra identidad');
+    else if(s.temas&&!s.temas.includes(e.ctx.topic))E.push(e.id+': el sentido '+id+' no se usa en '+e.ctx.topic)}));
+  return E}
 /* ningún ejercicio con audio TTS puede evaluar pronunciación */
 const validateExerciseAudio=X=>X.filter(x=>x.audio==='tts'&&x.evaluates==='pronunciation').map(x=>(x.id||'ejercicio')+': el TTS no evalúa la pronunciación');
 function validateErrors(R,tags){const E=[],ids=new Set();
@@ -37,6 +52,8 @@ function validateLessons(L,known){const E=[],has=id=>known.has(id);
     if(!(l.objectives||[]).length)E.push(l.id+': sin objetivos');
     (l.topics||[]).concat(l.prerequisites||[],l.exercises||[]).forEach(r=>{if(!has(r))E.push(l.id+': referencia inexistente '+r)});
     const bo=(l.blocks||[]).map(b=>b.order);if(new Set(bo).size!==bo.length||bo.some(o=>!Number.isInteger(o)))E.push(l.id+': orden de bloques ausente o repetido');
+    {const K=Object.keys(BLOCK_TYPES),seq=(l.blocks||[]).slice().sort((x,y)=>x.order-y.order).map(b=>K.indexOf(b.type));   // F2: À comprendre → À mémoriser → Astuces → À pratiquer
+     if(seq.some((v,i)=>i&&v<=seq[i-1]))E.push(l.id+': los bloques no siguen el orden À comprendre → À mémoriser → Astuces → À pratiquer')}
     for(const b of l.blocks||[]){if(!BLOCK_TYPES[b.type])E.push(l.id+': tipo de bloque no válido '+b.type);
       (b.items||[]).concat(b.tecnicas||[]).forEach(r=>{if(typeof r!=='string')E.push(l.id+': '+b.type+' contiene una copia, no una referencia');else if(!has(r))E.push(l.id+': '+b.type+' referencia inexistente '+r)})}
     ((l.printable||{}).blocks||[]).forEach(t=>{if(!(l.blocks||[]).some(b=>b.type===t))E.push(l.id+': bloque imprimible inexistente '+t)})}

@@ -21,8 +21,8 @@ await guard('L',async()=>{
      wrongAsLing:g('ling:je-suis-faim')||g('ling:je-ne-peux-parler-pas'),
      rules:C.filter(c=>c.lvl==='elemento'&&c.kind==='rule').every(c=>c.ctx&&c.ctx.rol==='correccion'&&c.ctx.incorrecta&&c.ling),
      cards:C.filter(c=>c.lvl==='tarjeta').map(c=>c.id),val:window.__mf.ped.validateCatalogLing(C)}});
- ok('L-01',r.f16&&r.f17&&r.f16.id!==r.f17.id&&r.f16.ling==='ling:il-faut'&&r.f17.ling==='ling:il-faut'&&r.lf.valid&&r.lf.lex==='falloir'&&r.senses.length===1&&r.f16.ctx.topic==='t16'&&r.f17.ctx.topic==='t17',
-   '«il faut»: expresión válida reutilizable (una identidad ling:il-faut ligada a falloir, un significado) en dos contextos pedagógicos distintos (t16, t17) que siguen siendo elementos separados');
+ ok('L-01',r.f16&&r.f17&&r.f16.id!==r.f17.id&&r.f16.ling==='ling:il-faut'&&r.f17.ling==='ling:il-faut'&&r.lf.valid&&r.lf.lex==='falloir'&&r.senses.length>=1&&r.f16.sense===r.f17.sense&&r.f16.ctx.topic==='t16'&&r.f17.ctx.topic==='t17',
+   '«il faut»: expresión válida reutilizable (una identidad ling:il-faut ligada a falloir, un significado) en dos contextos pedagógicos distintos (t16, t17) que siguen siendo elementos separados y usan el MISMO sentido (desde 1.3.0-a: obligación general; il faut + sustantivo es otro sentido)');
  ok('L-02',r.lj&&r.lj.text==="J'ai faim."&&r.lj.valid&&[r.j2,r.j21].every(e=>e.ling==='ling:j-ai-faim'&&e.ctx.rol==='correccion'&&e.ctx.incorrecta==='Je suis faim.'),
    '«je suis faim» → identidad «J\'ai faim.»; la forma incorrecta solo existe como enunciado del ejercicio de corrección (t02 y t21)');
  ok('L-03',r.lp&&r.lp.text==='Je ne peux pas parler.'&&[r.p11,r.p12].every(e=>e.ling==='ling:je-ne-peux-pas-parler'&&e.ctx.incorrecta==='Je ne peux parler pas.'),
@@ -39,8 +39,8 @@ await guard('L',async()=>{
  const st=await E(()=>window.__mf.getState());
  ok('L-07',JSON.stringify(st)===JSON.stringify(toV2(S112))&&Object.keys(st.cards).every(c=>r.cards.includes(c))&&!JSON.stringify(st).includes('ling:'),
    'progreso preservado: la migración da exactamente el mismo estado v2 que en 1.2.0-d; la revisión vive solo en el catálogo (el estado no cambia)');
- const newIds=Object.entries(LOCK.ids).filter(([,v])=>v.since==='1.2.0-e').length,cat=await E(()=>window.__mf.catalog().length);
- ok('L-08',newIds+624===cat&&cat===LOCK.counts.ids,'ids.lock.json registra los '+newIds+' ids nuevos (1.2.0-e) sin cambiar ninguno anterior; catálogo = lock ('+cat+')')});
+ const newIds=Object.entries(LOCK.ids).filter(([,v])=>v.since==='1.2.0-e').length,laterIds=Object.entries(LOCK.ids).filter(([,v])=>v.since&&v.since>'1.2.0-e').length,cat=await E(()=>window.__mf.catalog().length);
+ ok('L-08',newIds===495&&newIds+624+laterIds===cat&&cat===LOCK.counts.ids,'ids.lock.json registra los '+newIds+' ids nuevos (1.2.0-e) y '+laterIds+' posteriores sin cambiar ninguno anterior; catálogo = lock ('+cat+')')});
 
 // ================= P · D8 fonética =================
 await guard('P',async()=>{

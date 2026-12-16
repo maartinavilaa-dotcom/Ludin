@@ -48,7 +48,7 @@ let dict=null,dictBound=false;
 function renderConv(){
   const sc=CONV[CV.si],line=sc.s[CV.step];
   $('#pbox').innerHTML=`<div class="chips" style="margin-bottom:12px">${CONV.map((c,i)=>`<button class="chip" data-sc="${i}" aria-pressed="${CV.si===i}">${esc(c.t)}</button>`).join('')}</div>
-  <h2 class="fr">${esc(sc.t)} <small class="es" style="font:16px 'Atkinson Hyperlegible',sans-serif">${esc(sc.e)}</small></h2>
+  <h2 class="fr">${esc(sc.t)} <small class="es" style="font-size:16px;font-weight:400;letter-spacing:0">${esc(sc.e)}</small></h2>
   <div class="chat" style="margin-top:12px">${CV.log.map(l=>`<div class="bubble ${l.me?'me':''}"><span class="${l.me?'fr':'fr'}">${esc(l.t)}</span>${l.fb?`<p class="${l.ok?'es':'hint'}" style="font-size:15px;margin-bottom:0">${l.fb}</p>`:''}</div>`).join('')}
    <div class="bubble"><b class="fr">${esc(line[0])}</b><p class="es hide" data-r="ctr" style="margin-bottom:0">${esc(line[1])}</p><div class="row" style="margin-top:6px">${sayBtn(line[0])}<button class="btn sm" data-x="ctr">Ver traducción</button><button class="btn sm" data-x="cmod">Ver respuesta modelo</button></div><p class="fr hide" data-r="cmod" style="margin-bottom:0">Modelo: ${esc(line[3])}</p></div></div>
   <div style="margin-top:14px"><input class="exin" id="cin" autocomplete="off" spellcheck="false" placeholder="Responde en francés…" aria-label="Tu respuesta">${keysHtml()}

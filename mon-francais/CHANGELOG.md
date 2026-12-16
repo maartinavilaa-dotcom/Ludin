@@ -2,6 +2,20 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-a · 2026-12-16 · F2 · Crystal (en auditoría; solo en el artifact privado)
+- **Bloque 1.2.0-e cerrado** (D8 + D9 + D11 aprobadas).
+- **Crystal:** vidrio inspirado en iOS 26 solo en la barra superior y la de secciones (máx. 2 superficies con desenfoque); contenido pedagógico opaco; sin estética de libreta; tipografía del sistema (sin Google Fonts).
+- **Navegación en 5 grupos** (Aujourd’hui · Parcours · Bibliothèque · Pratique · Progression) con subsecciones: barra inferior flotante en iPhone, barra flotante arriba en iPad, barra lateral en escritorio.
+- **Apariencia:** Automática / Clara / Oscura y transparencia reducida, guardadas en `prefs.ui` (viajan en la copia; la 1.1.2 las ignora sin error). Movimiento reducido, enlace «Saltar al contenido», impresión editorial.
+- **Colores pedagógicos** con contraste ≥ 4,5:1 en ambos temas: francés azul, español verde, pronunciación morada, cambios gramaticales rojos.
+- **Bloques** À comprendre → À mémoriser → Astuces → À pratiquer en los 27 temas y en la lección de clase; explicaciones sencillas, desplegables y progresivas.
+- **Clases:** futur proche y présent continu (12-16-2026) y los 8 temas fonéticos (12-14-2026) se muestran «En cours» solo donde no hay elección guardada; el progreso guardado manda y no se escribe nada al navegar. Lección nueva `#lec-fppc` con ejercicios que cuentan en f0 / f2.
+- **Significados** diferenciados por campo semántico, tipo, definición, registro y marca de Québec (176 sentidos, 16 identidades polisémicas); +17 ids de significado, ninguno anterior cambiado.
+- Bibliothèque: verbos, pronunciación (grafemas, IPA, liaison, h, elisión), vocabulario por campo y gramática.
+- Corregido: «!» literal en algunas fórmulas de la 1.1.2.
+- Pruebas: `f2-crystal` 37/37; `d1-golden` 22/22 (GP retirado por el rediseño); N1 ×2. Capturas en la evidencia.
+- No probado: Safari / VoiceOver / safe-area en dispositivos reales (N3), AI-01b real, etiqueta remota `v1.1.2`, garantías D6, R-06, R-07.
+
 ## 1.2.0-e · 2026-12-16 · F1 · D8 + D9 + D11 y revisión lingüística (en auditoría; solo en el artifact privado)
 - Catálogo: identidad lingüística (siempre la forma correcta), significado y contexto pedagógico separados; «il faut» como expresión reutilizable; «j'ai faim» y «je ne peux pas parler» como identidades, con las formas incorrectas solo en ejercicios de corrección. Ids y progreso intactos.
 - D8: esquema fonético (fonemas, grafemas, contextos, leyenda, h por lexema, liaison con fuente; sin realizaciones sin fuente; TTS solo práctica).
