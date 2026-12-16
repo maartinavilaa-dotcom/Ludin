@@ -80,7 +80,7 @@ async function pushRemote(){
   if(PS.rBusy){PS.rAgain=true;return}
   if(typeof navigator.onLine==='boolean'&&!navigator.onLine){PS.remote='pending';PS.why='sin conexión: se enviará al volver la red';showPersist();return}   // no gasta intentos
   PS.rBusy=true;
-  if(PS.qPre){const e=PS.qPre;if(!(await qAccountCheck(e))){PS.rBusy=false;PS.hold='damaged';PS.holdEntry=e;PS.remote='failed';PS.why='la cuarentena de la copia dañada de tu cuenta no se pudo volver a comprobar; no se sobrescribió';showPersist();return}PS.qPre=null}   // D3 rev2
+  if(PS.qPre){const e=PS.qPre;if(!(await qAccountCheck(e))){PS.rBusy=false;PS.hold='damaged';PS.holdEntry=e;PS.remote='failed';PS.why='la cuarentena de la copia dañada de tu cuenta no se pudo volver a comprobar; no se sobrescribió';showPersist();return}}   // D3 rev2 · rev3: se revalida en CADA intento y solo se suelta al confirmar la escritura
   const sent=JSON.parse(JSON.stringify(st)),sc=canon(sent),h=canonHash(sc);let okW=false,why='';
   try{
     await rdoc.set({state:sent});
@@ -88,7 +88,7 @@ async function pushRemote(){
     if(back&&isObj(back.state)&&canon(back.state)===sc)okW=true;else why=snap?'la copia de la cuenta no coincide al releerla':'el servidor no confirmó la escritura (solo caché o escritura pendiente)'}
   catch(e){why=String(e&&(e.code||e.message)||e).slice(0,80)}
   PS.rBusy=false;
-  if(okW){const cur=stHash(st),m=syncMark();m.confirmed=h;m.pending=cur;setMark(m);PS.confirmedHash=h;PS.rTries=0;PS.why='';
+  if(okW){PS.qPre=null;const cur=stHash(st),m=syncMark();m.confirmed=h;m.pending=cur;setMark(m);PS.confirmedHash=h;PS.rTries=0;PS.why='';
     PS.remote=cur===h?'confirmed':'pending';if(PS.remote==='pending')scheduleRemote(0)}
   else{PS.why=why;
     if(PS.rTries<RETRY_MS.length){PS.remote='pending';scheduleRemote(RETRY_MS[PS.rTries]);PS.rTries++}

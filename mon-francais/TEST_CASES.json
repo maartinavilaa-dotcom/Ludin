@@ -69,7 +69,7 @@
     "d3-quarantine": {
       "file": "tests/d3-quarantine.test.js",
       "run": "node tests/d3-quarantine.test.js",
-      "expect": "54/54 PASS"
+      "expect": "68/68 PASS"
     }
   },
   "cases": [
@@ -1055,14 +1055,14 @@
       "kind": "technical",
       "suite": "r-reset",
       "status": "pass",
-      "then": "tras un reinicio correcto se sincroniza el estado reiniciado"
+      "then": "tras un reinicio correcto se sincroniza el estado reiniciado (D3 rev3: simulador de db con almacén por ruta)"
     },
     {
       "id": "RY-02",
       "kind": "technical",
       "suite": "r-reset",
       "status": "pass",
-      "then": "si el reinicio falla, nunca se sube un estado reiniciado"
+      "then": "si el reinicio falla, nunca se sube un estado reiniciado (D3 rev3: simulador de db con almacén por ruta)"
     },
     {
       "id": "BD-01",
@@ -2057,6 +2057,104 @@
       "suite": "d3-quarantine",
       "status": "pass",
       "then": "«Recuperar» restaura la reparación mínima con copia previa (se puede deshacer); el original sigue en cuarentena"
+    },
+    {
+      "id": "Q-20a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "copia de la cuenta solo desde la caché: no se aplica ni se escribe; con la lectura del servidor, sí"
+    },
+    {
+      "id": "Q-20b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«no existe» con escrituras pendientes: no se decide que la cuenta está vacía ni se envía nada"
+    },
+    {
+      "id": "Q-21a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "con cuenta: antes de reiniciar se guarda en la cuenta (servidor) una copia previa del progreso actual; después se reinicia"
+    },
+    {
+      "id": "Q-21b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "sin poder guardar la copia previa en la cuenta: no se reinicia ni se deshace; el progreso no cambia"
+    },
+    {
+      "id": "Q-21c",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "visor sin cuenta: la copia previa se descarga (descarga completada) y entonces se reinicia"
+    },
+    {
+      "id": "Q-21d",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "visor sin cuenta y descarga fallida: no se reinicia; ni la clave ni las copias cambian"
+    },
+    {
+      "id": "Q-21e",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "atomicidad: si el progreso cambia mientras se guarda la copia previa, no se reinicia (se conserva lo practicado)"
+    },
+    {
+      "id": "Q-22a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "primer envío fallido; la cuarentena desaparece antes del reintento: el reintento la revalida y no sobrescribe la copia dañada"
+    },
+    {
+      "id": "Q-22b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "«Reintentar» rehace la cuarentena (original exacto) y solo entonces envía y confirma"
+    },
+    {
+      "id": "Q-23",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "con lecturas solo de la caché: ni se descarga ni se recupera la entrada de la cuenta"
+    },
+    {
+      "id": "Q-24a",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "navegador: otra entrada íntegra con la misma huella no se toca ni se aparta; no se aplica, reinicia ni reintenta sobre ella"
+    },
+    {
+      "id": "Q-24b",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "cuenta: el documento con la misma huella y otro original no se toca; nada se escribe"
+    },
+    {
+      "id": "Q-24c",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "copia dañada de la cuenta con colisión: no se pone en cuarentena encima de otra ni se sobrescribe"
+    },
+    {
+      "id": "Q-24d",
+      "kind": "technical",
+      "suite": "d3-quarantine",
+      "status": "pass",
+      "then": "copia de una versión sustituida con colisión: no hay copia duradera, no se sustituye la cuenta y nada se sobrescribe"
     },
     {
       "id": "D2-VISOR",

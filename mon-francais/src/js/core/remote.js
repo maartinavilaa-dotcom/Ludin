@@ -11,10 +11,10 @@
    y la cuarentena de la copia dañada se vuelve a comprobar justo antes de sobrescribirla (PS.qPre en pushRemote).
    reconcile() se puede repetir (Reintentar); mientras PS.hold o QS.lock estén puestos, nada se escribe en la cuenta. */
 async function reconcile(ref){
-  const snap=await ref.get();rdoc=ref;rState='done';
+  const snap=await serverGet(ref);rdoc=ref;rState='done';   // D3 rev3: solo se decide con una lectura del servidor (también «no existe»)
   if(QS.lock&&!QS.lock.accountQ)QS.lock.accountQ=await qAccount(QS.lock.entry);   // original local dañado: cuarentena duradera en la cuenta
   const exists=!!(snap&&snap.exists),d=exists?snap.data():null;
-  if(!exists&&snap&&snap.metadata&&snap.metadata.fromCache){   // desconocido, no vacío
+  if(!snap){   // sin lectura confirmada (caché, escritura pendiente o sin metadatos): desconocido, no se decide ni se escribe
     PS.hold='unread';PS.remote='failed';PS.why='no se pudo leer la copia de tu cuenta';
     if((PS.uTries||0)<RETRY_MS.length){const ms=RETRY_MS[PS.uTries||0];PS.uTries=(PS.uTries||0)+1;setTimeout(()=>{if(PS.hold==='unread')reconcile(ref).then(showPersist,()=>{})},ms)}
     showPersist();return}

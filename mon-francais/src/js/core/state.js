@@ -86,6 +86,7 @@ function storePre(txt){
    copia previa validada con parseBackup → guardarla (con rotación) → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión exacta */
 function applyAtomic(cand,origin,verb){
   if(!qGateOpen())return{ok:false,msg:'No se '+verb+' nada: hay datos dañados y su cuarentena no se ha vuelto a comprobar. Descarga el original y pulsa «Reintentar» en el aviso.'};   // D3 rev2: solo a través de qGuarded
+  if(!qPreOK())return{ok:false,msg:'No se '+verb+' nada: en el visor hace falta antes una copia previa duradera. Tu progreso no cambió.'};   // D3 rev3
   const prevSt=st,prevLab=lab;let prevRaw;
   try{prevRaw=localStorage.getItem(KEY)}catch(e){return{ok:false,msg:'El almacenamiento de este navegador no está disponible. No se cambió nada.'}}
   const preTxt=JSON.stringify(Object.assign(makeBackup(),{note:'Antes de: '+origin}));
@@ -108,9 +109,9 @@ function applyAtomic(cand,origin,verb){
   loadIssue=null;updSpeed();PS.local='ok';noteChange(true,2000);showPersist();   // restaurar una copia es una elección explícita: también resuelve 'diverged'
   return{ok:true};
 }
-function restoreData(data,origin){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró'),'restauró')}   // con datos dañados devuelve una promesa
+function restoreData(data,origin){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró'),'restauró','restaurar ('+origin+')')}   // con datos dañados devuelve una promesa
 /* reinicio: conserva estados de temas, temas futuros y preferencias; borra ejercicios, errores, historial y flashcards (comportamiento de la 1.0) */
-function resetStats(){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:st.prefs}))),'reiniciar estadísticas','reinició'),'reinició')}
+function resetStats(){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:st.prefs}))),'reiniciar estadísticas','reinició'),'reinició','reiniciar estadísticas')}
 let BK={open:false,msg:'',ok:false,errs:[]};
 function bkRestore(txt,origin){
   BK={open:true,msg:'',ok:false,errs:[]};

@@ -10,15 +10,19 @@
    D3 rev2: toda sustitución destructiva pasa por qGuarded() (re-verifica la cuarentena justo antes); retryQuarantine() vuelve a
    comprobar las copias ya confirmadas y las recupera si desaparecieron o se dañaron; en la cuenta solo cuenta una lectura del
    servidor (ni caché ni escrituras pendientes); sin reparación parcial posible no se propone vaciar nada.
+   D3 rev3: reconcile y qGetEntry solo deciden con lecturas del servidor; restaurar, reiniciar, deshacer y recuperar exigen en el
+   visor una copia previa DURADERA (en la cuenta o descargada); pushRemote revalida la cuarentena en cada intento hasta confirmar.
    La protección frente a escrituras concurrentes es D6. */
 const Q_PREFIX='monfrancais-v1-quarantine-',Q_FORMAT='mon-francais-cuarentena-1';
 const IN_VIEWER=!!(window.claude&&typeof window.claude.use==='function');
 const QS={lock:null,remoteAlt:null,useRemote:null,acct:null,acctCol:null,acctList:null,gate:null,open:false,done:null};
    // lock: {origin:'local'|'remote', raw, why, hash, entry, changes, repaired, localQ, accountQ}
 function qId(h){return String(h).replace(/[^a-z0-9]/gi,'-')}
-function qEntry(raw,origin,why){return{format:Q_FORMAT,origin,why,at:new Date().toISOString(),hash:canonHash(String(raw)),raw:String(raw)}}
+/* huella de cuarentena. Inyección controlada SOLO para pruebas de colisión (window.__mfQHash); sin ella, canonHash */
+const qHash=r=>typeof window.__mfQHash==='function'?String(window.__mfQHash(r)):canonHash(r);
+function qEntry(raw,origin,why){return{format:Q_FORMAT,origin,why,at:new Date().toISOString(),hash:qHash(String(raw)),raw:String(raw)}}
 /* ¿la entrada guardada es este original? · ¿es otro original íntegro con la misma huella (colisión real: no se toca)? */
-const qSame=(x,e)=>isObj(x)&&x.raw===e.raw,qOther=(x,e)=>isObj(x)&&typeof x.raw==='string'&&canonHash(x.raw)===e.hash;
+const qSame=(x,e)=>isObj(x)&&x.raw===e.raw,qOther=(x,e)=>isObj(x)&&typeof x.raw==='string'&&qHash(x.raw)===e.hash;
 /* cuarentena en este navegador, verificada por relectura. Si falta se escribe; si está dañada se aparta intacta (…-danada-<hora>) y se rehace */
 function qLocal(e){const k=Q_PREFIX+qId(e.hash);
   try{const prev=localStorage.getItem(k);
@@ -43,12 +47,23 @@ async function qAccountCheck(e){if(!QS.acct)return false;try{const s=await serve
 function qDurable(){const l=QS.lock;return!!l&&(l.accountQ||(l.localQ&&!IN_VIEWER))}
 /* vuelve a comprobar TODAS las copias (también las ya confirmadas) y recupera las que faltan o se dañaron */
 async function retryQuarantine(){const L=QS.lock;if(!L)return;L.localQ=qLocal(L.entry);L.accountQ=QS.acct?await qAccount(L.entry):false}
-/* punto único antes de sustituir un original dañado: re-verifica la cuarentena duradera y solo entonces ejecuta fn (síncrona) */
-function qGuarded(fn,verb){const L=QS.lock;if(!L)return fn();
-  return retryQuarantine().then(()=>{
-    if(QS.lock!==L||!qDurable()){showPersist();return{ok:false,msg:'No se '+verb+' nada: no hay una copia duradera y comprobada del original dañado. Descárgalo y pulsa «Reintentar» en el aviso.'}}
-    QS.gate=L;try{return fn()}finally{QS.gate=null}})}
-const qGateOpen=()=>!QS.lock||QS.gate===QS.lock;
+/* punto único antes de toda sustitución destructiva. Con datos dañados re-verifica la cuarentena duradera; con pre (restaurar,
+   reiniciar, deshacer, recuperar) y en el visor exige además una copia previa DURADERA del estado actual. Si el estado cambia
+   mientras tanto, no se hace nada. Después fn se ejecuta de forma síncrona con un pase de un solo uso (QS.gate) */
+function qGuarded(fn,verb,pre){const L=QS.lock,needPre=!!pre&&PS.viewer;if(!L&&!needPre)return fn();
+  const no=m=>{showPersist();return{ok:false,msg:'No se '+verb+' nada: '+m}},h=stHash(st);
+  return(async()=>{
+    if(L){await retryQuarantine();if(QS.lock!==L||!qDurable())return no('no hay una copia duradera y comprobada del original dañado. Descárgalo y pulsa «Reintentar» en el aviso.')}
+    if(needPre&&!(await prevCopy(pre)))return no('en el visor hace falta antes una copia previa duradera (en tu cuenta o descargada) y no se pudo guardar. Tu progreso no cambió.');
+    if(QS.lock!==L||stHash(st)!==h)return no('tu progreso cambió mientras se guardaba la copia. Vuelve a intentarlo.');
+    QS.gate={L,pre:needPre};try{return fn()}finally{QS.gate=null}})()}
+const qGateOpen=()=>!QS.lock||!!(QS.gate&&QS.gate.L===QS.lock);
+const qPreOK=()=>!PS.viewer||!!(QS.gate&&QS.gate.pre);
+/* copia previa duradera en el visor: en la cuenta (verificada por el servidor) o, sin cuenta, descargada (la descarga terminó) */
+async function prevCopy(origin){const note='Antes de: '+origin;
+  if(QS.acct)return qAccount(qEntry(JSON.stringify(st),'previa',note));
+  let dl=null;try{dl=await (dlP||(dlP=claude.use('downloads')))}catch(e){}if(!dl)return false;
+  try{await dl.save({filename:'mon-francais-copia-previa-'+localDate(new Date())+'.json',data:JSON.stringify(backupOf(st,note),null,1)});toast('Copia previa descargada.');return true}catch(e){return false}}
 /* lista de originales en cuarentena en este navegador (incluye la ranura heredada BAD_KEY de la 1.1.x, que no se toca) */
 function qList(){const L=[];
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(Q_PREFIX))continue;
@@ -62,7 +77,8 @@ async function qAcctList(){if(!QS.acctCol)return null;
       L.push({id:d.id,origin:e?e.origin:'?',why:e?e.why:'entrada dañada (apartada)',at:e?e.at:''})}
     QS.acctList=L.sort((a,b)=>String(b.at).localeCompare(String(a.at)))}catch(err){QS.acctList=null}
   if(location.hash==='#progreso')try{renderProgress()}catch(e){}return QS.acctList}
-async function qGetEntry(src,key){try{if(src==='a'){const s=await QS.acct(key.slice(11)).get(),d=s&&s.exists?s.data():null;return isObj(d)?(isObj(d.q)?d.q:d):null}
+/* rev3: una entrada de la cuenta solo se usa con una lectura del servidor */
+async function qGetEntry(src,key){try{if(src==='a'){const s=await serverGet(QS.acct(key.slice(11))),d=s&&s.exists?s.data():null;return isObj(d)?(isObj(d.q)?d.q:d):null}
   const t=localStorage.getItem(key);if(t===null)return null;try{return JSON.parse(t)}catch(x){return{damagedText:t}}}catch(e){return null}}
 async function qDownload(src,key){let t=null;if(src==='l'){try{t=localStorage.getItem(key)}catch(x){}}else{const e=await qGetEntry(src,key);if(e)t=JSON.stringify(e,null,1)}   // local: el texto guardado, byte a byte
   if(t!==null)saveText(t,'mon-francais-cuarentena-'+localDate(new Date())+'.json');else toast('No se pudo leer esa entrada.')}

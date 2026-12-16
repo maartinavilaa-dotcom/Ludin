@@ -100,7 +100,7 @@ const qRaw=p=>p.evaluate(()=>{for(let i=0;i<localStorage.length;i++){const k=loc
  const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok('RG-03',w<=390&&errs.length===0,'a 390 px no hay desplazamiento horizontal (ancho '+w+') ni errores');await ctx.close()}
 
 // RY · sincronización: solo se sube el estado reiniciado tras confirmar; si falla, no se sube nada
-const mock=`(()=>{window.__pushed=[];window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:()=>({get:async()=>({exists:false,metadata:{fromCache:false,hasPendingWrites:false},data:()=>null}),set:async v=>{window.__pushed.push(v)}})};return null}}})()`;
+const mock=`(()=>{window.__pushed=[];window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db'){const D={};return {doc:p=>({get:async()=>({exists:p in D,metadata:{fromCache:false,hasPendingWrites:false},data:()=>D[p]}),set:async v=>{D[p]=JSON.parse(JSON.stringify(v));if(p.endsWith('/progress'))window.__pushed.push(v)}})}}return null}}})()`;
 {const {p,ctx}=await page(USER,mock);await p.waitForTimeout(500);const n0=await p.evaluate(()=>window.__pushed.length);await reset(p);await p.waitForTimeout(2600);
  const pushed=await p.evaluate(()=>window.__pushed);ok('RY-01',pushed.length>n0&&pushed[pushed.length-1].state.stats.n===0,'tras un reinicio correcto se sincroniza el estado reiniciado');await ctx.close()}
 {const {p,ctx}=await page(USER,mock+';'+writeFail);await p.waitForTimeout(500);const n0=await p.evaluate(()=>window.__pushed.length);await p.evaluate(K=>{window.__prev=localStorage.getItem(K);window.__boom=true},KEY);await reset(p);await p.waitForTimeout(2600);

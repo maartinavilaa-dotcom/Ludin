@@ -1,11 +1,11 @@
-# Plan técnico de F1 · Infraestructura · rev. 6
+# Plan técnico de F1 · Infraestructura · rev. 7
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
 - **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
-- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4).** Auditoría D3: arquitectura favorable, 7 correcciones **resueltas en D3 rev2 (§5.5) y detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
+- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4).** Auditoría D3: 7 correcciones resueltas en D3 rev2 (§5.5). Auditoría D3 rev2: 6 puntos **resueltos en D3 rev3 (§5.6); presupuesto de tamaño en §5.7. Detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -425,6 +425,55 @@ La auditoría D3 confirmó el SHA-256 del ZIP, los 81/81 hashes, la compilación
 
 **Limitación:** la colisión real de huella (64 bits) no se puede fabricar en una prueba. Su rama está en el código, pero no se ejerce.
 
+### 5.6 D3 rev3 · Correcciones de la auditoría D3 rev2
+La auditoría D3 rev2 confirmó el SHA-256 del ZIP y los 87/87 hashes, revisó los registros A/B e inspeccionó el código. Pidió 6 puntos y sus regresiones. Cambian `quarantine.js`, `state.js`, `persist.js`, `remote.js` y `progress.js` (ya declarados en BD-06). El alcance no se amplía.
+
+| # | Corrección | Solución | Pruebas |
+|---|---|---|---|
+| 1 | `reconcile` decide solo con `serverGet`, también con documentos inexistentes | `reconcile` lee con `serverGet`. Sin una lectura confirmada (caché, escrituras pendientes o sin metadatos), el estado remoto queda **desconocido**: `PS.hold='unread'`, no se aplica, no se confirma, no se envía nada y se relee automáticamente (3 veces, con espera creciente) o con «Reintentar». Sustituye a la comprobación anterior, que solo cubría «no encontrado» desde la caché | Q-10, Q-20a/b |
+| 2 | Copia previa duradera en el visor antes de restaurar, reiniciar, deshacer o recuperar; atomicidad y vuelta atrás | `qGuarded(fn,verb,pre)`: en el visor, antes de esas operaciones se guarda una copia previa **duradera** del estado actual: en la cuenta (origen `previa`, verificada por el servidor) o, sin cuenta, descargada (`downloads.save` terminado). `applyAtomic` rechaza la operación si no llega con ese pase (`qPreOK`). Si el progreso cambia mientras se guarda la copia, no se hace nada. La transacción local, con copia previa en `PRE_SLOTS`, escritura verificada y vuelta atrás, no cambia. Fuera del visor, igual que antes | Q-21a…e; r-reset, b11 (AT) |
+| 3 | `pushRemote` conserva `PS.qPre` hasta confirmar y revalida en cada reintento | `PS.qPre` solo se borra cuando la escritura queda confirmada por el servidor. Cada intento, reintentos incluidos, vuelve a comprobar la cuarentena antes de escribir; si falta, queda en `hold='damaged'` sin escribir | Q-22a/b |
+| 4 | `qGetEntry` con lectura confirmada del servidor | Las entradas de la cuenta se leen con `serverGet`. Sin lectura confirmada no se descarga ni se recupera | Q-23 |
+| 5 | Colisiones de huella por inyección controlada | `qHash` usa `window.__mfQHash` solo si existe, como inyección para pruebas; si no, `canonHash`. Pruebas con una huella fija: entrada local, documento de cuenta, copia dañada de la cuenta y copia de versión sustituida. En ningún caso se sobrescribe ni se aparta el otro original, y no se escribe nada | Q-24a…d |
+| 6 | Presupuesto de tamaño | §5.7 | BD-03 |
+
+**Ajustes de pruebas (fidelidad de los simuladores, no relajan criterios):**
+- `r-reset` (RY): el simulador de `db` devolvía siempre «no existe» y no guardaba nada. Ahora guarda por ruta, como el `db` real; `__pushed` sigue registrando solo el progreso. Sin ello, ninguna copia previa en la cuenta podría verificarse.
+- **Q-10:** la caché debe fallar en las 3 lecturas de `serverGet` para que el estado quede desconocido.
+
+**Contraprueba:** `d3-quarantine` contra la compilación D3 rev2 da 53/68; fallan Q-10 y todas las nuevas (Q-20…Q-24).
+
+### 5.7 Presupuesto de tamaño (BD-03)
+Referencia: la 1.1.2 congelada, 205 017 B. Límite vigente desde D1: **115 % = 235 769 B**.
+
+| Entrega | `index.html` | % de la 1.1.2 | Incremento |
+|---|---|---|---|
+| D1 (1.2.0-a) | 201 448 B | 98,3 % | −3 569 B (compilación) |
+| D2 (1.2.0-b) | 210 855 B | 102,8 % | +9 407 B |
+| D2 rev2 | 214 998 B | 104,9 % | +4 143 B |
+| D2 rev3 | 218 159 B | 106,4 % | +3 161 B |
+| D3 (1.2.0-c) | 229 917 B | 112,1 % | +11 758 B |
+| D3 rev2 | 234 401 B | 114,3 % | +4 484 B |
+| **D3 rev3** | **235 558 B** | **114,9 %** | +1 157 B · **margen restante 211 B** |
+
+**Reglas:**
+1. **Nunca se eliminan contenidos, protecciones ni pruebas para cumplir el límite.** Si una entrega lo supera, BD-03 falla, la entrega se detiene y se pide una decisión.
+2. El límite solo cambia con autorización explícita del usuario, registrada en §16, con el nuevo valor y su motivo. Nunca lo cambia Claude por su cuenta.
+3. Cada entrega declara en su evidencia el tamaño, el incremento y el margen.
+4. Se permite reducir tamaño sin perder nada (minificar o deduplicar código), siempre que `d1-golden` y todas las suites sigan iguales.
+
+**Previsión para D4 y siguientes:**
+- **D4 (catálogo central e ids):**
+  - añade datos (catálogo, alias) y código de resolución;
+  - con 211 B de margen, **no cabe en el límite actual**;
+  - antes de iniciarla hace falta una decisión sobre el presupuesto.
+- **Propuesta, pendiente de decisión del usuario:**
+  - medir por separado el código (JS/CSS) y los datos (catálogo y contenidos);
+  - fijar un límite por entrega: por ejemplo, código ≤ +8 % sobre la entrega anterior y datos según el catálogo aprobado;
+  - límite global orientativo para F1: ≤ 140 % de la 1.1.2 (≈ 287 KB);
+  - vigilar el tiempo de carga en el iPhone dentro de AI-01b real.
+- D5…D10: cada una declara su presupuesto en su autorización.
+
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
 2. Si el estado es inválido, se intenta copiar el original **intacto** en cuarentena (`…-damaged`, con rotación propia).
@@ -682,7 +731,8 @@ Cada entrega incluye:
 **Auditoría D2 rev3: aprobada con condiciones** (SHA-256 coincidente, 79/79 hashes, 251/251 pruebas por ejecución).
 - **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado**, con 4 requisitos: cuarentena duradera; documento remoto con estado ausente, nulo o inválido = dañado; reparación mínima, explícita, exportable y no destructiva; bloqueo de sobrescritura ante fallos, incluidos reintentos.
 - **Implementada (§5.4)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3.zip`.
-- **Auditoría D3:** SHA-256 coincidente, 81/81 hashes, compilación verificada, registros A/B idénticos; arquitectura favorable con 7 correcciones. **Resueltas en D3 rev2 (§5.5)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev2.zip`. **Detenida para auditoría. D4 no se inicia.**
+- **Auditoría D3:** SHA-256 coincidente, 81/81 hashes, compilación verificada, registros A/B idénticos; arquitectura favorable con 7 correcciones. **Resueltas en D3 rev2 (§5.5)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev2.zip`.
+- **Auditoría D3 rev2:** SHA-256 coincidente, 87/87 hashes, registros A/B revisados, código inspeccionado; 6 puntos. **Resueltos en D3 rev3 (§5.6, §5.7)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev3.zip`. **Detenida para auditoría. D4 no se inicia** y requiere antes una decisión sobre el presupuesto de tamaño (§5.7).
 - Reservado: concurrencia → D6; refinamiento visual de los avisos → F2.
 - Pendientes antes de publicar en el principal (no superados): AI-01b real y etiqueta remota `v1.1.2`.
 

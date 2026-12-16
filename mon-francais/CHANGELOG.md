@@ -2,6 +2,21 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-c rev3 · 2026-12-16 · F1 · D3 Correcciones de la auditoría D3 rev2 (en auditoría; solo en el artifact privado)
+### Cambios en la app
+- **Conexión con la cuenta:** solo se decide con una lectura confirmada por el servidor, también cuando el documento no existe. Sin ella no se aplica, no se confirma y no se envía nada; se vuelve a leer.
+- **En el visor, restaurar, reiniciar, deshacer y recuperar** guardan antes una copia previa duradera (en la cuenta o descargada); sin ella no se hace nada. Si el progreso cambia mientras tanto, tampoco. La transacción local y su vuelta atrás no cambian.
+- **Copia dañada de la cuenta:** su cuarentena se revalida en cada intento de envío hasta que la escritura queda confirmada.
+- **Recuperar o descargar de la cuenta** exige lectura del servidor.
+- **Inyección controlada de la huella** (solo pruebas) para simular colisiones.
+### Pruebas
+- `d3-quarantine` 68/68 (Q-10 ajustada; Q-20…Q-24 nuevas). Contraprueba con D3 rev2: 53/68.
+- `r-reset`: el simulador de `db` ahora guarda por ruta.
+### Tamaño
+- 235 558 B (114,9 %; límite 115 %; margen 211 B). Presupuesto para D4 y siguientes en F1_PLAN §5.7 (pendiente de decisión).
+### No probado
+- Visor real (AI-01b real), requisito previo a la publicación.
+
 ## 1.2.0-c rev2 · 2026-12-16 · F1 · D3 Correcciones de la auditoría D3 (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Verificación central antes de sustituir:** aplicar, usar la copia de la cuenta, reiniciar, restaurar, deshacer y recuperar vuelven a comprobar la cuarentena justo antes de actuar. Lo mismo hace el envío a la cuenta antes de sobrescribir una copia dañada.

@@ -14,6 +14,7 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(C.seed&&!sessionStorage.getItem('__seeded')){for(const[k,v]of Object.entries(C.seed))localStorage.setItem(k,v);sessionStorage.setItem('__seeded','1')}   // solo en la primera carga: las recargas ven lo que la app dejó
   const set0=Storage.prototype.setItem;
   if(C.lsFail)Storage.prototype.setItem=function(k,v){if(!window.__lsFixed&&C.lsFail.some(p=>k.startsWith(p)))throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.qhash)window.__mfQHash=()=>C.qhash;   // D3 rev3: inyección controlada de colisiones de huella
   if(!C.viewer)return;
   window.claude={use:async n=>{
     if(n==='user')return C.db?{id:async()=>'u-ficticio'}:null;
@@ -28,13 +29,13 @@ async function open(cfg,ctrl){
   // cacheMiss: n lecturas del progreso devuelven «no encontrado» desde la caché · failQ: falla la escritura de la cuarentena en la cuenta
   // qCache: las lecturas de la cuarentena llegan solo de la caché · qPending: con escritura pendiente
   await ctx.exposeBinding('__dbGet',(_,p)=>{if(p===DOC&&ctrl.cacheMiss>0){ctrl.cacheMiss--;return{v:null,cache:true}}
-    if(ctrl.noMeta)return{v:p in ctrl.store?ctrl.store[p]:null,nm:true};if(p===DOC&&ctrl.progPW)return{v:p in ctrl.store?ctrl.store[p]:null,cache:false,pw:true};
+    if(ctrl.noMeta)return{v:p in ctrl.store?ctrl.store[p]:null,nm:true};if(p===DOC&&ctrl.progCache)return{v:p in ctrl.store?ctrl.store[p]:null,cache:true};if(p===DOC&&ctrl.progPW)return{v:p in ctrl.store?ctrl.store[p]:null,cache:false,pw:true};
     const q=p.includes('/quarantine-');if(q&&ctrl.qCache)return{v:p in ctrl.store?ctrl.store[p]:null,cache:true};if(q&&ctrl.qPending)return{v:p in ctrl.store?ctrl.store[p]:null,cache:false,pw:true};
     return{v:p in ctrl.store?ctrl.store[p]:null,cache:false}});
   await ctx.exposeBinding('__dbList',(_,c)=>Object.keys(ctrl.store).filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).map(k=>[k.slice(c.length+1),ctrl.store[k]]));
-  await ctx.exposeBinding('__dbSet',(_,p,v)=>{if(p.includes('/quarantine-')){ctrl.qCalls++;if(ctrl.failQ)throw new Error('fallo simulado (cuarentena)');ctrl.store[p]=v;return}
+  await ctx.exposeBinding('__dbSet',async(_,p,v)=>{if(p.includes('/quarantine-')){ctrl.qCalls++;if(ctrl.qDelay)await new Promise(r=>setTimeout(r,ctrl.qDelay));if(ctrl.failQ)throw new Error('fallo simulado (cuarentena)');ctrl.store[p]=v;return}
     ctrl.setCalls++;if(ctrl.failSet)throw new Error('fallo simulado');ctrl.store[p]=v});
-  await ctx.exposeBinding('__dl',(_,f,d)=>{ctrl.dl.push({f,d})});
+  await ctx.exposeBinding('__dl',(_,f,d)=>{if(ctrl.dlFail)throw new Error('descarga fallida (simulada)');ctrl.dl.push({f,d})});
   await ctx.addInitScript(init(cfg));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto('file://'+FILE+'#practica');await settle(p,300);return{ctx,p,errs,ctrl}}
@@ -129,8 +130,8 @@ try{for(const [n,docTxt] of [['sin estado',JSON.stringify({})],['estado nulo',JS
 {const ctrl={store:{[DOC]:JSON.stringify({})}};const x=await open({viewer:true,db:true},ctrl);await settle(x.p,400);const q=await Q(x.p);
  ok('Q-09-vacío-local',q.lock&&q.lock.origin==='remote'&&q.lock.durable&&ctrl.setCalls===0&&ctrl.store[DOC]==='{}','sin progreso local y documento sin estado: reparación propuesta (progreso vacío) sin escribir hasta confirmar');await x.ctx.close()}}catch(e){ok('Q-09-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-10 · «no encontrado» leído de la caché no es «vacío»: no se escribe; se vuelve a leer
-try{{const remote=clone(USER);remote.stats.n=55;remote.savedAt=1796000000000;const ctrl={store:{[DOC]:JSON.stringify({state:remote})},cacheMiss:1};
- const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,100);const a=await PS(x.p);await settle(x.p,2500);const b=await PS(x.p),st=await ST(x.p);
+try{{const remote=clone(USER);remote.stats.n=55;remote.savedAt=1796000000000;const ctrl={store:{[DOC]:JSON.stringify({state:remote})},cacheMiss:3};   // rev3: las 3 lecturas de serverGet
+ const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,1700);const a=await PS(x.p);await settle(x.p,3000);const b=await PS(x.p),st=await ST(x.p);
  ok('Q-10',a.hold==='unread'&&ctrl.setCalls===0&&b.hold===''&&st.stats.n===55&&b.remote==='confirmed','lectura «no encontrado» desde la caché: bloqueado sin escribir; al releer (2 s) se encuentra la copia de la cuenta y se aplica');await x.ctx.close()}}catch(e){ok('Q-10-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-11 · no destructiva: varios originales distintos se conservan; el mismo original no se duplica; nada borra la ranura antigua
 try{{const a=JSON.stringify(BADS()),bb=BADS();bb.status.t06='zz';const b2=JSON.stringify(bb);const legacy=JSON.stringify({savedAt:1,why:'1.1.x',raw:'antiguo'});
@@ -205,4 +206,46 @@ try{{const bad=BADS(),raw=JSON.stringify(bad);const ctrl={};const x=await open({
  ok('Q-19b',!!e&&e.raw===raw,'«Descargar» entrega el original exacto desde la cuenta');
  await opn();await y.p.click('[data-qr^="a:"]',{timeout:3000}).catch(()=>{});await settle(y.p,400);const st=await ST(y.p),k=await LS(y.p,KEY),pre=await LS(y.p,PRE);
  ok('Q-19c',!!k&&!JSON.parse(k).status.t05&&JSON.parse(k).status.t01===bad.status.t01&&st.hist.length===bad.hist.length-1&&!!pre&&qAcct(ctrl)[0].raw===raw,'«Recuperar» restaura la reparación mínima con copia previa (se puede deshacer); el original sigue en cuarentena');await y.ctx.close()}}catch(e){ER('Q-19')(e)}
+// Q-20 · (D3 rev3, punto 1) reconcile decide solo con lecturas del servidor, también cuando el documento existe o no existe
+try{{const remote=clone(USER);remote.stats.n=55;remote.savedAt=1796000000000;const ctrl={store:{[DOC]:JSON.stringify({state:remote})},progCache:true};
+ const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,1700);const a=await PS(x.p),n1=(await ST(x.p)).stats.n;ctrl.progCache=false;await settle(x.p,3000);const b=await PS(x.p),n2=(await ST(x.p)).stats.n;
+ ok('Q-20a',a.hold==='unread'&&n1===USER.stats.n&&ctrl.setCalls===0&&b.remote==='confirmed'&&n2===55,'copia de la cuenta solo desde la caché: no se aplica ni se escribe; con la lectura del servidor, sí');await x.ctx.close()}
+ {const ctrl={progPW:true};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,1700);const a=await PS(x.p);await answer(x.p,1);await settle(x.p,1500);
+ ok('Q-20b',a.hold==='unread'&&a.remote!=='confirmed'&&ctrl.setCalls===0&&!(DOC in ctrl.store),'«no existe» con escrituras pendientes: no se decide que la cuenta está vacía ni se envía nada');await x.ctx.close()}}catch(e){ER('Q-20')(e)}
+// Q-21 · (D3 rev3, punto 2) en el visor, restaurar / reiniciar / deshacer / recuperar exigen una copia previa DURADERA
+try{{const ctrl={};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,400);const r=await x.p.evaluate(()=>window.__mf.resetStats());await settle(x.p,300);
+ const pv=qAcct(ctrl).filter(e=>e.origin==='previa');let pn=-1;try{pn=JSON.parse(pv[0].raw).stats.n}catch(e){}
+ ok('Q-21a',r&&r.ok===true&&pv.length===1&&pn===USER.stats.n&&JSON.parse(await LS(x.p,KEY)).stats.n===0,'con cuenta: antes de reiniciar se guarda en la cuenta (servidor) una copia previa del progreso actual; después se reinicia');
+ const k0=await LS(x.p,KEY);ctrl.failQ=true;const r2=await x.p.evaluate(()=>window.__mf.resetStats());
+ await x.p.evaluate(()=>{const t=localStorage.getItem('monfrancais-v1-prerestore');location.hash='#progreso';return new Promise(r=>setTimeout(()=>{const b=document.getElementById('bkundo');if(b)b.click();r()},30))});await settle(x.p,500);
+ ok('Q-21b',r2&&r2.ok===false&&/copia previa duradera/.test(r2.msg)&&(await LS(x.p,KEY))===k0,'sin poder guardar la copia previa en la cuenta: no se reinicia ni se deshace; el progreso no cambia');await x.ctx.close()}
+ {const ctrl={};const x=await open({viewer:true,db:false,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,300);const r=await x.p.evaluate(()=>window.__mf.resetStats());let d=null;try{d=JSON.parse(ctrl.dl[0].d)}catch(e){}
+ ok('Q-21c',r&&r.ok===true&&d&&d.data&&d.data.stats.n===USER.stats.n,'visor sin cuenta: la copia previa se descarga (descarga completada) y entonces se reinicia');await x.ctx.close()}
+ {const ctrl={dlFail:true};const k=JSON.stringify(USER);const x=await open({viewer:true,db:false,seed:{[KEY]:k}},ctrl);await settle(x.p,300);const r=await x.p.evaluate(()=>window.__mf.resetStats());
+ ok('Q-21d',r&&r.ok===false&&(await LS(x.p,KEY))===k&&(await LS(x.p,PRE))===null,'visor sin cuenta y descarga fallida: no se reinicia; ni la clave ni las copias cambian');await x.ctx.close()}
+ {const ctrl={qDelay:400};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,400);await x.p.evaluate(()=>{window.__r=window.__mf.resetStats()});await answer(x.p,1);
+ await new Promise(r=>setTimeout(r,1500));await settle(x.p,200);const r=await x.p.evaluate(()=>window.__r),k=JSON.parse(await LS(x.p,KEY));
+ ok('Q-21e',r&&r.ok===false&&/cambió/.test(r.msg)&&k.stats.n===USER.stats.n+1,'atomicidad: si el progreso cambia mientras se guarda la copia previa, no se reinicia (se conserva lo practicado)');await x.ctx.close()}}catch(e){ER('Q-21')(e)}
+// Q-22 · (D3 rev3, punto 3) pushRemote revalida la cuarentena en CADA intento hasta confirmar la escritura
+try{{const DMG=JSON.stringify({state:null});const ctrl={store:{[DOC]:DMG},failSet:true};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,600);
+ const s1=ctrl.setCalls,q1=qDocs(ctrl).length;for(const k of qDocs(ctrl))delete ctrl.store[k];ctrl.failSet=false;await settle(x.p,5000);const a=await PS(x.p);
+ ok('Q-22a',s1>=1&&q1===1&&ctrl.store[DOC]===DMG&&a.hold==='damaged'&&ctrl.setCalls===s1,'primer envío fallido; la cuarentena desaparece antes del reintento: el reintento la revalida y no sobrescribe la copia dañada');
+ await x.p.evaluate(()=>window.__mf._q.retry());await settle(x.p,1500);const b=await PS(x.p);
+ ok('Q-22b',b.remote==='confirmed'&&qAcct(ctrl)[0].raw===DMG&&JSON.parse(ctrl.store[DOC]).state.stats.n===USER.stats.n,'«Reintentar» rehace la cuarentena (original exacto) y solo entonces envía y confirma');await x.ctx.close()}}catch(e){ER('Q-22')(e)}
+// Q-23 · (D3 rev3, punto 4) recuperar o descargar de la cuenta exige lectura del servidor
+try{{const raw=JSON.stringify(BADS());const ctrl={};const x=await open({viewer:true,db:true,seed:{[KEY]:raw}},ctrl);await settle(x.p,300);await x.ctx.close();
+ const y=await open({viewer:true,db:true},ctrl);await settle(y.p,400);const id=((await Q(y.p)).acct||[])[0].id;ctrl.qCache=true;const n0=ctrl.dl.length;
+ const e=await y.p.evaluate(id=>window.__mf._q.entry('a',id),id),rc=await y.p.evaluate(id=>window.__mf._q.recover('a',id),id).catch(()=>'x');await settle(y.p,2000);
+ ok('Q-23',e===null&&rc!==true&&(await LS(y.p,KEY))===null&&ctrl.dl.length===n0,'con lecturas solo de la caché: ni se descarga ni se recupera la entrada de la cuenta');await y.ctx.close()}}catch(e){ER('Q-23')(e)}
+// Q-24 · (D3 rev3, punto 5) colisiones de huella por inyección controlada: ningún original se sobrescribe
+try{{const H='cFIJA',other=JSON.stringify({format:'mon-francais-cuarentena-1',origin:'local',hash:H,raw:'OTRO ORIGINAL'}),raw=JSON.stringify(BADS());
+ {const x=await open({qhash:H,seed:{[KEY]:raw,[QP+H]:other}});const q=await Q(x.p),ap=await qApply(x.p),r=await x.p.evaluate(()=>window.__mf.resetStats());await x.p.evaluate(()=>window.__mf._q.retry());await settle(x.p,100);
+ ok('Q-24a',q.lock&&!q.lock.localQ&&!q.lock.durable&&ap===false&&r&&r.ok===false&&(await LS(x.p,QP+H))===other&&(await qAside(x.p)).length===0&&(await LS(x.p,KEY))===raw,'navegador: otra entrada íntegra con la misma huella no se toca ni se aparta; no se aplica, reinicia ni reintenta sobre ella');await x.ctx.close()}
+ {const QD='data/users/u-ficticio/quarantine-'+H,od=JSON.stringify({q:JSON.parse(other)});const ctrl={store:{[QD]:od}};const x=await open({viewer:true,db:true,qhash:H,seed:{[KEY]:raw}},ctrl);await settle(x.p,400);const q=await Q(x.p),ap=await qApply(x.p);
+ ok('Q-24b',q.lock&&!q.lock.accountQ&&!q.lock.durable&&ap===false&&ctrl.store[QD]===od&&ctrl.setCalls===0&&Object.keys(ctrl.store).length===1,'cuenta: el documento con la misma huella y otro original no se toca; nada se escribe');await x.ctx.close()}
+ {const QD='data/users/u-ficticio/quarantine-'+H,od=JSON.stringify({q:JSON.parse(other)}),DMG=JSON.stringify({state:null});const ctrl={store:{[QD]:od,[DOC]:DMG}};const x=await open({viewer:true,db:true,qhash:H,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,3000);const a=await PS(x.p);
+ ok('Q-24c',a.hold==='damaged'&&ctrl.store[DOC]===DMG&&ctrl.store[QD]===od&&ctrl.setCalls===0,'copia dañada de la cuenta con colisión: no se pone en cuarentena encima de otra ni se sobrescribe');await x.ctx.close()}
+ {const QD='data/users/u-ficticio/quarantine-'+H,od=JSON.stringify({q:JSON.parse(other)}),rem=clone(USER);rem.stats.n=9;const RD=JSON.stringify({state:rem});const ctrl={store:{[QD]:od,[DOC]:RD}};const x=await open({viewer:true,db:true,qhash:H,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,2100);
+ const a=await PS(x.p),kp=await x.p.evaluate(()=>window.__mf._ps.keep()).catch(()=>'x');await settle(x.p,1000);
+ ok('Q-24d',a.remote==='diverged'&&!a.divCopy&&kp===false&&ctrl.store[DOC]===RD&&ctrl.store[QD]===od,'copia de una versión sustituida con colisión: no hay copia duradera, no se sustituye la cuenta y nada se sobrescribe');await x.ctx.close()}}}catch(e){ER('Q-24')(e)}
 await (await b0).close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();
