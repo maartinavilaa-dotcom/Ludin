@@ -271,7 +271,8 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 
 **Bloque pedagógico F1 (1.2.0-e, 2026-12-16):** D8 + D9 + D11 y revisión lingüística (`F1_PLAN.md` §18). **Aprobado y cerrado (2026-12-16).**
 
-**F2 Crystal (1.3.0-a, 2026-12-16):** implementado en el entorno privado (`F1_PLAN.md` §19); detenido para auditoría.
+**F2 Crystal (1.3.0-a, 2026-12-16):** implementado en el entorno privado (`F1_PLAN.md` §19). **1.3.0-b «Crystal Lagune»** (§19.4): segunda referencia visual (Admin Dashboard V2) con mosaico Bento, fondo ambiental y Liquid Glass; detenido para auditoría.
+- Por confirmar con el usuario: el «planificador anterior» con mosaico Bento no está en el repositorio. Se aplicó el concepto general; si existe una referencia concreta, ajustar la composición.
 - Pendiente de F2 (no implementado): lecciones de fonética con control del usuario (F-17), selector A4/Carta de impresión (C-1 / F-05), corrección de errores A1 (B-01…B-09), lecciones que faltan (F-08, F-09, F-14), auditoría de los 27 temas (F-10, F-15).
 - Pendiente de validación real (N3, no superado): Safari iOS/iPadOS, VoiceOver, safe-area y vidrio en dispositivo.
 - **Variedad del español (contenido de los temas, sin tocar en 1.3.0-a):** quedan formas peninsulares que deben pasar a México/Latinoamérica: «el móvil», «el coche», «vosotros», «bolígrafo», formas como «habláis», la referencia a «la ll rioplatense».

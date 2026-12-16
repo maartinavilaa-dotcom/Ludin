@@ -44,7 +44,7 @@
     "build-check": {
       "file": "build/build.mjs",
       "run": "npm ci && node build/build.mjs --check",
-      "expect": "6/6 PASS (BD-01…BD-06): BD-03 gzip ≤ 256000 B bloqueante y código +8 % orientativo (1.3.0-a: +19,5 %, justificado en la evidencia); BD-06 lista declarada 1.3.0-a"
+      "expect": "6/6 PASS (BD-01…BD-06): BD-03 gzip ≤ 256000 B bloqueante y código +8 % orientativo; BD-06 lista declarada de la entrega (1.3.0-b frente a f393117)"
     },
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
@@ -94,7 +94,7 @@
     "f2-crystal": {
       "file": "tests/f2-crystal.test.js",
       "run": "node tests/f2-crystal.test.js (SHOTS=<dir> genera además las capturas)",
-      "expect": "37/37 PASS (C-01…C-25; C-02…C-06 a 390, 820 y 1280 px)"
+      "expect": "37/37 PASS (C-01…C-25; C-02…C-06 a 390, 820 y 1280 px) · desde 1.3.0-b: C-01 mide los mosaicos sobre la luz ambiental más intensa, C-02 admite 3 superficies con desenfoque (subsecciones incluidas), C-09 superficie oscura #0d1f25"
     }
   },
   "cases": [
@@ -2991,21 +2991,21 @@
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "contraste ≥ 4,5:1 (texto normal) en 24 pares del tema claro: texto, colores pedagógicos y estados sobre tarjetas opacas, y navegación sobre el vidrio con fondo blanco, negro o el de la app"
+      "then": "contraste ≥ 4,5:1 (texto normal): colores pedagógicos y estados sobre superficies opacas, sobre los mosaicos translúcidos con la luz ambiental más intensa detrás, navegación sobre el vidrio con fondo blanco, negro o el de la app, y texto de la sección activa"
     },
     {
       "id": "F2-C-01-dark",
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "contraste ≥ 4,5:1 (texto normal) en 24 pares del tema oscuro: texto, colores pedagógicos y estados sobre tarjetas opacas, y navegación sobre el vidrio con fondo blanco, negro o el de la app"
+      "then": "contraste ≥ 4,5:1 (texto normal): colores pedagógicos y estados sobre superficies opacas, sobre los mosaicos translúcidos con la luz ambiental más intensa detrás, navegación sobre el vidrio con fondo blanco, negro o el de la app, y texto de la sección activa"
     },
     {
       "id": "F2-C-02-390",
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 390px"
+      "then": "desenfoque SOLO en la navegación: barra superior, barra de secciones y control de subsecciones (nunca en contenido pedagógico, mosaicos, pie, búsqueda ni avisos) y como máximo 3 superficies con desenfoque visibles"
     },
     {
       "id": "F2-C-03-390",
@@ -3040,7 +3040,7 @@
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 820px"
+      "then": "desenfoque SOLO en la navegación: barra superior, barra de secciones y control de subsecciones (nunca en contenido pedagógico, mosaicos, pie, búsqueda ni avisos) y como máximo 3 superficies con desenfoque visibles"
     },
     {
       "id": "F2-C-03-820",
@@ -3075,7 +3075,7 @@
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en 40 vistas a 1280px"
+      "then": "desenfoque SOLO en la navegación: barra superior, barra de secciones y control de subsecciones (nunca en contenido pedagógico, mosaicos, pie, búsqueda ni avisos) y como máximo 3 superficies con desenfoque visibles"
     },
     {
       "id": "F2-C-03-1280",
@@ -3124,7 +3124,7 @@
       "kind": "technical",
       "suite": "f2-crystal",
       "status": "pass",
-      "then": "modo automático sigue al sistema (oscuro → superficie #1c1c1e) y «Clara» lo fija (superficie blanca)"
+      "then": "modo automático sigue al sistema (oscuro → superficie #0d1f25) y «Clara» lo fija (superficie blanca)"
     },
     {
       "id": "F2-C-10",

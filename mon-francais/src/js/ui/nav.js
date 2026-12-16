@@ -11,6 +11,7 @@ function route(){
   else if(h==='lec-fppc')renderLesson();
   else if(h.startsWith('biblio'))renderBiblio(h.slice(7));
   else{if(h!=='hoy')navSync('hoy');renderHoy()}
+  viewEnter();
 }
 function goPractice(f,mode){P.focus=f||'auto';P.mode=mode||(['recog','conj','transform','translate','fix','order','mix'].includes(P.mode)?P.mode:'transform');P.sess={ok:0,n:0};if(location.hash==='#practica')renderPractice();else location.hash='practica';window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});

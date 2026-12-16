@@ -918,3 +918,10 @@ Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en
 - `f2-crystal` 37/37 (C-01…C-25, a 390 / 820 / 1280 px, claro y oscuro), con contraste en `tests/results/f2-contraste.json` y 49 capturas a escala 2.
 - N1 en dos ejecuciones (A en el repositorio, B en clon limpio).
 - No superado (pendiente): N3 en Safari / iPad / iPhone / VoiceOver, AI-01b real, etiqueta remota `v1.1.2`, garantías D6, R-06, R-07.
+
+### 19.4 Crystal Lagune · 1.3.0-b (2026-12-16)
+- Autorización: «Añade el vídeo Admin Dashboard V2 como segunda referencia visual de Crystal F2», con la fusión de Bento, glassmorphism con fondo ambiental y Liquid Glass. Detalle en `F2_CRYSTAL_REFERENCIA.md` §10.
+- Archivos: `styles/app.css`, `html/body.html` (capa ambiental e indicador de navegación), `js/ui/crystal.js` (Aujourd’hui y Bibliothèque en Bento, indicador, luz, entrada), `js/ui/nav.js` (llama a `viewEnter`). Sin cambios en datos, estado, ids ni copias.
+- **Cambio de criterio declarado:** el desenfoque pasa de 2 a 3 superficies (se suma el control de subsecciones). Los mosaicos del panel son translúcidos y sin desenfoque; el contenido pedagógico sigue opaco.
+- Pruebas actualizadas: C-01 (mosaicos sobre la luz ambiental más intensa; texto activo en `--nav-on`), C-02 (máx. 3; desenfoque permitido solo en `#subnav>.segc` dentro de las subsecciones), C-09 (superficie oscura `#0d1f25`). Las capturas esperan 0,8 s a que termine la entrada.
+- Presupuesto: código +6,7 % sobre `f393117` (orientativo +8 %).

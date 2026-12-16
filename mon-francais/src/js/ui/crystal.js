@@ -20,9 +20,30 @@ function groupOf(h){if(h==='hoy')return'hoy';if(/^(temario|tema-|futuro|clases|l
   if(h==='labo'||h==='practica')return'pratique';if(h==='progreso')return'progres';return'hoy'}
 function navSync(h){const g=groupOf(h);
   $$('#nav a').forEach(a=>{const on=a.dataset.grp===g;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const L=GROUPS[g],box=$('#subnav');if(!box)return;if(!L.length){box.hidden=true;box.innerHTML='';return}
+  navInd();const L=GROUPS[g],box=$('#subnav');if(!box)return;if(!L.length){box.hidden=true;box.innerHTML='';return}
   const cur=h.startsWith('tema-')?'temario':h.startsWith('lec-')?'clases':h==='biblio'?'':h;
   box.hidden=false;box.innerHTML=`<nav class="segc" aria-label="Subsecciones">${L.map(([k,l])=>`<a href="#${k}"${k===cur?' class="on" aria-current="page"':''}>${l}</a>`).join('')}</nav>`}
+/* ---------- movimiento Crystal Lagune (JS ligero, sin dependencias) ---------- */
+/* indicador líquido: una cápsula que se desliza entre secciones (con rebote; sin animación si se pide movimiento reducido) */
+let _indOk=false;
+function navInd(){const n=$('#nav'),i=n&&n.querySelector('.nav-ind'),a=n&&n.querySelector('a.on');if(!i)return;
+  if(!a||!a.offsetWidth){n.classList.remove('ind');return}
+  if(!_indOk)i.style.transition='none';
+  i.style.width=a.offsetWidth+'px';i.style.height=a.offsetHeight+'px';i.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+  n.classList.add('ind');if(!_indOk){void i.offsetWidth;i.style.transition='';_indOk=true}}
+addEventListener('resize',()=>{_indOk=false;navInd()});
+/* entrada escalonada de cada vista (solo CSS; el atributo vive en <body>, nunca dentro de #view) */
+function viewEnter(){const b=document.body;b.removeAttribute('data-enter');void b.offsetWidth;b.setAttribute('data-enter','')}
+/* luz especular que sigue al puntero: dos variables en <html>, una vez por fotograma; solo con ratón o trackpad */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let raf=0,X=0,Y=0;
+  document.addEventListener('pointermove',e=>{X=e.clientX;Y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const r=document.documentElement.style;r.setProperty('--px',X+'px');r.setProperty('--py',Y+'px')})},{passive:true})}
+const ICO={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  wave:'<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/>',book:'<path d="M4.5 4.5h4v15h-4zM10 4.5h4v15h-4zM15.6 5.4l3.8-1 3.1 14.6-3.8 1z"/>',
+  verb:'<path d="M4 7h16M4 12h10M4 17h13"/>',voc:'<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 16.5h11"/>',gram:'<path d="M4 6h7v5H4zM13 13h7v5h-7zM11 8.5h3.5a2 2 0 0 1 2 2V13"/>',
+  path:'<path d="M5 19.5c2.5 0 3-3 6-3s3.5 3 8 3M5 4.5h4.5a2.5 2.5 0 0 1 0 5H8a2.5 2.5 0 0 0 0 5h8"/>',pen:'<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',
+  lab:'<path d="M9 3.5h6M10 3.5v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"/><path d="M7 15h10"/>',cards:'<rect x="3.5" y="6" width="13" height="14" rx="2.5"/><path d="M8 3.5h10a2.5 2.5 0 0 1 2.5 2.5v11"/>'};
+const ico=k=>`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span>`;
+const goA='<span class="go" aria-hidden="true">↗</span>';
 /* ---------- estados declarados: registro de clases ---------- */
 /* Un tema declarado en clase se muestra «En cours» SOLO mientras la persona no haya elegido otro estado: su elección guardada manda.
    No se escribe nada en el progreso. Los temas «Más adelante» de la clase usan el valor 'ref' (En cours) como valor por defecto. */
@@ -36,15 +57,31 @@ function renderHoy(){const now=new Date(),td=now.toDateString(),H=st.hist.filter
   const apr=TOPICS.filter(t=>topicSt(t.id)==='apr').slice(0,6);
   const lesson=LESSONS[0],c16=CLASS_LOG.find(c=>c.fecha==='2026-12-16'),cph=CLASS_LOG.find(c=>c.temas.some(t=>t.startsWith('ptema:')));
   const f0=futSt(0),f2=futSt(2),fpOn=DECL_OF.future[f0]==='cours'||DECL_OF.future[f2]==='cours';
-  $('#view').innerHTML=`<h1>Aujourd’hui</h1><p class="mut" style="margin-top:6px">${esc(fecha.charAt(0).toUpperCase()+fecha.slice(1))}</p>
-  <div class="sec"><h2>En cours</h2><p class="mut">Temas que estás viendo en clase o que marcaste «En cours». Es un estado declarado, no dominio demostrado.</p>
-   <div class="cards" style="margin-top:12px">
-    ${fpOn?`<a class="cardl" href="#lec-fppc"><span class="badge cours">En cours · clase del ${fdateUS(c16.fecha)}</span><b style="margin-top:8px">Futur proche · Présent continu</b><small>Je vais parler · Je suis en train de parler</small></a>`:''}
-    <a class="cardl" href="#biblio-pron"><span class="badge cours">En cours · clase del ${fdateUS(cph.fecha)}</span><b style="margin-top:8px">Phonétique</b><small>${cph.temas.length} temas: G dura y suave, GN, Z, H, liaison, elisión, -ent</small></a>
-    ${apr.map(t=>`<a class="cardl" href="#tema-${t.id}"><span class="badge cours">En cours</span><b style="margin-top:8px">${esc(t.fr)}</b><small>${esc(t.es)}</small></a>`).join('')}
-   </div></div>
-  <div class="sec"><h2>Hoy</h2><div class="kpis"><div class="kpi"><b>${H.length}</b><span>ejercicios hoy</span></div><div class="kpi"><b>${H.length?Math.round(100*ok/H.length)+' %':'—'}</b><span>aciertos hoy</span></div><div class="kpi"><b>${st.stats.n}</b><span>ejercicios en total</span></div></div></div>
-  <div class="sec"><h2>Seguir practicando</h2><div class="row"><button class="btn pri" data-gomode="mix">Práctica mixta</button><button class="btn" data-gomode="cards">Cartas</button><a class="btn" href="#labo" style="text-decoration:none;display:inline-flex;align-items:center">Laboratorio</a><a class="btn" href="#lec-fppc" style="text-decoration:none;display:inline-flex;align-items:center">Lección de la clase</a></div></div>`}
+  const studied=TOPICS.filter(t=>['est','dom'].includes(topicSt(t.id))).length,pct=Math.round(100*studied/TOPICS.length);
+  const days=new Set(st.hist.map(h=>new Date(h.d).toDateString())).size;
+  $('#view').innerHTML=`<div class="bento">
+  <section class="tile hero w8 h2"><div><span class="eyb">Bonjour · ${esc(fecha)}</span><h1 style="margin-top:8px">Aujourd’hui</h1>
+    <p class="lead">Lo que ves en clase, lo que practicas y lo que ya dominas, en un solo lugar.</p></div>
+    <div class="row">${fpOn?'<a class="btn pri" href="#lec-fppc" style="text-decoration:none;display:inline-flex;align-items:center">Lección de la clase</a>':''}<button class="btn${fpOn?'':' pri'}" data-gomode="mix">Práctica mixta</button></div></section>
+  <section class="tile w4 h2" aria-labelledby="ringh"><span class="eyb" id="ringh">Parcours</span>
+    <div class="ringw"><div class="ring" style="--p:${pct}" role="img" aria-label="${studied} de ${TOPICS.length} temas estudiados"></div><b>${studied}</b></div>
+    <p style="text-align:center;margin:0"><b>${studied} / ${TOPICS.length}</b> temas estudiados o dominados</p><p class="mut" style="text-align:center;font-size:14px;margin:2px 0 0">Estado declarado por ti; no es dominio demostrado.</p></section>
+  <div class="lab-h"><h2>En cours</h2><span class="mut" style="font-size:14px">Temas de clase o marcados «En cours»</span></div>
+  ${fpOn?`<a class="cardl" href="#lec-fppc">${goA}${ico('pen')}<span class="badge cours">En cours · clase del ${fdateUS(c16.fecha)}</span><b style="margin-top:10px">Futur proche · Présent continu</b><small>Je vais parler · Je suis en train de parler</small></a>`:''}
+  <a class="cardl" href="#biblio-pron">${goA}${ico('wave')}<span class="badge cours">En cours · clase del ${fdateUS(cph.fecha)}</span><b style="margin-top:10px">Phonétique</b><small>${cph.temas.length} temas: G dura y suave, GN, Z, H, liaison, elisión, -ent</small></a>
+  ${apr.map(t=>`<a class="cardl" href="#tema-${t.id}">${goA}${ico('path')}<span class="badge cours">En cours</span><b style="margin-top:10px">${esc(t.fr)}</b><small>${esc(t.es)}</small></a>`).join('')}
+  <div class="lab-h"><h2>Hoy</h2></div>
+  <div class="tile stat w3"><span class="eyb">Ejercicios</span><b>${H.length}</b><span>ejercicios hoy</span></div>
+  <div class="tile stat w3"><span class="eyb">Precisión</span><b>${H.length?Math.round(100*ok/H.length)+' %':'—'}</b><span>aciertos hoy</span></div>
+  <div class="tile stat w3"><span class="eyb">Total</span><b>${st.stats.n}</b><span>ejercicios en total</span></div>
+  <div class="tile stat w3"><span class="eyb">Constancia</span><b>${days}</b><span>días con práctica</span></div>
+  <div class="lab-h"><h2>Seguir practicando</h2></div>
+  <section class="tile w12" aria-label="Seguir practicando"><div class="quick">
+    <button class="btn" data-gomode="cards">Cartas</button>
+    <a class="btn" href="#labo">Laboratorio</a>
+    <a class="btn" href="#lec-fppc">Lección de la clase</a>
+    <a class="btn" href="#biblio-pron">Prononciation</a></div></section>
+  </div>`}
 /* ---------- Clases en cours ---------- */
 function renderClases(){
   $('#view').innerHTML=`<h1>Clases en cours</h1><p class="mut" style="max-width:68ch">Registro de lo visto en clase. Cada tema aparece «En cours» hasta que tú elijas otro estado; tu elección guardada siempre manda.</p>
@@ -99,9 +136,9 @@ function renderLesson(){const L=LESSONS[0],c=CLASS_LOG.find(x=>x.leccion===L.id)
 /* ---------- Bibliothèque ---------- */
 let _cat=null;const CAT=()=>_cat||(_cat=catalog());
 function renderBiblio(sub){
-  if(!sub){$('#view').innerHTML=`<h1>Bibliothèque</h1><p class="mut">Consulta: verbos, pronunciación, vocabulario por significado y gramática.</p>
-    <div class="cards sec">${[['biblio-verbes','Verbes',Object.keys(V).length+' verbos conjugados'],['biblio-pron','Prononciation','Leyenda, sonidos y temas de clase'],['biblio-voc','Vocabulaire','Palabras agrupadas por significado'],['biblio-gram','Grammaire',TOPICS.length+' temas y lecciones de clase']]
-      .map(([h,t,s])=>`<a class="cardl" href="#${h}"><b>${t}</b><small>${s}</small></a>`).join('')}</div>`;return}
+  if(!sub){$('#view').innerHTML=`<span class="eyb">Consulta</span><h1 style="margin-top:6px">Bibliothèque</h1><p class="mut">Verbos, pronunciación, vocabulario por significado y gramática.</p>
+    <div class="bento">${[['biblio-verbes','Verbes',Object.keys(V).length+' verbos conjugados','verb','w6'],['biblio-pron','Prononciation','Leyenda, sonidos y temas de clase','wave','w6'],['biblio-voc','Vocabulaire','Palabras agrupadas por significado','voc','w6'],['biblio-gram','Grammaire',TOPICS.length+' temas y lecciones de clase','gram','w6']]
+      .map(([h,t,s,i,w])=>`<a class="cardl ${w}" href="#${h}">${goA}${ico(i)}<b>${t}</b><small>${s}</small></a>`).join('')}</div>`;return}
   if(sub==='verbes'){$('#view').innerHTML=`<h1>Verbes</h1><p class="mut">Conjugaciones del presente${''} y, cuando existen en la app, del condicional y el imperativo.</p>
     ${Object.keys(V).map(k=>{const v=V[k];return `<details class="card"><summary><span class="fr">${esc(v.inf)}</span>&nbsp;<span class="es" style="font-weight:400">${esc(v.es)}</span></summary><div>
       <h3>Présent</h3>${conjTable(k,'pres','')}${v.cond?`<h3 style="margin-top:12px">Conditionnel</h3>${conjTable(k,'cond','')}`:''}${v.imp&&v.imp.length?`<h3 style="margin-top:12px">Impératif</h3>${conjTable(k,'imp','')}`:''}</div></details>`}).join('')}`;return}

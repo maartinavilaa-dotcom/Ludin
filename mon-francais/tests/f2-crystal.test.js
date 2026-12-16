@@ -19,7 +19,8 @@ async function open(w,opt={}){const ctx=await b.newContext({viewport:{width:w,he
 const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(60)};
 // ---------- contraste (WCAG 2.2 AA) en claro y oscuro, también sobre el vidrio en el peor fondo ----------
 {const {ctx,p}=await open(1280);await p.evaluate(()=>{location.hash='hoy'});await p.waitForTimeout(60);
- const res=await p.evaluate(()=>{const col=v=>{const d=document.createElement('i');d.style.color=v;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();
+ const res=await p.evaluate(()=>{const nt=document.createElement('style');nt.textContent='*{transition:none!important}';document.head.appendChild(nt);   // colores finales, sin transición en curso
+   const col=v=>{const d=document.createElement('i');d.style.color=v;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();
      const m=c.match(/[\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2],a:m[3]===undefined?1:m[3]}};
    const over=(f,bg)=>({r:f.r*f.a+bg.r*(1-f.a),g:f.g*f.a+bg.g*(1-f.a),b:f.b*f.a+bg.b*(1-f.a),a:1});
    const L=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
@@ -31,13 +32,17 @@ const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTi
      pairs.push(['on-accent/fr',CR(V('on-accent'),V('fr'))]);
      for(const [n,base] of [['blanco',W],['negro',K],['fondo',V('bg')]]){const g=over(V('glass'),base);   // peor caso: cualquier contenido detrás del vidrio
        pairs.push(['ink/vidrio sobre '+n,CR(V('ink'),g)])}
-     pairs.push(['fr/cápsula activa (opaca)',CR(V('fr'),V('nav-sel'))]);
+     pairs.push(['nav-on/cápsula activa (opaca)',CR(V('nav-on'),V('nav-sel'))]);
+     // mosaicos del panel (vidrio esmerilado SIN desenfoque): superficie translúcida sobre el fondo ambiental; peor caso = luz ambiental a plena intensidad
+     for(const amb of ['bg','amb-w1','amb-w2','amb-w3']){const tb=over(V('tile'),V(amb));for(const fg of ['ink','mut','fr','es','ph','chg','cours'])pairs.push([fg+'/mosaico sobre '+amb,CR(V(fg),tb)])}
+     const ac=getComputedStyle(document.querySelector('#nav a.on')).color,no=V('nav-on');
+     pairs.push(['texto de la sección activa = --nav-on',ac==='rgb('+[no.r,no.g,no.b].join(', ')+')'?99:0]);
      const nc=getComputedStyle(document.querySelector('#nav a:not(.on)')).color,bc=getComputedStyle(document.querySelector('.brand small')).color,ic=getComputedStyle(document.querySelector('.brand b')).color,ink=getComputedStyle(document.body).color;
      pairs.push(['texto sobre vidrio = --ink (navegación y marca)',nc===ink&&bc===ink&&ic===ink?99:0]);
      out[th]=pairs.map(([k,v])=>[k,Math.round(v*100)/100])}
    document.documentElement.setAttribute('data-theme','auto');return out});
  for(const th of ['light','dark']){const bad=res[th].filter(([,v])=>v<4.5);
-   ok('C-01-'+th,bad.length===0,`contraste ≥ 4,5:1 (texto normal) en ${res[th].length} pares del tema ${th==='light'?'claro':'oscuro'}: texto, colores pedagógicos y estados sobre tarjetas opacas, y navegación sobre el vidrio con fondo blanco, negro o el de la app`+
+   ok('C-01-'+th,bad.length===0,`contraste ≥ 4,5:1 (texto normal) en ${res[th].length} pares del tema ${th==='light'?'claro':'oscuro'}: texto, colores pedagógicos y estados sobre superficies opacas, sobre los mosaicos translúcidos con la luz ambiental más intensa detrás, y navegación sobre el vidrio con fondo blanco, negro o el de la app`+
      (bad.length?' · bajo: '+bad.map(x=>x.join(' ')).join('; '):' · mínimo '+Math.min(...res[th].map(x=>x[1])))+'')}
  fs.writeFileSync(path.join(ROOT,'tests','results','f2-contraste.json'),JSON.stringify(res,null,1));
  await ctx.close()}
@@ -46,12 +51,12 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
  for(const r of ROUTES){await go(p,r);
    const x=await p.evaluate(()=>{const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
      const all=[...document.querySelectorAll('body *')],bf=all.filter(e=>{const s=getComputedStyle(e);return(s.backdropFilter&&s.backdropFilter!=='none')||(s.webkitBackdropFilter&&s.webkitBackdropFilter!=='none')});
-     const inContent=bf.filter(e=>e.closest('#view,#subnav,footer,.sres,#toast'));
+     const inContent=bf.filter(e=>e.closest('#view,footer,.sres,#toast')||(e.closest('#subnav')&&!e.matches('#subnav>.segc')));
      const rep=all.filter(e=>/repeating-linear-gradient/.test(getComputedStyle(e).backgroundImage)).length;
      const tgt=[...document.querySelectorAll('#nav a,#subnav a,footer .seg button,#view .btn,#view .chip,#view select,#view .opt,#view details>summary')].filter(vis).filter(e=>e.getBoundingClientRect().height<43.5).map(e=>(e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().height));
      return{bf:bf.filter(vis).map(e=>e.className),inContent:inContent.length,rep,ov:document.documentElement.scrollWidth-document.documentElement.clientWidth,tgt}});
-   if(x.inContent)G.push(r+': vidrio en contenido');if(x.bf.length>2)G.push(r+': '+x.bf.length+' superficies con desenfoque');if(x.rep)nb.push(r);if(x.ov>0)over.push(r+' +'+x.ov+'px');if(x.tgt.length)small.push(r+': '+x.tgt.slice(0,3).join(','))}
- ok('C-02-'+w,G.length===0,`vidrio SOLO en la barra superior y la de secciones (nunca en contenido pedagógico, subsecciones, pie, búsqueda ni avisos) y como máximo 2 superficies con desenfoque visibles, en ${ROUTES.length} vistas a ${w}px`+(G.length?' · '+G.slice(0,4).join('; '):''));
+   if(x.inContent)G.push(r+': vidrio en contenido');if(x.bf.length>3)G.push(r+': '+x.bf.length+' superficies con desenfoque');if(x.rep)nb.push(r);if(x.ov>0)over.push(r+' +'+x.ov+'px');if(x.tgt.length)small.push(r+': '+x.tgt.slice(0,3).join(','))}
+ ok('C-02-'+w,G.length===0,`desenfoque SOLO en la navegación: barra superior, barra de secciones y control de subsecciones (nunca en contenido pedagógico, mosaicos, pie, búsqueda ni avisos) y como máximo 3 superficies con desenfoque visibles, en ${ROUTES.length} vistas a ${w}px`+(G.length?' · '+G.slice(0,4).join('; '):''));
  ok('C-03-'+w,nb.length===0,`sin estética de libreta: ningún fondo con renglones (repeating-linear-gradient) en ${ROUTES.length} vistas a ${w}px`+(nb.length?' · '+nb.join(','):''));
  ok('C-04-'+w,over.length===0,`sin desbordes horizontales en ${ROUTES.length} vistas a ${w}px`+(over.length?' · '+over.join(', '):''));
  ok('C-05-'+w,small.length===0,`objetivos táctiles ≥ 44 px (navegación, subsecciones, pie, botones, chips, selectores, opciones y desplegables) a ${w}px`+(small.length?' · '+small.slice(0,4).join(' | '):''));
@@ -71,7 +76,7 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
    `diseño adaptable: iPhone (390) barra inferior flotante; iPad (820) barra flotante arriba y centrada; escritorio (1280) barra lateral fija · ${JSON.stringify({390:[L[390].pos,Math.round(L[390].bottom)],820:[L[820].pos,Math.round(L[820].top)],1280:[L[1280].pos,Math.round(L[1280].left),Math.round(L[1280].height)]})}`)}
 // ---------- modos claro / oscuro / automático, transparencia reducida y persistencia de prefs.ui ----------
 {const {ctx,p}=await open(390,{scheme:'dark'});
- const surf=()=>p.evaluate(()=>getComputedStyle(document.querySelector('.panel,.cardl,.kpi')||document.body).backgroundColor);
+ const surf=()=>p.evaluate(()=>{const d=document.createElement('i');d.style.color='var(--surface)';document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c});
  await go(p,'hoy');const autoDark=await surf();
  await p.click('#uitheme [data-ui-theme="light"]');const light=await surf();
  await p.click('#uitransp [data-ui-transp="reduce"]');
@@ -79,7 +84,7 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
  await p.reload();await p.waitForTimeout(150);
  const after=await p.evaluate(()=>({th:document.documentElement.getAttribute('data-theme'),tr:document.documentElement.getAttribute('data-transparency'),ui:JSON.parse(localStorage.getItem('monfrancais-v2')).prefs.ui,
    pressed:[...document.querySelectorAll('#uitheme [aria-pressed=true],#uitransp [aria-pressed=true]')].map(b=>b.textContent),v:window.__mf.validateState(window.__mf.getState())}));
- ok('C-09',autoDark==='rgb(28, 28, 30)'&&light==='rgb(255, 255, 255)','modo automático sigue al sistema (oscuro → superficie #1c1c1e) y «Clara» lo fija (superficie blanca) · '+autoDark+' / '+light);
+ ok('C-09',autoDark==='rgb(13, 31, 37)'&&light==='rgb(255, 255, 255)','modo automático sigue al sistema (oscuro → superficie #0d1f25) y «Clara» lo fija (superficie blanca) · '+autoDark+' / '+light);
  ok('C-10',nav.attr==='reduce'&&nav.bf==='none'&&/^rgb\(/.test(nav.bg),'«Transparencia: Reducida» vuelve opaca la navegación (sin desenfoque; fondo '+nav.bg+')');
  ok('C-11',after.th==='light'&&after.tr==='reduce'&&after.ui.theme==='light'&&after.ui.transparency==='reduce'&&after.pressed.join()==='Clara,Reducida'&&after.v.length===0,'apariencia guardada en prefs.ui y aplicada tras recargar (antes del primer pintado); el estado sigue siendo válido · '+JSON.stringify(after.ui));
  const bk=await p.evaluate(()=>{const M=window.__mf,b=M.makeBackup(),v1=M.v1Backup(M.getState()).b;return{ui:b.data.prefs.ui,v1ui:v1.data.prefs.ui,v1ok:M.validateV1(v1.data).length===0,txt:JSON.stringify(b)}});
@@ -172,7 +177,7 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
 if(SHOTS){fs.mkdirSync(SHOTS,{recursive:true});const views=['hoy','tema-t04','lec-fppc','biblio-pron','biblio-voc','labo','practica','progreso'];
  for(const [w,name] of [[390,'iphone'],[820,'ipad'],[1280,'escritorio']])for(const mode of ['claro','oscuro','transparencia-reducida']){
    const {ctx,p}=await open(w,{scheme:mode==='oscuro'?'dark':'light'});if(mode==='transparencia-reducida')await p.click('#uitransp [data-ui-transp="reduce"]');
-   for(const v of (w===390||mode==='claro')?views:['hoy','lec-fppc']){await go(p,v);await p.evaluate(()=>{document.activeElement&&document.activeElement.blur();scrollTo(0,0);document.querySelector('#toast').classList.remove('on')});await p.waitForTimeout(80);
+   for(const v of (w===390||mode==='claro')?views:['hoy','lec-fppc']){await go(p,v);await p.evaluate(()=>{document.activeElement&&document.activeElement.blur();scrollTo(0,0);document.querySelector('#toast').classList.remove('on')});await p.waitForTimeout(800);
      await p.screenshot({path:path.join(SHOTS,`${name}-${w}-${mode}-${v}.png`)})}
    if(w===390&&mode==='claro'){await go(p,'tema-t04');await p.evaluate(()=>{document.querySelectorAll('#view details.lvl,#view details.fix')[0].open=true;document.querySelector('[data-blk=memo]').scrollIntoView()});await p.waitForTimeout(60);
      await p.screenshot({path:path.join(SHOTS,`${name}-${w}-${mode}-tema-t04-bloques.png`)})}

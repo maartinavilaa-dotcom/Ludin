@@ -2,11 +2,11 @@
  "light": [
   [
    "ink/surface",
-   17.74
+   17.59
   ],
   [
    "mut/surface",
-   7.63
+   7.86
   ],
   [
    "fr/surface",
@@ -34,43 +34,43 @@
   ],
   [
    "ink/surface-2",
-   16.25
+   16.14
   ],
   [
    "mut/surface-2",
-   6.99
+   7.21
   ],
   [
    "fr/surface-2",
-   7.38
+   7.39
   ],
   [
    "es/surface-2",
-   5.41
+   5.42
   ],
   [
    "ph/surface-2",
-   6.45
+   6.46
   ],
   [
    "chg/surface-2",
-   5.39
+   5.4
   ],
   [
    "warn/surface-2",
-   6.23
+   6.24
   ],
   [
    "cours/surface-2",
-   6.23
+   6.24
   ],
   [
    "ink/okbg",
-   15.92
+   15.73
   ],
   [
    "ink/badbg",
-   15.55
+   15.42
   ],
   [
    "on-accent/fr",
@@ -78,19 +78,135 @@
   ],
   [
    "ink/vidrio sobre blanco",
-   17.74
+   17.59
   ],
   [
    "ink/vidrio sobre negro",
-   8.9
+   5.42
   ],
   [
    "ink/vidrio sobre fondo",
-   17.18
+   15.8
   ],
   [
-   "fr/cápsula activa (opaca)",
-   8.05
+   "nav-on/cápsula activa (opaca)",
+   17.59
+  ],
+  [
+   "ink/mosaico sobre bg",
+   16.76
+  ],
+  [
+   "mut/mosaico sobre bg",
+   7.49
+  ],
+  [
+   "fr/mosaico sobre bg",
+   7.67
+  ],
+  [
+   "es/mosaico sobre bg",
+   5.63
+  ],
+  [
+   "ph/mosaico sobre bg",
+   6.71
+  ],
+  [
+   "chg/mosaico sobre bg",
+   5.6
+  ],
+  [
+   "cours/mosaico sobre bg",
+   6.48
+  ],
+  [
+   "ink/mosaico sobre amb-w1",
+   14.87
+  ],
+  [
+   "mut/mosaico sobre amb-w1",
+   6.64
+  ],
+  [
+   "fr/mosaico sobre amb-w1",
+   6.81
+  ],
+  [
+   "es/mosaico sobre amb-w1",
+   4.99
+  ],
+  [
+   "ph/mosaico sobre amb-w1",
+   5.95
+  ],
+  [
+   "chg/mosaico sobre amb-w1",
+   4.97
+  ],
+  [
+   "cours/mosaico sobre amb-w1",
+   5.75
+  ],
+  [
+   "ink/mosaico sobre amb-w2",
+   14.36
+  ],
+  [
+   "mut/mosaico sobre amb-w2",
+   6.42
+  ],
+  [
+   "fr/mosaico sobre amb-w2",
+   6.58
+  ],
+  [
+   "es/mosaico sobre amb-w2",
+   4.82
+  ],
+  [
+   "ph/mosaico sobre amb-w2",
+   5.75
+  ],
+  [
+   "chg/mosaico sobre amb-w2",
+   4.8
+  ],
+  [
+   "cours/mosaico sobre amb-w2",
+   5.56
+  ],
+  [
+   "ink/mosaico sobre amb-w3",
+   15.04
+  ],
+  [
+   "mut/mosaico sobre amb-w3",
+   6.72
+  ],
+  [
+   "fr/mosaico sobre amb-w3",
+   6.89
+  ],
+  [
+   "es/mosaico sobre amb-w3",
+   5.05
+  ],
+  [
+   "ph/mosaico sobre amb-w3",
+   6.02
+  ],
+  [
+   "chg/mosaico sobre amb-w3",
+   5.03
+  ],
+  [
+   "cours/mosaico sobre amb-w3",
+   5.82
+  ],
+  [
+   "texto de la sección activa = --nav-on",
+   99
   ],
   [
    "texto sobre vidrio = --ink (navegación y marca)",
@@ -100,95 +216,211 @@
  "dark": [
   [
    "ink/surface",
-   15.63
+   15.46
   ],
   [
    "mut/surface",
-   8.25
+   8.68
   ],
   [
    "fr/surface",
-   8.22
+   8.18
   ],
   [
    "es/surface",
-   9.45
+   9.4
   ],
   [
    "ph/surface",
-   8.75
+   8.71
   ],
   [
    "chg/surface",
-   6.84
+   7.08
   ],
   [
    "warn/surface",
-   10.9
+   10.85
   ],
   [
    "cours/surface",
-   10.9
+   10.85
   ],
   [
    "ink/surface-2",
-   12.8
+   13.49
   ],
   [
    "mut/surface-2",
-   6.76
+   7.57
   ],
   [
    "fr/surface-2",
-   6.73
+   7.13
   ],
   [
    "es/surface-2",
-   7.74
+   8.2
   ],
   [
    "ph/surface-2",
-   7.17
+   7.6
   ],
   [
    "chg/surface-2",
-   5.61
+   6.18
   ],
   [
    "warn/surface-2",
-   8.93
+   9.46
   ],
   [
    "cours/surface-2",
-   8.93
+   9.46
   ],
   [
    "ink/okbg",
-   14.22
+   13.84
   ],
   [
    "ink/badbg",
-   15.98
+   15.57
   ],
   [
    "on-accent/fr",
-   10.14
+   9.12
   ],
   [
    "ink/vidrio sobre blanco",
-   6.94
+   5.64
   ],
   [
    "ink/vidrio sobre negro",
-   16.48
+   17.38
   ],
   [
    "ink/vidrio sobre fondo",
-   16.48
+   16.58
   ],
   [
-   "fr/cápsula activa (opaca)",
-   5.48
+   "nav-on/cápsula activa (opaca)",
+   17.24
+  ],
+  [
+   "ink/mosaico sobre bg",
+   15.65
+  ],
+  [
+   "mut/mosaico sobre bg",
+   8.78
+  ],
+  [
+   "fr/mosaico sobre bg",
+   8.27
+  ],
+  [
+   "es/mosaico sobre bg",
+   9.51
+  ],
+  [
+   "ph/mosaico sobre bg",
+   8.81
+  ],
+  [
+   "chg/mosaico sobre bg",
+   7.17
+  ],
+  [
+   "cours/mosaico sobre bg",
+   10.98
+  ],
+  [
+   "ink/mosaico sobre amb-w1",
+   12.29
+  ],
+  [
+   "mut/mosaico sobre amb-w1",
+   6.9
+  ],
+  [
+   "fr/mosaico sobre amb-w1",
+   6.5
+  ],
+  [
+   "es/mosaico sobre amb-w1",
+   7.48
+  ],
+  [
+   "ph/mosaico sobre amb-w1",
+   6.93
+  ],
+  [
+   "chg/mosaico sobre amb-w1",
+   5.63
+  ],
+  [
+   "cours/mosaico sobre amb-w1",
+   8.63
+  ],
+  [
+   "ink/mosaico sobre amb-w2",
+   13.58
+  ],
+  [
+   "mut/mosaico sobre amb-w2",
+   7.63
+  ],
+  [
+   "fr/mosaico sobre amb-w2",
+   7.18
+  ],
+  [
+   "es/mosaico sobre amb-w2",
+   8.26
+  ],
+  [
+   "ph/mosaico sobre amb-w2",
+   7.65
+  ],
+  [
+   "chg/mosaico sobre amb-w2",
+   6.22
+  ],
+  [
+   "cours/mosaico sobre amb-w2",
+   9.53
+  ],
+  [
+   "ink/mosaico sobre amb-w3",
+   13.69
+  ],
+  [
+   "mut/mosaico sobre amb-w3",
+   7.69
+  ],
+  [
+   "fr/mosaico sobre amb-w3",
+   7.24
+  ],
+  [
+   "es/mosaico sobre amb-w3",
+   8.33
+  ],
+  [
+   "ph/mosaico sobre amb-w3",
+   7.71
+  ],
+  [
+   "chg/mosaico sobre amb-w3",
+   6.27
+  ],
+  [
+   "cours/mosaico sobre amb-w3",
+   9.61
+  ],
+  [
+   "texto de la sección activa = --nav-on",
+   99
   ],
   [
    "texto sobre vidrio = --ink (navegación y marca)",

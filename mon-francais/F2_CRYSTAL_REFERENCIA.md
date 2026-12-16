@@ -166,3 +166,29 @@ Se definen en `src/styles/tokens.css`, que es el archivo previsto en D7. Ejemplo
 - Contenidos pedagógicos, textos, ejercicios y su orden.
 - Estado v1, formato de respaldo 1 y claves de almacenamiento.
 - El artifact principal hasta su autorización.
+
+---
+
+## 10. Segunda referencia: «Admin Dashboard V2» y fusión «Crystal Lagune» (1.3.0-b, 2026-12-16)
+
+**Fuentes nuevas:**
+- Vídeo aportado por el usuario (`ScreenRecording_12-16-2026_14-19-07_1.mp4`, 26 s). Es un reel que muestra un panel de administración React. Solo se analizaron fotogramas; no se usó su código.
+  - Se toma: fondo ambiental petróleo/aguamarina, paneles de vidrio esmerilado con varias capas de profundidad, radios grandes, controles segmentados con la opción activa en cápsula oscura y transiciones suaves.
+- Skill `charles-liquid-glass` (LemonFace0309/charles-skills), instalado a petición del usuario con `npx skills add` en el directorio temporal de la sesión, fuera del repositorio.
+  - Su motor WebGL (`liquid-glass.js`, 90 KB) **no se incorpora**: está pensado para una lente decorativa arrastrable sobre portadas y solo sirve sobre contenido redibujado, no sobre interfaz viva.
+  - Se adopta su ruta para interfaz viva: «frost veil» en CSS (`backdrop-filter`, reflejos internos, sombras dobles), y su presión medida de 0,945 en los controles.
+- **Mosaico Bento:** composición en rejilla de 12/6/2 columnas con mosaicos de distinto tamaño. No había en el repositorio un «planificador» con mosaico Bento, así que se interpretó el concepto general.
+
+**Fusión aplicada:**
+| Capa | Material | Dónde |
+|---|---|---|
+| Fondo ambiental | Tres luces radiales (aguamarina, pervinca, lila) que derivan despacio con transform; sin desenfoque. Estáticas con movimiento reducido; ocultas al imprimir | `.amb` |
+| Liquid Glass | `backdrop-filter` saturate 185 % + blur 22 px, reflejo superior, borde y sombra doble | Barra superior, barra de secciones y control de subsecciones (máx. 3 superficies) |
+| Vidrio esmerilado sin desenfoque | Superficie translúcida (80 % claro / 78 % oscuro), borde luminoso, sombra profunda y luz especular que sigue al puntero (solo punteros finos) | Mosaicos del panel: Aujourd’hui, Bibliothèque, indicadores de Progression, tarjetas y módulos |
+| Opaco | Superficie sólida | Contenido pedagógico: bloques, tablas, ejercicios, fichas, pie |
+
+- **Controles:** cápsula de tinta para la opción activa (como en el vídeo); un indicador líquido se desliza entre secciones con rebote. Los botones tienen relieve y reflejo y responden a la presión (0,945).
+- **Tipografía:** la del sistema, con títulos de peso 800 e interletra ajustada, cifras con SF Pro Rounded (`ui-rounded`) y antetítulos en versalitas espaciadas.
+- **Transiciones:** fundido de cada vista (solo opacidad, para que nada se desplace bajo el dedo) y entrada escalonada de los mosaicos (translate + opacity, 0,55 s). No se aplican con movimiento reducido.
+- **Accesibilidad medida:** el contraste de los mosaicos se calcula componiendo su superficie sobre la luz ambiental más intensa (peor caso), y el del vidrio sobre blanco, negro y el fondo. Todos los pares quedan ≥ 4,5:1. La transparencia reducida vuelve opacos el vidrio y los mosaicos.
+- **Rendimiento:** sin dependencias nuevas. Las animaciones solo usan transform y opacity. La luz especular escribe dos variables en `<html>` una vez por fotograma; nunca escribe dentro de `#view` ni en el progreso.

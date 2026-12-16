@@ -2,6 +2,15 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-b · 2026-12-16 · F2 · Crystal Lagune (en auditoría; solo en el artifact privado)
+- Segunda referencia visual: vídeo «Admin Dashboard V2». Fusión de mosaico Bento, vidrio esmerilado con fondo ambiental y Liquid Glass en la navegación y los controles (`F2_CRYSTAL_REFERENCIA.md` §10).
+- Paleta nueva «Lagune»: petróleo y aguamarina con luces pervinca y lila, en claro y oscuro. Se mantienen los colores pedagógicos.
+- Aujourd’hui y Bibliothèque pasan a mosaico Bento: portada, anillo de Parcours, tarjetas En cours, cifras del día y accesos.
+- Indicador líquido entre secciones, controles con relieve y presión, luz especular con el puntero y transiciones de entrada.
+- Desenfoque solo en la navegación (máx. 3 superficies). Contenido pedagógico opaco. Contraste ≥ 4,5:1 medido en el peor fondo.
+- Sin dependencias nuevas; el motor WebGL del skill no se incorpora. Código +6,7 % sobre 1.3.0-a.
+- Pruebas: `f2-crystal` 37/37 (C-01, C-02 y C-09 actualizados); N1 ×2. Sin cambios de estado, ids ni formato de copia.
+
 ## 1.3.0-a · 2026-12-16 · F2 · Crystal (en auditoría; solo en el artifact privado)
 - **Bloque 1.2.0-e cerrado** (D8 + D9 + D11 aprobadas).
 - **Crystal:** vidrio inspirado en iOS 26 solo en la barra superior y la de secciones (máx. 2 superficies con desenfoque); contenido pedagógico opaco; sin estética de libreta; tipografía del sistema (sin Google Fonts).
