@@ -1,5 +1,5 @@
 # Mon Français · resultados (F0 + F1·D1–D5) (app 1.2.0)
-commit: e68aeda (index.html con cambios sin confirmar)
+commit: 535f132
 index.html sha256: d9da66c77d405074…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -14,8 +14,8 @@ PASS BD-06 cambios respecto a d788c7d (manifest.json, js/core/backup.js, js/data
 6/6 PASS
 
 == d1-golden
-PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: progreso
 PASS GD-ejemplo-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
@@ -40,7 +40,7 @@ PASS GP-vacio-1280 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-vacio-1280 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 12, opciones 3, comprobar 21, siguiente 12); fallos de interacción 0
 PASS GS-vacio-1280 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-vacio-1280 sin errores de consola 
-INFO reintentos de captura por ruido: 3
+INFO reintentos de captura por ruido: 2
 26/26 PASS
 
 == d2-persistence
@@ -260,12 +260,13 @@ PASS B-01 se importan respaldos de formato 1 (migrados) y 2, también como texto
 PASS B-02 se rechazan versiones futuras (formato 3) y un formato 2 con ids de la 1.1.2
 PASS B-03 verificador Python v2: acepta el respaldo de formato 2 (esquema V2) y rechaza ids de la 1.1.2 y «faut»
 PASS B-04 las copias automáticas de la 1.1.2 se listan y se restauran (migradas, con copia previa v2) sin modificarlas
-71/71 PASS
+PASS B-05 la 1.1.2 congelada rechaza un respaldo de formato 2 sin tocar nada (para volver a ella se usa «Exportar para 1.1.2»)
+72/72 PASS
 
 == perf-budget
-PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 128 ms, app lista 158 ms (límite 1000 ms) · todas: 163, 158, 152, 159, 158 ms
-PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 136 ms, app lista 166 ms (límite 1000 ms) · todas: 171, 166, 165, 169, 164 ms
-PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 208 ms, app lista 251 ms (límite 1000 ms) · todas: 244, 253, 251, 251, 242 ms
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 148 ms, app lista 184 ms (límite 1000 ms) · todas: 196, 192, 184, 178, 166 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 152 ms, app lista 191 ms (límite 1000 ms) · todas: 191, 182, 189, 208, 199 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 244 ms, app lista 301 ms (límite 1000 ms) · todas: 282, 269, 301, 303, 322 ms
 3/3 PASS
 
 == ai01-persistence
