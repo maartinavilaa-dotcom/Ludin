@@ -2,6 +2,13 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.2.0-e · 2026-12-16 · F1 · D8 + D9 + D11 y revisión lingüística (en auditoría; solo en el artifact privado)
+- Catálogo: identidad lingüística (siempre la forma correcta), significado y contexto pedagógico separados; «il faut» como expresión reutilizable; «j'ai faim» y «je ne peux pas parler» como identidades, con las formas incorrectas solo en ejercicios de corrección. Ids y progreso intactos.
+- D8: esquema fonético (fonemas, grafemas, contextos, leyenda, h por lexema, liaison con fuente; sin realizaciones sin fuente; TTS solo práctica).
+- D9: esquema de lecciones y bloques, tres ejes de estado separados, registro de clases (2026-12-15 y 2026-12-16: futur proche y présent continu «En cours»).
+- D11: taxonomía de errores con las 19 etiquetas de la 1.1.2 como alias.
+- Sin cambio visible ni de estado. Pruebas: `d8911-pedagogy` 26/26; N1 ×2; `d1-golden` 26/26.
+
 ## 1.2.0-d rev2 · 2026-12-16 · F1 · Correcciones de la auditoría D4+D5 (solo en el artifact privado)
 - La confirmación de sincronización de la 1.1.2 ya no se hereda: el formato 2 solo cuenta como sincronizado tras escribir y releer `progress-v2`.
 - Las copias permanentes y descartadas nunca se sobrescriben, ni ante colisiones de huella.

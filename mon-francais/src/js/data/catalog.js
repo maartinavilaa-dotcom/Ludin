@@ -26,11 +26,29 @@ function legacyOf(id){let m=String(id).match(/^card:(voc|rule):(t\d\d):([a-z0-9-
    se sustituye SOLO en ejecución; el dato guardado no cambia hasta que la persona toca el laboratorio */
 const labIn=p=>{const l=Object.assign({},LAB0,p||{});if(l.modal==='falloir')l.modal='faut';if(!VERBS.includes(l.verb))l.verb=LAB0.verb;return l};
 const labOut=l=>{const p=Object.assign({},l);if(p.modal==='faut')p.modal='falloir';return p};
-/* catálogo central: un registro por id, con los campos preparados para F2 (priority, tags, qc, freq) y los niveles separados */
-function catalog(){const C=[],it=(id,lvl,x)=>C.push(Object.assign({id,lvl,lex:null,sense:null,priority:null,tags:[],qc:null,freq:null},x));
+/* 1.2.0-e · revisión lingüística: cada elemento separa IDENTIDAD lingüística ('ling:…', siempre la forma correcta y válida), SIGNIFICADO
+   ('sense:…:n', por traducción distinta) y CONTEXTO pedagógico (tema y papel: vocabulario, corrección, conjugación). Las formas
+   incorrectas solo existen como enunciado de un ejercicio de corrección (ctx.incorrecta), nunca como identidad. Ids y progreso no cambian. */
+const lslug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48).replace(/-+$/,'')||'x';
+const LING_LEX={'il-faut':'falloir','il-ne-faut-pas':'falloir'};   // expresión válida y reutilizable ligada a su lexema
+/* catálogo central: un registro por id, con los campos preparados para F2 (priority, tags, qc, freq) y los niveles separados.
+   Incluye los niveles de D8 (fonética), D9 (lecciones) y D11 (errores) desde 1.2.0-e */
+function catalog(){const C=[],by={},it=(id,lvl,x)=>{const r=Object.assign({id,lvl,lex:null,sense:null,priority:null,tags:[],qc:null,freq:null},x);C.push(r);by[id]=r;return r};
   TOPICS.forEach(t=>it(t.id,'tema',{m:t.m}));
+  FUT.forEach((f,i)=>it('f'+i,'tema',{kind:'futuro',nombre:f[0]}));   // temas «Más adelante» de la 1.1.2: sus ids ya están en el progreso
   Object.keys(V).forEach(v=>it(v,'lexema',{cat:'v'}));it('falloir','lexema',{cat:'v',engine:'faut'});
   deck().forEach(c=>{const el=c.id.replace(/^card:/,'').replace(/:fr-es$/,'').replace(/^(conj:\w+:\w+):\w+$/,'$1');
-    if(!C.some(x=>x.id===el))it(el,'elemento',{kind:c.k,topic:c.t,lex:c.k==='conj'?el.split(':')[1]:null});
+    if(!by[el])it(el,'elemento',{kind:c.k,topic:c.t,lex:c.k==='conj'?el.split(':')[1]:null,ling:null,ctx:c.k==='conj'?{topic:null,rol:'conjugacion'}:null});
     it(c.id,'tarjeta',{kind:c.k,el,topic:c.t})});
+  const ling=(text,kind)=>{const k=lslug(text),id='ling:'+k;return by[id]||it(id,'identidad',{text:strip(text).trim(),kind,valid:true,lex:LING_LEX[k]||null})};
+  const nsense={};
+  TOPICS.forEach(t=>{(t.voc||[]).forEach(v=>{const e=by['voc:'+t.id+':'+(CAT_VOC[t.id]||{})[v[0]]];if(!e)return;const L=ling(v[0],'voc'),es=strip(v[1]||'');
+      let sid=Object.keys(nsense).find(k=>nsense[k].ling===L.id&&nsense[k].es===es);
+      if(!sid){const n=C.filter(x=>x.lvl==='significado'&&x.ling===L.id).length+1;sid='sense:'+L.id.slice(5)+':'+n;nsense[sid]={ling:L.id,es};it(sid,'significado',{ling:L.id,es})}
+      Object.assign(e,{ling:L.id,sense:sid,lex:L.lex||e.lex,ctx:{topic:t.id,rol:'vocabulario'}})});
+    (t.e||[]).forEach(r=>{const e=by['rule:'+t.id+':'+(CAT_RULE[t.id]||{})[r[0]]];if(!e)return;const L=ling(r[1],'frase');
+      Object.assign(e,{ling:L.id,ctx:{topic:t.id,rol:'correccion',incorrecta:r[0],explicacion:r[2]||''}})})});
+  (typeof PH_ALL==='function'?PH_ALL():[]).forEach(x=>it(x.id,x.lvl,x));
+  (typeof ERR_ALL==='function'?ERR_ALL():[]).forEach(x=>it(x.id,x.lvl,x));
+  (typeof PED_ALL==='function'?PED_ALL():[]).forEach(x=>it(x.id,x.lvl,x));
   return C}

@@ -84,7 +84,12 @@
     "n1": {
       "file": "tests/run-n1.sh",
       "run": "tests/run-n1.sh",
-      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador)"
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden"
+    },
+    "d8911-pedagogy": {
+      "file": "tests/d8911-pedagogy.test.js",
+      "run": "node tests/d8911-pedagogy.test.js",
+      "expect": "26/26 PASS (L-01…L-08 revisión lingüística; P-01…P-06 D8; E-01…E-05 D11; D-01…D-06 D9; U-01)"
     }
   },
   "cases": [
@@ -2793,6 +2798,188 @@
       "suite": "d45-catalog-migration",
       "status": "pass",
       "then": "una copia descartada anterior no se sobrescribe"
+    },
+    {
+      "id": "L-01",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "«il faut»: expresión válida reutilizable (una identidad ling:il-faut ligada a falloir, un significado) en dos contextos pedagógicos distintos (t16, t17) que siguen siendo elementos separados"
+    },
+    {
+      "id": "L-02",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "«je suis faim» → identidad «J'ai faim.»; la forma incorrecta solo existe como enunciado del ejercicio de corrección (t02 y t21)"
+    },
+    {
+      "id": "L-03",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "«je ne peux parler pas» → identidad «Je ne peux pas parler.»; la incorrecta solo como corrección (t11 y t12)"
+    },
+    {
+      "id": "L-04",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "ninguna forma incorrecta es identidad lingüística; todas las reglas son ejercicios de corrección con su identidad correcta; validador sin errores"
+    },
+    {
+      "id": "L-05",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "el validador rechaza una identidad igual a una forma incorrecta, una regla fuera de su ejercicio de corrección y un significado sin identidad {\"wrongId\":1,\"noCtx\":1,\"orphanSense\":1}"
+    },
+    {
+      "id": "L-06",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "ids preservados: los 624 ids de 1.2.0-d siguen con su nivel (C-03/C-04 de d45); las 327 cartas y los elementos revisados conservan su id"
+    },
+    {
+      "id": "L-07",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "progreso preservado: la migración da exactamente el mismo estado v2 que en 1.2.0-d; la revisión vive solo en el catálogo (el estado no cambia)"
+    },
+    {
+      "id": "L-08",
+      "kind": "linguistic",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "ids.lock.json registra los 495 ids nuevos (1.2.0-e) sin cambiar ninguno anterior; catálogo = lock (1119)"
+    },
+    {
+      "id": "P-01",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "esquema fonético válido: fonema / /, grafema → fonema + contexto, lexema con h, liaison con clase y fuente, temas con referencias existentes (58 registros)"
+    },
+    {
+      "id": "P-02",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "h por entrada léxica: las 10 palabras aprobadas (6 muette, 4 aspirée); las otras 12 palabras de clase sin h"
+    },
+    {
+      "id": "P-03",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "ids estables e independientes del IPA (solo letras, cifras y guiones; el símbolo es un campo corregible)"
+    },
+    {
+      "id": "P-04",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "ninguna realización regional sin fuente documentada (0); audio humano vacío; TTS solo para práctica"
+    },
+    {
+      "id": "P-05",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "los 8 temas de la clase del 2026-12-15, declarados «En cours» y anclados en f15 (id de la 1.1.2 conservado)"
+    },
+    {
+      "id": "P-06",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "se rechazan: realización sin fuente o entre / /, elemento que mezcla niveles, fonema sin / /, grafema con fonema inexistente, liaison sin clase válida o sin fuente, h no válida, prefijo de otro nivel, TTS evaluando pronunciación {\"sinFuente\":1,\"barras\":1,\"mezcla\":1,\"fonemaSinBarras\":1,\"grafemaHuerfano\":1,\"liaison\":1,\"h\":1,\"nivel\":1,\"ttsEval\":1,\"ttsPract\":0,\"audio\":1}"
+    },
+    {
+      "id": "E-01",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "taxonomía válida: 11 categorías con sus subcategorías, ids permanentes err:<categoría>/<sub>, error no identificado (err:unknown)"
+    },
+    {
+      "id": "E-02",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "las 19 etiquetas de la 1.1.2 se resuelven como alias; las dinámicas lec-tNN → err:unknown con referencia al tema"
+    },
+    {
+      "id": "E-03",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "diagnósticos múltiples sin duplicar estadísticas: 3 ejercicios cuentan 3; cada diagnóstico se registra aparte (y una vez por respuesta)"
+    },
+    {
+      "id": "E-04",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "se rechazan: fonética diagnosticada desde TTS, categoría o subcategoría inexistente, una etiqueta en dos errores y una etiqueta sin resolver"
+    },
+    {
+      "id": "E-05",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "los contadores por etiqueta se conservan tal cual en el estado (claves de la 1.1.2; se resuelven al leer)"
+    },
+    {
+      "id": "D-01",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "esquema de lección válido: bloques comprendre/pratiquer/memo/astuces con orden explícito, solo referencias existentes, prerrequisitos sin ciclos, bloques imprimibles seleccionados"
+    },
+    {
+      "id": "D-02",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "se rechazan: referencia inexistente, copia en lugar de referencia, orden de bloques repetido, tipo no válido, imprimible inexistente, sin objetivos, prerrequisito inexistente, prerrequisitos circulares y orden de lecciones repetido {\"refInexistente\":1,\"copia\":1,\"ordenRepetido\":1,\"tipo\":2,\"imprimible\":1,\"sinObjetivos\":1,\"prereqInexistente\":1,\"ciclo\":1,\"ordenLecciones\":1}"
+    },
+    {
+      "id": "D-03",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "registro de la clase del 2026-12-16: futur proche y présent continu (être + en train de/d’ + infinitivo) declarados «En cours», con conjugación, elisión, negación y comparación con el presente; lección con ejercicios, pronunciación, À mémoriser y fichas asignados a su fase"
+    },
+    {
+      "id": "D-04",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "tres ejes separados: marcar un estado declarado (incluso «Dominado») no cambia el dominio calculado, y más aciertos no cambian el declarado; la memorización queda para F4/F5"
+    },
+    {
+      "id": "D-05",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "no se declara «maîtrisé» sin todos los criterios: 50/50 cumple el umbral de respuestas, pero faltan días distintos y producciones (no se guardan por tema)"
+    },
+    {
+      "id": "D-06",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "el registro de clases no toca el progreso: st.future queda tal cual (se aplicará en F2 solo donde el usuario no haya marcado nada)"
+    },
+    {
+      "id": "U-01",
+      "kind": "technical",
+      "suite": "d8911-pedagogy",
+      "status": "pass",
+      "then": "sin errores de página"
     }
   ]
 }

@@ -13,6 +13,10 @@
     "js/data/topics.js",
     "js/data/catalog-ids.js",
     "js/data/catalog.js",
+    "js/data/errors.js",
+    "js/data/phon.js",
+    "js/data/pedagogy.js",
+    "js/core/schemas.js",
     "js/core/migrate.js",
     "js/core/quarantine.js",
     "js/core/state.js",
@@ -34,22 +38,16 @@
   ],
   "end": "html/end.html",
   "delivery": {
-    "label": "1.2.0-d",
-    "base": "d788c7d",
+    "label": "1.2.0-e",
+    "base": "fb581fb",
     "declared": [
       "manifest.json",
-      "js/data/catalog-ids.js",
       "js/data/catalog.js",
-      "js/core/migrate.js",
-      "js/core/state.js",
-      "js/core/quarantine.js",
-      "js/core/persist.js",
-      "js/core/remote.js",
-      "js/core/backup.js",
-      "js/ui/practice.js",
-      "js/ui/lab.js",
-      "js/ui/nav.js",
-      "js/ui/progress.js"
+      "js/data/phon.js",
+      "js/data/errors.js",
+      "js/data/pedagogy.js",
+      "js/core/schemas.js",
+      "js/core/remote.js"
     ]
   }
 }

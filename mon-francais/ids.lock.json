@@ -2,7 +2,7 @@
  "note": "Ids permanentes de Mon Français. Generado una vez desde la 1.1.2 congelada (5de0ba8) por build/gen-catalog-d4.mjs. Nunca se borra ni se cambia un id o un alias; solo se añaden.",
  "generatedFrom": "5de0ba85c78254e378d41a02f71ed2ce9c7d0d54",
  "counts": {
-  "ids": 624,
+  "ids": 1119,
   "aliases": 328,
   "cards": 327
  },
@@ -2502,6 +2502,1986 @@
   "card:rule:t27:tu-viens": {
    "lvl": "tarjeta",
    "since": "1.2.0-d"
+  },
+  "f0": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f1": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f2": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f3": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f4": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f5": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f6": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f7": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f8": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f9": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f10": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f11": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f12": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f13": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f14": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "f15": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ling:je-j": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-j:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:tu": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:tu:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-elle": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-elle:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:on": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:on:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:nous": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:nous:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:vous": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:vous:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:ils": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:ils:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:elles": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:elles:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-parle-francais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:on-parle-francais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-un-livre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-25-ans": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-faim": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-est-content": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:elle-est-contente": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:les-livres": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:elle-est-mexicaine": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-vais-au-cinema": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:j-aime-le-chocolat": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-mange-du-pain": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:nous-finissons": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-vais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-viens": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:ils-peuvent": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:nous-pouvons": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-peux": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:nous-mangeons": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:nous-commencons": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-parle": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:ils-parlent": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-voudrais-un-cafe": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-pourrais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:nous-pourrions": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:parle-francais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:ecoute": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:va-a-droite": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-peux-parler": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-ne-peux-pas-parler": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-peut": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-veux-parler": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-ne-mange-pas-de-pomme": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-n-ai-pas-d-amis": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-ne-parle-pas": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:est-ce-qu-il-parle": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:est-ce-que-tu-parles": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:parle-t-il": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:qui": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:qui:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:quoi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:quoi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:ou": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:ou:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:quand": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:quand:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:comment": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:comment:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:combien": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:combien:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:pourquoi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:pourquoi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:quel-quelle": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:quel-quelle:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:ou-est-ce-que-tu-habites": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:qu-est-ce-que-tu-veux-tu-veux-quoi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:quel-age-as-tu": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:son-amie": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:sa-mere": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:leur-livre-leurs-livres": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-y-a": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-y-a:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-faut": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-faut:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-fait-froid": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-fait-froid:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-fait-chaud": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-fait-chaud:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-fait-beau": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-fait-beau:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-pleut": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-pleut:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-neige": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-neige:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-y-a-des-etudiants": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-faut-partir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:devoir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:devoir:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:etre-oblige-e-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:etre-oblige-e-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:pouvoir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:pouvoir:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:avoir-le-droit-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:avoir-le-droit-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-est-interdit-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-est-interdit-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-ne-faut-pas": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:il-ne-faut-pas:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:ne-pas-infinitivo": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:ne-pas-infinitivo:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:il-ne-faut-pas-no-se-debe": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-est-interdit-de-fumer": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:vous-devez-payer": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:sur": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:sur:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:sous": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:sous:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:dans": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:dans:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:devant": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:devant:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:derriere": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:derriere:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:entre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:entre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:a-cote-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:a-cote-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:en-face-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:en-face-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:pres-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:pres-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:loin-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:loin-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:a-gauche-de-a-droite-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:a-gauche-de-a-droite-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:au-coin-de": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:au-coin-de:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:chez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:chez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:a-cote-du-parc": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:le-livre-est-sur-la-table": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-vais-chez-le-medecin": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:allez-tout-droit": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:allez-tout-droit:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:tournez-a-gauche-a-droite": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:tournez-a-gauche-a-droite:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:prenez-la-premiere-rue-a-droite": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:prenez-la-premiere-rue-a-droite:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:continuez-jusqu-au-coin": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:continuez-jusqu-au-coin:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:traversez-la-rue": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:traversez-la-rue:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:au-feu-rouge": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:au-feu-rouge:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:au-bout-de-la-rue": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:au-bout-de-la-rue:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-station-de-metro": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-station-de-metro:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-arret-d-autobus": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-arret-d-autobus:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:c-est-a-cinq-minutes-a-pied": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:c-est-a-cinq-minutes-a-pied:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:tournez-a-droite": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:tournez-a-gauche": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:lundi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:lundi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mardi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mardi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mercredi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mercredi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:jeudi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:jeudi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:vendredi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:vendredi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:samedi": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:samedi:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:dimanche": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:dimanche:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:janvier": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:janvier:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:fevrier": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:fevrier:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mars": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mars:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:avril": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:avril:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mai": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mai:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:juin": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:juin:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:juillet": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:juillet:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:aout": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:aout:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:septembre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:septembre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:octobre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:octobre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:novembre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:novembre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:decembre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:decembre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-printemps": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-printemps:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-ete": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-ete:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-automne": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-automne:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-hiver": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-hiver:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:soixante-dix": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:soixante-dix:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:quatre-vingts": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:quatre-vingts:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:quatre-vingt-dix": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:quatre-vingt-dix:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-lundi-en-janvier": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:le-premier-janvier": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:il-est-8-h-30-il-est-huit-heures-et-demie": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-content-e": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-content-e:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-triste": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-triste:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-fatigue-e": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-fatigue-e:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-stresse-e": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-stresse-e:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-malade": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-malade:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-faim-soif": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-faim-soif:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-froid-chaud": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-froid-chaud:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-peur": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-peur:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-sommeil": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-sommeil:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-mal-a-la-tete": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-mal-a-la-tete:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-besoin-d-aide": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-besoin-d-aide:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-besoin-d-un-medecin": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:je-m-appelle-ana": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-m-appelle-ana:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-32-ans": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-ai-32-ans:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-viens-du-mexique-de-colombie-d-espagne": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-viens-du-mexique-de-colombie-d-espagne:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-mexicaine": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-mexicaine:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:j-habite-a-montreal-dans-le-quartier-rosemont": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:j-habite-a-montreal-dans-le-quartier-rosemont:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-infirmiere": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-infirmiere:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-parle-espagnol-et-un-peu-francais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-parle-espagnol-et-un-peu-francais:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-au-quebec-depuis-deux-mois": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-suis-au-quebec-depuis-deux-mois:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-viens-du-mexique": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:j-ai-trente-ans": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:bonjour-bonsoir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:bonjour-bonsoir:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:salut": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:salut:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:allo": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:allo:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:merci-bienvenue": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:merci-bienvenue:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:excusez-moi-pardon": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:excusez-moi-pardon:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:pouvez-vous-repeter": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:pouvez-vous-repeter:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-ne-comprends-pas": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:je-ne-comprends-pas:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:plus-lentement-s-il-vous-plait": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:plus-lentement-s-il-vous-plait:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:comment-ca-va-ca-va-bien": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:comment-ca-va-ca-va-bien:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:bonne-journee-bonne-soiree": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:bonne-journee-bonne-soiree:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:bonne-fin-de-semaine": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:bonne-fin-de-semaine:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:bonsoir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:bonjour-madame": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:le-cahier": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-cahier:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-banque": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-banque:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-crayon": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-crayon:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-pharmacie": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-pharmacie:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-stylo": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-stylo:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-epicerie": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-epicerie:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-efface-quebec": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-efface-quebec:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-depanneur": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-depanneur:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-livre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-livre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-hopital": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-hopital:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-dictionnaire": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-dictionnaire:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-clinique": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-clinique:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-devoir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-devoir:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-clsc": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-clsc:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:l-examen": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:l-examen:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-bibliotheque": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-bibliotheque:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-pause": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-pause:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-bureau-de-poste": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-bureau-de-poste:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-local": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-local:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-caisse-populaire": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-caisse-populaire:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-n-ai-pas-de-crayon": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:la-fin-de-semaine": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-fin-de-semaine:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:magasiner": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:magasiner:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-courriel": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-courriel:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-dejeuner": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-dejeuner:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-diner": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-diner:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-souper": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-souper:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-cellulaire": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-cellulaire:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:la-tuque": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:la-tuque:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:les-mitaines": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:les-mitaines:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:le-char-oral": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:le-char-oral:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:bienvenue": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:bienvenue:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:presentement": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:presentement:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-vais-souper-a-19-h": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:completez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:completez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:conjuguez-le-verbe": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:conjuguez-le-verbe:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:cochez-la-bonne-reponse": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:cochez-la-bonne-reponse:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:choisissez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:choisissez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:reliez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:reliez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:soulignez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:soulignez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mettez-au-negatif": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mettez-au-negatif:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:transformez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:transformez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mettez-dans-l-ordre": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mettez-dans-l-ordre:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:repondez-aux-questions": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:repondez-aux-questions:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:vrai-ou-faux": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:vrai-ou-faux:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:ecoutez-et-repetez": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:ecoutez-et-repetez:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:lire-la-consigne-d-abord": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:chercher-l-idee-generale": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:cochez-marcar-completez-escribir": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:et": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:et:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:mais": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:mais:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:parce-que": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:parce-que:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:donc": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:donc:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:puis-ensuite": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:puis-ensuite:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:alors": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "sense:alors:1": {
+   "lvl": "significado",
+   "since": "1.2.0-e"
+  },
+  "ling:je-suis-absente-parce-que-je-suis-malade": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ling:tu-viens": {
+   "lvl": "identidad",
+   "since": "1.2.0-e"
+  },
+  "ap:zh": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:e-breve": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:u-fr": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:eu": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:on-nasal": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:an-nasal": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "ap:in-nasal": {
+   "lvl": "aproximacion",
+   "since": "1.2.0-e"
+  },
+  "phon:g": {
+   "lvl": "fonema",
+   "since": "1.2.0-e"
+  },
+  "phon:zh": {
+   "lvl": "fonema",
+   "since": "1.2.0-e"
+  },
+  "phon:gn": {
+   "lvl": "fonema",
+   "since": "1.2.0-e"
+  },
+  "phon:z": {
+   "lvl": "fonema",
+   "since": "1.2.0-e"
+  },
+  "ctx:ante-a-o-u": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "ctx:ante-e-i-y": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "ctx:entre-vocales": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "ctx:final-verbo-3pl": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "ctx:ante-vocal-o-h-muette": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "ctx:inicio-palabra": {
+   "lvl": "contexto",
+   "since": "1.2.0-e"
+  },
+  "gra:g-a-o-u": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:g-e-i": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:gu-e-i": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:gn": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:z": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:s-intervocalica": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:h": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:ent-verbal": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "gra:apostrofo": {
+   "lvl": "grafema",
+   "since": "1.2.0-e"
+  },
+  "lex:gare": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:gomme": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:gamine": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:legumes": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:gagner": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:gorille": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:guepard": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:garage": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:garcon": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:guitare": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:zoo": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:ongle": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:hopital": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:histoire": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:heure": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:homme": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:horloge": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:hotel": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:haricot": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:heros": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:hibou": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lex:handicap": {
+   "lvl": "lexema",
+   "since": "1.2.0-e"
+  },
+  "lia:pronombre-verbo-vocal": {
+   "lvl": "liaison",
+   "since": "1.2.0-e"
+  },
+  "lia:determinante-h-aspiree": {
+   "lvl": "liaison",
+   "since": "1.2.0-e"
+  },
+  "ptema:g-dura": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:g-suave": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:gn-gu": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:sonido-z": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:h": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:liaison": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:elision": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "ptema:terminaciones-mudas": {
+   "lvl": "tema",
+   "since": "1.2.0-e"
+  },
+  "errcat:conj": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:conc": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:art": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:pron": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:neg": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:sint": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:orto": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:fon": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:voc": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:comp": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "errcat:prod": {
+   "lvl": "categoria-error",
+   "since": "1.2.0-e"
+  },
+  "err:sint/modal-de": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:conj/infinitivo": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:neg/posicion": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:neg/articulo": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:conj/presente-condicional": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:conj/persona": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:conj/persona-on": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:sint/est-ce-que": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:orto/elision": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:conj/imperativo": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:sint/orden": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:comp/tiempo-modo": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:comp/tipo-de-frase": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:orto/cer-ger": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:sint/palabra-interrogativa": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:voc/traduccion": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:voc/significado": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:orto/acento": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:voc/il-faut": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "err:unknown": {
+   "lvl": "error",
+   "since": "1.2.0-e"
+  },
+  "clase:2026-12-15": {
+   "lvl": "registro-clase",
+   "since": "1.2.0-e"
+  },
+  "clase:2026-12-16": {
+   "lvl": "registro-clase",
+   "since": "1.2.0-e"
+  },
+  "lec:futur-proche-present-continu": {
+   "lvl": "leccion",
+   "since": "1.2.0-e"
   }
  },
  "aliases": {

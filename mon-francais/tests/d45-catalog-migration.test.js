@@ -74,11 +74,11 @@ const CORPUS=[['ejemplo 1.1.2',S112.data],['ejemplo 1.1.1',S111.data],['ejemplo 
 
 // ================= D4 · catálogo e ids =================
 await guard('bloque-01',async()=>{
-{const x=await open({});const r=await x.p.evaluate(()=>{const M=window.__mf,C=M.catalog(),D=M.deck();const by={};C.forEach(c=>by[c.lvl]=(by[c.lvl]||0)+1);
+{const x=await open({});const r=await x.p.evaluate(()=>{const M=window.__mf,C=M.catalog(),D=M.deck();const by={};C.forEach(c=>{const k=c.lvl==='tema'&&!/^t\d\d$/.test(c.id)?'tema-otro':c.lvl==='lexema'&&c.id.startsWith('lex:')?'lexema-clase':c.lvl;by[k]=(by[k]||0)+1});
    return{n:C.length,by,ids:C.map(c=>c.id),dup:C.length-new Set(C.map(c=>c.id)).size,deck:D.map(c=>({id:c.id,f:c.f,k:c.k})),fields:C.every(c=>['lex','sense','priority','tags','qc','freq'].every(k=>k in c)&&!('status' in c)),
      lex:C.filter(c=>c.lvl==='lexema').map(c=>c.id)}});
  ok('C-01',r.deck.length===327&&r.deck.every(c=>/^card:[a-z]+:[a-z0-9:-]+$/.test(c.id))&&new Set(r.deck.map(c=>c.id)).size===327,'las 327 cartas actuales tienen id permanente canónico y único');
- ok('C-02',r.dup===0&&r.by.tema===27&&r.by.lexema===15&&r.by.elemento===255&&r.by.tarjeta===327&&r.fields,`catálogo central en niveles: ${JSON.stringify(r.by)}; campos priority/tags/qc/freq preparados; sin estados dentro del catálogo (declarado ≠ dominio)`);
+ ok('C-02',r.dup===0&&r.by.tema===27&&r.by.lexema===15&&r.by.elemento===255&&r.by.tarjeta===327&&r.fields,`catálogo central en niveles (D4; desde 1.2.0-e se añaden temas futuros y fonéticos, lexemas de clase e identidades, ver d8911): ${JSON.stringify(r.by)}; campos priority/tags/qc/freq preparados; sin estados dentro del catálogo (declarado ≠ dominio)`);
  const L=LOCK.ids,inCat=new Set(r.ids);
  ok('C-03',Object.keys(L).every(id=>inCat.has(id))&&r.ids.every(id=>id in L)&&r.ids.every((id,i)=>true)&&Object.keys(L).length===LOCK.counts.ids,'ids.lock.json: ningún id publicado desaparece y ningún id nuevo queda sin registrar ('+Object.keys(L).length+' ids)');
  const lvl={tema:'tema',lexema:'lexema',elemento:'elemento',tarjeta:'tarjeta'};const lvlOK=await x.p.evaluate(L=>window.__mf.catalog().every(c=>L[c.id]&&L[c.id].lvl===c.lvl),L);

@@ -1,4 +1,4 @@
-# Plan técnico de F1 · Infraestructura · rev. 9
+# Plan técnico de F1 · Infraestructura · rev. 10
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
@@ -7,7 +7,7 @@ Estado:
 - **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
 - **D3 (1.2.0-c) rev3 aprobada con condiciones y cerrada (2026-12-16)** para desarrollo privado, sin otra ronda completa (§16).
 - **Decisiones S-1…S-7 adoptadas con condiciones** (`PROPUESTA_SIMPLIFICACION.md`): pruebas en tres niveles, auditoría proporcional al riesgo, presupuesto de tamaño nuevo (§5.7), hoja de ruta reordenada, tipografía del sistema en F2.
-- **D4 + D5 autorizadas conjuntamente en el entorno privado** (§6, §7, §17). **Implementadas juntas como 1.2.0-d (§17); detenidas para auditoría (alto riesgo: paquete con código fuente inspeccionable).** Después: D8 + D9 + D11 y F2 Crystal. El artifact principal no se modifica.
+- **D4 + D5 autorizadas conjuntamente en el entorno privado** (§6, §7, §17). **Implementadas juntas como 1.2.0-d (§17); detenidas para auditoría (alto riesgo: paquete con código fuente inspeccionable).** **Auditoría D4+D5: aprobada con dos correcciones, resueltas en rev2 (§17.6).** **D8 + D9 + D11 y revisión lingüística implementadas como 1.2.0-e (§18), en auditoría.** F2 Crystal no empieza hasta completar el bloque pedagógico. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -861,4 +861,35 @@ Auditoría: SHA-256 coincidente, 100/100 hashes, registros A/B y código de migr
 2. **Copias alternativas protegidas frente a colisiones** (`keepCopy`, huella inyectable solo en pruebas con `__mfPHash`). Regresiones I-14, I-14b, I-15.
 - Contraprueba: la suite contra la compilación auditada (`10d31a5`) da 75/81; fallan exactamente A-05…A-08, I-14 e I-15.
 - **N1** (núcleo, `tests/run-n1.sh`) en dos ejecuciones: A (árbol de trabajo) y B (clon limpio con `npm ci`). Sin auditoría completa.
+
+## 18. D8 + D9 + D11 · Bloque pedagógico (1.2.0-e)
+Autorizado tras la auditoría D4+D5 (2026-12-16), junto con la revisión lingüística y el registro de la clase del 2026-12-16. **Sin cambio visible** (`d1-golden` 26/26) y **sin cambio de estado** (la migración da el mismo v2, L-07): solo datos, esquemas y validadores que F2 usará. Riesgo bajo para el progreso: N1 completo, `d8911-pedagogy` nueva y contraprueba.
+
+### 18.1 Revisión lingüística en el catálogo
+- Niveles nuevos: **identidad** (`ling:<slug de la forma correcta>`, 228) y **significado** (`sense:<ling>:<n>`, 159: uno por traducción distinta). Cada elemento lleva `ling`, `sense` y `ctx` = `{topic, rol: vocabulario|correccion|conjugacion, incorrecta?, explicacion?}`.
+- La identidad es siempre una forma correcta: el validador rechaza una identidad igual a una forma incorrecta y una regla fuera de su ejercicio de corrección.
+- **Ids preservados:** los 624 ids de 1.2.0-d no cambian (aunque `rule:t02:je-suis-faim` se derive del texto incorrecto: un id es una clave, no una afirmación lingüística). Las 327 cartas y el progreso, intactos.
+- Temas «Más adelante» (`f0`…`f15`) incorporados al catálogo con sus ids de la 1.1.2.
+
+### 18.2 D8 · Fonética (`js/data/phon.js`)
+- 7 aproximaciones (leyenda única de la 1.1.2), 4 fonemas (IPA **borrador**), 6 contextos, 9 grafemas, 22 lexemas de clase (h solo en las 10 palabras aprobadas), 2 entradas de liaison (obligatoire, interdite) con fuente, 8 temas fonéticos de la clase del 2026-12-15 anclados en `f15` y declarados «En cours».
+- **0 realizaciones regionales:** sin fuente documentada no se crea ninguna. Audio humano vacío; `tts: practice-only`.
+- Validador: niveles separados (no se mezclan campos), `/ /` para fonemas y `[ ]` para realizaciones, fuente obligatoria, referencias existentes, h por lexema, TTS nunca evalúa (`validateExerciseAudio`).
+- Desviación: los ids de fonema siguen `phon:<clave>` (independientes del IPA), en lugar de `phon:/ʒ/` como en el ejemplo de §10, por la precisión «ids independientes del IPA».
+
+### 18.3 D9 · Lecciones y estados (`js/data/pedagogy.js`)
+- Esquema de lección y bloques (comprendre, pratiquer, memo, astuces) con orden explícito, solo referencias, bloques imprimibles seleccionables y detección de prerrequisitos circulares.
+- **Tres ejes separados** (`pedAxes`): declarado (los valores guardados se leen con `DECL_OF`, sin cambiarlos), dominio calculado (sin evidencia / en progreso; **no** se declara maîtrisé porque el estado no guarda por tema los días ni las producciones), memorización (F4/F5).
+- **Registro de clases** (`CLASS_LOG`): 2026-12-15 (fonética, 22 palabras) y **2026-12-16 (futur proche `f0` y présent continu `f2`, «En cours»)**, con la lección `lec:futur-proche-present-continu` y su plan por fase (BACKLOG). Se aplicará en F2 solo donde el usuario no haya marcado nada.
+
+### 18.4 D11 · Errores (`js/data/errors.js`)
+- 11 categorías con sus subcategorías (§12), 19 errores con id permanente `err:<categoría>/<sub>` y `err:unknown`. Las 19 etiquetas de la 1.1.2 son alias `legacy`; `lec-tNN` → `err:unknown` con referencia al tema.
+- **Desviación declarada:** los contadores `stats.tags` no se migran (el estado v2 conserva las claves de la 1.1.2 y se resuelven al leer): migrarlos cambiaría el estado sin beneficio hasta que F2 los muestre.
+- Diagnósticos múltiples sin duplicar estadísticas (`errTally`). La categoría fonética solo admite evidencia escrita o de audio humano.
+
+### 18.5 Pruebas
+- `d8911-pedagogy` 26/26 (L-01…L-08, P-01…P-06, E-01…E-05, D-01…D-06, U-01), con casos sintéticos que cada validador debe rechazar. Contra la compilación rev2 no puede completarse (1/5; sin esquemas).
+- `ids.lock.json`: +495 ids (`since: 1.2.0-e`), ninguno anterior cambiado (`build/update-lock.mjs` se niega a escribir si uno desaparece o cambia de nivel).
+- N1 en dos ejecuciones (A y B en clon limpio) más `d1-golden` y `d8911-pedagogy`.
+- Presupuesto: código +3,8 % sobre `fb581fb`; datos sin límite; gzip ≈ 94 KB.
 

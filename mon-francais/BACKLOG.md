@@ -269,6 +269,23 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Revisión lingüística pendiente (ChatGPT):** candidatos con el mismo texto en temas distintos, no fusionados: `il faut` (t16/t17), `je suis faim` (t02/t21), `je ne peux parler pas` (t11/t12).
 - Hallazgo: defecto latente de la 1.1.2 con un verbo modal guardado como verbo del laboratorio; corregido solo en ejecución (§17.4).
 
+**Bloque pedagógico F1 (1.2.0-e, 2026-12-16):** D8 + D9 + D11 y revisión lingüística, en el entorno privado (`F1_PLAN.md` §18); detenido para auditoría.
+
+### Revisión lingüística (ChatGPT, 2026-12-16) → aplicada en el catálogo (ids y progreso intactos)
+- **il faut:** expresión válida reutilizable → una identidad `ling:il-faut` (lexema `falloir`) usada en dos contextos pedagógicos (t16, t17), que siguen siendo elementos distintos.
+- **je suis faim → j'ai faim** (t02, t21) y **je ne peux parler pas → je ne peux pas parler** (t11, t12): la identidad es la forma correcta; la incorrecta solo existe como enunciado del ejercicio de corrección.
+- Cada elemento separa **identidad lingüística** (`ling:`), **significado** (`sense:`) y **contexto pedagógico** (tema y papel). El contenido visible no cambia: ya usaba las formas incorrectas solo en «¿Qué está mal?».
+
+### Clase del 2026-12-16 → estado declarado «En cours» (declaración del usuario; no es dominio demostrado)
+- **Futur proche:** *aller* (présent) + infinitivo (tema de la 1.1.2 `f0`).
+- **Présent continu:** *être* (présent) + *en train de / d'* + infinitivo (tema `f2`, «Présent progressif»).
+- Trabajado: conjugación de *aller* y *être*; elisión (*en train d'écouter*; *ne → n'* delante de vocal); negación (*je ne vais pas parler*, *je ne suis pas en train de…*); comparación con el presente (*je parle / je vais parler / je suis en train de parler*).
+- Registrado en `CLASS_LOG` y en la lección `lec:futur-proche-present-continu` (esquema D9). Se aplica en F2 como estado inicial **solo donde el usuario no haya marcado nada**; el progreso guardado no se toca.
+- **Integración por fase:** lección y ejercicios de corrección → F2; práctica de conjugación (*aller*, *être*) → F3; pronunciación (elisión, *je vais* [ʒəvɛ] con fuente) → F2/F3, sin TTS como evaluación; «À mémoriser» → F2 (F-15); fichas imprimibles → F5.
+
+### Pendiente de validación (ChatGPT)
+- IPA de los 4 fonemas (borrador), correspondencia de estados guardados con el eje declarado (`DECL_OF`), asignación de categorías de las 19 etiquetas (D11; `modal-de` va a sintaxis/preposición, no a conjugación como el ejemplo de §12), orden propuesto de bloques (comprendre → pratiquer → memo → astuces), significados (uno por traducción distinta; la polisemia exige revisión).
+
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
 
@@ -287,7 +304,7 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - P2 Fases 3–9.
 
 ## Esperando a ChatGPT (por fase)
-- Fase 1: subcategorías de la taxonomía de errores (D11, borrador de Claude); revisión de los esquemas fonético (D8) y de bloques (D9).
+- Fase 1: subcategorías y asignación de etiquetas de la taxonomía de errores (D11, borrador de Claude, implementado en 1.2.0-e); revisión de los esquemas fonético (D8) y de bloques (D9), implementados en 1.2.0-e; correspondencia de estados declarados (`DECL_OF`).
 - Fase 2: leyenda de pronunciación definitiva; ser/estar por complemento; revisión de todas las traducciones a «ustedes».
 - Fase 3: inventario de los 45 verbos FIA-1 (significados, modelo, auxiliar, imperativo válido, IPA, variantes de Québec), casos de referencia de conjugación, ejemplos y errores por verbo.
 - F-09 a F-12: auditoría tema por tema de los fundamentos A1; textos de las lecciones; lista ordenada de las 100 primeras palabras; patrones de cognados con excepciones; falsos amigos; restricciones del -tu.

@@ -7,7 +7,7 @@
 import fs from 'node:fs';import zlib from 'node:zlib';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 import * as esbuild from 'esbuild';
 const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
-export const BUILD_LABEL='1.2.0-d';  // etiqueta interna de la entrega (D4 + D5); APP_VERSION de los respaldos: 1.2.0
+export const BUILD_LABEL='1.2.0-e';  // etiqueta interna de la entrega (D8 + D9 + D11 y revisión lingüística); APP_VERSION de los respaldos: 1.2.0
 const rd=p=>fs.readFileSync(path.join(ROOT,'src',p),'utf8');
 const M=JSON.parse(rd('manifest.json'));
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
