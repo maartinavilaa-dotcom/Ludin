@@ -2,6 +2,11 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## Documentación · 2026-12-16 · Propuestas (sin cambios en la app)
+- `F2_CRYSTAL_REFERENCIA.md`: referencia visual «Liquid Glass» para F2, adaptada a HTML/CSS/JS (plugin aportado leído, no instalado).
+- `PROPUESTA_SIMPLIFICACION.md`: pruebas en tres niveles, auditoría según riesgo, revisión del límite del 115 %, hoja de ruta reordenada. Pendiente de decisión.
+- No cambian `src/`, `index.html` ni el artifact principal. Sin pruebas nuevas: no hay código que probar.
+
 ## 1.2.0-c rev3 · 2026-12-16 · F1 · D3 Correcciones de la auditoría D3 rev2 (en auditoría; solo en el artifact privado)
 ### Cambios en la app
 - **Conexión con la cuenta:** solo se decide con una lectura confirmada por el servidor, también cuando el documento no existe. Sin ella no se aplica, no se confirma y no se envía nada; se vuelve a leer.

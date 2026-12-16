@@ -480,6 +480,7 @@ Referencia: la 1.1.2 congelada, 205 017 B. Límite vigente desde D1: **115 % = 2
   - límite global orientativo para F1: ≤ 140 % de la 1.1.2 (≈ 287 KB);
   - vigilar el tiempo de carga en el iPhone dentro de AI-01b real.
 - D5…D10: cada una declara su presupuesto en su autorización.
+- **Revisión del límite (2026-12-16):** propuesta detallada en `PROPUESTA_SIMPLIFICACION.md` §6: código +8 % por entrega, datos pedagógicos sin límite porcentual y presupuesto de rendimiento (≤ 250 KB gzip, ≤ 1 s con CPU ×4). Pendiente de decisión (S-4); hasta entonces BD-03 sigue en 115 %.
 
 **D3 (A-03): cuarentena no destructiva**
 1. Validación estricta al cargar.
