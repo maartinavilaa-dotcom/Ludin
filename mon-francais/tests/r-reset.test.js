@@ -1,9 +1,10 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // R-RESET · reinicio de estadísticas seguro (app 1.1.2). Ejecuta: node tests/r-reset.test.js
 // RS: comportamiento y conservación · RV: copia previa validada · RF: fallos inyectados (almacenamiento lleno, escritura, verificación, dibujado)
 // RR: recarga y recuperación · RO: rotación de copias (no sobrescribir sin gestionar) · RG: regresión · RY: sincronización
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const {chromium}=require('playwright');
-const ROOT=path.resolve(__dirname,'..'),APP='file://'+path.join(ROOT,'index.html');
+const ROOT=path.resolve(__dirname,'..'),APP=fileUrl(path.join(ROOT,'index.html'));
 const {toV2}=require('./lib-v2');
 const KEY='monfrancais-v2',P1='monfrancais-v2-prerestore',   // D5: estado v2
       P2=P1+'-2',P3=P1+'-3';

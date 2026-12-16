@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // D2 (1.2.0-b) · capa de persistencia: A-02 (errores visibles, reintentos limitados, exportación de emergencia) e I-01 (durabilidad).
 // Escenarios con localStorage y db simulados (solo datos ficticios) y reloj acelerado de Playwright.
 // Ejecuta: node tests/d2-persistence.test.js
@@ -41,7 +42,7 @@ async function open(cfg,ctrl){   // ctrl: estado del servidor simulado (comparti
   await ctx.exposeBinding('__dl',(_,f,d)=>{ctrl.dl.push({f,d})});
   await ctx.addInitScript(init(cfg));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+FILE+'#practica');await settle(p,50);return{ctx,p,errs,ctrl}}
+  await p.goto(fileUrl(FILE)+'#practica');await settle(p,50);return{ctx,p,errs,ctrl}}
 async function settle(p,ms){   // avanza el reloj por tramos y deja terminar las escrituras asíncronas entre tramos
   do{const k=Math.min(250,ms);await p.clock.runFor(k);ms-=k;for(let i=0;i<4;i++)await new Promise(r=>setTimeout(r,8))}while(ms>0)}
 async function answer(p,k=1){for(let i=0;i<k;i++){if(!await p.$('#exin')){await p.click('#view button[data-mode="conj"]');await settle(p,10)}
@@ -167,10 +168,12 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
 {const g=gate();const ctrl={getGate:g,store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,T+86400000))})}};const s=await open({viewer:true,db:true},ctrl);
  const a=await S(s.p);await answer(s.p,1);const nLocal=await N(s.p);ctrl.getGate=null;g.open();await settle(s.p,100);const c=await S(s.p),pre=await PRE(s.p),n=await N(s.p);
  ok('P-23',a.remote==='checking'&&nLocal===1&&n===9&&c.remote==='confirmed'&&pre.length>=1&&pre[0].ok&&pre[0].n===1&&/sin sincronizar/.test(pre[0].note)&&ctrl.setCalls===0,'lo practicado mientras se comprobaba la cuenta (1) queda en copia automática válida antes de aplicar la versión de la cuenta (9)');await s.ctx.close()}
-// P-24 · (H6/H7) edición durante la conexión inicial con una versión MÁS ANTIGUA en la cuenta: copia de la de la cuenta y envío de la local
+// P-24 · (H6/H7) edición durante la conexión inicial con una versión MÁS ANTIGUA en la cuenta.
+// R-08 (1.3.0-c) cambia lo esperado: la pestaña arrancó SIN progreso local (lo normal en el visor), así que lo practicado antes de leer la cuenta
+// no la sustituye aunque sea más reciente: queda en copia verificada y se adopta la de la cuenta (antes: copia de la cuenta y envío de la local).
 {const g=gate();const ctrl={getGate:g,store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1000))})}};const s=await open({viewer:true,db:true},ctrl);
  await answer(s.p,1);ctrl.getGate=null;g.open();await settle(s.p,100);const c=await S(s.p),pre=await PRE(s.p),n=await N(s.p);
- ok('P-24',n===1&&c.remote==='confirmed'&&storeN(ctrl)===1&&pre.length>=1&&pre[0].ok&&pre[0].n===9&&/Versión de tu cuenta/.test(pre[0].note),'la versión de la cuenta (9), nunca confirmada aquí, queda en copia automática válida antes de sustituirla por la local (1)');await s.ctx.close()}
+ ok('P-24',n===9&&c.remote==='confirmed'&&storeN(ctrl)===9&&ctrl.setCalls===0&&pre.length>=1&&pre[0].ok&&pre[0].n===1&&/antes de cargar tu cuenta/.test(pre[0].note),'R-08: arranque sin progreso local; lo practicado antes de leer la cuenta (1) queda en copia automática válida y la cuenta (9) NO se sobrescribe (0 escrituras)');await s.ctx.close()}
 // P-25 · (H2/H6) estados divergentes con IGUAL savedAt: no se fusiona ni se sobrescribe; copia de la cuenta y elección explícita
 {const ctrl={store:{[DOC]:JSON.stringify({state:JSON.parse(mkSt(9,1500))})}};const s=await open({viewer:true,db:true,seed:{[KEY]:mkSt(4,1500),[SYNC]:JSON.stringify({pending:'',confirmed:''})}},ctrl);await settle(s.p,2100);
  const c=await S(s.p),bn=await banner(s.p),pre=await PRE(s.p),n=await N(s.p),L=await log(s.p);

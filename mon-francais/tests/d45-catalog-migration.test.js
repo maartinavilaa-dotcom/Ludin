@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // D4 + D5 (1.2.0-d) · catálogo central, ids permanentes y alias (D4) · estado v2, migración reversible y recuperación (D5).
 // Solo datos ficticios; localStorage y db simulados. Ejecuta: node tests/d45-catalog-migration.test.js
 // C-xx catálogo e ids · M-xx migración · I-xx interrupciones y fallos · X-xx reversión a la 1.1.2 · A-xx cuenta · B-xx respaldos
@@ -37,7 +38,7 @@ async function open(cfg,ctrl,file){const b=await b0;const ctx=await b.newContext
   await ctx.exposeBinding('__dbList',(_,c)=>Object.keys(ctrl.store).filter(k=>k.startsWith(c+'/')).map(k=>[k.slice(c.length+1),ctrl.store[k]]));
   await ctx.exposeBinding('__dl',(_,f,d)=>{ctrl.dl.push({f,d})});
   await ctx.addInitScript(init(cfg));const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+(file||FILE)+'#progreso');await p.waitForTimeout(cfg.viewer?700:150);return{ctx,p,errs,ctrl,cfg,file:file||FILE}}
+  await p.goto(fileUrl((file||FILE))+'#progreso');await p.waitForTimeout(cfg.viewer?700:150);return{ctx,p,errs,ctrl,cfg,file:file||FILE}}
 /* reapertura determinista (como d3-quarantine rev3, F1_PLAN §5.6): p.reload() a veces arrancaba antes de que las escrituras de
    localStorage de la página anterior fueran visibles (la página nueva leía el almacenamiento vacío). Se abre un contexto nuevo con
    EXACTAMENTE el localStorage que dejó el anterior; x se actualiza en su sitio */

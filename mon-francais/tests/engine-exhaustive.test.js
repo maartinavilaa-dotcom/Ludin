@@ -1,4 +1,5 @@
-const __path=require('path');const __APP='file://'+__path.resolve(__dirname,'..','index.html');const __OUT=require('os').tmpdir();
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
+const __path=require('path');const __APP=fileUrl(__path.resolve(__dirname,'..','index.html'));const __OUT=require('os').tmpdir();
 const {chromium}=require('playwright');
 (async()=>{
 const b=await chromium.launch();const p=await b.newPage();

@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // B-11 · restauración segura (app 1.1.1). Ejecuta: node tests/b11-restore.test.js
 // DF: la app (parseBackup) y el verificador Python independiente aceptan/rechazan exactamente lo mismo.
 // RJ: toda copia rechazada deja el progreso intacto, byte a byte.
@@ -5,7 +6,7 @@
 // UN: copia previa + deshacer.   LD: carga de datos dañados.   RM: sincronización remota.
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const {chromium}=require('playwright');
-const ROOT=path.resolve(__dirname,'..'),APP='file://'+path.join(ROOT,'index.html');
+const ROOT=path.resolve(__dirname,'..'),APP=fileUrl(path.join(ROOT,'index.html'));
 const {toV2}=require('./lib-v2');
 const KEY='monfrancais-v2',PRE='monfrancais-v2-prerestore',BAD='monfrancais-v1-damaged';   // D5: el progreso vive en v2; los archivos de formato 1 se siguen aceptando (y se migran)
 const S11=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.1.json'),'utf8'));

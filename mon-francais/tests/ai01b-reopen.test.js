@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // AI-01b · reapertura con el documento REAL devuelto por el servidor del artifact de prueba (datos ficticios, 5 ejercicios).
 // tests/fixtures/ai01b-servidor.json = data de data/users/<id>/progress leída con db_get tras escribirla (versión 1).
 // D5: la versión nueva (etiqueta D1 en los ids, por continuidad) lee ese documento v1, lo migra en memoria y escribe progress-v2.
@@ -18,7 +19,7 @@ const stub=`window.claude={use:async n=>{await new Promise(r=>setTimeout(r,20));
 (async()=>{const b=await chromium.launch();
 async function open(file,store){const ctx=await b.newContext({viewport:{width:390,height:900}});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
   await ctx.exposeBinding('__dbGet',(_,p)=>p in store?store[p]:null);await ctx.exposeBinding('__dbSet',(_,p,v)=>{store[p]=v});await ctx.addInitScript(stub);
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+file+'#progreso');
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(fileUrl(file)+'#progreso');
   await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(500);return{ctx,p,errs}}
 for(const [tag,file] of [['1.1.2',OLD],['D1',NEW]]){
   const P='data/users/u-ficticio/progress',store={[P]:DOC};

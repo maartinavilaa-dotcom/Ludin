@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // Presupuesto de rendimiento (F1_PLAN §5.7): carga hasta la primera vista útil ≤ 1 s, reproducible.
 // Condiciones fijas: Chromium sin caché, CPU ralentizada ×4 (CDP), ventana 390×900, archivo local (sin red), progreso «máximo» ficticio.
 // Mide la mediana de 5 cargas de: primer pintado con contenido (FCP) y app lista (#view con contenido + window.__mf).
@@ -14,7 +15,7 @@ const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]};
   for(let i=0;i<RUNS;i++){const ctx=await b.newContext({viewport:{width:390,height:900}});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
    if(seed)await ctx.addInitScript(([k,s])=>{localStorage.setItem(k,s)},seed);
    const p=await ctx.newPage();const cdp=await ctx.newCDPSession(p);await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await cdp.send('Emulation.setCPUThrottlingRate',{rate:RATE});
-   await p.goto('file://'+FILE+'#inicio');
+   await p.goto(fileUrl(FILE)+'#inicio');
    await p.waitForFunction(()=>window.__mf&&document.querySelector('#view')&&document.querySelector('#view').children.length>0,null,{timeout:10000});
    if(seed&&seed[0]==='monfrancais-v1'&&!(await p.evaluate(()=>!!localStorage.getItem('monfrancais-v2'))))migOK=false;
    const t=await p.evaluate(()=>({fcp:(performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||NaN,ready:performance.now()}));

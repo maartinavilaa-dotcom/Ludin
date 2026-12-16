@@ -107,6 +107,7 @@ function storePre(txt){
 /* transacción atómica común a restaurar, deshacer y reiniciar:
    copia previa validada con parseBackup → guardarla (con rotación) → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión exacta */
 function applyAtomic(cand,origin,verb){
+  if(SG.st!=='ok')return{ok:false,msg:'No se '+verb+' nada: '+sgMsg()};   // R-08: nunca se reinicia ni se restaura sobre un almacenamiento ambiguo
   if(!qGateOpen())return{ok:false,msg:'No se '+verb+' nada: hay datos dañados y su cuarentena no se ha vuelto a comprobar. Descarga el original y pulsa «Reintentar» en el aviso.'};   // D3 rev2: solo a través de qGuarded
   if(!qPreOK())return{ok:false,msg:'No se '+verb+' nada: en el visor hace falta antes una copia previa duradera. Tu progreso no cambió.'};   // D3 rev3
   const prevSt=st,prevLab=lab;let prevRaw;
@@ -121,6 +122,7 @@ function applyAtomic(cand,origin,verb){
     probeViews();
     localStorage.setItem(KEY,candTxt);
     if(localStorage.getItem(KEY)!==candTxt)throw new Error('la escritura no se pudo verificar');
+    witNote(candTxt,cand.savedAt);   // R-08
   }catch(err){
     st=prevSt;lab=prevLab;let back=false;
     try{if(prevRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,prevRaw);back=localStorage.getItem(KEY)===prevRaw}catch(e){}

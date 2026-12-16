@@ -1,0 +1,419 @@
+{
+ "generado": "2026-12-16T20:53:01.882Z",
+ "chromium": "158.0.8127.88",
+ "recargasPorCaso": 40,
+ "conclusion": {
+  "httpPerdidas": 0,
+  "filePerdidas": 27,
+  "transitorias": 0,
+  "navegadorTambienVacio": 27,
+  "controlesPerdidos": {
+   "sessionStorage": 1,
+   "indexedDB": 0
+  }
+ },
+ "casos": [
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "reloads": 40,
+   "ok": 32,
+   "vacio": 8,
+   "transitorio": 0,
+   "vuelve": 7,
+   "sigueVacio": 1,
+   "browserVacio": 8,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "file:///": 40
+   },
+   "origenes": {
+    "file:// | self.origin=null": 40
+   },
+   "perdidas": 8
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 6,
+   "reloads": 40,
+   "ok": 39,
+   "vacio": 1,
+   "transitorio": 0,
+   "vuelve": 1,
+   "sigueVacio": 0,
+   "browserVacio": 1,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "file:///": 40
+   },
+   "origenes": {
+    "file:// | self.origin=null": 40
+   },
+   "perdidas": 1
+  },
+  {
+   "transport": "file",
+   "profile": "persistent",
+   "busy": 0,
+   "reloads": 40,
+   "ok": 25,
+   "vacio": 15,
+   "transitorio": 0,
+   "vuelve": 6,
+   "sigueVacio": 8,
+   "browserVacio": 15,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 1,
+   "idbPerdido": 0,
+   "claves": {
+    "file:///": 40
+   },
+   "origenes": {
+    "file:// | self.origin=null": 40
+   },
+   "perdidas": 15
+  },
+  {
+   "transport": "file",
+   "profile": "persistent",
+   "busy": 6,
+   "reloads": 40,
+   "ok": 37,
+   "vacio": 3,
+   "transitorio": 0,
+   "vuelve": 1,
+   "sigueVacio": 2,
+   "browserVacio": 3,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "file:///": 40
+   },
+   "origenes": {
+    "file:// | self.origin=null": 40
+   },
+   "perdidas": 3
+  },
+  {
+   "transport": "http",
+   "profile": "incognito",
+   "busy": 0,
+   "reloads": 40,
+   "ok": 40,
+   "vacio": 0,
+   "transitorio": 0,
+   "vuelve": 0,
+   "sigueVacio": 0,
+   "browserVacio": 0,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "http://127.0.0.1:37755/": 40
+   },
+   "origenes": {
+    "http://127.0.0.1:37755 | self.origin=http://127.0.0.1:37755": 40
+   },
+   "perdidas": 0
+  },
+  {
+   "transport": "http",
+   "profile": "incognito",
+   "busy": 6,
+   "reloads": 40,
+   "ok": 40,
+   "vacio": 0,
+   "transitorio": 0,
+   "vuelve": 0,
+   "sigueVacio": 0,
+   "browserVacio": 0,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "http://127.0.0.1:37755/": 40
+   },
+   "origenes": {
+    "http://127.0.0.1:37755 | self.origin=http://127.0.0.1:37755": 40
+   },
+   "perdidas": 0
+  },
+  {
+   "transport": "http",
+   "profile": "persistent",
+   "busy": 0,
+   "reloads": 40,
+   "ok": 40,
+   "vacio": 0,
+   "transitorio": 0,
+   "vuelve": 0,
+   "sigueVacio": 0,
+   "browserVacio": 0,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "http://127.0.0.1:37755/": 40
+   },
+   "origenes": {
+    "http://127.0.0.1:37755 | self.origin=http://127.0.0.1:37755": 40
+   },
+   "perdidas": 0
+  },
+  {
+   "transport": "http",
+   "profile": "persistent",
+   "busy": 6,
+   "reloads": 40,
+   "ok": 40,
+   "vacio": 0,
+   "transitorio": 0,
+   "vuelve": 0,
+   "sigueVacio": 0,
+   "browserVacio": 0,
+   "eventos": 0,
+   "escrituras": 0,
+   "ssPerdido": 0,
+   "idbPerdido": 0,
+   "claves": {
+    "http://127.0.0.1:37755/": 40
+   },
+   "origenes": {
+    "http://127.0.0.1:37755 | self.origin=http://127.0.0.1:37755": 40
+   },
+   "perdidas": 0
+  }
+ ],
+ "muestras": [
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 3,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 7,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 10,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 13,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 22,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 30,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 31,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 0,
+   "recarga": 37,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "incognito",
+   "busy": 6,
+   "recarga": 17,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "persistent",
+   "busy": 0,
+   "recarga": 1,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "persistent",
+   "busy": 0,
+   "recarga": 4,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  },
+  {
+   "transport": "file",
+   "profile": "persistent",
+   "busy": 0,
+   "recarga": 5,
+   "claveInicial": "file:///",
+   "clave": "file:///",
+   "pagina": {
+    "alArrancar": 0,
+    "a300ms": 0
+   },
+   "navegador": 0,
+   "eventos": 0,
+   "origen": "file://",
+   "selfOrigin": "null",
+   "sessionStorage": "v",
+   "indexedDB": "v"
+  }
+ ]
+}

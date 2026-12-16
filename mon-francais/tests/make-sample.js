@@ -1,9 +1,10 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // Genera samples/backup-sample-anon-v<versión de la app>.json: estado v1 SINTÉTICO (no proviene de ningún usuario),
 // construido con ids reales de la app y exportado con el botón real «Descargar copia (.json)».
 // Determinista: sin Math.random ni Date.now en los datos (fechas fijas ficticias).
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
 // D5: MF_FILE=<html> elige la app (la 1.1.2 congelada regenera su ejemplo de formato 1; la actual migra el mismo estado y exporta el formato 2)
-const FILE=process.env.MF_FILE||path.resolve(__dirname,'..','index.html'),APP='file://'+FILE;
+const FILE=process.env.MF_FILE||path.resolve(__dirname,'..','index.html'),APP=fileUrl(FILE);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({acceptDownloads:true,timezoneId:'America/Toronto',locale:'es-MX'});const p=await ctx.newPage();
 await p.goto(APP);
 const ver=(fs.readFileSync(FILE,'utf8').match(/APP_VERSION=["']([\d.]+)["']/)||[])[1];

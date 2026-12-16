@@ -30,11 +30,13 @@ function setMark(m){const txt=JSON.stringify({pending:m.pending||'',confirmed:m.
   PS.markOK=ok;return ok}
 /* escritura local verificada: devuelve true/false y actualiza PS.local */
 function writeLocal(){
+  if(SG.st!=='ok'){SG.deferred=true;return false}   // R-08: almacenamiento ambiguo o en comprobación → no se escribe nada (se aplaza, no se pierde)
   if(MIG&&!migCommit()){retryLocal();return false}   // D5: no se escribe v2 hasta completar la migración (copia permanente, diario)
   const txt=JSON.stringify(st);
   try{localStorage.setItem(KEY,txt);if(localStorage.getItem(KEY)!==txt)throw new Error('la escritura no se pudo verificar')}
   catch(e){PS.local=PS.local==='none'?'none':'fail';PS.why=String(e&&e.name==='QuotaExceededError'?'almacenamiento lleno':(e&&e.message)||e).slice(0,80);storageEstimate();return false}
   try{if(localStorage.getItem(MIG_KEY)!==null)localStorage.removeItem(MIG_KEY)}catch(e){}   // D5: un v2 completo y verificado cierra el diario
+  witNote(txt,st.savedAt);   // R-08: testigo de la escritura verificada
   PS.local='ok';PS.lTries=0;clearTimeout(PS.lTimer);PS.lTimer=null;return true}
 function storageEstimate(){try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(x=>{if(x&&x.quota){PS.est='uso '+Math.round((x.usage||0)/1024)+' KB de '+Math.round(x.quota/1048576)+' MB';showPersist()}}).catch(()=>{})}catch(e){}}
 function retryLocal(){
@@ -69,7 +71,8 @@ function noteChange(force,ms){
   PS.remote='pending';PS.rTries=0;scheduleRemote(ms)}
 /* punto único de guardado (sustituye al save() silencioso de la 1.1.2); devuelve true si la escritura local quedó verificada */
 function persistNow(){
-  if(QS.lock){showPersist();return false}   // D3: el original dañado no se sobrescribe hasta aplicar la reparación
+  if(QS.lock){showPersist();return false}
+  if(SG.st!=='ok'){SG.deferred=true;showPersist();return false}   // R-08: ni local ni cuenta mientras el almacenamiento sea ambiguo   // D3: el original dañado no se sobrescribe hasta aplicar la reparación
   const okL=writeLocal();if(!okL)retryLocal();
   noteChange(false,2000);
   showPersist();return okL}
@@ -111,6 +114,7 @@ async function keepLocal(){if(!rdoc||PS.remote!=='diverged'||QS.lock)return fals
 /* texto de estado (pie): todas las combinaciones local × cuenta. Solo dice «guardado en este navegador» si PS.local==='ok' */
 function persistText(){
   if(QS.lock)return 'Tu progreso no se está guardando: revisa los datos dañados.';
+  if(SG.st==='empty'||SG.st==='stale')return 'Tu progreso no se está guardando: esta pestaña no ve tu último progreso guardado.';
   const L=PS.local,R=PS.remote,here=PS.viewer?'Escrito en este navegador (puede no conservarse al cerrar)':'Progreso guardado en este navegador';
   if(R==='off'){
     if(L==='none')return 'Tu progreso no se puede guardar en este navegador.';
@@ -132,6 +136,7 @@ function persistText(){
     case 'diverged':return l+' · tu cuenta tiene otra versión (no se envió nada).';}
   return l+'.'}
 function persistAlert(){   // null = nada que avisar
+  if(SG.st==='empty'||SG.st==='stale')return sgAlert();   // R-08
   if(QS.lock){const L=QS.lock,dur=qDurable(),alt=!!QS.remoteAlt&&dur,pre=preList().some(x=>x.ok),rp=!!L.repaired;
     return{lvl:'bad',q:true,t:(L.origin==='local'?'Tu progreso guardado':'La copia de tu cuenta')+' tiene datos dañados.',
       d:'Motivo: '+L.why+'. Mientras no decidas, la app funciona pero no guarda nada. '+(dur?'El original está en cuarentena'+(L.accountQ?' en tu cuenta':' en este navegador')+'. '+(rp?'La reparación propuesta cambia '+L.changes.length+' dato(s): revísala antes de aplicarla.':'No se puede reparar por partes sin perder datos, así que no se propone ninguna reparación: puedes descargar el original, empezar de cero (el original se conserva) o usar otra copia.')+(alt?' También puedes usar la copia válida de tu cuenta.':'')+(pre?' O restaurar una copia automática (Progreso → Copia de seguridad).':'')
@@ -165,6 +170,7 @@ function showPersist(){
   if(!a){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='persist';el.setAttribute('role','alert');const v=document.getElementById('view');v.parentNode.insertBefore(el,v)}
   el.className='persist '+a.lvl;
+  if(a.sg){el.innerHTML='<p><b></b> <span></span></p><div class="row">'+sgHtml(a)+'</div>';el.querySelector('b').textContent=a.t;el.querySelector('span').textContent=a.d;return}   // R-08
   if(a.q){el.innerHTML='<p><b></b> <span></span></p><div class="row"><button class="btn sm" data-p="qview">'+(QS.open?'Ocultar los cambios':'Ver la reparación propuesta')+'</button>'+(a.apply?'<button class="btn sm" data-p="qapply">Aplicar la reparación</button>':'')+(a.alt?'<button class="btn sm" data-p="qremote">Usar la copia de mi cuenta</button>':'')+'<button class="btn sm" data-p="qexport">Exportar '+(QS.lock.repaired?'la reparación':'el progreso actual')+'</button>'+(a.fresh?'<button class="btn sm" data-p="qfresh">Empezar de cero</button>':'')+'<button class="btn sm" data-p="qorig">Descargar el original</button>'+(a.retry?'<button class="btn sm" data-p="retry">Reintentar</button>':'')+'</div>';
     el.querySelector('b').textContent=a.t;el.querySelector('span').textContent=a.d;
     if(QS.open){const ul=document.createElement('ul');ul.className='qchg';for(const c of QS.lock.changes){const li=document.createElement('li');li.textContent=c.path+': '+c.from+' → '+c.to+' ('+c.act+')';ul.appendChild(li)}

@@ -52,6 +52,10 @@ async function reconcile(ref){
     PS.hold='';
     if(rh===lh)confirmedNow();   // la cuenta tiene exactamente esta versión
     else if(!st.savedAt){applyRemote(rn);confirmedNow()}   // nada guardado en este dispositivo
+    else if(BOOT.empty&&rt<=st.savedAt){   // R-08: la pestaña arrancó sin progreso local y se practicó antes de leer la cuenta: lo de la cuenta NUNCA se sustituye por eso (si la cuenta es más nueva, decide la rama siguiente, que ya la adopta con copia)
+      const note='Práctica de esta pestaña hecha antes de cargar tu cuenta (no se envió para no sustituir tu progreso)';
+      if(await durableCopy(st,note)){toast('Se cargó tu progreso de la cuenta. Lo practicado antes de cargarlo quedó en Progreso → copias automáticas.');applyRemote(rn);confirmedNow()}
+      else{PS.remote='diverged';PS.divCopy=false;PS.divData=rn;PS.divNote='Versión de tu cuenta (no se sustituyó: esta pestaña arrancó sin datos)';const m=syncMark();m.pending=lh;setMark(m)}}
     else if(rt>st.savedAt){   // la cuenta es más nueva
       if(localDirty&&!(await durableCopy(st,'Cambios de este dispositivo sin sincronizar (sustituidos por la copia más reciente de tu cuenta)'))){
         PS.remote='failed';PS.why='no se pudo guardar una copia verificada de los cambios de este dispositivo; no se aplicó la copia de tu cuenta'}
@@ -64,13 +68,14 @@ async function reconcile(ref){
     else{   // misma hora, distinto contenido: no se fusiona ni se sobrescribe ninguna versión
       PS.divNote='Versión de tu cuenta con la misma hora y otro contenido (no se aplicó)';PS.divData=rn;PS.divCopy=await durableCopy(rn,PS.divNote);PS.remote='diverged';
       const m=syncMark();m.pending=lh;setMark(m)}}
+  if(!PS.hold)BOOT.empty=false;   // decidido con una lectura del servidor
   showPersist()}
 /* D3: usar la copia válida de la cuenta en lugar de reparar el progreso local dañado (solo con el original en cuarentena duradera) */
 QS.useRemote=async()=>{if(!QS.lock||!QS.remoteAlt)return false;const L=QS.lock,next=QS.remoteAlt;
   const x=await qGuarded(()=>{QS.done={why:L.why,n:0,accountQ:L.accountQ};QS.lock=null;QS.remoteAlt=null;QS.open=false;
     adoptState(next);const h=stHash(st);PS.remote='confirmed';PS.confirmedHash=h;setMark({pending:h,confirmed:h});return{ok:true}},'cambió');
   showPersist();toast(x.ok?'Se usa la copia de tu cuenta. El original dañado sigue en cuarentena.':x.msg);return x.ok};
-if(MIG&&!migCommit())showPersist();   // D5: la migración se escribe cuando ya se pueden dibujar todas las vistas
+sgWhenOk(()=>{if(MIG&&!migCommit())showPersist()});   // R-08: tras comprobar el almacenamiento · D5: la migración se escribe cuando ya se pueden dibujar todas las vistas
 if(QS.lock)showPersist();   // D3: el aviso de datos dañados aparece desde el inicio, también sin cuenta
 (async()=>{
   try{
@@ -86,7 +91,7 @@ if(QS.lock)showPersist();   // D3: el aviso de datos dañados aparece desde el i
     await reconcile(db.doc('data/users/'+id+'/progress-v2'));qAcctList();
   }catch(e){rState='done';PS.why=String(e&&(e.code||e.message)||e).slice(0,80);PS.remote=rdoc?'failed':'off';showPersist()}
 })();
-window.__mf={catalog,ped:{PH_ALL,PH_AUDIO,ERR_ALL,ERR_CATS,errOfTag,errTally,LESSONS,CLASS_LOG,BLOCK_TYPES,pedAxes,validatePhon,validateErrors,validateLessons,validateCatalogLing,validateSenses,SEM,validateExerciseAudio,TAGS},migrateV1,migrateAny,toV1,legacyCard,legacyOf,validateV1,exportV1:()=>exportV1(),v1Backup,keys:{KEY,KEY1,MIG_KEY,PREMIG_KEY,PRE_KEY},preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairMin,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
+window.__mf={sg:()=>({st:SG.st,why:SG.why,unverified:SG.unverified,deferred:SG.deferred,forced:SG.forced,confirm:SG.confirm,w:SG.w,checks:SG.checks,done:SG.done,log:SG.log.slice()}),sgReady:()=>sgReady.then(()=>witQ).then(()=>SG.st),witQ:()=>witQ.then(()=>SG.w),boot:()=>Object.assign({},BOOT),catalog,ped:{PH_ALL,PH_AUDIO,ERR_ALL,ERR_CATS,errOfTag,errTally,LESSONS,CLASS_LOG,BLOCK_TYPES,pedAxes,validatePhon,validateErrors,validateLessons,validateCatalogLing,validateSenses,SEM,validateExerciseAudio,TAGS},migrateV1,migrateAny,toV1,legacyCard,legacyOf,validateV1,exportV1:()=>exportV1(),v1Backup,keys:{KEY,KEY1,MIG_KEY,PREMIG_KEY,PRE_KEY},preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairMin,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
   persist:()=>({local:PS.local,remote:PS.remote,viewer:PS.viewer,rTries:PS.rTries,lTries:PS.lTries,why:PS.why,markOK:PS.markOK,divCopy:PS.divCopy,hold:PS.hold,written:PS.local==='ok',durable:persistDurable(),note:persistNote(),hash:stHash(st),mark:syncMark(),alert:persistAlert(),text:persistText()}),
   quarantine:()=>({lock:QS.lock&&{origin:QS.lock.origin,why:QS.lock.why,hash:QS.lock.hash,changes:QS.lock.changes,localQ:QS.lock.localQ,accountQ:QS.lock.accountQ,durable:qDurable(),repaired:!!QS.lock.repaired},remoteAlt:!!QS.remoteAlt,done:QS.done,list:qList(),acct:QS.acctList,issue:loadIssue}),
   _q:{apply:qApply,fresh:()=>qApply(true),useRemote:()=>QS.useRemote&&QS.useRemote(),retry:()=>retryAll(),acctList:qAcctList,recover:qRecover,entry:qGetEntry},

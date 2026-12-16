@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // 1.2.0-e · revisión lingüística del catálogo (L), D8 fonética (P), D9 lecciones y estados (D), D11 errores (E). Solo datos ficticios.
 // Ejecuta: node tests/d8911-pedagogy.test.js   (MF_FILE para otra compilación)
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
@@ -8,7 +9,7 @@ const {toV2}=require('./lib-v2');
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
 (async()=>{const b=await chromium.launch();
 async function page(seed){const ctx=await b.newContext();if(seed)await ctx.addInitScript(s=>{if(!localStorage.length)localStorage.setItem('monfrancais-v1',s)},seed);
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+FILE+'#progreso');await p.waitForTimeout(250);return{ctx,p,errs}}
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(fileUrl(FILE)+'#progreso');await p.waitForTimeout(250);return{ctx,p,errs}}
 const guard=async(id,fn)=>{try{await fn()}catch(e){ok(id+'-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,160))}};
 const {ctx,p,errs}=await page(JSON.stringify(S112));
 const E=f=>p.evaluate(f);

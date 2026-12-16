@@ -10,7 +10,7 @@ echo "commit: $(git rev-parse --short HEAD)$(git diff --quiet HEAD -- index.html
 echo "index.html sha256: $(sha256sum index.html | cut -c1-16)…"
 echo
 echo "== build --check"; node build/build.mjs --check || status=1; echo
-for t in d45-catalog-migration d8911-pedagogy f2-crystal d1-golden d2-persistence d3-quarantine ai01-persistence ai01b-reopen b11-restore r-reset phase0-backup-export phase0-compat engine-exhaustive; do
+for t in d45-catalog-migration d8911-pedagogy f2-crystal d1-golden d2-persistence d3-quarantine ai01-persistence ai01b-reopen b11-restore r-reset r08-storage phase0-backup-export phase0-compat engine-exhaustive; do
   echo "== $t"; node tests/$t.test.js 2>&1 | grep -E "^(FAIL|INFO)|PASS$|^errors|^bad|^undef"; [ "${PIPESTATUS[0]}" = 0 ] || status=1; echo
 done
 for f in samples/backup-sample-anon-v1.2.0.json samples/backup-sample-anon-v1.1.2.json; do

@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // AI-01 · incidencia de persistencia (2026-12-15). Se reproduce el síntoma del iPhone y se separan sus causas posibles:
 // almacenamiento del visor, capacidades del artifact o código compilado. Solo datos ficticios (estado vacío + respuestas de prueba).
 // Se compara la 1.1.2 congelada (git 5de0ba8) con el index.html compilado (D1).
@@ -23,7 +24,7 @@ async function open(file,{caps,ls}){   // ls: contenido inicial de localStorage 
   await ctx.exposeBinding('__dbGet',(_,p)=>p in store?store[p]:null);await ctx.exposeBinding('__dbSet',(_,p,v)=>{store[p]=v});
   await ctx.addInitScript(stub(caps));await ctx.addInitScript(`(()=>{let a=12345;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`);
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+file);await p.evaluate(s=>{localStorage.clear();if(s)for(const[k,v]of Object.entries(s))localStorage.setItem(k,v)},ls);
+  await p.goto(fileUrl(file));await p.evaluate(s=>{localStorage.clear();if(s)for(const[k,v]of Object.entries(s))localStorage.setItem(k,v)},ls);
   await p.reload();await p.waitForTimeout(caps?400:150);return{ctx,p,errs}}
 async function practice(p,k){   // k respuestas de prueba en el primer modo de práctica
   await p.goto(p.url().split('#')[0]+'#practica');await p.waitForTimeout(80);

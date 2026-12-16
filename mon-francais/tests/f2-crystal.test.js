@@ -1,8 +1,9 @@
+const {fileUrl,BASE:HTTP_BASE}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // F2 · Crystal (1.3.0-a): criterios automatizables de F2_CRYSTAL_REFERENCIA.md §8 y BACKLOG F-16, más bloques, «En cours» y significados.
 // Ejecuta: node tests/f2-crystal.test.js   (opcional: SHOTS=<carpeta> guarda capturas a 390/820/1280 en claro, oscuro y transparencia reducida)
 // Límite: solo Chromium. Safari real (iPhone, iPad, Mac), VoiceOver y áreas seguras físicas NO se comprueban aquí (N3, pendiente).
 const path=require('path'),fs=require('fs'),cp=require('child_process');const {chromium}=require('playwright');
-const ROOT=path.resolve(__dirname,'..'),FILE='file://'+path.join(ROOT,'index.html');
+const ROOT=path.resolve(__dirname,'..'),FILE=fileUrl(path.join(ROOT,'index.html'));
 const S=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.2.json'),'utf8'));
 const LOCK=JSON.parse(fs.readFileSync(path.join(ROOT,'ids.lock.json'),'utf8'));
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
@@ -13,7 +14,7 @@ const SHOTS=process.env.SHOTS;
 const b=await chromium.launch();
 async function open(w,opt={}){const ctx=await b.newContext({viewport:{width:w,height:w<=600?844:w<=1024?1180:860},deviceScaleFactor:SHOTS?2:1,colorScheme:opt.scheme||'light',reducedMotion:opt.motion||'no-preference'});
   const p=await ctx.newPage();p.errs=[];p.ext=[];p.on('pageerror',e=>p.errs.push(e.message));
-  p.on('request',r=>{const u=r.url();if(!/^(file|data|blob|about):/.test(u))p.ext.push(u)});
+  p.on('request',r=>{const u=r.url();if(!/^(file|data|blob|about):/.test(u)&&!u.startsWith(HTTP_BASE+'/'))p.ext.push(u)   /* R-08: el servidor local de la prueba no es externo */});
   await p.goto(FILE+'#hoy');await p.evaluate(s=>{localStorage.clear();if(s)localStorage.setItem('monfrancais-v1',s)},opt.state===undefined?JSON.stringify(S.data):opt.state);
   await p.reload();await p.waitForTimeout(150);return{ctx,p}}
 const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(60)};
@@ -169,7 +170,7 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
 {const OLD=path.join(require('os').tmpdir(),'mf-f2-v1.1.2.html');fs.writeFileSync(OLD,cp.execFileSync('git',['show','5de0ba8:mon-francais/index.html'],{cwd:ROOT,maxBuffer:1<<26}));
  const d=JSON.parse(JSON.stringify(S.data));d.prefs.ui={theme:'dark',transparency:'reduce'};
  const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto('file://'+OLD+'#progreso');await p.evaluate(s=>{localStorage.clear();localStorage.setItem('monfrancais-v1',s)},JSON.stringify(d));await p.reload();await p.waitForTimeout(200);
+ await p.goto(fileUrl(OLD)+'#progreso');await p.evaluate(s=>{localStorage.clear();localStorage.setItem('monfrancais-v1',s)},JSON.stringify(d));await p.reload();await p.waitForTimeout(200);
  const x=await p.evaluate(()=>({kept:JSON.parse(localStorage.getItem('monfrancais-v1')),txt:document.querySelector('#view').innerText.slice(0,40)}));
  ok('C-25',errs.length===0&&x.kept.hist.length===d.hist.length&&x.kept.stats.n===d.stats.n,'la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y sin perder datos (la reversión sigue siendo posible)'+(errs.length?' · '+errs.join(' | '):''));
  await ctx.close()}

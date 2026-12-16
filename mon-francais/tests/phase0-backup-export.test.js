@@ -1,4 +1,5 @@
-const __path=require('path');const __APP='file://'+__path.resolve(__dirname,'..','index.html');const __OUT=require('os').tmpdir();
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
+const __path=require('path');const __APP=fileUrl(__path.resolve(__dirname,'..','index.html'));const __OUT=require('os').tmpdir();
 const {chromium}=require('playwright');const fs=require('fs');const {toV2}=require('./lib-v2');
 // D5: el progreso se siembra como lo dejó la 1.1.2 (clave v1); la app lo migra a v2 al abrir y exporta en formato 2
 const URL=__APP+'';

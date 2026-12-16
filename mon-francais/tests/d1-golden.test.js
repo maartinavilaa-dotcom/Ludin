@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // D1 · equivalencia funcional: 1.1.2 congelada (git 5de0ba8) vs index.html compilado.
 // Mismo estado, misma semilla de Math.random y misma hora → mismo DOM, mismas capturas, mismas exportaciones.
 // Ejecuta: node tests/d1-golden.test.js
@@ -34,7 +35,7 @@ async function snapshot(file,state,w){
   const ctx=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});await ctx.clock.setFixedTime(T0);
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());  // mismas etiquetas <link> en ambas versiones (BD-05); se bloquean para que la carga de red no introduzca ruido
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(seed);
-  const url='file://'+file;await p.goto(url);await p.evaluate(([k,s])=>{localStorage.clear();if(s)localStorage.setItem(k,s)},[KEY,state]);
+  const url=fileUrl(file);await p.goto(url);await p.evaluate(([k,s])=>{localStorage.clear();if(s)localStorage.setItem(k,s)},[KEY,state]);
   const out={dom:{},png:{},errs};
   for(const r of ROUTES){await p.goto(url+'#'+r);await p.reload();await p.waitForTimeout(60);await p.evaluate(()=>document.fonts.ready);
     {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());const v=c.querySelector('#view');return v?v.innerHTML.replace(/\s+/g,' '):''});   // F2: solo el contenido de la vista (el marco cambia con Crystal)
@@ -64,7 +65,7 @@ async function snapshot(file,state,w){
   out.backup=await p.evaluate(()=>{const M=window.__mf,b=M.v1Backup?M.v1Backup(M.getState()).b:M.makeBackup();for(const k of ['exportedAt','exportedAtLocal','appVersion','note'])delete b[k];return JSON.stringify(b)});
   await ctx.close();return out}
 async function shot1(file,state,w,r){const ctx=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});await ctx.clock.setFixedTime(T0);
-  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,x=>x.abort());const p=await ctx.newPage();await p.addInitScript(seed);const url='file://'+file;
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,x=>x.abort());const p=await ctx.newPage();await p.addInitScript(seed);const url=fileUrl(file);
   await p.goto(url);await p.evaluate(([k,s])=>{localStorage.clear();if(s)localStorage.setItem(k,s)},[KEY,state]);
   for(const q of ROUTES.slice(0,ROUTES.indexOf(r)+1)){await p.goto(url+'#'+q);await p.reload();await p.waitForTimeout(60)}  // misma secuencia que snapshot()
   await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());

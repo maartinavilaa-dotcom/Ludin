@@ -57,7 +57,7 @@ function migCommit(){if(!MIG)return true;const M=MIG,ver=(k,t)=>{if(localStorage
     keepCopy(PREMIG_KEY,M.raw1);
     migFault('diario');
     const jt=JSON.stringify({fase:'escribiendo v2',de:1,a:2,at:Date.now(),v1:canonHash(M.raw1)});localStorage.setItem(MIG_KEY,jt);ver(MIG_KEY,jt);
-    const t=JSON.stringify(st);localStorage.setItem(KEY,t);migFault('escrito');ver(KEY,t);
+    const t=JSON.stringify(st);localStorage.setItem(KEY,t);migFault('escrito');ver(KEY,t);witNote(t,st.savedAt);
     localStorage.removeItem(MIG_KEY);if(localStorage.getItem(MIG_KEY)!==null)throw new Error('no se pudo cerrar el diario');
   }catch(e){PS.local=PS.local==='none'?'none':'fail';PS.why='no se pudo completar la actualización del formato ('+String(e&&e.message||e).slice(0,60)+'); tu progreso de la 1.1.2 sigue intacto';return false}
   MIG=null;PS.local='ok';

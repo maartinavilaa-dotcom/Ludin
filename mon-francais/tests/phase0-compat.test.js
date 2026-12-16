@@ -1,16 +1,17 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // Fase 0 · compatibilidad, reglas de validación reales y checksum.
 // Ejecuta: node tests/phase0-compat.test.js   (requiere playwright + chromium, python3)
 // Usa la app 1.1.0 (index.html) y la 1.0.0 extraída de git (commit 4dfba2c).
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..');
-const V11='file://'+path.join(ROOT,'index.html');
+const V11=fileUrl(path.join(ROOT,'index.html'));
 const V10_FILE=path.join(os.tmpdir(),'mon-francais-v1.0.0.html');
 fs.writeFileSync(V10_FILE,cp.execSync('git show 4dfba2c:mon-francais/index.html',{cwd:ROOT}));
-const V10='file://'+V10_FILE;
+const V10=fileUrl(V10_FILE);
 const V110_FILE=path.join(os.tmpdir(),'mon-francais-v1.1.0.html');
 fs.writeFileSync(V110_FILE,cp.execSync('git show 6c8816a:mon-francais/index.html',{cwd:ROOT}));
-const V110='file://'+V110_FILE;
+const V110=fileUrl(V110_FILE);
 const S111=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.1.json'),'utf8'));
 const SAMPLE=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.0.json'),'utf8'));
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};

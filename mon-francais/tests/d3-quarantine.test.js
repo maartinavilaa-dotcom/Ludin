@@ -1,3 +1,4 @@
+const {fileUrl}=require('./lib-http');   // R-08: HTTP local en lugar de file://
 // D3 (1.2.0-c) · carga estricta con cuarentena no destructiva (A-03).
 // Solo datos ficticios; localStorage y db simulados; reloj acelerado de Playwright.
 // Ejecuta: node tests/d3-quarantine.test.js   (MF_FILE=<otro index.html> para la contraprueba)
@@ -39,7 +40,7 @@ async function open(cfg,ctrl){
   await ctx.exposeBinding('__dl',(_,f,d)=>{if(ctrl.dlFail)throw new Error('descarga fallida (simulada)');ctrl.dl.push({f,d})});
   await ctx.addInitScript(init(cfg));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+FILE+'#practica');await settle(p,300);return{ctx,p,errs,ctrl}}
+  await p.goto(fileUrl(FILE)+'#practica');await settle(p,300);return{ctx,p,errs,ctrl}}
 async function settle(p,ms){do{const k=Math.min(250,ms);await p.clock.runFor(k);ms-=k;for(let i=0;i<4;i++)await new Promise(r=>setTimeout(r,8))}while(ms>0)}
 async function answer(p,k=1){for(let i=0;i<k;i++){if(!await p.$('#exin')){await p.click('#view button[data-mode="conj"]');await settle(p,10)}
   await p.fill('#exin','ficticio');await p.click('#view button[data-x="check"]');await settle(p,10);const nx=await p.$('#view button[data-x="next"]');if(nx){await nx.click();await settle(p,10)}}}
