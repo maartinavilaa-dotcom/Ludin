@@ -19,6 +19,7 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(C.fault)window.__mfMigFault=C.fault;
   const set0=Storage.prototype.setItem;
   if(C.lsFail)Storage.prototype.setItem=function(k,v){if(!window.__lsFixed&&C.lsFail.some(p=>k===p||k.startsWith(p+'-')))throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.lsSilent)Storage.prototype.setItem=function(k,v){if(C.lsSilent.includes(k))return;return set0.call(this,k,v)};   // acepta sin guardar (sin excepción)
   if(!C.viewer)return;
   window.claude={use:async n=>{
     if(n==='user')return{id:async()=>'u-ficticio'};
@@ -26,6 +27,8 @@ function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
     if(n==='downloads')return{save:async o=>{await window.__dl(o.filename,o.data)}};
     return null}}})()`}
 const b0=chromium.launch();
+/* un error inesperado en un bloque es un FAIL con su motivo, no el fin de la suite (como d3-quarantine) */
+async function guard(id,fn){try{await fn()}catch(e){ok(id+'-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}}
 async function open(cfg,ctrl,file){const b=await b0;const ctx=await b.newContext({viewport:{width:390,height:900},acceptDownloads:true});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
   ctrl=ctrl||{};ctrl.store=ctrl.store||{};ctrl.writes=ctrl.writes||[];ctrl.dl=ctrl.dl||[];
   await ctx.exposeBinding('__dbGet',(_,p)=>p in ctrl.store?ctrl.store[p]:null);
@@ -69,6 +72,7 @@ const CORPUS=[['ejemplo 1.1.2',S112.data],['ejemplo 1.1.1',S111.data],['ejemplo 
   ['carta sin alias y campo desconocido',Object.assign(clone(S112.data),{cards:Object.assign(clone(S112.data.cards),{'c-parlerpresils':{b:2,d:1},'x-futuro':{b:1,d:2}}),extraFuturo:{a:1}})]];
 
 // ================= D4 · catálogo e ids =================
+await guard('bloque-01',async()=>{
 {const x=await open({});const r=await x.p.evaluate(()=>{const M=window.__mf,C=M.catalog(),D=M.deck();const by={};C.forEach(c=>by[c.lvl]=(by[c.lvl]||0)+1);
    return{n:C.length,by,ids:C.map(c=>c.id),dup:C.length-new Set(C.map(c=>c.id)).size,deck:D.map(c=>({id:c.id,f:c.f,k:c.k})),fields:C.every(c=>['lex','sense','priority','tags','qc','freq'].every(k=>k in c)&&!('status' in c)),
      lex:C.filter(c=>c.lvl==='lexema').map(c=>c.id)}});
@@ -81,7 +85,9 @@ const CORPUS=[['ejemplo 1.1.2',S112.data],['ejemplo 1.1.1',S111.data],['ejemplo 
  ok('C-05',r.deck.every(c=>LOCK.fingerprints[c.id]===c.f),'cada carta conserva el texto registrado para su id (un cambio de texto exige actualizar el catálogo y el lock a la vez)');
  ok('C-06',r.lex.includes('falloir')&&LOCK.aliases.faut.to==='falloir'&&await x.p.evaluate(()=>window.__mf.legacyCard('faut')===null),"'falloir' tiene id propio; 'faut' es alias permanente de lexema (no de carta)");
  await x.ctx.close()}
+});
 // alias: todas las cartas de la 1.1.2 resuelven; sin cadenas, ciclos ni colisiones; vuelta exacta
+await guard('bloque-02',async()=>{
 {const A=LOCK.aliases,canonIds=new Set(Object.keys(LOCK.ids));
  const res=deck112.map(id=>[id,legacyCard(id)]);
  ok('C-07',deck112.length===327&&res.every(([id,c])=>c&&canonIds.has(c)&&A[id]&&A[id].to===c),'las 327 cartas de la 1.1.2 congelada se resuelven a su id permanente (= ids.lock.json)');
@@ -101,8 +107,10 @@ const CORPUS=[['ejemplo 1.1.2',S112.data],['ejemplo 1.1.1',S111.data],['ejemplo 
  ok('C-12',el.includes('voc:t16:il-faut')&&el.includes('voc:t17:il-faut')&&dupTopic.length===0,'no se deduplica por texto: «il faut» de t16 y de t17 siguen siendo elementos distintos; ningún tema repite un id');
  const cand=(()=>{const by={};for(const k of el){const m=k.match(/^(voc|rule):t\d\d:(.+)$/);if(m)(by[m[1]+':'+m[2]]=by[m[1]+':'+m[2]]||[]).push(k)}return Object.entries(by).filter(([,v])=>v.length>1)})();
  R.push('INFO candidatos a revisión manual (mismo texto en temas distintos; no se fusionan): '+cand.map(([k,v])=>v.join(' / ')).join(' · '))}
+});
 
 // ================= D5 · migración campo por campo =================
+await guard('bloque-03',async()=>{
 for(const [name,v1] of CORPUS){const x=await open({seed:{[K1]:JSON.stringify(v1)}});const s=await ST(x.p),k=await keys(x.p);
  const E=[];const eq=(a,b,p)=>{if(canon(a)!==canon(b))E.push(p)};
  for(const g of ['status','future'])for(const[kk,vv]of Object.entries(v1[g]))eq(s[g][kk],vv,g+'.'+kk);
@@ -122,42 +130,69 @@ for(const [name,v1] of CORPUS){const x=await open({seed:{[K1]:JSON.stringify(v1)
  const n2=JSON.stringify(s);await reopen(x);const k2=await keys(x.p);
  ok('M-03 '+name,k2[K2]===n2&&k2[K1]===k[K1]&&k2[PREM]===k[PREM]&&canon(toV2(s))!==null&&canon(await x.p.evaluate(s=>window.__mf.migrateAny(s),s))===canon(s),'idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada');
  await x.ctx.close()}
+});
 // determinismo: el mismo v1 en dos «dispositivos» da exactamente el mismo v2 (sin hora ni id de dispositivo en la migración)
+await guard('bloque-04',async()=>{
 {const v1=maximal();const a=await open({seed:{[K1]:JSON.stringify(v1)}}),c=await open({seed:{[K1]:JSON.stringify(v1)}});
  ok('M-04',(await LS(a.p,K2))===(await LS(c.p,K2))&&(await LS(a.p,K2))===JSON.stringify(toV2(v1)),'migración determinista: dos dispositivos y la función de Node dan el mismo v2, byte a byte');await a.ctx.close();await c.ctx.close()}
+});
 // validación del formato 2
+await guard('bloque-05',async()=>{
 {const x=await open({});const r=await x.p.evaluate(v1=>{const M=window.__mf,v=M.migrateV1(v1),E=s=>M.validateState(s).length;const leg=JSON.parse(JSON.stringify(v));leg.cards['v-t01-0']={b:1,d:1};
    const f=JSON.parse(JSON.stringify(v));f.prefs.lab={modal:'faut'};const u=Object.assign(JSON.parse(JSON.stringify(v)),{otro:1});const nm=JSON.parse(JSON.stringify(v));delete nm.meta;const m3=JSON.parse(JSON.stringify(v));m3.meta.schemaVersion=3;
    return{ok:E(v),leg:E(leg),faut:E(f),unk:E(u),nometa:E(nm),m3:E(m3),v1asv1:M.validateV1(v1).length}},S112.data);
  ok('M-05',r.ok===0&&r.leg>0&&r.faut>0&&r.unk>0&&r.nometa>0&&r.m3>0&&r.v1asv1===0,'validación estricta del formato 2: rechaza ids de carta de la 1.1.2, «faut», campos desconocidos, sin meta y schemaVersion ≠ 2 '+JSON.stringify(r));await x.ctx.close()}
+});
 
 // ================= D5 · interrupciones y fallos inyectados =================
 const V1=S112.data,V1T=JSON.stringify(V1),EXP=JSON.stringify(toV2(V1));
+await guard('bloque-06',async()=>{
 for(const ph of ['vistas','copia','diario','escrito']){const x=await open({seed:{[K1]:V1T},fault:ph});const k=await keys(x.p),ps=await PS(x.p),s=await ST(x.p);
  const exp={vistas:[false,false,false],copia:[false,false,false],diario:[true,false,false],escrito:[true,true,true]}[ph];   // [premigration, diario, v2 escrito]
  ok('I-01 '+ph,k[K1]===V1T&&(PREM in k)===exp[0]&&(MIG in k)===exp[1]&&(K2 in k)===exp[2]&&ps.local==='fail'&&!ps.written&&JSON.stringify(s)===EXP,`interrupción en la fase «${ph}»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia ${exp[0]?'sí':'no'}, diario ${exp[1]?'sí':'no'}, v2 ${exp[2]?'parcial':'no'}`);
  await reopen(x,{});const k2=await keys(x.p);
  ok('I-02 '+ph,k2[K1]===V1T&&k2[PREM]===V1T&&k2[K2]===EXP&&!(MIG in k2)&&(ph==='escrito'?k2[K2+'-descartado']===EXP:!(K2+'-descartado' in k2))&&x.errs.length===0,'al reabrir: '+(ph==='escrito'?'lo parcial se aparta y ':'')+'se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos');
  await x.ctx.close()}
+});
 // fallo y recuperación en la MISMA sesión: lo practicado mientras tanto no se pierde
+await guard('bloque-07',async()=>{
 {const x=await open({seed:{[K1]:V1T},fault:'copia'});await x.p.evaluate(()=>{window.__mfMigFault=undefined});await practice(x.p,2);const k=await keys(x.p),s=await ST(x.p);
  ok('I-03',k[K2]===JSON.stringify(s)&&s.stats.n===V1.stats.n+2&&!(MIG in k)&&k[PREM]===V1T&&k[K1]===V1T,'si la migración falla al abrir y después se puede escribir, la primera escritura completa la migración (copia, diario) con lo practicado');await x.ctx.close()}
+});
+await guard('bloque-08',async()=>{
 for(const [id,fail,d] of [['I-04',[K2],'escribir v2 (almacenamiento lleno)'],['I-05',[PREM],'guardar la copia permanente'],['I-06',[MIG],'abrir el diario']]){
  const x=await open({seed:{[K1]:V1T},lsFail:fail});const k=await keys(x.p),ps=await PS(x.p);
  await practice(x.p,1);const k1=await keys(x.p);
  ok(id,k[K1]===V1T&&!(K2 in k)&&!(K2 in k1)&&ps.local==='fail'&&k1[K1]===V1T,`fallo al ${d}: no se escribe v2 (ni al practicar), v1 intacto y aviso visible`);
  await x.p.evaluate(()=>{window.__lsFixed=true});await practice(x.p,1);const k2=await keys(x.p);
  ok(id+'b',JSON.parse(k2[K2]||'null')&&JSON.parse(k2[K2]).stats.n===V1.stats.n+2&&!(MIG in k2)&&k2[PREM]===V1T,'cuando el almacenamiento vuelve: se completa la migración con todo lo practicado');await x.ctx.close()}
+});
 // diario a medias sin v2 y v2 sin diario: casos límite
+await guard('bloque-09',async()=>{
 {const x=await open({seed:{[K1]:V1T,[MIG]:'{"fase":"escribiendo v2"}'}});const k=await keys(x.p);ok('I-07',k[K2]===EXP&&!(MIG in k),'diario sin v2 (interrupción antes de escribir): se migra de nuevo desde v1');await x.ctx.close()}
+});
+await guard('bloque-10',async()=>{
 {const mine=toV2(V1);mine.stats.n=999;const x=await open({seed:{[K1]:V1T,[K2]:JSON.stringify(mine)}});ok('I-08',JSON.parse(await LS(x.p,K2)).stats.n===999&&(await LS(x.p,K1))===V1T,'con v2 completo (sin diario) manda v2: el v1 de la 1.1.2 no vuelve a migrarse ni a pisarlo');await x.ctx.close()}
+});
+await guard('bloque-11',async()=>{
+{const mine=toV2(V1);mine.stats.n=V1.stats.n+7;const T=JSON.stringify(mine);const x=await open({seed:{[K1]:V1T,[PREM]:V1T,[MIG]:'{"fase":"escribiendo v2"}',[K2]:T}});const k=await keys(x.p);
+ ok('I-11',JSON.parse(k[K2]).stats.n===V1.stats.n+7&&(await ST(x.p)).stats.n===V1.stats.n+7&&!(MIG in k)&&k[K2+'-descartado']===T&&k[K1]===V1T&&x.errs.length===0,'diario que no se pudo cerrar + v2 válido con progreso posterior: manda ese v2 (no se repite desde v1, que lo perdería); se guarda copia y se cierra el diario');await x.ctx.close()}
+});
+await guard('bloque-12',async()=>{
+{const x=await open({seed:{[K1]:V1T,[MIG]:'{"fase":"escribiendo v2"}',[K2]:'{"roto":'}});const k=await keys(x.p);ok('I-12',k[K2]===EXP&&k[K2+'-descartado']==='{"roto":'&&!(MIG in k)&&k[K1]===V1T,'diario + v2 ilegible: se aparta intacto y se repite desde v1');await x.ctx.close()}
+});
+await guard('I-13',async()=>{const x=await open({seed:{[K1]:V1T},lsSilent:[K2]});const k=await keys(x.p),ps=await PS(x.p);await practice(x.p,1);const k1=await keys(x.p),ps1=await PS(x.p);
+ ok('I-13',ps.local==='fail'&&!ps.written&&/actualización del formato/.test(ps.why)&&!(K2 in k)&&k[K1]===V1T&&(MIG in k)&&ps1.local==='fail'&&!ps1.written&&k1[K1]===V1T,'el almacenamiento acepta v2 sin guardarlo (sin excepción): la verificación lo detecta, no se cierra el diario, no se declara guardado y v1 sigue intacto (también al practicar)');await x.ctx.close()});
 // v1 dañado: cuarentena del original (intacto) + reparación propuesta, migrada
+await guard('bloque-13',async()=>{
 {const bad=clone(V1);bad.status.t05='zz';const raw=JSON.stringify(bad);const x=await open({seed:{[K1]:raw}});const q=await x.p.evaluate(()=>window.__mf.quarantine());const k=await keys(x.p);
  ok('I-09',q.lock&&q.lock.repaired&&q.lock.changes.some(c=>c.path==='status.t05')&&k[K1]===raw&&!(K2 in k)&&Object.keys(k).some(kk=>kk.startsWith('monfrancais-v1-quarantine-')),'v1 dañado: original intacto y en cuarentena; reparación propuesta sin guardar nada');
  await x.p.evaluate(()=>window.__mf._q.apply());const k2=await keys(x.p),v2=JSON.parse(k2[K2]||'null');
  ok('I-10',v2&&v2.meta.schemaVersion===2&&!('t05' in v2.status)&&v2.cards['card:voc:t01:je-j:fr-es']&&k2[K1]===raw,'al aplicar: se guarda la reparación ya migrada (formato 2); el v1 original sigue intacto');await x.ctx.close()}
+});
 
 // ================= D5 · reversión a la 1.1.2 con progreso nuevo =================
+await guard('bloque-14',async()=>{
 {const x=await open({seed:{[K1]:V1T}});const s0=await ST(x.p);
  await practice(x.p,3);await rateCards(x.p,2);
  await x.p.goto(x.p.url().split('#')[0]+'#temario');await x.p.waitForTimeout(80);const sel=await x.p.$('select[data-st]');const tid=await sel.getAttribute('data-st');await sel.selectOption('dom');await x.p.waitForTimeout(40);
@@ -171,22 +206,30 @@ for(const [id,fail,d] of [['I-04',[K2],'escribir v2 (almacenamiento lleno)'],['I
  const keep=Object.keys(V1.cards).every(c=>c in t.cards)&&Object.entries(V1.status).every(([k,v])=>k===tid||t.status[k]===v)&&V1.hist.every(h=>t.hist.some(g=>g.d===h.d&&g.q===h.q));
  ok('X-02',canon(t.stats)===canon(f.data.stats)&&canon(t.prefs)===canon(f.data.prefs)&&newCards.every(c=>t.cards[legacyOf(c)]&&canon(t.cards[legacyOf(c)])===canon(s1.cards[c]))&&t.status[tid]==='dom'&&keep&&y.errs.length===0,'la 1.1.2 congelada restaura ese archivo: el progreso nuevo aparece en los mismos ids de la 1.1.2 y no se pierde nada anterior');
  await y.ctx.close()}
+});
 
 // ================= D5 · cuenta (documento v1 de solo lectura, documento v2 propio) =================
+await guard('bloque-15',async()=>{
 {const ctrl={store:{[DOC1]:JSON.stringify({state:V1})}};const x=await open({viewer:true},ctrl);const s=await ST(x.p);
  ok('A-01',JSON.stringify(s)===EXP&&ctrl.store[DOC1]===JSON.stringify({state:V1})&&!ctrl.writes.includes(DOC1),'visor sin localStorage y cuenta con solo el documento de la 1.1.2: se lee, se migra en memoria y NO se escribe');
  await practice(x.p,1);await x.p.waitForTimeout(2600);const d2=JSON.parse(ctrl.store[DOC2]||'null');
  ok('A-02',d2&&d2.state.meta.schemaVersion===2&&d2.state.stats.n===V1.stats.n+1&&ctrl.store[DOC1]===JSON.stringify({state:V1})&&!ctrl.writes.includes(DOC1),'al practicar se escribe solo progress-v2; el documento de la 1.1.2 queda intacto, byte a byte');
  await x.ctx.close();const y=await open({viewer:true},ctrl);ok('A-03',(await ST(y.p)).stats.n===V1.stats.n+1,'al reabrir manda progress-v2 (más nuevo), no el documento de la 1.1.2');await y.ctx.close()}
+});
+await guard('bloque-16',async()=>{
 {const ctrl={store:{[DOC1]:JSON.stringify({state:Object.assign(clone(V1),{hist:'dañado'})})}};const x=await open({viewer:true},ctrl);const q=await x.p.evaluate(()=>window.__mf.quarantine());
  const qd=Object.keys(ctrl.store).filter(k=>k.includes('/quarantine-'));
  ok('A-04',q.lock&&q.lock.origin==='remote'&&qd.length===1&&JSON.parse(ctrl.store[qd[0]]).q.raw===ctrl.store[DOC1]&&!ctrl.writes.includes(DOC1),'documento de la 1.1.2 dañado: queda en cuarentena en la cuenta (original exacto) y nunca se sobrescribe');await x.ctx.close()}
+});
+await guard('bloque-17',async()=>{
 {const ctrl={store:{[DOC1]:JSON.stringify({state:V1})}};const mark={pending:'',confirmed:''};
  const x0=await open({});const h1=await x0.p.evaluate(v=>window.__mf._ps.stHash(v),V1);await x0.ctx.close();mark.pending=h1;mark.confirmed=h1;
  const x=await open({viewer:true,seed:{[K1]:V1T,'monfrancais-v1-sync':JSON.stringify(mark)}},ctrl);const ps=await PS(x.p);
  ok('A-05',ps.remote==='confirmed'&&ps.mark.confirmed===ps.hash&&!ctrl.writes.length,'lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (misma versión): sin divergencias ni escrituras');await x.ctx.close()}
+});
 
 // ================= D5 · respaldos y copias =================
+await guard('bloque-18',async()=>{
 {const x=await open({seed:{[K1]:V1T}});const r=await x.p.evaluate(([v1b,v2s])=>{const M=window.__mf,P=t=>M.parseBackup(t);const b2=M.makeBackup();const b3=Object.assign(JSON.parse(JSON.stringify(b2)),{schemaVersion:3});
    const leg=JSON.parse(JSON.stringify(b2));leg.data.cards['v-t01-0']={b:1,d:1};leg.checksum=M.bkHash(JSON.stringify(leg.data));leg.summary.cards++;
    return{v1:P(v1b),v2:P(JSON.stringify(b2)),raw2:P(v2s),raw1:P(JSON.stringify(JSON.parse(v1b).data)),f3:P(JSON.stringify(b3)),leg:P(JSON.stringify(leg)),b2:JSON.stringify(b2,null,1)}},[JSON.stringify(S112),EXP]);
@@ -199,8 +242,11 @@ for(const [id,fail,d] of [['I-04',[K2],'escribir v2 (almacenamiento lleno)'],['I
  const y=await open({seed:{[K1]:V1T,'monfrancais-v1-prerestore':pre112}});const L=await y.p.evaluate(()=>window.__mf.preList().map(c=>({i:c.i,v1:c.v1,ok:c.ok,note:c.note})));
  await y.p.click('summary:has-text("Copia de seguridad")');await y.p.click('[data-prer="3"]');await y.p.waitForTimeout(120);const k=await keys(y.p);
  ok('B-04',L.length===1&&L[0].v1&&L[0].ok&&/1\.1\.2/.test(L[0].note)&&k['monfrancais-v1-prerestore']===pre112&&JSON.parse(k['monfrancais-v2-prerestore']||'null')&&k[K1]===V1T,'las copias automáticas de la 1.1.2 se listan y se restauran (migradas, con copia previa v2) sin modificarlas');await y.ctx.close()}
+});
 
+await guard('bloque-19',async()=>{
 {const y=await open({},null,OLD);const t2=fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.2.0.json'),'utf8');const e=await y.p.evaluate(t=>window.__mf.parseBackup(t).errors||null,t2);
  const k0=await keys(y.p);await y.p.click('summary:has-text("Copia de seguridad")');await y.p.fill('#bkin',t2);await y.p.click('#bkload');await y.p.waitForTimeout(120);const k1=await keys(y.p);
  ok('B-05',e&&/más nueva/.test(e.join())&&canon(k0)===canon(k1),'la 1.1.2 congelada rechaza un respaldo de formato 2 sin tocar nada (para volver a ella se usa «Exportar para 1.1.2»)');await y.ctx.close()}
+});
 await b.close();console.log(R.join('\n'));const n=R.filter(l=>!l.startsWith('INFO')).length;console.log(`\n${n-fails}/${n} PASS`);if(fails)process.exitCode=1})();

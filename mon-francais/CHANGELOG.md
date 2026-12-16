@@ -6,7 +6,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 ### Cambios en la app
 - **Catálogo central** con 624 ids permanentes en 4 niveles (27 temas, 15 lexemas, 255 elementos, 327 tarjetas) y 328 alias de la 1.1.2 (`ids.lock.json`). Sin cambios visibles: el DOM es el de la 1.1.2.
 - **Estado v2** en `monfrancais-v2`, con `meta.schemaVersion` 2 y cartas con ids canónicos. `APP_VERSION` 1.2.0.
-- **Migración al abrir**, pura, determinista e idempotente: copia permanente del v1, diario, escritura verificada. `monfrancais-v1` y el documento `progress` de la cuenta no se escriben nunca. Si se interrumpe, al reabrir se repite desde v1.
+- **Migración al abrir**, pura, determinista e idempotente: copia permanente del v1, diario, escritura verificada. `monfrancais-v1` y el documento `progress` de la cuenta no se escriben nunca. Si se interrumpe, al reabrir se repite desde v1; si el v2 ya tenía progreso posterior (diario sin cerrar), se conserva ese v2.
 - **Cuenta:** documento nuevo `progress-v2`; el de la 1.1.2 se lee solo si falta el nuevo.
 - **Respaldo formato 2**; se siguen importando los de formato 1. Botón nuevo **«Exportar para 1.1.2»** (formato 1 con los ids originales).
 - Copias automáticas de la 1.1.2: se listan y se restauran (migradas), sin modificarlas.
@@ -14,7 +14,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 ### Compilación
 - BD-03 nuevo: gzip ≤ 256 000 B bloqueante; código +8 % orientativo; datos sin límite. BD-06: lista de cambios declarada frente a `d788c7d`.
 ### Pruebas
-- Nuevas: `d45-catalog-migration` 72/72, `perf-budget` 3/3. Las demás suites, adaptadas a v2, en verde (F1_PLAN §17.5).
+- Nuevas: `d45-catalog-migration` 75/75, `perf-budget` 3/3. Las demás suites, adaptadas a v2, en verde (F1_PLAN §17.5).
 - `run-all.sh`: nuevas suites, verificador sobre 4 ejemplos y regeneración idéntica de los ejemplos 1.1.2 (con la 1.1.2 congelada) y 1.2.0.
 ### Tamaño
 - 258 407 B; gzip 87 486 B (≤ 256 000 B); código 159 778 B (+5,0 % sobre `d788c7d`); datos 98 629 B. Carga: mediana 0,17–0,29 s con CPU ×4 (≤ 1 s).

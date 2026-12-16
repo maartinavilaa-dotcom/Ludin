@@ -74,7 +74,7 @@
     "d45-catalog-migration": {
       "file": "tests/d45-catalog-migration.test.js",
       "run": "node tests/d45-catalog-migration.test.js",
-      "expect": "72/72 PASS (C-01…C-12 catálogo/ids/alias; M-01…M-05 migración por 9 casos de corpus; I-01…I-10 interrupciones y fallos; X-01/X-02 reversión a la 1.1.2 congelada; A-01…A-05 cuenta; B-01…B-05 respaldos)"
+      "expect": "75/75 PASS (C-01…C-12 catálogo/ids/alias; M-01…M-05 migración por 9 casos de corpus; I-01…I-13 interrupciones y fallos; X-01/X-02 reversión a la 1.1.2 congelada; A-01…A-05 cuenta; B-01…B-05 respaldos)"
     },
     "perf-budget": {
       "file": "tests/perf-budget.test.js",
@@ -2725,6 +2725,27 @@
       "suite": "d45-catalog-migration",
       "status": "pass",
       "then": "la 1.1.2 congelada rechaza un respaldo de formato 2 sin tocar nada (para volver a ella se usa «Exportar para 1.1.2»)"
+    },
+    {
+      "id": "I-11",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "diario que no se pudo cerrar + v2 válido con progreso posterior: manda ese v2 (no se repite desde v1, que lo perdería); se guarda copia y se cierra el diario"
+    },
+    {
+      "id": "I-12",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "diario + v2 ilegible: se aparta intacto y se repite desde v1"
+    },
+    {
+      "id": "I-13",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "el almacenamiento acepta v2 sin guardarlo (sin excepción): la verificación lo detecta, no se cierra el diario, no se declara guardado y v1 sigue intacto (también al practicar)"
     }
   ]
 }

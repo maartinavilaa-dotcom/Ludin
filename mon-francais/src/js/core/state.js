@@ -76,8 +76,12 @@ function parseBackup(txt){
 let loadIssue=null;
 function load(){
   let raw=null,jr=null,raw1=null;try{raw=localStorage.getItem(KEY);jr=localStorage.getItem(MIG_KEY)}catch(e){return S0()}
-  if(jr!==null&&raw!==null){   // D5: migración interrumpida antes de cerrarse → lo parcial se aparta y se repite desde v1 (intacto)
-    try{localStorage.setItem(KEY+'-descartado',raw)}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}raw=null}
+  if(jr!==null&&raw!==null){   // D5: migración interrumpida antes de cerrarse → lo parcial se aparta (copia) y se repite desde v1 (intacto)
+    try{localStorage.setItem(KEY+'-descartado',raw)}catch(e){}
+    /* excepción: un v2 válido que ya no es la migración del v1 contiene progreso posterior (el diario no se pudo cerrar tras una
+       escritura verificada): manda ese v2 y se cierra el diario; repetir desde v1 lo perdería */
+    let keep=false;try{const j=JSON.parse(raw),r1=localStorage.getItem(KEY1);keep=isObj(j)&&!validateState(j).length&&(r1===null||raw!==JSON.stringify(migrateV1(JSON.parse(r1))))}catch(e){}
+    if(keep){try{localStorage.removeItem(MIG_KEY)}catch(e){}}else{try{localStorage.removeItem(KEY)}catch(e){}raw=null}}
   if(raw!==null)return loadStrict(raw);
   try{raw1=localStorage.getItem(KEY1)}catch(e){}
   if(raw1===null){if(jr!==null)try{localStorage.removeItem(MIG_KEY)}catch(e){}return S0()}
