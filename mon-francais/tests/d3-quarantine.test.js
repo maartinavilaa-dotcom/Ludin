@@ -11,7 +11,7 @@ const SAMPLE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','samples','back
 const USER=clone(SAMPLE);USER.status={t01:'dom',t02:'est',t13:'apr'};USER.future={f0:'est'};USER.savedAt=1795000000000;
 // cfg: viewer, db, seed {k:v}, lsFail: prefijos de clave cuya escritura falla (hasta window.__lsFixed)
 function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
-  if(C.seed&&!sessionStorage.getItem('__seeded')){for(const[k,v]of Object.entries(C.seed))localStorage.setItem(k,v);sessionStorage.setItem('__seeded','1')}   // solo en la primera carga: las recargas ven lo que la app dejó
+  if(C.seed&&window.name!=='mf-sembrado'){for(const[k,v]of Object.entries(C.seed))localStorage.setItem(k,v);window.name='mf-sembrado'}   // solo en la primera carga de la pestaña: las recargas ven lo que la app dejó (rev3: la marca vive en la pestaña; en sessionStorage o localStorage a veces no llegaba a tiempo a la página recargada y se volvía a sembrar)
   const set0=Storage.prototype.setItem;
   if(C.lsFail)Storage.prototype.setItem=function(k,v){if(!window.__lsFixed&&C.lsFail.some(p=>k.startsWith(p)))throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.qhash)window.__mfQHash=()=>C.qhash;   // D3 rev3: inyección controlada de colisiones de huella
@@ -50,6 +50,10 @@ const qLocal=p=>p.evaluate(QP=>{const o=[];for(let i=0;i<localStorage.length;i++
 const qAside=p=>p.evaluate(QP=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP)&&k.includes('-danada-'))o.push(localStorage.getItem(k))}return o},QP);
 const qKey=p=>p.evaluate(QP=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(QP)&&!k.includes('-danada-'))return k}return null},QP);
 const qDocs=c=>Object.keys(c.store).filter(k=>k.includes('/quarantine-')&&!k.includes('-danada-'));
+/* reapertura determinista (rev3): página nueva con exactamente el localStorage que dejó la anterior. p.reload() con el reloj simulado a veces
+   arrancaba antes de que Chromium hiciera visibles las escrituras de la página anterior (la clave aparecía vacía o con la siembra) */
+async function reopen(x,cfg){const dump=await x.p.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
+  await x.ctx.close();const y=await open(Object.assign({},cfg,{seed:dump}),x.ctrl);await settle(y.p,200);return y}
 const ER=id=>e=>ok(id+'-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140));
 const qAcct=c=>qDocs(c).map(k=>JSON.parse(c.store[k]).q);
 const banner=p=>p.$eval('#persist',e=>({cls:e.className,txt:e.innerText,btn:[...e.querySelectorAll('button')].map(b=>b.dataset.p)})).catch(()=>null);
@@ -62,7 +66,7 @@ const BADS=()=>{const a=clone(USER);a.status.t05='xx';a.hist[0].ok=1;return a}; 
 try{{for(const [n,s] of [['usuario',USER],['ejemplo 1.1.2',SAMPLE]]){const raw=JSON.stringify(s);const x=await open({seed:{[KEY]:raw}});const q=await Q(x.p);
   ok('Q-01-'+n,q&&!q.lock&&q.list.length===0&&(await LS(x.p,KEY))===raw&&!(await banner(x.p))&&x.errs.length===0,'datos válidos ('+n+'): sin cuarentena, sin aviso, la clave no cambia');await x.ctx.close()}}}catch(e){ok('Q-01-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-02 · valor interno no válido (antes se cargaba tal cual): cuarentena intacta y reparación propuesta, sin escribir
-try{{const bad=BADS(),raw=JSON.stringify(bad);const x=await open({seed:{[KEY]:raw}});const q=await Q(x.p),st=await ST(x.p),ql=await qLocal(x.p),bn=await banner(x.p);
+try{{const bad=BADS(),raw=JSON.stringify(bad);let x=await open({seed:{[KEY]:raw}});const q=await Q(x.p),st=await ST(x.p),ql=await qLocal(x.p),bn=await banner(x.p);
  const paths=q&&q.lock?q.lock.changes.map(c=>c.path):[];
  ok('Q-02a',q&&q.lock&&q.lock.origin==='local'&&q.lock.localQ&&q.lock.durable&&ql.length===1&&ql[0].raw===raw&&(await LS(x.p,KEY))===raw,'carga estricta: el original queda en cuarentena intacto (relectura exacta) y la clave original no se sobrescribe');
  ok('Q-02b',paths.length===2&&paths.includes('status.t05')&&paths.includes('hist[0]')&&!(await x.p.evaluate(s=>window.__mf.validateState(s).length,st))&&JSON.stringify(st.status)===JSON.stringify(USER.status)&&st.hist.length===USER.hist.length-1,'reparación mínima: 2 cambios (status.t05 y hist[0] descartados); el resto idéntico');
@@ -80,7 +84,7 @@ try{{const bad=BADS(),raw=JSON.stringify(bad);const x=await open({seed:{[KEY]:ra
  // aplicar (navegador normal: cuarentena local duradera)
  const ap=await qApply(x.p);await settle(x.p,50);const after=await LS(x.p,KEY),q2=await Q(x.p);
  ok('Q-02g',ap===true&&after!==raw&&!(await x.p.evaluate(t=>window.__mf.validateState(JSON.parse(t)).length,after))&&JSON.parse(after).stats.n===USER.stats.n+2&&!q2.lock&&q2.list.length===1&&(await qLocal(x.p))[0].raw===raw,'al aplicar: se guarda la reparación (con lo practicado); el original sigue en cuarentena');
- await x.p.reload();await settle(x.p,200);const q3=await Q(x.p);await x.p.evaluate(()=>{location.hash='#progreso'});await settle(x.p,100);
+ x=await reopen(x,{});const q3=await Q(x.p);await x.p.evaluate(()=>{location.hash='#progreso'});await settle(x.p,100);
  const listed=await x.p.$$eval('[data-qd]',L=>L.length).catch(()=>0);
  ok('Q-02h',!q3.lock&&q3.list.length===1&&listed===1&&x.errs.length===0,'tras recargar: datos válidos, sin aviso; Progreso lista el original en cuarentena con «Descargar»'+` (${JSON.stringify({lock:!!q3.lock,list:q3.list.length,listed,errs:x.errs})})`);await x.ctx.close()}}catch(e){ok('Q-02-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-03 · texto no JSON, número, nulo (D3 rev2, punto 4): sin reparación parcial posible NO se propone vaciar; alternativa explícita
@@ -135,8 +139,8 @@ try{{const remote=clone(USER);remote.stats.n=55;remote.savedAt=1796000000000;con
  ok('Q-10',a.hold==='unread'&&ctrl.setCalls===0&&b.hold===''&&st.stats.n===55&&b.remote==='confirmed','lectura «no encontrado» desde la caché: bloqueado sin escribir; al releer (2 s) se encuentra la copia de la cuenta y se aplica');await x.ctx.close()}}catch(e){ok('Q-10-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-11 · no destructiva: varios originales distintos se conservan; el mismo original no se duplica; nada borra la ranura antigua
 try{{const a=JSON.stringify(BADS()),bb=BADS();bb.status.t06='zz';const b2=JSON.stringify(bb);const legacy=JSON.stringify({savedAt:1,why:'1.1.x',raw:'antiguo'});
- const x=await open({seed:{[KEY]:a,[BAD]:legacy}});await qApply(x.p);await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);await x.p.reload();await settle(x.p,200);
- await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);await x.p.reload();await settle(x.p,200);const ql=await qLocal(x.p),q=await Q(x.p);
+ let x=await open({seed:{[KEY]:a,[BAD]:legacy}});await qApply(x.p);await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);x=await reopen(x,{});
+ await x.p.evaluate(([K,v])=>localStorage.setItem(K,v),[KEY,b2]);x=await reopen(x,{});const ql=await qLocal(x.p),q=await Q(x.p);
  ok('Q-11',ql.length===2&&ql.some(e=>e.raw===a)&&ql.some(e=>e.raw===b2)&&(await LS(x.p,BAD))===legacy&&q.list.length===3,'dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista)'+` (${JSON.stringify({ql:ql.length,a:ql.some(e=>e.raw===a),b:ql.some(e=>e.raw===b2),legacy:(await LS(x.p,BAD))===legacy,list:q.list.length})})`);await x.ctx.close()}}catch(e){ok('Q-11-error',false,'la prueba no pudo completarse: '+String(e&&e.message).split('\n')[0].slice(0,140))}
 // Q-12 · (D3 rev2, punto 2) una entrada de cuarentena dañada (ilegible o con un contenido que no corresponde a su huella) se aparta intacta y se rehace
 try{{const raw=JSON.stringify(BADS());const x0=await open({seed:{[KEY]:raw}});const k=await qKey(x0.p);await x0.ctx.close();

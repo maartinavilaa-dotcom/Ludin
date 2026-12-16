@@ -1,12 +1,12 @@
 # Mon Français · resultados (F0 + F1·D1–D3) (app 1.1.2)
-commit: a344a2e
-index.html sha256: 2346fb5f7c1bd8ef…
+commit: 6710b2c
+index.html sha256: 41d37213c1f0c8fc…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
 == build --check (D1–D3: linaje exacto de la 1.1.2, determinismo, tamaño, index.html = dist, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 2346fb5f7c1bd8ef…)
-PASS BD-03 tamaño 234401 B = 114.3 % de la 1.1.2 (límite 115 %)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 41d37213c1f0c8fc…)
+PASS BD-03 tamaño 235558 B = 114.9 % de la 1.1.2 (límite 115 %)
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
 PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json, styles/app.css, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
@@ -15,7 +15,7 @@ PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json,
 
 == d1-golden
 PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS GD-ejemplo-390 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
@@ -150,7 +150,7 @@ PASS Q-09-estado inválido estado inválido: cuarentena verificada en la cuenta 
 PASS Q-09-bloqueo estado nulo y cuarentena fallida: no se sobrescribe, tampoco al practicar ni al reintentar
 PASS Q-09-vacío-local sin progreso local y documento sin estado: reparación propuesta (progreso vacío) sin escribir hasta confirmar
 PASS Q-10 lectura «no encontrado» desde la caché: bloqueado sin escribir; al releer (2 s) se encuentra la copia de la cuenta y se aplica
-PASS Q-11 dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista) ({"ql":2,"a":true,"b":true,"legacy":true,"list":3})
+FAIL Q-11 dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista) ({"ql":1,"a":true,"b":false,"legacy":true,"list":2})
 PASS Q-12-ilegible entrada ilegible en la clave de la cuarentena: se aparta intacta (…-danada-…), la cuarentena se rehace y se verifica; nada se pierde
 PASS Q-12-ajena entrada ajena en la clave de la cuarentena: se aparta intacta (…-danada-…), la cuarentena se rehace y se verifica; nada se pierde
 PASS Q-13a hay una copia automática válida: se menciona como alternativa; no se restaura sola
@@ -170,7 +170,21 @@ PASS Q-18b «Empezar de cero» por elección explícita: se guarda y el original
 PASS Q-19a al reabrir sin nada local: Progreso lista la cuarentena de la cuenta con «Descargar» y «Recuperar»
 PASS Q-19b «Descargar» entrega el original exacto desde la cuenta
 PASS Q-19c «Recuperar» restaura la reparación mínima con copia previa (se puede deshacer); el original sigue en cuarentena
-54/54 PASS
+PASS Q-20a copia de la cuenta solo desde la caché: no se aplica ni se escribe; con la lectura del servidor, sí
+PASS Q-20b «no existe» con escrituras pendientes: no se decide que la cuenta está vacía ni se envía nada
+PASS Q-21a con cuenta: antes de reiniciar se guarda en la cuenta (servidor) una copia previa del progreso actual; después se reinicia
+PASS Q-21b sin poder guardar la copia previa en la cuenta: no se reinicia ni se deshace; el progreso no cambia
+PASS Q-21c visor sin cuenta: la copia previa se descarga (descarga completada) y entonces se reinicia
+PASS Q-21d visor sin cuenta y descarga fallida: no se reinicia; ni la clave ni las copias cambian
+PASS Q-21e atomicidad: si el progreso cambia mientras se guarda la copia previa, no se reinicia (se conserva lo practicado)
+PASS Q-22a primer envío fallido; la cuarentena desaparece antes del reintento: el reintento la revalida y no sobrescribe la copia dañada
+PASS Q-22b «Reintentar» rehace la cuarentena (original exacto) y solo entonces envía y confirma
+PASS Q-23 con lecturas solo de la caché: ni se descarga ni se recupera la entrada de la cuenta
+PASS Q-24a navegador: otra entrada íntegra con la misma huella no se toca ni se aparta; no se aplica, reinicia ni reintenta sobre ella
+PASS Q-24b cuenta: el documento con la misma huella y otro original no se toca; nada se escribe
+PASS Q-24c copia dañada de la cuenta con colisión: no se pone en cuarentena encima de otra ni se sobrescribe
+PASS Q-24d copia de una versión sustituida con colisión: no hay copia duradera, no se sustituye la cuenta y nada se sobrescribe
+67/68 PASS
 
 == ai01-persistence
 PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
@@ -413,4 +427,4 @@ PASS válido contra BACKUP_SCHEMA.json
 == regeneración del ejemplo (debe ser idéntica byte a byte)
 PASS regeneración idéntica
 
-RESULTADO GLOBAL: OK
+RESULTADO GLOBAL: FALLOS

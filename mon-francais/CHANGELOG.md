@@ -12,6 +12,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 ### Pruebas
 - `d3-quarantine` 68/68 (Q-10 ajustada; Q-20…Q-24 nuevas). Contraprueba con D3 rev2: 53/68.
 - `r-reset`: el simulador de `db` ahora guarda por ruta.
+- Arnés de `d3-quarantine`: reaperturas deterministas (Q-02h, Q-11) tras una inestabilidad de `p.reload()` (F1_PLAN §5.6).
 ### Tamaño
 - 235 558 B (114,9 %; límite 115 %; margen 211 B). Presupuesto para D4 y siguientes en F1_PLAN §5.7 (pendiente de decisión).
 ### No probado

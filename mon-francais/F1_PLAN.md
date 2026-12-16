@@ -440,6 +440,13 @@ La auditoría D3 rev2 confirmó el SHA-256 del ZIP y los 87/87 hashes, revisó l
 **Ajustes de pruebas (fidelidad de los simuladores, no relajan criterios):**
 - `r-reset` (RY): el simulador de `db` devolvía siempre «no existe» y no guardaba nada. Ahora guarda por ruta, como el `db` real; `__pushed` sigue registrando solo el progreso. Sin ello, ninguna copia previa en la cuenta podría verificarse.
 - **Q-10:** la caché debe fallar en las 3 lecturas de `serverGet` para que el estado quede desconocido.
+- **Inestabilidad del arnés en `d3-quarantine`, detectada en la primera ejecución A de rev3:**
+  - Q-11 falló 1 vez; aislada, falló 3 de 30.
+  - Causa: con el reloj simulado de Playwright, `p.reload()` a veces arrancaba la página nueva antes de que Chromium hiciera visibles las escrituras de `localStorage` de la anterior. La clave aparecía vacía y la siembra volvía a escribir el original.
+  - No es un fallo de la app: la página recargada simplemente no veía los datos, así que no podía sobrescribir nada.
+  - Solución en el arnés: la marca de siembra vive en la pestaña (`window.name`), y Q-02h y Q-11 reabren con una página nueva que recibe exactamente el `localStorage` anterior (`reopen`).
+  - Q-02 y Q-11 repetidas 25 veces: 225/225.
+  - Los registros de esa ejecución fallida se conservan en la evidencia.
 
 **Contraprueba:** `d3-quarantine` contra la compilación D3 rev2 da 53/68; fallan Q-10 y todas las nuevas (Q-20…Q-24).
 
