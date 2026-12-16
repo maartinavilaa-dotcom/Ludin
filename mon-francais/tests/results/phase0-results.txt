@@ -1,21 +1,21 @@
-# Mon Français · resultados (F0 + F1·D1–D2) (app 1.1.2)
-commit: 3a85793
-index.html sha256: bc333947dd292681…
+# Mon Français · resultados (F0 + F1·D1–D3) (app 1.1.2)
+commit: 8e39c95
+index.html sha256: 452938f206f2366d…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
-== build --check (D1–D2: linaje exacto de la 1.1.2, determinismo, tamaño, index.html = dist, cambios declarados)
+== build --check (D1–D3: linaje exacto de la 1.1.2, determinismo, tamaño, index.html = dist, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 bc333947dd292681…)
-PASS BD-03 tamaño 218159 B = 106.4 % de la 1.1.2 (límite 115 %)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 452938f206f2366d…)
+PASS BD-03 tamaño 229917 B = 112.1 % de la 1.1.2 (límite 115 %)
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
-PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json, styles/app.css, js/core/state.js, js/core/persist.js, js/ui/progress.js, js/core/remote.js)
+PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json, styles/app.css, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
 
 6/6 PASS
 
 == d1-golden
 PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS GD-ejemplo-390 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
@@ -89,11 +89,12 @@ PASS P-28a cerrada con la escritura sin confirmar: al reabrir la cuenta ya coinc
 PASS P-28b cerrada antes de que la escritura llegara: al reabrir se reenvía y confirma (2 ejercicios)
 PASS P-29 21 combinaciones local × cuenta: copia local solo si está verificada, «sincronizado» solo si confirmado, aviso donde hace falta
 PASS P-29v 21 combinaciones local × cuenta en el VISOR (escrito ≠ duradero; aviso mientras haya pendientes): copia local solo si está verificada, «sincronizado» solo si confirmado, aviso donde hace falta
-PASS P-30a cuarentena no verificada: la cuenta no se sobrescribe, aviso grave y Progreso no afirma «se conservó una copia intacta»
+PASS P-30a cuarentena en la cuenta no verificada: la cuenta no se sobrescribe, aviso grave y Progreso no afirma «copia intacta»
 PASS P-30b seguir practicando, volver la red o cerrar no escriben en la cuenta bloqueada (0 escrituras)
-PASS P-30c «Reintentar» sin poder apartarla todavía: sigue bloqueada, sin escrituras
-PASS P-30d con la cuarentena verificada (original intacto en monfrancais-v1-damaged) se envía la versión local (5) y se confirma
-PASS P-31 cuarentena verificada: original dañado guardado intacto; versión reparada (7) aplicada y confirmada
+PASS P-30c «Reintentar» vuelve a intentar la cuarentena; si falla otra vez, sigue bloqueada y sin escrituras
+PASS P-30d con la cuarentena verificada en la cuenta (original intacto) se envía la versión local (5) y se confirma
+PASS P-31a original en cuarentena en la cuenta; reparación propuesta en memoria (7) sin escribir nada
+PASS P-31b al aplicar la reparación se guarda y se confirma (7); el original sigue en cuarentena
 PASS P-32a sin copia verificada no se ofrece «Usar la versión de este dispositivo»; se ofrece Reintentar
 PASS P-32b incluso forzado (keepLocal) no envía nada: la cuenta conserva su versión (9)
 PASS P-32c seguir practicando tampoco la sobrescribe
@@ -109,7 +110,48 @@ PASS P-36a navegador normal: mismo texto que la 1.1.2 («Tu progreso se guarda e
 PASS P-36b almacenamiento lleno: no afirma guardado («Tu progreso no se está guardando en este navegador: exporta una copia de emergencia. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.»)
 PASS P-36c visor con cuenta: «enviando» mientras está pendiente y se actualiza en vivo a «guardado en tu cuenta» al confirmar
 PASS P-36d visor sin cuenta: lo dice («Tu progreso se guarda solo en este navegador, que puede borrarlo al cerrar. Puedes copiar una copia de seguridad y pegarla en otro dispositivo.»)
-66/66 PASS
+67/67 PASS
+
+== d3-quarantine
+PASS Q-01-usuario datos válidos (usuario): sin cuarentena, sin aviso, la clave no cambia
+PASS Q-01-ejemplo 1.1.2 datos válidos (ejemplo 1.1.2): sin cuarentena, sin aviso, la clave no cambia
+PASS Q-02a carga estricta: el original queda en cuarentena intacto (relectura exacta) y la clave original no se sobrescribe
+PASS Q-02b reparación mínima: 2 cambios (status.t05 y hist[0] descartados); el resto idéntico
+PASS Q-02c aviso grave con «Ver la reparación propuesta», «Aplicar», «Exportar la reparación» y «Descargar el original»
+PASS Q-02d la lista de cambios muestra campo, valor original y valor reparado: ["status.t05: \"xx\" → — (descartado)","hist[0]: {\"d\":1795874700000,\"m\":\"conj\",\"q\":\"Elles parlent anglais.\",\"ok\":1} → — (descartado)"]
+PASS Q-02e practicar no escribe nada: la clave sigue siendo el original; save() devuelve false; el pie lo dice
+PASS Q-02f exportable: la reparación es un respaldo válido (con lo practicado) y el original se descarga intacto
+PASS Q-02g al aplicar: se guarda la reparación (con lo practicado); el original sigue en cuarentena
+PASS Q-02h tras recargar: datos válidos, sin aviso; Progreso lista el original en cuarentena con «Descargar» ({"lock":false,"list":1,"listed":1,"errs":[]})
+PASS Q-03-no JSON no JSON: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores
+PASS Q-03-número número: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores
+PASS Q-03-nulo nulo: cuarentena intacta, propuesta «progreso vacío», clave sin tocar, sin errores
+PASS Q-04a sin cuarentena: no se ofrece aplicar; se ofrece descargar el original y reintentar
+PASS Q-04b aplicar forzado, reiniciar, practicar, cerrar y «Reintentar» (que vuelve a fallar): la clave original y las copias siguen intactas
+PASS Q-04c cuando la cuarentena se puede guardar y verificar, se ofrece y se aplica la reparación
+PASS Q-05 visor sin cuenta: la cuarentena temporal del visor no basta; no se aplica ni se reinicia; se ofrece descargar
+PASS Q-06a visor con cuenta: el original local se pone en cuarentena en la cuenta (verificada); el progreso no se escribe en ningún sitio
+PASS Q-06b practicar sin decidir no envía nada a la cuenta
+PASS Q-06c al aplicar: se guarda, se envía y se confirma; el original sigue en cuarentena en la cuenta
+PASS Q-07a sin cuarentena en la cuenta (y la del visor no basta): no se aplica, ni al reintentar (3 intentos de cuarentena)
+PASS Q-07b con la cuarentena de la cuenta verificada se puede aplicar
+PASS Q-08a la copia válida de la cuenta se ofrece («Usar la copia de mi cuenta») pero no se aplica sola
+PASS Q-08b al elegirla: se usa la de la cuenta sin reescribirla; el original local sigue en cuarentena en la cuenta
+PASS Q-09-sin estado sin estado: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-estado nulo estado nulo: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-estado texto estado texto: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-estado lista estado lista: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-documento no objeto documento no objeto: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-estado inválido estado inválido: cuarentena verificada en la cuenta ANTES de sobrescribir con la versión local válida
+PASS Q-09-bloqueo estado nulo y cuarentena fallida: no se sobrescribe, tampoco al practicar ni al reintentar
+PASS Q-09-vacío-local sin progreso local y documento sin estado: reparación propuesta (progreso vacío) sin escribir hasta confirmar
+PASS Q-10 lectura «no encontrado» desde la caché: bloqueado sin escribir; al releer (2 s) se encuentra la copia de la cuenta y se aplica
+PASS Q-11 dos daños distintos → dos entradas; el mismo original otra vez no se duplica; la ranura de la 1.1.x no se toca (3 en la lista) ({"ql":2,"a":true,"b":true,"legacy":true,"list":3})
+PASS Q-12 colisión de huella: la entrada existente no se sobrescribe y la cuarentena cuenta como no hecha (no se aplica nada)
+PASS Q-13a hay una copia automática válida: se menciona como alternativa; no se restaura sola
+PASS Q-13b restaurarla (elección explícita, con cuarentena duradera) resuelve el bloqueo; el original sigue en cuarentena
+PASS Q-14 300 estados dañados al azar: la reparación siempre es válida, solo cambia si había algo inválido y conserva lo válido; un estado válido no cambia
+38/38 PASS
 
 == ai01-persistence
 PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
@@ -157,18 +199,19 @@ PASS UN-03 aparece «Deshacer la última restauración»
 PASS UN-04 deshacer recupera el progreso anterior
 PASS UN-05 y guarda a su vez el estado deshecho (se puede rehacer)
 PASS UN-06 sin errores de consola 
-PASS LD-01 estado de B-11 guardado por la 1.1.0: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-01 estado de B-11 guardado por la 1.1.0: la app abre sin errores, el original se conserva intacto (en cuarentena y sin sobrescribir) y se avisa 
 PASS LD-01b los datos válidos que quedaban (estados, historial) se conservan; solo se rellenan los que faltan
 PASS LD-01c «Descargar los datos originales dañados» entrega el original
-PASS LD-02 almacenamiento con texto no JSON: la app abre sin errores, el original se conserva intacto y se avisa 
-PASS LD-03 almacenamiento con un número: la app abre sin errores, el original se conserva intacto y se avisa 
-PASS LD-04 status como lista y hist como texto: la app abre sin errores, el original se conserva intacto y se avisa 
+PASS LD-02 almacenamiento con texto no JSON: la app abre sin errores, el original se conserva intacto (en cuarentena y sin sobrescribir) y se avisa 
+PASS LD-03 almacenamiento con un número: la app abre sin errores, el original se conserva intacto (en cuarentena y sin sobrescribir) y se avisa 
+PASS LD-04 status como lista y hist como texto: la app abre sin errores, el original se conserva intacto (en cuarentena y sin sobrescribir) y se avisa 
 PASS LD-05 datos válidos: sin falsos positivos, nada se modifica (estado de usuario)
 PASS LD-06 datos válidos: sin falsos positivos, nada se modifica (ejemplo 1.1.0)
 PASS RM-01 copia remota dañada y más reciente: se ignora, se conserva la local y se sube la local
 PASS RM-02 copia remota válida y más reciente: se aplica (comportamiento anterior)
-PASS RM-03 navegador vacío y copia remota dañada: se recupera lo válido y se guarda el original
-32/32 PASS
+PASS RM-03 navegador vacío y copia remota dañada: original en cuarentena en la cuenta, reparación propuesta sin guardar
+PASS RM-03b al confirmar la reparación se guarda y se envía; el original sigue en cuarentena
+33/33 PASS
 
 == r-reset
 PASS RS-01 pedir el reinicio no cambia nada hasta confirmar
@@ -199,8 +242,8 @@ PASS RF-04 falla el dibujado con el estado reiniciado: progreso intacto en almac
 PASS RF-04b falla el dibujado con el estado reiniciado: la copia previa quedó guardada y es correcta
 PASS RF-04c falla el dibujado con el estado reiniciado: tras recargar sigue el progreso original
 PASS RF-05 si no se puede desplazar una copia, se aborta: progreso y copias existentes intactos
-PASS RV-04 si el progreso actual no se puede respaldar de forma válida, el reinicio se rechaza y se explica el motivo
-PASS RV-05 lo mismo para «Restaurar» (A-04): no se reemplaza un progreso que no se puede respaldar
+PASS RV-04 D3: con un valor interno no válido el reinicio ya no se bloquea; el original sigue intacto en cuarentena y la copia previa es válida
+PASS RV-05 D3: «Restaurar» también funciona y el original dañado sigue en cuarentena
 PASS RO-01 una segunda operación desplaza la copia anterior a la ranura 2
 PASS RO-02 tres copias distintas en las 3 ranuras
 PASS RO-03 una copia con datos idénticos a la última no se duplica ni desplaza las demás
@@ -217,7 +260,7 @@ PASS RY-02 si el reinicio falla, nunca se sube un estado reiniciado
 43/43 PASS
 
 == phase0-backup-export
-PASS nombre de archivo mon-francais-respaldo-2026-12-15.json
+PASS nombre de archivo mon-francais-respaldo-2026-12-16.json
 PASS cabecera del respaldo
 PASS data idéntico a localStorage
 PASS campo conservado: status
@@ -235,7 +278,7 @@ PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
 PASS restaurar formato antiguo (texto copiado)
 PASS sin scroll horizontal a 390 px
 PASS sin errores de consola 
-PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-15.json
+PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-16.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
 21/21 PASS
