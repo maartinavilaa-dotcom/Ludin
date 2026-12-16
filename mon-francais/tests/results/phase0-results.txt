@@ -1,55 +1,52 @@
 # Mon Français · resultados (F0 + F1·D1–D5, D8, D9, D11 + F2 Crystal) (app 1.2.0)
-commit: 74c01e5 (index.html con cambios sin confirmar)
-index.html sha256: 528fd78e1fe0249f…
+commit: 79c7e48 (index.html con cambios sin confirmar)
+index.html sha256: 36d9fbd5de51f79f…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
 == build --check (linaje exacto de la 1.1.2, determinismo, presupuesto de tamaño, index.html = dist, sin recursos externos nuevos, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 528fd78e1fe0249f…)
-PASS BD-03 presupuesto: 352955 B (gzip -9 118222 B ≤ 256000 B); código 230010 B, +4.7 % sobre 74c01e5 (219682 B; orientativo +8 %); datos 122945 B sin límite
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 36d9fbd5de51f79f…)
+PASS BD-03 presupuesto: 360848 B (gzip -9 120789 B ≤ 256000 B); código 237903 B, +3.4 % sobre a9bc782 (230010 B; orientativo +8 %); datos 122945 B sin límite
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
-PASS BD-06 cambios respecto a 74c01e5 (manifest.json, js/core/state.js, js/ui/lessons.js, js/ui/exercise.js, js/ui/practice.js, js/ui/runner.js, js/ui/crystal.js, js/ui/nav.js, js/core/remote.js)
+PASS BD-06 cambios respecto a a9bc782 (manifest.json, js/core/runs.js, js/core/quarantine.js, js/core/state.js, js/ui/exercise.js, js/ui/practice.js, js/ui/runner.js, js/ui/progress.js, js/core/remote.js)
 
 6/6 PASS
 
 == d1-golden
 PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: progreso
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS GD-ejemplo-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (ejemplo, 390px) · reestructuradas a propósito (F2): 29
 INFO GP-ejemplo-390 comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal
-PASS GI-ejemplo-390 interacción: laboratorio 40/40 pulsaciones en ambas; práctica 8 modos, 24 pasos en ambas; fallos de interacción 0
-INFO GI-B12-ejemplo-390 secuencia distinta (intencionado, B-12) · 1.1.2 {"lab":40,"mode":8,"fill":13,"opt":3,"check":21,"next":13} · nueva {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":0} · primera diferencia: labo[3] · 1.1.2 «ondicional, negación, preguntas y on).  Transformez la phrase en question avec « est-ce que ». ¿Qué » · nueva «ondiciona
-PASS GS-ejemplo-390 estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer todas las vistas (data, checksum, resumen; 0 cartas sin equivalente; también 0 tras practicar)
-INFO GS-B12-ejemplo-390 estado final tras practicar: distinto (intencionado, B-12: otra secuencia de ejercicios y prefs.runs)
+PASS GI-ejemplo-390 interacción idéntica salvo B-12 declarado: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 15, opciones 3, comprobar 21, siguiente/Passer 15) iguales en ambas; fallos de interacción 0
+PASS GN-ejemplo-390 control negativo: 7 cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer») se detectan
+PASS GS-ejemplo-390 [1111] estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer las vistas (byte a byte) y tras practicar (S1: la única diferencia admitida es prefs.runs, presente en la nueva; 0 cartas sin equivalente)
 PASS GE-ejemplo-390 sin errores de consola 
 PASS GD-ejemplo-1280 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-1280 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (ejemplo, 1280px) · reestructuradas a propósito (F2): 29
 INFO GP-ejemplo-1280 comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal
-PASS GI-ejemplo-1280 interacción: laboratorio 40/40 pulsaciones en ambas; práctica 8 modos, 24 pasos en ambas; fallos de interacción 0
-INFO GI-B12-ejemplo-1280 secuencia distinta (intencionado, B-12) · 1.1.2 {"lab":40,"mode":8,"fill":13,"opt":3,"check":21,"next":13} · nueva {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":0} · primera diferencia: labo[3] · 1.1.2 «ondicional, negación, preguntas y on).  Transformez la phrase en question avec « est-ce que ». ¿Qué » · nueva «ondiciona
-PASS GS-ejemplo-1280 estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer todas las vistas (data, checksum, resumen; 0 cartas sin equivalente; también 0 tras practicar)
-INFO GS-B12-ejemplo-1280 estado final tras practicar: distinto (intencionado, B-12: otra secuencia de ejercicios y prefs.runs)
+PASS GI-ejemplo-1280 interacción idéntica salvo B-12 declarado: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 15, opciones 3, comprobar 21, siguiente/Passer 15) iguales en ambas; fallos de interacción 0
+PASS GN-ejemplo-1280 control negativo: 7 cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer») se detectan
+PASS GS-ejemplo-1280 [1111] estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer las vistas (byte a byte) y tras practicar (S1: la única diferencia admitida es prefs.runs, presente en la nueva; 0 cartas sin equivalente)
 PASS GE-ejemplo-1280 sin errores de consola 
 PASS GD-vacio-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-vacio-390 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (vacio, 390px) · reestructuradas a propósito (F2): 29
 INFO GP-vacio-390 comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal
-PASS GI-vacio-390 interacción: laboratorio 40/40 pulsaciones en ambas; práctica 8 modos, 24 pasos en ambas; fallos de interacción 0
-INFO GI-B12-vacio-390 secuencia distinta (intencionado, B-12) · 1.1.2 {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":12} · nueva {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":0} · primera diferencia: labo[3] · 1.1.2 «ación, preguntas y on).  Transformez la phrase en question avec « est-ce que ». ¿Qué me piden? Elles» · nueva «ación, pr
-PASS GS-vacio-390 estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer todas las vistas (data, checksum, resumen; 0 cartas sin equivalente; también 0 tras practicar)
-INFO GS-B12-vacio-390 estado final tras practicar: distinto (intencionado, B-12: otra secuencia de ejercicios y prefs.runs)
+PASS GI-vacio-390 interacción idéntica salvo B-12 declarado: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 15, opciones 3, comprobar 21, siguiente/Passer 15) iguales en ambas; fallos de interacción 0
+PASS GN-vacio-390 control negativo: 7 cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer») se detectan
+PASS GS-vacio-390 [1111] estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer las vistas (byte a byte) y tras practicar (S1: la única diferencia admitida es prefs.runs, presente en la nueva; 0 cartas sin equivalente)
 PASS GE-vacio-390 sin errores de consola 
 PASS GD-vacio-1280 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-vacio-1280 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (vacio, 1280px) · reestructuradas a propósito (F2): 29
 INFO GP-vacio-1280 comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal
-PASS GI-vacio-1280 interacción: laboratorio 40/40 pulsaciones en ambas; práctica 8 modos, 24 pasos en ambas; fallos de interacción 0
-INFO GI-B12-vacio-1280 secuencia distinta (intencionado, B-12) · 1.1.2 {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":12} · nueva {"lab":40,"mode":8,"fill":12,"opt":3,"check":21,"next":0} · primera diferencia: labo[3] · 1.1.2 «ación, preguntas y on).  Transformez la phrase en question avec « est-ce que ». ¿Qué me piden? Elles» · nueva «ación, pr
-PASS GS-vacio-1280 estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer todas las vistas (data, checksum, resumen; 0 cartas sin equivalente; también 0 tras practicar)
-INFO GS-B12-vacio-1280 estado final tras practicar: distinto (intencionado, B-12: otra secuencia de ejercicios y prefs.runs)
+PASS GI-vacio-1280 interacción idéntica salvo B-12 declarado: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 15, opciones 3, comprobar 21, siguiente/Passer 15) iguales en ambas; fallos de interacción 0
+PASS GN-vacio-1280 control negativo: 7 cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer») se detectan
+PASS GS-vacio-1280 [1111] estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer las vistas (byte a byte) y tras practicar (S1: la única diferencia admitida es prefs.runs, presente en la nueva; 0 cartas sin equivalente)
 PASS GE-vacio-1280 sin errores de consola 
 INFO reintentos de captura por ruido: 0
-22/22 PASS
+INFO B12 reglas aplicadas (todas las ejecuciones): {"P0":112,"P1":64,"P2":60,"P3":60,"P4":96,"P5":8,"P6":4,"P7":8,"P8":84}
+26/26 PASS
 
 == d2-persistence
 PASS P-01 navegador normal: «Progreso guardado en este navegador.», sin aviso
@@ -350,9 +347,9 @@ PASS C-25 la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y s
 37/37 PASS
 
 == perf-budget
-PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 248 ms, app lista 291 ms (límite 1000 ms) · todas: 307, 290, 299, 280, 291 ms
-PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 252 ms, app lista 303 ms (límite 1000 ms) · todas: 350, 303, 303, 310, 284 ms
-PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 268 ms, app lista 421 ms (límite 1000 ms) · todas: 445, 421, 420, 407, 436 ms
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 232 ms, app lista 267 ms (límite 1000 ms) · todas: 275, 265, 249, 267, 271 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 232 ms, app lista 278 ms (límite 1000 ms) · todas: 293, 278, 278, 256, 257 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 248 ms, app lista 396 ms (límite 1000 ms) · todas: 381, 401, 396, 398, 370 ms
 3/3 PASS
 
 == ai01-persistence
@@ -513,7 +510,7 @@ PASS R8-11c se adopta el progreso de la cuenta
 PASS R8-11d lo practicado antes de cargar queda en una copia verificada en la cuenta (recuperable)
 PASS R8-11e sin errores de página
 INFO R8-D página en blanco, 40 recargas: file:// lecturas vacías 40 · HTTP local 0
-INFO R8-10 file:// con la app, 30 ciclos: 26 normales · 4 lecturas vacías · 0 atrasadas
+INFO R8-10 file:// con la app, 30 ciclos: 24 normales · 6 lecturas vacías · 0 atrasadas
 50/50 PASS
 
 == b12-continuity
@@ -521,7 +518,7 @@ PASS B12-01a tras un error se queda en el ejercicio 1, con «Réessayer» y «Pa
 PASS B12-01b explica el error sin dar aún la respuesta (primer intento) y dice que el avance se conserva
 PASS B12-01c desde el segundo intento fallido se muestra la respuesta correcta
 PASS B12-02a tras 3 errores y un acierto: «Siguiente» lleva al ejercicio 2 (no al 1)
-PASS B12-02b estadísticas exactas: 4 intentos cuentan 1 ejercicio (n 0→1, aciertos sin cambio, historial +1)
+PASS B12-02b estadísticas exactas: 4 intentos cuentan 1 ejercicio (n 54→55, aciertos sin cambio, historial +1)
 PASS B12-02c los intentos fallidos quedan registrados en la secuencia (3) y el ejercicio 1 como resuelto una sola vez
 PASS B12-03 «Passer» sin responder: pasa al 3, deja el 2 pendiente de revisión y no cuenta en las estadísticas
 PASS B12-03b sin errores de página
@@ -541,11 +538,11 @@ PASS B12-08b sin errores de página
 PASS B12-09 lección de clase: mismo comportamiento y la posición se conserva al recargar
 PASS B12-09b sin errores de página
 PASS B12-10a práctica: tras errores y al recargar sigue el MISMO ejercicio
-PASS B12-10b contador guardado: 1 ejercicio (2 intentos), 1 para repasar · Sesión: 0 / 1 correctas · 1 para repasar
+PASS B12-10b contador guardado: 1 ejercicio (2 intentos fallidos), 1 pendiente · Primer intento: 0 / 1 correctas · 1 pendiente
 PASS B12-10c resuelto tras reintentar: avanza; estadísticas +1 ejercicio (el primer intento, fallido)
 PASS B12-10d cambiar de modo o de enfoque no pone el contador a cero
-PASS B12-11a terminar sesión: resumen exacto (3 ejercicios, 1 a la primera) y repaso de 2 errores
-PASS B12-11b el repaso recorre solo los 2 errores y no cambia las estadísticas
+PASS B12-11a terminar sesión: métricas separadas exactas (3 ejercicios: 1 al primer intento, 1 resuelto tras 2 fallos, 1 pendiente) y repaso solo del pendiente · Sesión terminada1 de 3 correctas al primer intento (precisión 33 %), 1 resuelta tras un error y 1 pendiente · 2 intentos fallidos. Repasar solo los errores (1
+PASS B12-11b el repaso recorre solo el pendiente; la precisión del primer intento no cambia y el pendiente pasa a resuelto · Primer intento: 1 / 3 correctas · 2 resueltas tras un error
 PASS B12-11c tras recargar se conserva el punto (repaso terminado)
 PASS B12-11d solo «Empezar otra sesión» pone el contador a cero (las estadísticas se conservan)
 PASS B12-11e sin errores de página
@@ -554,13 +551,36 @@ PASS B12-12b la cuenta conserva su progreso; adoptarla no escribe nada (la posic
 PASS B12-12c sin errores de página
 PASS B12-13a los 1680 ejercicios generados se guardan y se restauran idénticos
 PASS B12-13b un ejercicio guardado manipulado no inyecta HTML (solo etiquetas de formato)
-PASS B12-14 reiniciar estadísticas (dibuja todas las vistas de prueba) no crea ni cambia posiciones de ejercicios
+PASS B12-14 reiniciar estadísticas (dibuja todas las vistas de prueba) no crea posiciones de ejercicios
 PASS B12-15 simulación de examen sin cambios (sin reintentos ni «Passer»)
 PASS B12-15b sin errores de página
 PASS B12-16a mostrar la práctica (y volver a ella) no escribe nada en el almacenamiento
 PASS B12-16b tras terminar, otro modo continúa con el mismo contador; sin responder, al recargar se vuelve al resumen guardado
 PASS B12-16c sin errores de página
-43/43 PASS
+PASS B12-17 un solo «Passer»: antes 1, tras error 1 (en el aviso 1), al reintentar 1, tras acertar 0
+PASS B12-17b sin errores de página
+PASS B12-18a el mismo ejercicio sin responder tras navegar, recargar y cerrar/reabrir
+PASS B12-18b mostrarlo no cuenta intentos ni escribe el progreso (byte a byte), y no crea sesión
+PASS B12-18c al cambiar de modo, el ejercicio nuevo también se conserva al recargar
+PASS B12-18d sin errores de página
+PASS B12-19a el reinicio (con confirmación) borra secuencias y borrador; la copia previa las guarda; estados de temas intactos
+PASS B12-19b tras el reinicio: el tema empieza en 1 y la práctica no recupera el ejercicio ni la sesión de antes
+PASS B12-19c «Deshacer» recupera las secuencias y las estadísticas anteriores
+PASS B12-19d sin errores de página
+PASS B12-20a validación estricta: una secuencia válida pasa; 13/13 dañadas (posiciones, duplicados, tipos, claves, contadores, HTML, tamaño) se rechazan · [true,true,true,true,true,true,true,true,true,true,true,true,true]
+PASS B12-20b formatos de versiones futuras (v > 1, claves nuevas) y el de 1.3.0-d se aceptan
+PASS B12-20c cuarentena: la reparación descarta solo la secuencia dañada; el resto del progreso y de las secuencias se conserva · {"ok":true,"runs":["lec:fppc"],"ch":["prefs.runs.tema:t08"],"status":"{\"t01\":\"dom\",\"t02\":\"est\",\"t08\":\"est\"}"}
+PASS B12-20d sin errores de página
+PASS B12-21a una secuencia dañada al abrir: cuarentena con reparación propuesta (sin tocar el original guardado); la vista empieza en 1
+PASS B12-21b secuencia de una versión más nueva: se recorre en memoria, se avisa y NO se sobrescribe; las estadísticas sí cuentan
+PASS B12-21c sin errores de página
+PASS B12-22a parseBackup: copia con secuencia válida aceptada; con secuencia dañada, rechazada y explicada · ["data.prefs.runs.tema:t08.done: lista de posiciones no válida"]
+PASS B12-22b tras restaurar la copia, la secuencia sigue donde estaba en la copia (pregunta 3, 2 resueltas)
+PASS B12-22c formato de 1.3.0-d: se lee y se muestra con las métricas nuevas
+PASS B12-22d sin errores de página
+PASS B12-23 la secuencia local, anterior a la versión de la cuenta, no se recupera al adoptarla
+PASS B12-23b sin errores de página
+66/66 PASS
 
 == phase0-backup-export
 PASS nombre de archivo mon-francais-respaldo-2026-12-16.json

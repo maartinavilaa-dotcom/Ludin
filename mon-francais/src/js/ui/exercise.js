@@ -14,7 +14,7 @@ function renderEx(box,it,opt){
    ${it.show?`<div class="cahier"><div class="sent md ${it.showCls}">${it.show}</div></div>`:''}
    ${exam?'':`<div class="reveal"><p class="es tr hide" data-r="tr">${esc(it.tr||'')}</p><p class="ph prn hide" data-r="ph">${esc(it.pron||'')}</p><p class="hint hide" data-r="hint">Pista: ${esc(it.hint||'')}</p><p class="hide" data-r="ans">Respuesta: <b class="fr">${esc(typeof it.ans==='object'?TN[it.ans.t]+' · '+{a:'afirmativa',n:'negativa',q:'interrogativa'}[it.ans.f]:it.kind==='mc'?it.opts[it.ans]:it.ans)}</b></p></div>`}
    ${ansArea}
-   <div class="row">${exam?'':`<button class="btn sm" data-x="tr" ${it.tr?'':'disabled title="No disponible: aquí la traducción es la respuesta"'}>Ver traducción</button><button class="btn sm" data-x="say" ${it.say?'':'disabled title="No disponible en este ejercicio"'}>${it.sayLbl||'Escuchar'}</button><button class="btn sm" data-x="ph" ${it.pron?'':'disabled title="No disponible en este ejercicio"'}>Ver pronunciación</button><button class="btn sm" data-x="hint">Pista</button><button class="btn sm" data-x="show">Mostrar respuesta</button>`}${run&&!exam?'<button class="btn sm" data-x="pass" title="Continuar y dejar este ejercicio pendiente de revisión">Passer</button>':''}
+   <div class="row">${exam?'':`<button class="btn sm" data-x="tr" ${it.tr?'':'disabled title="No disponible: aquí la traducción es la respuesta"'}>Ver traducción</button><button class="btn sm" data-x="say" ${it.say?'':'disabled title="No disponible en este ejercicio"'}>${it.sayLbl||'Escuchar'}</button><button class="btn sm" data-x="ph" ${it.pron?'':'disabled title="No disponible en este ejercicio"'}>Ver pronunciación</button><button class="btn sm" data-x="hint">Pista</button><button class="btn sm" data-x="show">Mostrar respuesta</button>`}${run&&!exam?'<button class="btn sm passm" data-x="pass" title="Continuar y dejar este ejercicio pendiente de revisión">Passer</button>':''}
    ${!exam&&it.hide?'':''}<button class="btn pri" data-x="check">${exam?'Siguiente':'Comprobar'}</button></div>
    <div class="fb hide" aria-live="polite"></div></div>`;
   if(it.hide||it.kind==='mc'&&it.say&&!it.show){}
@@ -45,6 +45,7 @@ function renderEx(box,it,opt){
      ${(r.bad||[]).length?`<p class="lbl" style="margin-top:8px">Lo que debes revisar</p><ul>${r.bad.map(b=>'<li class="b">'+b.m+(tagInfo(b.tag)?` <a href="#tema-${tagInfo(b.tag)[1]}">Repasar: ${esc(tagInfo(b.tag)[0])}</a>`:'')+'</li>').join('')}</ul>`:''}
      ${it.mode==='fix'&&!r.ok?`<p class="mut">El error era: ${esc(TAGS[it.errTag][0])}.</p>`:''}
      <div class="row" style="margin-top:10px">${run&&!r.ok?'<button class="btn pri" data-x="retry">Réessayer</button><button class="btn" data-x="pass" title="Continuar y dejar este ejercicio pendiente de revisión">Passer</button>':'<button class="btn pri" data-x="next">Siguiente</button>'}</div>`;
+    {const pm=$('.passm',box);if(pm)pm.remove()}   // B-12 rev2: un solo «Passer» visible (tras comprobar, el del aviso)
     fb.classList.remove('hide');$('[data-x=next],[data-x=retry]',fb).focus();
   };
   box.onclick=e=>{

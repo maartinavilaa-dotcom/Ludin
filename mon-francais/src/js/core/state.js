@@ -46,7 +46,8 @@ function vState(d,ver){
       for(const k of ['neg','q'])if(k in L&&typeof L[k]!=='boolean')e('prefs.lab.'+k,'debe ser verdadero o falso');
       if('ci' in L&&!isInt(L.ci))e('prefs.lab.ci','debe ser un entero ≥ 0')}}
     if('ui' in P){const U=P.ui;if(!isObj(U))e('prefs.ui','no es un objeto');   // F2 · D7: apariencia (Crystal); campos ausentes = valores por defecto
-      else{if('theme' in U&&!UI_THEMES.includes(U.theme))e('prefs.ui.theme','valor no válido');if('transparency' in U&&!UI_TRANSP.includes(U.transparency))e('prefs.ui.transparency','valor no válido')}}}
+      else{if('theme' in U&&!UI_THEMES.includes(U.theme))e('prefs.ui.theme','valor no válido');if('transparency' in U&&!UI_TRANSP.includes(U.transparency))e('prefs.ui.transparency','valor no válido')}}
+    if('runs' in P)for(const x of runsErrors(P.runs)){const i=x.indexOf(': ');e(x.slice(0,i),x.slice(i+2))}}   // B-12: secuencias de ejercicios (runs.js)
   return E;
 }
 /* lectura de un respaldo pegado: no modifica nada; devuelve {data (siempre v2),kind,v1} o {errors}. D5: acepta formato 1 (se migra) y 2; rechaza versiones futuras */
@@ -130,12 +131,14 @@ function applyAtomic(cand,origin,verb){
     return{ok:false,msg:'La operación falló ('+String(err&&err.message||err).slice(0,80)+') y se deshizo. '+(back?'Tu progreso no cambió.':'Tu progreso sigue en pantalla; no cierres la app y descarga una copia ahora.')};
   }
   if(QS.lock){QS.done={why:QS.lock.why,n:0,accountQ:QS.lock.accountQ};QS.lock=null;QS.remoteAlt=null}   // D3: el usuario eligió otro estado; el original sigue en cuarentena
+  runReset();   // B-12: ni borrador ni posiciones en memoria de antes de la operación
   loadIssue=null;updSpeed();PS.local='ok';noteChange(true,2000);showPersist();   // restaurar una copia es una elección explícita: también resuelve 'diverged'
   return{ok:true};
 }
 function restoreData(data,origin){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify(data))),'restaurar ('+origin+')','restauró'),'restauró','restaurar ('+origin+')')}   // con datos dañados devuelve una promesa
 /* reinicio: conserva estados de temas, temas futuros y preferencias; borra ejercicios, errores, historial y flashcards (comportamiento de la 1.0) */
-function resetStats(){return qGuarded(()=>applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:st.prefs,meta:st.meta}))),'reiniciar estadísticas','reinició'),'reinició','reiniciar estadísticas')}
+/* B-12 rev2: el reinicio también borra las secuencias de ejercicios activas (prefs.runs); la copia previa y «Deshacer» las conservan */
+function resetStats(){return qGuarded(()=>{const p=JSON.parse(JSON.stringify(st.prefs));delete p.runs;return applyAtomic(Object.assign(S0(),JSON.parse(JSON.stringify({status:st.status,future:st.future,prefs:p,meta:st.meta}))),'reiniciar estadísticas','reinició')},'reinició','reiniciar estadísticas')}
 let BK={open:false,msg:'',ok:false,errs:[]};
 function bkRestore(txt,origin){
   BK={open:true,msg:'',ok:false,errs:[]};

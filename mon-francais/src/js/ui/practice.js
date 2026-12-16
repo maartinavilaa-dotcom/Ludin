@@ -3,7 +3,7 @@ const MODES=[['mix','Mixto','Un poco de todo'],['recog','Reconocimiento','¿Qué
 const FOCI=[['auto','Mis errores'],['all','Todo'],['modal','Modales'],['cond','Presente / condicional'],['neg','Negación'],['q','Preguntas'],['qword','Palabras interrogativas'],['on','El pronombre on'],['imp','Imperativo'],['faut','Il faut'],['etre-avoir','être / avoir'],['cer-ger','-cer / -ger']];
 let P={mode:'transform',focus:'auto',init:false,cur:null,cont:false};   // cont: el usuario eligió otro modo o enfoque tras terminar o repasar (se sigue practicando, sin poner nada a cero)   // B-12: modo, enfoque, contador y ejercicio actual se guardan en st.prefs.runs.prac (pracRun)
 function renderPractice(){
-  if(!P.init){const r=pracRun();P.mode=r.mode;P.focus=r.focus;P.init=true}
+  if(!P.init){const r=pracRun(),d=RUN_PROBE?null:draftMode();P.mode=r.mode;P.focus=r.focus;if(d&&MODES.some(m=>m[0]===d[0])&&FOCI.some(f=>f[0]===d[1])){P.mode=d[0];P.focus=d[1]}P.init=!RUN_PROBE}   // las vistas de prueba no fijan el modo
   const m=MODES.find(x=>x[0]===P.mode);
   $('#view').innerHTML=`<div class="row" style="justify-content:space-between;gap:12px"><h1>Práctica</h1><span class="score" id="sscore"></span></div>
   <div class="scrollx" style="margin:14px 0 8px" role="tablist" aria-label="Modo">${MODES.map(([k,l])=>`<button class="chip" data-mode="${k}" aria-pressed="${P.mode===k}">${l}</button>`).join('')}</div>
@@ -17,36 +17,44 @@ function renderPractice(){
   if(P.mode==='exam')return renderExam();
   nextItem();
 }
-function updScore(){const s=$('#sscore');if(!s)return;const r=pracRun();s.textContent=r.n?`Sesión: ${r.ok} / ${r.n} correctas`+(r.errs.length?` · ${r.errs.length} para repasar`:''):''}
-/* B-12: el ejercicio actual se guarda; redibujar, navegar o recargar lo conserva. Un error no avanza: Réessayer o Passer */
+function updScore(){const s=$('#sscore');if(!s)return;const r=pracRun(),pd=pracPend(r);
+  s.textContent=r.n?`Primer intento: ${r.ok} / ${r.n} correctas`+(r.fix?` · ${r.fix} resuelta${r.fix===1?'':'s'} tras un error`:'')+(pd?` · ${pd} pendiente${pd===1?'':'s'}`:''):''}
+/* B-12: el ejercicio mostrado se conserva aunque no se haya respondido (borrador ligado a la práctica guardada, runs.js);
+   mostrarlo no cuenta intentos. Un error no avanza: Réessayer o Passer */
 function nextItem(){const box=$('#pbox');if(!box)return;const r=pracRun();
   if(!P.cont){if(r.rev)return pracReview();if(r.ended)return endSession()}
-  const key=P.mode+'|'+P.focus;
-  // mostrar no escribe nada: el ejercicio nuevo vive en memoria (P.cur) y solo se guarda al responder o pasar
-  const held=r.cur&&r.cm===key;if(!held&&!(P.cur&&P.cur.key===key))P.cur={key,it:runItem(JSON.parse(JSON.stringify(genItem(P.mode,P.focus))))};
-  const it=held?r.cur:P.cur.it;let first=held?r.first:true;updScore();
+  const key=P.mode+'|'+P.focus,held=r.cur&&r.cm===key;let it;
+  if(held)it=r.cur;
+  else if(P.cur&&P.cur.key===key){it=P.cur.it;if(!RUN_PROBE&&!draftGet(key))draftPut(key,it)}
+  else{const d=RUN_PROBE?null:draftGet(key);it=d||runItem(JSON.parse(JSON.stringify(genItem(P.mode,P.focus))));
+    if(!RUN_PROBE){P.cur={key,it};if(!d)draftPut(key,it)}}   // las vistas de prueba (probeViews) no tocan el ejercicio mostrado
+  let first=held?r.first:true;updScore();
   renderEx(box,JSON.parse(JSON.stringify(it)),{run:{first,att:first?0:1},
-    onResult:ok=>{const r=pracRun();if(first){first=false;r.n++;if(ok)r.ok++;else pracErr(r,it)}
-      if(ok){r.cur=null;P.cur=null}else{r.cur=it;r.cm=key;r.first=false}pracSave(r);updScore()},
+    onResult:ok=>{const r=pracRun();
+      if(first){first=false;r.n++;if(ok)r.ok++;else{r.wrong++;pracErr(r,it)}}else if(ok)pracFix(r,it);else r.wrong++;
+      if(ok){r.cur=null;P.cur=null}else{r.cur=it;r.cm=key;r.first=false}draftClear();pracSave(r);updScore()},
     onNext:nextItem,onRetry:nextItem,
-    onPass:()=>{const r=pracRun();if(first){first=false;r.n++}pracErr(r,it);r.cur=null;P.cur=null;pracSave(r);updScore();nextItem()}})}
-function pracCur(){const r=pracRun(),key=P.mode+'|'+P.focus;return r.cur&&r.cm===key?r.cur:(P.cur&&P.cur.key===key?P.cur.it:null)}   // ejercicio mostrado (guardado o aún en memoria)
+    onPass:()=>{const r=pracRun();if(first){first=false;r.n++}pracErr(r,it);r.cur=null;P.cur=null;draftClear();pracSave(r);updScore();nextItem()}})}
+function pracCur(){const r=pracRun(),key=P.mode+'|'+P.focus;if(r.rev&&!P.cont&&r.rev.i<r.rev.list.length)return r.errs[r.rev.list[r.rev.i]].it;return r.cur&&r.cm===key?r.cur:(P.cur&&P.cur.key===key?P.cur.it:null)}   // ejercicio mostrado (guardado o borrador)
+const pracPendList=r=>r.errs.map((e,i)=>e.s==='p'?i:-1).filter(i=>i>=0);
 /* fin de sesión: resumen sin borrar nada; solo «Empezar otra sesión» pone el contador a cero */
 function endSession(){const box=$('#pbox');if(!box)return;P.cont=false;const r=pracRun();if(!r.ended){r.ended=true;pracSave(r)}
-  box.innerHTML=`<h2>Sesión terminada</h2><p>${r.n?`${r.ok} de ${r.n} correctas a la primera (${Math.round(100*r.ok/r.n)} %).`:'No respondiste ningún ejercicio.'}${r.errs.length?' '+r.errs.length+' ejercicio'+(r.errs.length===1?'':'s')+' para repasar.':''}</p>
-  <div class="row">${r.errs.length?'<button class="btn pri" id="prev">Repasar solo los errores ('+r.errs.length+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><a class="btn" href="#progreso" style="text-decoration:none">Ver mi progreso</a><button class="btn" id="prestart">Empezar otra sesión</button></div>`;updScore()}
-function pracReview(){const box=$('#pbox');if(!box)return;const r=pracRun(),R=r.rev,tot=r.errs.length;
-  if(R.i>=tot){const left=R.miss.length;box.innerHTML=`<h2>Repaso terminado</h2><p>${tot-left} de ${tot} resuelto${tot===1?'':'s'}.${left?' Quedan '+left+' pendiente'+(left===1?'':'s')+'.':''}</p><div class="row">${left?'<button class="btn pri" id="prev2">Repasar los pendientes ('+left+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><button class="btn" id="prestart">Empezar otra sesión</button></div>`;return}
-  const i=R.i,it=r.errs[i];
-  box.innerHTML=`<p class="mut runh" style="margin-top:0"><span class="runpos">Repaso de errores: ${i+1} de ${tot}</span> (no cambia tus estadísticas)</p><div class="runi"></div>`;
+  const pd=pracPend(r),L=pracPendList(r).length;
+  box.innerHTML=`<h2>Sesión terminada</h2><p class="runm">${r.n?`${r.ok} de ${r.n} correctas al primer intento (precisión ${Math.round(100*r.ok/r.n)} %), ${r.fix} resuelta${r.fix===1?'':'s'} tras un error y ${pd} pendiente${pd===1?'':'s'} · ${r.wrong} intento${r.wrong===1?'':'s'} fallido${r.wrong===1?'':'s'}.`:'No respondiste ningún ejercicio.'}</p>
+  <div class="row">${L?'<button class="btn pri" id="prev">Repasar solo los errores ('+L+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><a class="btn" href="#progreso" style="text-decoration:none">Ver mi progreso</a><button class="btn" id="prestart">Empezar otra sesión</button></div>`;updScore()}
+/* repaso: solo los ejercicios pendientes; no cambia la precisión del primer intento, sí los resueltos y los intentos fallidos */
+function pracReview(){const box=$('#pbox');if(!box)return;const r=pracRun(),R=r.rev,tot=R.list.length;
+  if(R.i>=tot){const left=R.miss.length;box.innerHTML=`<h2>Repaso terminado</h2><p>${tot-left} de ${tot} resuelto${tot===1?'':'s'}.${left?' Quedan '+left+' pendiente'+(left===1?'':'s')+'.':''}</p><div class="row">${left?'<button class="btn pri" id="prev2">Repasar los pendientes ('+left+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><button class="btn" id="prestart">Empezar otra sesión</button></div>`;updScore();return}
+  const j=R.list[R.i],it=r.errs[j].it;
+  box.innerHTML=`<p class="mut runh" style="margin-top:0"><span class="runpos">Repaso de errores: ${R.i+1} de ${tot}</span> (no cambia tu precisión del primer intento)</p><div class="runi"></div>`;
   renderEx($('.runi',box),JSON.parse(JSON.stringify(it)),{run:{first:false,att:1},
-    onResult:ok=>{if(ok){const r=pracRun();r.rev.i++;pracSave(r)}},onNext:pracReview,onRetry:pracReview,
-    onPass:()=>{const r=pracRun();if(!r.rev.miss.includes(i))r.rev.miss.push(i);r.rev.i++;pracSave(r);pracReview()}})}
+    onResult:ok=>{const r=pracRun();if(ok){pracFix(r,it);r.rev.i++}else r.wrong++;pracSave(r);updScore()},onNext:pracReview,onRetry:pracReview,
+    onPass:()=>{const r=pracRun();if(!r.rev.miss.includes(j))r.rev.miss.push(j);r.rev.i++;pracSave(r);pracReview()}})}
 function pracAct(id){P.cont=false;const r=pracRun();
-  if(id==='prev'){r.rev={i:0,miss:[]};pracSave(r);return pracReview()}
-  if(id==='prev2'){r.errs=r.rev.miss.map(i=>r.errs[i]).filter(Boolean);r.rev={i:0,miss:[]};pracSave(r);return pracReview()}
+  if(id==='prev'){r.rev={list:pracPendList(r),i:0,miss:[]};pracSave(r);return pracReview()}
+  if(id==='prev2'&&r.rev){r.rev={list:r.rev.miss.filter(i=>r.errs[i]&&r.errs[i].s==='p'),i:0,miss:[]};pracSave(r);return pracReview()}
   if(id==='pcont'){r.rev=null;r.ended=false;pracSave(r);return nextItem()}
-  if(id==='prestart'){pracSave({mode:P.mode,focus:P.focus});return renderPractice()}}
+  if(id==='prestart'){P.cur=null;draftClear();pracSave({mode:P.mode,focus:P.focus});return renderPractice()}}
 /* examen */
 let EX=null;
 function renderExam(){
@@ -88,7 +96,7 @@ function convSend(){
   const ci=$('#cin'),v=ci.value.trim();if(!v){toast('Escribe tu respuesta (o pulsa Dictar).');return}
   const sc=CONV[CV.si],line=sc.s[CV.step],ok=line[2].test(na(v.toLowerCase()))||line[2].test(v.toLowerCase());
   const it={mode:'conv',show:esc(line[0]),topics:['t23',CV.si===2||CV.si===4?'t22':CV.si===1?'t19':'t23'],verb:null};
-  {const r=pracRun();r.n++;if(ok)r.ok++;runPut('prac',r)}record(it,ok,ok?[]:['vocab']);updScore();
+  record(it,ok,ok?[]:['vocab']);   // B-12 rev2: la conversación (respuesta abierta, fuera de B-12) cuenta en las estadísticas, no en la sesión de ejercicios
   CV.log.push({t:line[0]},{t:v,me:1,ok,fb:(ok?'Respuesta comprensible. ':'Tu respuesta no responde del todo a la pregunta. ')+'Modelo: «'+esc(line[3])+'»'});
   CV.step++;if(CV.step>=sc.s.length){CV.log.push({t:'— Fin de «'+sc.t+'». Seguimos con la siguiente situación. —'});CV.si=(CV.si+1)%CONV.length;CV.step=0;if(CV.log.length>24)CV.log=CV.log.slice(-6)}
   renderConv();

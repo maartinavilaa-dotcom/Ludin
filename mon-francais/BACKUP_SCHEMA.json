@@ -366,6 +366,17 @@
                   "minimum": 0
                 }
               }
+            },
+            "runs": {
+              "type": "object",
+              "maxProperties": 64,
+              "description": "B-12 (1.3.0-d/e): posición de las secuencias de ejercicios. Claves 'tema:tNN', 'lec:<id>' y 'prac'. Formato 1 (v:1): secuencia fija {v,t,n,i,done,att,pass,rev}; práctica {v,t,n,ok,wrong,fix,first,cur,cm,mode,focus,errs,ended,rev}. La validación estricta está en src/js/core/runs.js (runsErrors). v > 1: formato de una versión futura, se conserva sin interpretar. La 1.1.2 lo ignora.",
+              "propertyNames": {
+                "pattern": "^[a-z0-9:_-]{1,40}$"
+              },
+              "additionalProperties": {
+                "type": "object"
+              }
             }
           }
         },

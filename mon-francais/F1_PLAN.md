@@ -971,3 +971,18 @@ Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en
 - Limitaciones declaradas: reiniciar estadísticas conserva `prefs.runs`; si cambia el número de preguntas de un tema, su secuencia empieza de nuevo; tras adoptar la cuenta en el visor, las posiciones de la pestaña se envían con la siguiente respuesta como un cambio normal; recargar Práctica antes de responder muestra otro ejercicio (aún no respondido, no cuenta).
 - Cambio de criterio declarado en `d1-golden`: el botón «Passer» se retira antes de comparar; la secuencia aleatoria y el estado tras practicar difieren a propósito de la 1.1.2 y se informan (INFO); se siguen exigiendo DOM idéntico (labo, práctica, progreso), la misma mecánica de interacción y el estado idéntico tras recorrer las vistas. Ayudantes de `d2`, `d3`, `d45`, `f2-crystal`, `ai01` y `diagnosis-ui`: tras un error pulsan «Passer» si no hay «Siguiente».
 - Pruebas: nueva `b12-continuity` (43/43), en N1 y N2. Regresión completa local (N2, `run-all.sh`) OK antes del commit. Auditoría de F-01: `tests/f01-audit.js`.
+
+### 19.7 B-12 rev2 · 1.3.0-e (2026-12-16)
+Condiciones de la auditoría de 1.3.0-d (B-12 aprobado condicionalmente):
+
+| Condición | Implementación | Pruebas |
+|---|---|---|
+| 1. Un solo «Passer» | `showFb` retira `.passm` (botón de la fila principal) | B12-17, d1-golden P0/P1/GN |
+| 2. Ejercicio mostrado conservado sin contar | borrador `monfrancais-v2-draft` = {ejercicio, modo, enfoque, huella de la sesión}; se descarta si la sesión cambia; no se escribe en `probeViews` | B12-18a–d |
+| 3. Reinicio con secuencias | `resetStats` quita `prefs.runs` dentro de `applyAtomic` (copia previa, verificación, «Deshacer»); `runReset` limpia memoria y borrador; `runCarry` solo conserva una secuencia local con `t` > `savedAt` de la cuenta | B12-19a–d, B12-23 |
+| 4. Validación, futuro, restauración, cuarentena, sincronización | `runsErrors` (≤ 64 claves, ≤ 64 KB, clave válida, campos permitidos, índices y contadores coherentes, ≤ 500 preguntas, ≤ 20 errores) en `vState` y `parseBackup`; `v > 1` se acepta y no se sobrescribe (`RUNMEM`); `repairMin` descarta solo la secuencia dañada; conflictos entre dispositivos → D6 | B12-20a–d, B12-21a–c, B12-22a–d |
+| 5. Métricas separadas | `runStats`: primer intento, resueltos tras error, pendientes, intentos fallidos; precisión = primer intento / vistos | B12-06a, B12-10b, B12-11a/b, B12-22c |
+| 6. d1-golden | semilla por acción; comparación paso a paso con reglas declaradas P0–P8 y S1; contador de aplicaciones por regla; GN con 7 mutaciones | d1-golden 26/26 |
+
+- Limitaciones declaradas: el borrador es solo local (no se sincroniza ni va en las copias); la conversación ya no suma a la sesión de Práctica; una secuencia de versión futura se usa sin guardar la posición; si cambia el número de preguntas de un tema, su secuencia empieza de nuevo.
+- Pendiente (no superado): D6 (fusión por secuencia, generación de reinicio), N3 en dispositivos reales, AI-01b real, etiqueta remota v1.1.2, R-06, R-07, R-08 (abierto).

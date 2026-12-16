@@ -2,6 +2,17 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-e · 2026-12-16 · B-12 rev2 · Condiciones de la auditoría de 1.3.0-d (en auditoría; solo en el artifact privado)
+- Un solo «Passer» visible: al mostrar la explicación de un error se retira el de la fila principal.
+- El ejercicio mostrado y aún sin responder se conserva al navegar, recargar, cerrar y reabrir (borrador local `monfrancais-v2-draft`, ligado a la secuencia). Mostrarlo no escribe progreso ni cuenta intentos.
+- «Reiniciar estadísticas» borra también las secuencias en curso (`prefs.runs`) y el borrador, con confirmación que lo dice, copia previa y «Deshacer». La cuenta no devuelve secuencias anteriores al reinicio.
+- Validación estricta de las secuencias guardadas (`src/js/core/runs.js`) en el estado, las copias, las restauraciones y la cuarentena (descarta solo la secuencia dañada). Versión futura: se usa en memoria y no se sobrescribe. El formato de 1.3.0-d se convierte al leer. Esquemas de copia actualizados (`prefs.runs`).
+- Métricas separadas: aciertos al primer intento (precisión), resueltos tras un error, pendientes de revisión e intentos fallidos. La conversación ya no cuenta en la sesión de Práctica (solo en estadísticas).
+- `d1-golden` endurecido: comparación paso a paso; solo admite las diferencias declaradas de B-12 (P0–P8, S1); control negativo con 7 mutaciones.
+- Registros: F-01 confirmado para F3 («on» y «vous» contextuales, audio individual); verificación de abecedario, pronunciación audible y FIA-1 sin duplicados («separación de temas»: no localizada, pendiente de que la auditoría indique la solicitud); R-08 sigue abierto; resolución de conflictos de `prefs.runs` añadida al alcance de D6.
+- Crystal Lagune, ids, catálogo, APP_VERSION 1.2.0 y progreso real sin cambios. Código +3,4 % sobre 1.3.0-d (a9bc782).
+- Pruebas: `b12-continuity` 66/66, `d1-golden` 26/26. N1 A/B y N2: ver `tests/results` y la evidencia.
+
 ## 1.3.0-d · 2026-12-16 · B-12 · Continuidad de ejercicios (en auditoría; solo en el artifact privado)
 - **B-12 (nuevo id):** una respuesta incorrecta reiniciaba la secuencia. Causa raíz: la posición vivía solo en memoria y cada redibujado (adoptar la cuenta en el visor, navegar, recargar, cuarentena) la ponía a cero; además, tras el último ejercicio se volvía al 1.
 - Ante un error: se queda en el ejercicio, explica el error y ofrece «Réessayer» (repite solo ese ejercicio) y «Passer» (sigue y lo deja pendiente). Avanza al resolverlo.
