@@ -1,8 +1,9 @@
 /* ============ práctica ============ */
 const MODES=[['mix','Mixto','Un poco de todo'],['recog','Reconocimiento','¿Qué tiempo y qué forma?'],['conj','Conjugación','Completa el verbo'],['transform','Transformación','Cambia tiempo, forma o tipo'],['translate','Traducción','Español ↔ francés'],['fix','Detección de errores','Encuentra y corrige'],['order','Ordenar palabras','Construye la oración'],['conv','Conversación','Situaciones reales en Québec'],['exam','Simulación de examen','12 preguntas, sin pistas'],['cards','Flashcards','Repetición espaciada']];
 const FOCI=[['auto','Mis errores'],['all','Todo'],['modal','Modales'],['cond','Presente / condicional'],['neg','Negación'],['q','Preguntas'],['qword','Palabras interrogativas'],['on','El pronombre on'],['imp','Imperativo'],['faut','Il faut'],['etre-avoir','être / avoir'],['cer-ger','-cer / -ger']];
-let P={mode:'transform',focus:'auto',sess:{ok:0,n:0}};
+let P={mode:'transform',focus:'auto',init:false,cur:null,cont:false};   // cont: el usuario eligió otro modo o enfoque tras terminar o repasar (se sigue practicando, sin poner nada a cero)   // B-12: modo, enfoque, contador y ejercicio actual se guardan en st.prefs.runs.prac (pracRun)
 function renderPractice(){
+  if(!P.init){const r=pracRun();P.mode=r.mode;P.focus=r.focus;P.init=true}
   const m=MODES.find(x=>x[0]===P.mode);
   $('#view').innerHTML=`<div class="row" style="justify-content:space-between;gap:12px"><h1>Práctica</h1><span class="score" id="sscore"></span></div>
   <div class="scrollx" style="margin:14px 0 8px" role="tablist" aria-label="Modo">${MODES.map(([k,l])=>`<button class="chip" data-mode="${k}" aria-pressed="${P.mode===k}">${l}</button>`).join('')}</div>
@@ -16,9 +17,36 @@ function renderPractice(){
   if(P.mode==='exam')return renderExam();
   nextItem();
 }
-function updScore(){const s=$('#sscore');if(s)s.textContent=P.sess.n?`Sesión: ${P.sess.ok} / ${P.sess.n} correctas`:''}
-function nextItem(){const it=genItem(P.mode,P.focus);renderEx($('#pbox'),it,{onResult:ok=>{P.sess.n++;if(ok)P.sess.ok++;updScore()},onNext:nextItem})}
-function endSession(){const s=P.sess;$('#pbox').innerHTML=`<h2>Sesión terminada</h2><p>${s.n?`${s.ok} de ${s.n} correctas (${Math.round(100*s.ok/s.n)} %).`:'No respondiste ningún ejercicio.'}</p><div class="row"><a class="btn pri" href="#progreso" style="text-decoration:none">Ver mi progreso</a><button class="btn" id="prestart">Empezar otra sesión</button></div>`;P.sess={ok:0,n:0};updScore()}
+function updScore(){const s=$('#sscore');if(!s)return;const r=pracRun();s.textContent=r.n?`Sesión: ${r.ok} / ${r.n} correctas`+(r.errs.length?` · ${r.errs.length} para repasar`:''):''}
+/* B-12: el ejercicio actual se guarda; redibujar, navegar o recargar lo conserva. Un error no avanza: Réessayer o Passer */
+function nextItem(){const box=$('#pbox');if(!box)return;const r=pracRun();
+  if(!P.cont){if(r.rev)return pracReview();if(r.ended)return endSession()}
+  const key=P.mode+'|'+P.focus;
+  // mostrar no escribe nada: el ejercicio nuevo vive en memoria (P.cur) y solo se guarda al responder o pasar
+  const held=r.cur&&r.cm===key;if(!held&&!(P.cur&&P.cur.key===key))P.cur={key,it:runItem(JSON.parse(JSON.stringify(genItem(P.mode,P.focus))))};
+  const it=held?r.cur:P.cur.it;let first=held?r.first:true;updScore();
+  renderEx(box,JSON.parse(JSON.stringify(it)),{run:{first,att:first?0:1},
+    onResult:ok=>{const r=pracRun();if(first){first=false;r.n++;if(ok)r.ok++;else pracErr(r,it)}
+      if(ok){r.cur=null;P.cur=null}else{r.cur=it;r.cm=key;r.first=false}pracSave(r);updScore()},
+    onNext:nextItem,onRetry:nextItem,
+    onPass:()=>{const r=pracRun();if(first){first=false;r.n++}pracErr(r,it);r.cur=null;P.cur=null;pracSave(r);updScore();nextItem()}})}
+function pracCur(){const r=pracRun(),key=P.mode+'|'+P.focus;return r.cur&&r.cm===key?r.cur:(P.cur&&P.cur.key===key?P.cur.it:null)}   // ejercicio mostrado (guardado o aún en memoria)
+/* fin de sesión: resumen sin borrar nada; solo «Empezar otra sesión» pone el contador a cero */
+function endSession(){const box=$('#pbox');if(!box)return;P.cont=false;const r=pracRun();if(!r.ended){r.ended=true;pracSave(r)}
+  box.innerHTML=`<h2>Sesión terminada</h2><p>${r.n?`${r.ok} de ${r.n} correctas a la primera (${Math.round(100*r.ok/r.n)} %).`:'No respondiste ningún ejercicio.'}${r.errs.length?' '+r.errs.length+' ejercicio'+(r.errs.length===1?'':'s')+' para repasar.':''}</p>
+  <div class="row">${r.errs.length?'<button class="btn pri" id="prev">Repasar solo los errores ('+r.errs.length+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><a class="btn" href="#progreso" style="text-decoration:none">Ver mi progreso</a><button class="btn" id="prestart">Empezar otra sesión</button></div>`;updScore()}
+function pracReview(){const box=$('#pbox');if(!box)return;const r=pracRun(),R=r.rev,tot=r.errs.length;
+  if(R.i>=tot){const left=R.miss.length;box.innerHTML=`<h2>Repaso terminado</h2><p>${tot-left} de ${tot} resuelto${tot===1?'':'s'}.${left?' Quedan '+left+' pendiente'+(left===1?'':'s')+'.':''}</p><div class="row">${left?'<button class="btn pri" id="prev2">Repasar los pendientes ('+left+')</button>':''}<button class="btn" id="pcont">Seguir practicando</button><button class="btn" id="prestart">Empezar otra sesión</button></div>`;return}
+  const i=R.i,it=r.errs[i];
+  box.innerHTML=`<p class="mut runh" style="margin-top:0"><span class="runpos">Repaso de errores: ${i+1} de ${tot}</span> (no cambia tus estadísticas)</p><div class="runi"></div>`;
+  renderEx($('.runi',box),JSON.parse(JSON.stringify(it)),{run:{first:false,att:1},
+    onResult:ok=>{if(ok){const r=pracRun();r.rev.i++;pracSave(r)}},onNext:pracReview,onRetry:pracReview,
+    onPass:()=>{const r=pracRun();if(!r.rev.miss.includes(i))r.rev.miss.push(i);r.rev.i++;pracSave(r);pracReview()}})}
+function pracAct(id){P.cont=false;const r=pracRun();
+  if(id==='prev'){r.rev={i:0,miss:[]};pracSave(r);return pracReview()}
+  if(id==='prev2'){r.errs=r.rev.miss.map(i=>r.errs[i]).filter(Boolean);r.rev={i:0,miss:[]};pracSave(r);return pracReview()}
+  if(id==='pcont'){r.rev=null;r.ended=false;pracSave(r);return nextItem()}
+  if(id==='prestart'){pracSave({mode:P.mode,focus:P.focus});return renderPractice()}}
 /* examen */
 let EX=null;
 function renderExam(){
@@ -60,7 +88,7 @@ function convSend(){
   const ci=$('#cin'),v=ci.value.trim();if(!v){toast('Escribe tu respuesta (o pulsa Dictar).');return}
   const sc=CONV[CV.si],line=sc.s[CV.step],ok=line[2].test(na(v.toLowerCase()))||line[2].test(v.toLowerCase());
   const it={mode:'conv',show:esc(line[0]),topics:['t23',CV.si===2||CV.si===4?'t22':CV.si===1?'t19':'t23'],verb:null};
-  record(it,ok,ok?[]:['vocab']);P.sess.n++;if(ok)P.sess.ok++;updScore();
+  {const r=pracRun();r.n++;if(ok)r.ok++;runPut('prac',r)}record(it,ok,ok?[]:['vocab']);updScore();
   CV.log.push({t:line[0]},{t:v,me:1,ok,fb:(ok?'Respuesta comprensible. ':'Tu respuesta no responde del todo a la pregunta. ')+'Modelo: «'+esc(line[3])+'»'});
   CV.step++;if(CV.step>=sc.s.length){CV.log.push({t:'— Fin de «'+sc.t+'». Seguimos con la siguiente situación. —'});CV.si=(CV.si+1)%CONV.length;CV.step=0;if(CV.log.length>24)CV.log=CV.log.slice(-6)}
   renderConv();

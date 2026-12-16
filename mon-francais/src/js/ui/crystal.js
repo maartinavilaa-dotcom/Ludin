@@ -97,13 +97,11 @@ const more=(sum,html,open)=>`<details class="lvl"${open?' open':''}><summary>${s
 /* «¿Qué está mal?»: la forma incorrecta solo aparece como ejercicio de corrección; la corrección se despliega */
 const fixCard=(bad,good,why)=>`<details class="fix"><summary><span class="lbl">¿Qué está mal?</span> <span class="bad">${esc(bad)}</span></summary><div><p class="fr" style="font-weight:700">✓ ${esc(good)}</p><p>${why}</p></div></details>`;
 /* ---------- lección de la clase del 2026-12-16 (lec:futur-proche-present-continu) ---------- */
-let fpQ=0;
 function fpItem(q){const fr=q.c!=='es',blank=/___/.test(q.q);
   return{mode:'lec',kind:q.o?'mc':'in',iFr:q.iF||(q.o?'Choisissez la bonne réponse.':'Écrivez la réponse.'),iEs:q.iE||(q.o?'Elige la respuesta correcta.':'Escribe la respuesta.'),pre:'',
    show:esc(q.q).replace(/___/g,'<span class="chg">____</span>'),showCls:fr?'fr':'es',say:fr&&!blank?q.q:null,tr:null,pron:null,hint:'Repasa la fórmula y las tablas de esta lección.',
    opts:q.o,ans:q.o?q.a:q.a[0],acc:q.a,why:q.w,topics:[q.tp],tags:[q.tag],verb:null,isFr:!!q.t}}
-function runFp(){const box=$('#fpquiz');if(!box)return;const n=FPPC.q.length,i=fpQ%n;
-  box.innerHTML=`<p class="mut" style="margin-top:0">Pregunta ${i+1} de ${n}</p><div id="fpqi"></div>`;renderEx($('#fpqi'),fpItem(FPPC.q[i]),{onNext:()=>{fpQ++;runFp()}})}
+function runFp(){runView($('#fpquiz'),'lec:fppc',{n:FPPC.q.length,item:i=>fpItem(FPPC.q[i])})}   // B-12: posición guardada
 function renderLesson(){const L=LESSONS[0],c=CLASS_LOG.find(x=>x.leccion===L.id);
   const st2=k=>{const i=+k.slice(1),s=st.future[k];return `<div class="trow"><span><b class="fr">${esc(FUT[i][0])}</b><small>${esc(FUT[i][2])}</small></span><span>${coursBadge(k,s!==undefined)} ${stSelect(k,futSt(i),FST,'data-fst')}</span></div>`};
   const ex=e=>`<div class="cahier" style="margin-top:10px"><div class="sent md">${esc(e[0])}</div><p class="es">${esc(e[1])}</p><p class="ph prn">${esc(e[2])}</p>${sayBtn(e[0])}</div>`;
@@ -132,7 +130,7 @@ function renderLesson(){const L=LESSONS[0],c=CLASS_LOG.find(x=>x.leccion===L.id)
     <p class="mut" style="font-size:14px">Aproximaciones con la leyenda única de la app. La voz sintética sirve para practicar; no evalúa tu pronunciación.</p>`)}
   ${blk('pratiquer',`<h3>¿Qué está mal?</h3><p class="mut">Piensa en la corrección y luego despliega para comprobar.</p>${FPPC.fix.map(f=>fixCard(f[0],f[1],f[2])).join('')}
     <h3 style="margin-top:18px">Ejercicios</h3><div class="panel" id="fpquiz" style="margin-top:8px"></div>`)}`;
-  fpQ=0;runFp()}
+  runFp()}
 /* ---------- Bibliothèque ---------- */
 let _cat=null;const CAT=()=>_cat||(_cat=catalog());
 function renderBiblio(sub){

@@ -1,0 +1,986 @@
+{
+ "generado": "2026-12-16T22:45:08.880Z",
+ "app": "index.html",
+ "tablas": 48,
+ "seisFilas": 2,
+ "conVosotros": 34,
+ "enDesplegablePropio": 0,
+ "porLugar": {
+  "lecciones (temas)": {
+   "tablas": 7,
+   "filas": {
+    "8 filas": 1,
+    "6 filas": 2,
+    "9 filas (PRS)": 2,
+    "3 filas (imperativo)": 1,
+    "7 filas": 1
+   },
+   "vosotros": 3,
+   "desplegablePropio": 0
+  },
+  "lec-fppc": {
+   "tablas": 2,
+   "filas": {
+    "9 filas (PRS)": 2
+   },
+   "vosotros": 2,
+   "desplegablePropio": 0
+  },
+  "biblio-verbes": {
+   "tablas": 38,
+   "filas": {
+    "9 filas (PRS)": 28,
+    "3 filas (imperativo)": 10
+   },
+   "vosotros": 28,
+   "desplegablePropio": 0
+  },
+  "labo": {
+   "tablas": 1,
+   "filas": {
+    "9 filas (PRS)": 1
+   },
+   "vosotros": 1,
+   "desplegablePropio": 0
+  }
+ },
+ "notas": [
+  "Fichas de verbo (F-03) y tablas comparativas de conjugación no existen aún: no hay nada que medir allí.",
+  "Las tablas «Comparación» de los temas y de la lección fppc son de oraciones, no de conjugación (sin columna Pronombre)."
+ ],
+ "detalle": [
+  {
+   "where": "tema-t01",
+   "rows": 8,
+   "pron": [
+    "je (j')",
+    "tu",
+    "il / elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": true,
+   "heading": "Tabla",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t02",
+   "rows": 6,
+   "pron": [
+    "je",
+    "tu",
+    "il / elle / on",
+    "nous",
+    "vous",
+    "ils / elles"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Tabla",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t07",
+   "rows": 6,
+   "pron": [
+    "je",
+    "tu",
+    "il / elle / on",
+    "nous",
+    "vous",
+    "ils / elles"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Tabla",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t08",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Tabla de conjugación: parler · présent",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t09",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Tabla de conjugación: pouvoir · conditionnel",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t10",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Tabla de conjugación: parler · impératif",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "tema-t11",
+   "rows": 7,
+   "pron": [
+    "je",
+    "tu",
+    "il / elle / on",
+    "nous",
+    "vous",
+    "ils / elles",
+    "condicional (je)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Tabla",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  },
+  {
+   "where": "lec-fppc",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "aller",
+   "inDetails": true,
+   "summary": "Tablas: aller y être en presente",
+   "ownDetails": false
+  },
+  {
+   "where": "lec-fppc",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "être",
+   "inDetails": true,
+   "summary": "Tablas: aller y être en presente",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "parler hablar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "parler hablar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "parler hablar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "manger comer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "manger comer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "manger comer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "j'",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "habiter vivir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "j'",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "habiter vivir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "habiter vivir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "commencer empezar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "commencer empezar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "commencer empezar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "finir terminar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "finir terminar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "finir terminar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "être estar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "être estar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "être estar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "j'",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "avoir tener",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "j'",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "avoir tener",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "aller ir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "j'",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "aller ir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "aller ir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "faire hacer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "faire hacer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "faire hacer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "prendre tomar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "prendre tomar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "prendre tomar",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "vouloir querer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "vouloir querer",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "venir venir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "venir venir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 3,
+   "pron": [
+    "(tu)",
+    "(nous)",
+    "(vous)"
+   ],
+   "vosotros": false,
+   "ustedes": false,
+   "heading": "Impératif",
+   "inDetails": true,
+   "summary": "venir venir",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "pouvoir poder",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "pouvoir poder",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Présent",
+   "inDetails": true,
+   "summary": "devoir deber",
+   "ownDetails": false
+  },
+  {
+   "where": "biblio-verbes",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Conditionnel",
+   "inDetails": true,
+   "summary": "devoir deber",
+   "ownDetails": false
+  },
+  {
+   "where": "labo",
+   "rows": 9,
+   "pron": [
+    "je",
+    "tu",
+    "il",
+    "elle",
+    "on",
+    "nous",
+    "vous",
+    "ils",
+    "elles"
+   ],
+   "vosotros": true,
+   "ustedes": false,
+   "heading": "Tabla de conjugación: parler · présent",
+   "inDetails": false,
+   "summary": "",
+   "ownDetails": false
+  }
+ ]
+}

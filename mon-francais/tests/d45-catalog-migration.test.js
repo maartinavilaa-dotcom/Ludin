@@ -51,7 +51,7 @@ const ST=p=>p.evaluate(()=>window.__mf.getState());
 const PS=p=>p.evaluate(()=>window.__mf.persist());
 async function practice(p,k){await p.goto(p.url().split('#')[0]+'#practica');await p.waitForTimeout(60);await p.click('#view button[data-mode="conj"]');await p.waitForTimeout(40);
   for(let i=0;i<k;i++){const inp=await p.$('#exin');if(inp)await inp.fill('ficticio');await p.click('#view button[data-x="check"]');await p.waitForTimeout(30);
-    const nx=await p.$('#view button[data-x="next"]');if(nx){await nx.click();await p.waitForTimeout(30)}}}
+    const nx=await p.$('#view button[data-x="next"],#view .fb button[data-x="pass"]');   /* B-12: tras un error, «Passer» */if(nx){await nx.click();await p.waitForTimeout(30)}}}
 async function rateCards(p,k){await p.goto(p.url().split('#')[0]+'#practica');await p.waitForTimeout(60);await p.click('#view button[data-mode="cards"]');await p.waitForTimeout(40);
   for(let i=0;i<k;i++){await p.click('#view [data-x="cflip"]');await p.waitForTimeout(20);await p.click('#view [data-rate="3"]');await p.waitForTimeout(20)}}
 // corpus sintético (D5): ejemplo 1.1.2, 1.1.1, 1.1.0, vacío, máximo, faut, «1.0.0» (sin stats.conf), carta sin alias y campo desconocido

@@ -147,7 +147,7 @@ for(const w of [390,820,1280]){const {ctx,p}=await open(w);const G=[],over=[],sm
  ok('C-20',g.v==='est'&&!g.badge&&g.saved==='est'&&g.decl.valor==='etudie'&&g.decl.fuente==='usuario'&&g.f2===undefined,'la elección guardada manda sobre el registro de clase (f0 = Étudié, sin insignia) y no se escribe nada en f2 · '+JSON.stringify(g));
  // ejercicios de la lección: registran en f0 / f2 con etiquetas existentes; el estado sigue siendo válido y exportable a la 1.1.2
  await go(p,'lec-fppc');await p.click('#fpquiz .opts button:nth-child(1)');const chk=await p.$('#fpquiz button[data-x="check"]');if(chk)await chk.click();await p.waitForTimeout(80);
- const nx=await p.$('#fpquiz button[data-x="next"]');if(nx)await nx.click();await p.waitForTimeout(60);
+ const nx=await p.$('#fpquiz button[data-x="next"],#fpquiz .fb button[data-x="pass"]');   /* B-12 */if(nx)await nx.click();await p.waitForTimeout(60);
  await p.click('#fpquiz .opts button:nth-child(1)');const chk2=await p.$('#fpquiz button[data-x="check"]');if(chk2)await chk2.click();await p.waitForTimeout(80);
  const ex=await p.evaluate(()=>{const M=window.__mf,s=M.getState();return{f0:s.stats.topics.f0,f2:s.stats.topics.f2,el:s.stats.tags.elision,h:s.hist.slice(0,2).map(h=>h.m+':'+h.ok),v:M.validateState(s).length,v1:M.validateV1(M.toV1(s).state).length}});
  ok('C-21',ex.f0&&ex.f0.n===1&&ex.f0.ok===1&&ex.f2&&ex.f2.n===1&&ex.f2.ok===0&&ex.el>=1&&ex.v===0&&ex.v1===0,'los ejercicios de la lección cuentan en f0 / f2 (acierto y error), el error suma a una etiqueta existente (elision) y el estado sigue válido en v2 y exportado para la 1.1.2 · '+JSON.stringify(ex));

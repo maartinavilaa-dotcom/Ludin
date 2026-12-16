@@ -29,6 +29,8 @@ const SHOTS=['labo','temario','tema-t04','practica','progreso','futuro'];
 // Siguen exigiéndose: G0 (control), contenido idéntico de las vistas que F2 no reestructura (GV), interacción idéntica (GI) y
 // estado y respaldo para la 1.1.2 idénticos (GS). La comparación de capturas (GP) se retira: la sustituye tests/f2-crystal.test.js.
 const SAME=['labo','practica','progreso'];
+// B-12 (1.3.0-d): el botón «Passer» (data-x="pass") es una diferencia intencionada y declarada; se retira antes de comparar y nunca se pulsa aquí.
+const PASSB=/<button[^>]*data-x="pass"[^>]*>Passer<\/button>/g,nzv=t=>t.replace(/\nPasser(?=\n|$)/g,'');
 (async()=>{
 const b=await chromium.launch();
 async function snapshot(file,state,w){
@@ -39,17 +41,21 @@ async function snapshot(file,state,w){
   const out={dom:{},png:{},errs};
   for(const r of ROUTES){await p.goto(url+'#'+r);await p.reload();await p.waitForTimeout(60);await p.evaluate(()=>document.fonts.ready);
     {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());const v=c.querySelector('#view');return v?v.innerHTML.replace(/\s+/g,' '):''});   // F2: solo el contenido de la vista (el marco cambia con Crystal)
-     out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.intended5=(out.intended5||0)+(d.match(INTENDED5)||[]).length;out.dom[r]=d.replace(INTENDED,'').replace(INTENDED5,'')}
+     out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.intended5=(out.intended5||0)+(d.match(INTENDED5)||[]).length;out.passB=(out.passB||0)+(d.match(PASSB)||[]).length;out.dom[r]=d.replace(INTENDED,'').replace(INTENDED5,'').replace(PASSB,'')}
     if(SHOTS.includes(r)){await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());  // el foco automático (práctica) hace variar la captura incluso en la 1.1.2
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
   // interacción: exactamente 40 pulsaciones en el laboratorio (cada una vuelve a dibujar) y 8 modos de práctica con 3 respuestas cada uno
-  const view=()=>p.$eval('#view',e=>e.innerText);
+  const grab=async()=>({state:await p.evaluate(()=>{const M=window.__mf,s=M.getState();return JSON.stringify(M.toV1?M.toV1(s).state:s)}),
+    lost:await p.evaluate(()=>{const M=window.__mf;return M.toV1?M.toV1(M.getState()).lost:0}),
+    backup:await p.evaluate(()=>{const M=window.__mf,b=M.v1Backup?M.v1Backup(M.getState()).b:M.makeBackup();for(const k of ['exportedAt','exportedAtLocal','appVersion','note'])delete b[k];return JSON.stringify(b)})});
+  out.s0=await grab();   // estado tras recorrer todas las vistas, antes de interactuar (B-12 no lo cambia)
+  const view=async()=>nzv(await p.$eval('#view',e=>e.innerText));
   // cada acción se cuenta y todo fallo de interacción queda registrado (antes se silenciaba con .catch y el bucle se cortaba en 19 pulsaciones)
   out.act={lab:0,mode:0,fill:0,opt:0,check:0,next:0};out.clickErr=[];
   const calm=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(()=>setTimeout(r,0)),0))));   // tras hashchange y redibujado
   const tap=async(h,label)=>{try{await h.click({timeout:2000});return true}catch(e){out.clickErr.push(label+': '+String(e.message).split('\n')[0].slice(0,100));return false}};
   await p.goto(url+'#labo');await p.reload();await p.waitForTimeout(60);out.labo=[];
-  for(let i=0;i<40;i++){const bs=await p.$$('#view button:not([disabled])');if(!bs.length){out.clickErr.push('labo#'+i+': sin botones');break}
+  for(let i=0;i<40;i++){const bs=await p.$$('#view button:not([disabled]):not([data-x="pass"])');if(!bs.length){out.clickErr.push('labo#'+i+': sin botones');break}
     if(await tap(bs[i%bs.length],'labo#'+i))out.act.lab++;await calm();out.labo.push(await view())}   // exactamente 40 pulsaciones (índice cíclico: el número de botones varía)
   await p.goto(url+'#practica');await p.reload();await p.waitForTimeout(60);out.prac=[];
   const modes=await p.$$eval('#view button[data-mode]',bs=>bs.map(b=>b.dataset.mode).slice(0,8));
@@ -60,9 +66,7 @@ async function snapshot(file,state,w){
       await calm();out.prac.push(await view());
       const nx=await p.$('#view button[data-x="next"]:not([disabled])');if(nx&&await tap(nx,m+'#'+k+' siguiente'))out.act.next++;await calm()}
     await p.goto(url+'#practica');await p.waitForTimeout(30)}
-  out.state=await p.evaluate(()=>{const M=window.__mf,s=M.getState();return JSON.stringify(M.toV1?M.toV1(s).state:s)});
-  out.lost=await p.evaluate(()=>{const M=window.__mf;return M.toV1?M.toV1(M.getState()).lost:0});
-  out.backup=await p.evaluate(()=>{const M=window.__mf,b=M.v1Backup?M.v1Backup(M.getState()).b:M.makeBackup();for(const k of ['exportedAt','exportedAtLocal','appVersion','note'])delete b[k];return JSON.stringify(b)});
+  Object.assign(out,await grab());
   await ctx.close();return out}
 async function shot1(file,state,w,r){const ctx=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});await ctx.clock.setFixedTime(T0);
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,x=>x.abort());const p=await ctx.newPage();await p.addInitScript(seed);const url=fileUrl(file);
@@ -86,8 +90,13 @@ for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])fo
   ok(`GD-${name}-${w}`,(a.intended||0)===0&&c.intended===pv&&pv>0&&(a.intended5||0)===0&&c.intended5===pv,`diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en ${c.intended||0}/${c.intended5||0} vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)`);
   ok(`GV-${name}-${w}`,dd.length===0,`contenido (#view) idéntico en las ${SAME.length} vistas que F2 no reestructura: ${SAME.join(', ')} (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):'')+` · reestructuradas a propósito (F2): ${changed.length}`);
   R.push(`INFO GP-${name}-${w} comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal`);
-  ok(`GI-${name}-${w}`,a.act.lab===40&&a.prac.length===24&&a.act.mode===8&&a.clickErr.length===0&&c.clickErr.length===0&&JSON.stringify(a.act)===JSON.stringify(c.act)&&JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac),`interacción idéntica: laboratorio ${a.act.lab}/40 pulsaciones; práctica ${a.act.mode} modos, ${a.prac.length} pasos (escritas ${a.act.fill}, opciones ${a.act.opt}, comprobar ${a.act.check}, siguiente ${a.act.next}); fallos de interacción ${a.clickErr.length+c.clickErr.length}`+(a.clickErr.length+c.clickErr.length?' · '+[...a.clickErr,...c.clickErr].slice(0,3).join(' | '):'')+firstDiff(a,c));
-  ok(`GS-${name}-${w}`,a.state===c.state&&a.backup===c.backup&&c.lost===0,'estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)');
+  // B-12 (1.3.0-d): un error ya no avanza y el ejercicio mostrado no se regenera al redibujar; por eso la secuencia aleatoria y el estado
+  // final tras practicar difieren A PROPÓSITO de la 1.1.2. Se exige la misma mecánica (pulsaciones, modos, pasos, sin fallos) y se informa la diferencia;
+  // la continuidad la comprueban tests/b12-continuity.test.js y el recuento de ai01-persistence (AP-EQ).
+  ok(`GI-${name}-${w}`,a.act.lab===40&&c.act.lab===40&&a.prac.length===24&&c.prac.length===24&&a.act.mode===8&&c.act.mode===8&&a.clickErr.length===0&&c.clickErr.length===0,`interacción: laboratorio ${c.act.lab}/40 pulsaciones en ambas; práctica ${c.act.mode} modos, ${c.prac.length} pasos en ambas; fallos de interacción ${a.clickErr.length+c.clickErr.length}`+(a.clickErr.length+c.clickErr.length?' · '+[...a.clickErr,...c.clickErr].join(' | '):''));
+  R.push(`INFO GI-B12-${name}-${w} secuencia ${JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac)?'idéntica':'distinta (intencionado, B-12)'} · 1.1.2 ${JSON.stringify(a.act)} · nueva ${JSON.stringify(c.act)}`+firstDiff(a,c).slice(0,160).replace(/\n/g,' '));
+  ok(`GS-${name}-${w}`,a.s0.state===c.s0.state&&a.s0.backup===c.s0.backup&&c.s0.lost===0&&c.lost===0,'estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer todas las vistas (data, checksum, resumen; 0 cartas sin equivalente; también 0 tras practicar)');
+  R.push(`INFO GS-B12-${name}-${w} estado final tras practicar: ${a.state===c.state&&a.backup===c.backup?'idéntico':'distinto (intencionado, B-12: otra secuencia de ejercicios y prefs.runs)'}`);
   ok(`GE-${name}-${w}`,a.errs.length===0&&c.errs.length===0,'sin errores de consola '+[...a.errs,...c.errs].join('|'))}
 R.push('INFO reintentos de captura por ruido: '+retries);
 await b.close();

@@ -23,11 +23,11 @@ console.log('LAB:',await p.textContent('#lsent'));await shots('lab2');
 await p.goto(__APP+'#temario');await p.waitForTimeout(200);await shots('tem');
 await p.click('a[href="#tema-t11"]');await p.waitForTimeout(200);await shots('topic');
 await p.click('#tquiz [data-o="1"]');await p.click('#tquiz [data-x=check]');console.log('QUIZ:',(await p.textContent('#tquiz .fb')).slice(0,120));
-await p.click('#tquiz [data-x=next]');
+await p.click('#tquiz [data-x=next], #tquiz .fb [data-x=pass]');
 await p.goto(__APP+'#practica');await p.waitForTimeout(200);
 for(const m of ['mix','recog','conj','transform','translate','fix','order']){await p.click(`[data-mode=${m}]`);for(let i=0;i<3;i++){
   if(await p.$('#exin')){await p.fill('#exin','je ne sais pas');}else if(await p.$('[data-r1]')){await p.click('[data-r1=pres]');await p.click('[data-r2=a]')}else if(await p.$('#pool [data-w]')){for(const c of await p.$$('#pool [data-w]'))await c.click()}
-  await p.click('[data-x=check]');await p.click('[data-x=next]')}}
+  await p.click('[data-x=check]');await p.click('[data-x=next], .fb [data-x=pass]')}}
 await p.click('[data-mode=transform]');await shots('prac');
 await p.click('[data-x=tr]');await p.click('[data-x=ph]');await p.click('[data-x=hint]');await p.fill('#exin','Je peux de parler');await p.click('[data-x=check]');await shots('prac-fb');
 await p.click('[data-mode=conv]');await p.fill('#cin',"Bonjour, je voudrais un café");await p.click('#csend');await shots('conv');

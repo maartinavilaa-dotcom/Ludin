@@ -9,7 +9,7 @@ function renderTemario(){
    ${ts.map(t=>{const s=st.stats.topics[t.id];return `<div class="trow"><a href="#tema-${t.id}" class="fr">${esc(t.fr)}<small>${esc(t.es)}${s&&s.n?' · '+Math.round(100*s.ok/s.n)+' % de aciertos ('+s.n+')':''}</small></a>${stSelect(t.id,topicSt(t.id),STS)}</div>`}).join('')}</section>`}).join('')}</div>
   <p class="mut" style="margin-top:20px">Los contenidos que aún no has estudiado están en <a href="#futuro">Más adelante</a> y no se mezclan con tus ejercicios.</p>`;
 }
-let quizState={};
+/* B-12: la posición de las preguntas del tema se guarda (runner.js, clave tema:<id>); redibujar no la reinicia */
 function renderTopic(id){
   const t=TBY[id];if(!t){location.hash='temario';return}
   const s=st.stats.topics[id],acc=s&&s.n?Math.round(100*s.ok/s.n):null;
@@ -34,7 +34,7 @@ function renderTopic(id){
   ${blk('pratiquer',`<h3>¿Qué está mal?</h3><p class="mut">Piensa en la corrección y luego despliega para comprobar.</p>${t.e.map(r=>fixCard(r[0],r[1],esc(r[2]))).join('')}
     <h3 style="margin-top:18px">Ejercicios</h3><div class="panel" id="tquiz" style="margin-top:8px"></div>`)}
   <p class="row" style="justify-content:space-between;margin-top:26px">${prev?`<a href="#tema-${prev.id}">← ${esc(prev.es)}</a>`:'<span></span>'}${next?`<a href="#tema-${next.id}">${esc(next.es)} →</a>`:''}</p>`;
-  quizState={id,i:0};runQuiz();
+  runQuiz(id);
 }
 function quizItem(t,q){
   const fr=q.c!=='es';const blank=/___/.test(q.q);
@@ -43,7 +43,4 @@ function quizItem(t,q){
    show:q.hide?'<span class="mut">Pulsa «Escuchar» y elige.</span>':esc(q.q).replace(/___/g,'<span class="chg">____</span>'),showCls:fr?'fr':'es',
    say:q.say||(fr&&!blank?q.q:null),tr:null,pron:null,hint:'Repasa la tabla y la fórmula de esta lección.',opts:q.o,ans:q.o?q.a:q.a[0],acc:q.a,why:q.w,topics:[t.id],tags:[q.tag||FTAG[t.pr]||'lec-'+t.id],verb:null,isFr:!!q.t};
 }
-function runQuiz(){const t=TBY[quizState.id],box=$('#tquiz');if(!box)return;const n=t.q.length,i=quizState.i%n;
-  box.innerHTML=`<p class="mut" style="margin-top:0">Pregunta ${i+1} de ${n}</p><div id="tqi"></div>`;
-  renderEx($('#tqi'),quizItem(t,t.q[i]),{onNext:()=>{quizState.i++;runQuiz()}});
-}
+function runQuiz(id){const t=TBY[id];if(!t)return;runView($('#tquiz'),'tema:'+id,{n:t.q.length,item:i=>quizItem(t,t.q[i])})}

@@ -32,7 +32,7 @@ async function practice(p,k){   // k respuestas de prueba en el primer modo de p
   for(let i=0;i<k;i++){const inp=await p.$('#exin');
     if(inp)await inp.fill('je parle');else{const o=(await p.$$('#view .ex button, #view .opts button'))[0];if(o)await o.click({timeout:1000}).catch(()=>{})}
     await p.click('#view button[data-x="check"]',{timeout:2000});await p.waitForTimeout(30);
-    const nx=await p.$('#view button:has-text("Siguiente")');if(nx)await nx.click({timeout:1000}).catch(()=>{});await p.waitForTimeout(30)}}
+    const nx=await p.$('#view button:has-text("Siguiente"), #view .fb button[data-x="pass"]');if(nx)await nx.click({timeout:1000}).catch(()=>{});await p.waitForTimeout(30)}}
 const n=p=>p.evaluate(()=>window.__mf.getState().stats.n);
 const dump=p=>p.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
 const res={};

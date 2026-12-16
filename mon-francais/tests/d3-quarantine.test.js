@@ -43,7 +43,7 @@ async function open(cfg,ctrl){
   await p.goto(fileUrl(FILE)+'#practica');await settle(p,300);return{ctx,p,errs,ctrl}}
 async function settle(p,ms){do{const k=Math.min(250,ms);await p.clock.runFor(k);ms-=k;for(let i=0;i<4;i++)await new Promise(r=>setTimeout(r,8))}while(ms>0)}
 async function answer(p,k=1){for(let i=0;i<k;i++){if(!await p.$('#exin')){await p.click('#view button[data-mode="conj"]');await settle(p,10)}
-  await p.fill('#exin','ficticio');await p.click('#view button[data-x="check"]');await settle(p,10);const nx=await p.$('#view button[data-x="next"]');if(nx){await nx.click();await settle(p,10)}}}
+  await p.fill('#exin','ficticio');await p.click('#view button[data-x="check"]');await settle(p,10);const nx=await p.$('#view button[data-x="next"],#view .fb button[data-x="pass"]');   /* B-12: tras un error, «Passer» */if(nx){await nx.click();await settle(p,10)}}}
 const Q=p=>p.evaluate(()=>window.__mf.quarantine?window.__mf.quarantine():{lock:null,list:[],remoteAlt:false,none:true}).catch(()=>({lock:null,list:[],remoteAlt:false,none:true}));   // sin D3 (contraprueba): sin bloqueo ni lista
 const PS=p=>p.evaluate(()=>window.__mf.persist());
 const ST=p=>p.evaluate(()=>window.__mf.getState());

@@ -949,3 +949,25 @@ Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en
 - Cambio de criterio declarado: `d2` P-24. Lo practicado sobre un arranque vacío ya no sustituye una versión más antigua de la cuenta.
 - N1 en `e8ae103`: A OK y B (clon limpio) OK. `perf-budget` 3/3 y `diagnosis-ui` sin errores (sueltas). N2 completa no ejecutada.
 - Pruebas: todas sobre HTTP local (`lib-http.js`). `f2-crystal` C-06 no cuenta el servidor local como externo. Nueva `r08-storage` (50/50), en N1 y N2. No se añadieron esperas fijas, reintentos ni exclusiones. R8-10 repite la preparación hasta que un documento vea la semilla: es la condición de partida en `file://`, con límite.
+
+### 19.6 B-12 · Continuidad de ejercicios · 1.3.0-d (2026-12-16)
+- Autorización: «Reforzar el requisito F01 existente… 10. Continuidad de ejercicios y gestión de errores… Identificar la causa raíz, asignar un ID al fallo y priorizar su resolución sin adelantar fases ni modificar el artifact principal».
+- Id: **B-12** (BACKLOG, «Errores confirmados»). F-01 se refuerza y audita en su entrada existente (BACKLOG, «Aprobado para F3»); no se implementa.
+- Causa raíz: la posición de cada secuencia estaba solo en memoria y se ponía a cero en cada redibujado (adoptar la cuenta en el visor, navegar y volver, recargar, cuarentena, `probeViews`). Tras el último ejercicio se volvía al 1 y un error solo ofrecía «Siguiente».
+- Archivos: `js/ui/runner.js` (nuevo: posición por secuencia, resumen, repaso, reinicio voluntario, saneamiento de ejercicios guardados), `exercise.js` («Réessayer», «Passer», explicación sin revelar la respuesta en el primer error, registro solo del primer intento), `practice.js`, `lessons.js`, `crystal.js`, `nav.js`, `state.js` (`probeViews` sin escrituras de posición) y `remote.js` (las posiciones de la pestaña se conservan en memoria al adoptar la cuenta). `manifest.json`: entrega `1.3.0-d`, base `74c01e5`.
+- Comportamiento:
+
+  | Situación | Qué hace la app |
+  |---|---|
+  | Respuesta incorrecta | Se queda en el ejercicio; explica el error; «Réessayer» repite solo ese ejercicio y «Passer» sigue y lo deja pendiente. |
+  | Respuesta correcta | Avanza al siguiente ejercicio. |
+  | Redibujado, navegación, recarga, cierre y reapertura | Se vuelve al mismo ejercicio; los ya resueltos se conservan. |
+  | Fin de la secuencia | Resumen (a la primera, tras reintentar, pendientes) y «Repasar solo los errores». El repaso no cambia las estadísticas. |
+  | Reiniciar | Solo con «Empezar de nuevo» (temas, lección) o «Empezar otra sesión» (Práctica), con confirmación en los temas. |
+  | Estadísticas | Cuentan el primer intento de cada ejercicio por secuencia; reintentos y repasos no las inflan. |
+  | Solo mostrar una vista | No escribe nada (el ejercicio nuevo de Práctica vive en memoria hasta responder o pasar). |
+
+- Alcance: quiz de los 27 temas, lección de clase fppc y Práctica (mixto, reconocimiento, conjugación, transformación, traducción, detección de errores, ordenar). Fuera de alcance a propósito: examen (sin reintentos por diseño), conversación (respuestas abiertas; ya continuaba) y flashcards (repetición espaciada propia).
+- Limitaciones declaradas: reiniciar estadísticas conserva `prefs.runs`; si cambia el número de preguntas de un tema, su secuencia empieza de nuevo; tras adoptar la cuenta en el visor, las posiciones de la pestaña se envían con la siguiente respuesta como un cambio normal; recargar Práctica antes de responder muestra otro ejercicio (aún no respondido, no cuenta).
+- Cambio de criterio declarado en `d1-golden`: el botón «Passer» se retira antes de comparar; la secuencia aleatoria y el estado tras practicar difieren a propósito de la 1.1.2 y se informan (INFO); se siguen exigiendo DOM idéntico (labo, práctica, progreso), la misma mecánica de interacción y el estado idéntico tras recorrer las vistas. Ayudantes de `d2`, `d3`, `d45`, `f2-crystal`, `ai01` y `diagnosis-ui`: tras un error pulsan «Passer» si no hay «Siguiente».
+- Pruebas: nueva `b12-continuity` (43/43), en N1 y N2. Regresión completa local (N2, `run-all.sh`) OK antes del commit. Auditoría de F-01: `tests/f01-audit.js`.

@@ -92,7 +92,7 @@ function load(){
 }
 /* restauración atómica: respaldo previo → aplicar en memoria → dibujar todas las vistas → escribir → verificar; ante cualquier fallo, reversión completa */
 const LAB0={pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0};
-function probeViews(){renderLab();renderTemario();renderTopic('t01');renderFuture();renderPractice();cardQueue();renderProgress()}
+function probeViews(){RUN_PROBE=true;try{renderLab();renderTemario();renderTopic('t01');renderFuture();renderPractice();cardQueue();renderProgress()}finally{RUN_PROBE=false}}   // B-12: el dibujado de prueba no escribe posiciones de ejercicios
 /* copias automáticas: 3 ranuras (la más reciente en PRE_KEY, clave de la 1.1.1). Se desplazan desde la más antigua: nunca se pierde una copia salvo la 3.ª más antigua, y solo tras guardar la nueva */
 const PRE_SLOTS=[PRE_KEY,PRE_KEY+'-2',PRE_KEY+'-3'],PRE_V1=['monfrancais-v1-prerestore','monfrancais-v1-prerestore-2','monfrancais-v1-prerestore-3'],PRE_ALL=PRE_SLOTS.concat(PRE_V1);   // D5: las copias de la 1.1.2 se listan y restauran (migradas), nunca se escriben
 function preData(t){try{const d=JSON.parse(t).data;if(d&&typeof d==='object')delete d.savedAt;return JSON.stringify(d)}catch(e){return null}}/* compara contenido sin la hora de guardado */

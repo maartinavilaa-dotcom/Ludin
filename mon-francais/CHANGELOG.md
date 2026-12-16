@@ -2,6 +2,16 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-d · 2026-12-16 · B-12 · Continuidad de ejercicios (en auditoría; solo en el artifact privado)
+- **B-12 (nuevo id):** una respuesta incorrecta reiniciaba la secuencia. Causa raíz: la posición vivía solo en memoria y cada redibujado (adoptar la cuenta en el visor, navegar, recargar, cuarentena) la ponía a cero; además, tras el último ejercicio se volvía al 1.
+- Ante un error: se queda en el ejercicio, explica el error y ofrece «Réessayer» (repite solo ese ejercicio) y «Passer» (sigue y lo deja pendiente). Avanza al resolverlo.
+- La posición se guarda por secuencia (`prefs.runs`): recargar, cerrar y reabrir vuelven al mismo punto. Fin de secuencia con resumen y «Repasar solo los errores».
+- Reiniciar solo por acción voluntaria y confirmada. Las estadísticas cuentan el primer intento de cada ejercicio: reintentos y repasos no las inflan.
+- Alcance: temas, lección de clase y Práctica (7 modos de ejercicios). Examen, conversación y flashcards sin cambios a propósito.
+- **F-01 reforzado y auditado** en su entrada existente (sin duplicar): 48 tablas, 2 en 6 filas, 34 con «vosotros» (B-09), 0 con cada tiempo en su propio desplegable. Sigue aprobado para F3; no se implementa.
+- Crystal Lagune, ids, catálogo, formato de copia (APP_VERSION 1.2.0) y progreso sin cambios. Código +4,7 % sobre 1.3.0-c.
+- Pruebas: nueva `b12-continuity` (43/43). Regresión completa local OK. N1 A/B: ver `tests/results` y la evidencia.
+
 ## 1.3.0-c · 2026-12-16 · R-08 · Lecturas vacías del almacenamiento (en auditoría; solo en el artifact privado)
 - Diagnóstico reproducible (`tests/r08-diagnosis.js` → `tests/results/r08-diagnostico.json`): en este Chromium, un documento abierto desde `file://` puede quedar ligado a un área de `localStorage` **vacía** aunque el progreso exista. Ocurre también con una página en blanco, sin la app; el navegador tampoco ve elementos para esa clave. No es transitorio dentro del documento (0 casos) ni depende de esperar antes de recargar. Con HTTP local: 0 casos. IndexedDB no se ve afectado.
 - Nuevo `src/js/core/guard.js`: **testigo** en IndexedDB (solo hora de guardado y huella, sin datos del progreso) tras cada escritura verificada, y **compuerta** al arrancar. Si la pestaña lee el progreso vacío o más antiguo que el testigo, el estado es ambiguo: no se escribe, inicializa, migra, reinicia ni restaura nada. Aviso con «Recargar», «Volver a comprobar» y «Seguir con lo que muestra esta pestaña» (con confirmación). Lo guardado mientras se comprueba se aplaza y no se pierde. Sin IndexedDB, la app funciona como antes (sin verificar).

@@ -35,6 +35,7 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 | B-09 | LING | Traducciones con «vosotros». Debe ser «ustedes» (decisión: español mexicano). | `esP`, `esC`, `esN`, `esOf` |
 | B-10 | ✅ 1.1.1 | ~~Restaurar no valida versiones, la presencia del checksum ni los tipos dentro de `data` (VR-07, VR-08, VR-09).~~ Ahora se rechazan. | `parseBackup` |
 | B-11 | ✅ 1.1.1 | ~~**Pierde datos:** Restaurar con `{"stats":{}}` guarda antes de redibujar; el redibujado falla, el aviso dice «no es válida», pero el progreso ya se sobrescribió y tras recargar la app falla en todas las páginas. Heredado de la 1.0. No ocurre con archivos exportados por la app. Corrección propuesta (pendiente de aprobación): validar la estructura mínima antes de asignar y deshacer si el redibujado falla.~~ Corregido: validación completa, copia previa, restauración atómica y carga tolerante. | `tests/b11-restore.test.js` |
+| B-12 | P1 BUG/PED · corregido en 1.3.0-d (en auditoría; solo artifact privado) | **Una respuesta incorrecta reiniciaba la secuencia de ejercicios.** Causa raíz (reproducida en el navegador): la posición de cada secuencia vivía solo en memoria (`quizState={id,i:0}` en los temas, `fpQ=0` en la lección de clase, ejercicio nuevo y contador `P.sess` en Práctica) y **cualquier redibujado la ponía a cero**: adoptar la versión de la cuenta en el visor (`adoptState` → `route()`), ir a «Repasar» y volver, recargar, la cuarentena y el redibujado de comprobación. Además, tras el último ejercicio se volvía al 1 (`i % n`) y un error solo ofrecía «Siguiente». Corrección: posición guardada por secuencia en `prefs.runs` (`src/js/ui/runner.js`); ante un error se queda en el ejercicio con explicación y «Réessayer» / «Passer»; avanza solo al resolverlo; resumen final con «Repasar solo los errores»; reinicio solo con acción voluntaria confirmada; las estadísticas cuentan solo el primer intento. Alcance: quiz de los 27 temas, lección de clase (fppc) y Práctica (7 modos de ejercicios). Fuera de alcance a propósito: simulación de examen (sin reintentos), conversación (respuestas abiertas, ya continuaba) y flashcards (repetición espaciada propia). | `tests/b12-continuity.test.js` |
 
 ## Aprobado para F3 (no implementar antes)
 - [ ] **P1 FEAT F-01 · Tablas de conjugación en 6 filas**: Je · Tu · Il/Elle/On · Nous · Vous · Ils/Elles, para todos los verbos y tiempos compatibles.
@@ -49,6 +50,28 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
   - Traducción por fila: él / ella / se (uno), ellos / ellas.
   - Origen hoy: `conjTable` dibuja 9 filas.
   - Pruebas: número de filas por tipo de verbo y tiempo, las 9 formas siguen presentes en los ejercicios, regresión del laboratorio.
+  - **Refuerzo 2026-12-16 (mismo requisito; no es una entrada nueva):**
+    - Alcance transversal: biblioteca (Verbes), lecciones (temas y lecciones de clase), fichas de verbo (F-03, cuando existan), laboratorio y toda tabla comparativa que muestre conjugaciones.
+    - Internamente se conservan los 9 pronombres (`PRS`); en la tabla cada pronombre de una fila agrupada conserva su pronunciación, su audio y su traducción individuales.
+    - Se respetan las excepciones de concordancia (fila combinada con variantes, «on» según su referente) y los modos con menos personas (imperativo: 3 filas; impersonales: «il»).
+    - Español latinoamericano: «ustedes», nunca «vosotros». Hoy lo incumple `ESPR.vous='vosotros'`; es el error **B-09**, que se corrige allí (no se duplica aquí).
+    - Cada tiempo verbal en su **propia sección desplegable** independiente.
+    - Se mantienen colores pedagógicos, ids, progreso y Crystal Lagune.
+  - **Auditoría 2026-12-16 sobre 1.3.0-d** (`tests/f01-audit.js` → `tests/results/f01-auditoria.json`; automática, sin progreso real). **F-01 no se cumple todavía; está aprobado para F3 y no se adelanta.**
+
+    | Lugar | Tablas | Filas hoy | «vosotros» | Tiempo en desplegable propio |
+    |---|---|---|---|---|
+    | Biblioteca · Verbes (`crystal.js`, `conjTable`) | 38 | 28 × 9 (présent / conditionnel), 10 × 3 (impératif) | 28 | 0 (cada verbo es un desplegable; los tiempos son títulos `h3` dentro) |
+    | Temas con `conjTable` (t08, t09, t10) | 3 | 2 × 9, 1 × 3 | 2 | 0 |
+    | Temas con tabla propia (t01, t02, t07, t11) | 4 | t01: 8 (il / elle juntos, on aparte); t02, t07: 6 ✅; t11: 6 + 1 fila de condicional | 1 (t01) | 0 |
+    | Lección de clase fppc (aller, être) | 2 | 2 × 9 | 2 | 0 (ambas en un mismo desplegable «Tablas») |
+    | Laboratorio | 1 | 9 (o 3 en imperativo, 2 con il faut) | 1 | no aplica (una sola tabla, la del tiempo elegido) |
+    | Fichas de verbo (F-03) | — | no existen aún | — | — |
+    | Tablas comparativas | — | las de «Comparación» son de oraciones, no de conjugación | — | — |
+
+    - Total: 48 tablas con columna «Pronombre»; 2 en 6 filas; 34 con «vosotros»; 0 con cada tiempo en su propio desplegable.
+    - Ya existe la etiqueta de 6 grupos `PERS` (`verbs.js`), usada en los mensajes de corrección; `ESPR.on='nosotros'` traduce «on» siempre como «nosotros» (la fila combinada deberá dar él / ella / se (uno) / nosotros según el referente, como dice la regla de «on» arriba).
+    - Criterios de aceptación añadidos a las pruebas de F3: 6 filas en toda tabla de 9 personas; 3 en imperativo; «il» en impersonales; 0 «vosotros»; un desplegable por tiempo; los 9 pronombres siguen en motor y ejercicios; ids, progreso y colores sin cambios.
 
 ## Requisitos 2026-12-14 (auditados; ninguno implementado salvo R-RESET)
 Auditoría sobre la 1.1.1: 27 temas, 14 verbos (`V`), sin catálogo común, sin CSS de impresión, cartas Leitner solo con ids de temas y verbos.

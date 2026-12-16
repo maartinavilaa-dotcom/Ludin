@@ -49,7 +49,7 @@
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
-      "expect": "22/22 PASS desde 1.3.0-a (F2): G0, GD, GI y GS se mantienen; GV compara solo #view en labo, practica y progreso (vistas sin rediseño de contenido); GP (DOM completo) retirado por el rediseño Crystal y listado como INFO"
+      "expect": "22/22 PASS desde 1.3.0-a (F2): G0, GD, GI y GS se mantienen; GV compara solo #view en labo, practica y progreso (vistas sin rediseño de contenido); GP (DOM completo) retirado por el rediseño Crystal y listado como INFO · desde 1.3.0-d: el botón «Passer» se retira antes de comparar y nunca se pulsa; GI exige la misma mecánica (40 pulsaciones, 8 modos, 24 pasos, sin fallos) y GS el estado tras recorrer las vistas; la secuencia y el estado tras practicar difieren a propósito (B-12) y se informan (INFO GI-B12 / GS-B12)"
     },
     "ai01-persistence": {
       "file": "tests/ai01-persistence.test.js",
@@ -84,7 +84,7 @@
     "n1": {
       "file": "tests/run-n1.sh",
       "run": "tests/run-n1.sh",
-      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal · desde 1.3.0-c incluye r08-storage y todas las suites usan HTTP local (tests/lib-http.js)"
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal · desde 1.3.0-c incluye r08-storage y todas las suites usan HTTP local (tests/lib-http.js) · desde 1.3.0-d incluye b12-continuity"
     },
     "d8911-pedagogy": {
       "file": "tests/d8911-pedagogy.test.js",
@@ -105,6 +105,16 @@
       "file": "tests/r08-diagnosis.js",
       "run": "node tests/r08-diagnosis.js 40",
       "expect": "0 lecturas vacías con HTTP local en las 4 combinaciones; en file:// se informan (varían). Escribe tests/results/r08-diagnostico.json"
+    },
+    "b12-continuity": {
+      "file": "tests/b12-continuity.test.js",
+      "run": "node tests/b12-continuity.test.js",
+      "expect": "43/43 PASS (B12-01…16: errores consecutivos, Réessayer, Passer, navegación, recarga, cierre y reapertura, fin y repaso de errores, reinicio solo voluntario, conservación del progreso, exactitud de estadísticas, lección de clase, práctica, causa raíz en el visor, saneamiento de ejercicios guardados, sin efectos de probeViews, examen sin cambios)"
+    },
+    "f01-audit": {
+      "file": "tests/f01-audit.js",
+      "run": "node tests/f01-audit.js",
+      "expect": "Auditoría (no aceptación; F-01 es de F3): escribe tests/results/f01-auditoria.json y líneas INFO con tablas, filas, «vosotros» y desplegables por lugar. Sale con 0."
     }
   },
   "cases": [
@@ -3338,6 +3348,307 @@
       "suite": "r08-storage",
       "status": "pass",
       "then": "visor: lo practicado sobre un arranque vacío no sustituye la cuenta (0 escrituras), queda en copia verificada en la cuenta y se adopta la cuenta"
+    },
+    {
+      "id": "B12-01a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras un error se queda en el ejercicio 1, con «Réessayer» y «Passer» (sin «Siguiente»)"
+    },
+    {
+      "id": "B12-01b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "explica el error sin dar aún la respuesta (primer intento) y dice que el avance se conserva"
+    },
+    {
+      "id": "B12-01c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "desde el segundo intento fallido se muestra la respuesta correcta"
+    },
+    {
+      "id": "B12-02a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras 3 errores y un acierto: «Siguiente» lleva al ejercicio 2 (no al 1)"
+    },
+    {
+      "id": "B12-02b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "estadísticas exactas: 4 intentos cuentan 1 ejercicio (n 0→1, aciertos sin cambio, historial +1)"
+    },
+    {
+      "id": "B12-02c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "los intentos fallidos quedan registrados en la secuencia (3) y el ejercicio 1 como resuelto una sola vez"
+    },
+    {
+      "id": "B12-03",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "«Passer» sin responder: pasa al 3, deja el 2 pendiente de revisión y no cuenta en las estadísticas"
+    },
+    {
+      "id": "B12-03b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-04",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "ir a «Repasar» (u otra sección) y volver: sigue en el ejercicio 2"
+    },
+    {
+      "id": "B12-05a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras recargar: ejercicio 2"
+    },
+    {
+      "id": "B12-05b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras cerrar y volver a abrir: ejercicio 2 y el error pendiente de repaso"
+    },
+    {
+      "id": "B12-05c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-06a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "al terminar: resumen (sin volver a la pregunta 1)"
+    },
+    {
+      "id": "B12-06b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "ofrece repasar solo los errores (1)"
+    },
+    {
+      "id": "B12-06c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "el repaso solo incluye el ejercicio fallado y no cambia las estadísticas"
+    },
+    {
+      "id": "B12-07a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "estadísticas de la secuencia: 3 ejercicios, 2 aciertos (sin duplicados)"
+    },
+    {
+      "id": "B12-07b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "«Empezar de nuevo» pide confirmación"
+    },
+    {
+      "id": "B12-07c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "cancelar no reinicia nada"
+    },
+    {
+      "id": "B12-07d",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "reinicio voluntario confirmado: vuelve al 1; estadísticas y estados de temas intactos"
+    },
+    {
+      "id": "B12-08",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "progreso conservado: estados, temas futuros y tarjetas sin cambios"
+    },
+    {
+      "id": "B12-08b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-09",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "lección de clase: mismo comportamiento y la posición se conserva al recargar"
+    },
+    {
+      "id": "B12-09b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-10a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "práctica: tras errores y al recargar sigue el MISMO ejercicio"
+    },
+    {
+      "id": "B12-10b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "contador guardado: 1 ejercicio (2 intentos), 1 para repasar · Sesión: 0 / 1 correctas · 1 para repasar"
+    },
+    {
+      "id": "B12-10c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "resuelto tras reintentar: avanza; estadísticas +1 ejercicio (el primer intento, fallido)"
+    },
+    {
+      "id": "B12-10d",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "cambiar de modo o de enfoque no pone el contador a cero"
+    },
+    {
+      "id": "B12-11a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "terminar sesión: resumen exacto (3 ejercicios, 1 a la primera) y repaso de 2 errores"
+    },
+    {
+      "id": "B12-11b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "el repaso recorre solo los 2 errores y no cambia las estadísticas"
+    },
+    {
+      "id": "B12-11c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras recargar se conserva el punto (repaso terminado)"
+    },
+    {
+      "id": "B12-11d",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "solo «Empezar otra sesión» pone el contador a cero (las estadísticas se conservan)"
+    },
+    {
+      "id": "B12-11e",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-12a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "visor: al cargar la cuenta (la vista se redibuja) sigue en el ejercicio 2; antes volvía al 1"
+    },
+    {
+      "id": "B12-12b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "la cuenta conserva su progreso; adoptarla no escribe nada (la posición queda en memoria) y la siguiente respuesta la envía como cambio normal"
+    },
+    {
+      "id": "B12-12c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-13a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "los 1680 ejercicios generados se guardan y se restauran idénticos"
+    },
+    {
+      "id": "B12-13b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "un ejercicio guardado manipulado no inyecta HTML (solo etiquetas de formato)"
+    },
+    {
+      "id": "B12-14",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "reiniciar estadísticas (dibuja todas las vistas de prueba) no crea ni cambia posiciones de ejercicios"
+    },
+    {
+      "id": "B12-15",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "simulación de examen sin cambios (sin reintentos ni «Passer»)"
+    },
+    {
+      "id": "B12-15b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
+    },
+    {
+      "id": "B12-16a",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "mostrar la práctica (y volver a ella) no escribe nada en el almacenamiento"
+    },
+    {
+      "id": "B12-16b",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "tras terminar, otro modo continúa con el mismo contador; sin responder, al recargar se vuelve al resumen guardado"
+    },
+    {
+      "id": "B12-16c",
+      "kind": "technical",
+      "suite": "b12-continuity",
+      "status": "pass",
+      "then": "sin errores de página"
     }
   ]
 }

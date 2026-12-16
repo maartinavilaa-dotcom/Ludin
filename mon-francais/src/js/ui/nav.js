@@ -13,7 +13,7 @@ function route(){
   else{if(h!=='hoy')navSync('hoy');renderHoy()}
   viewEnter();
 }
-function goPractice(f,mode){P.focus=f||'auto';P.mode=mode||(['recog','conj','transform','translate','fix','order','mix'].includes(P.mode)?P.mode:'transform');P.sess={ok:0,n:0};if(location.hash==='#practica')renderPractice();else location.hash='practica';window.scrollTo(0,0)}
+function goPractice(f,mode){P.focus=f||'auto';P.mode=mode||(['recog','conj','transform','translate','fix','order','mix'].includes(P.mode)?P.mode:'transform');P.init=true;P.cont=true;if(location.hash==='#practica')renderPractice();else location.hash='practica';window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const sy=e.target.closest('[data-say]');if(sy&&!e.target.closest('.ex')){speak(sy.dataset.say);return}
@@ -22,10 +22,11 @@ document.addEventListener('click',e=>{
   const gm=e.target.closest('[data-gomode]');if(gm)return goPractice('auto',gm.dataset.gomode);
   const tl=e.target.closest('[data-tolab]');if(tl){const t=TBY[tl.dataset.tolab];lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},t.lab);if(t.lab.q){lab.q=true;lab.qt=t.lab.q}st.prefs.lab=labOut(lab);save();location.hash='labo';return}
   const tf=e.target.closest('[data-tf]');if(tf){tFilter=tf.dataset.tf;return renderTemario()}
-  const md=e.target.closest('[data-mode]');if(md){P.mode=md.dataset.mode;P.sess={ok:0,n:0};if(P.mode==='exam')EX=null;return renderPractice()}
-  const fc=e.target.closest('[data-focus]');if(fc){P.focus=fc.dataset.focus;$$('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',b===fc));return nextItem()}
+  const md=e.target.closest('[data-mode]');if(md){P.mode=md.dataset.mode;P.init=true;P.cont=true;if(P.mode==='exam')EX=null;return renderPractice()}   // B-12: cambiar de modo no pone el contador a cero
+  const fc=e.target.closest('[data-focus]');if(fc){P.focus=fc.dataset.focus;P.cont=true;$$('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',b===fc));return nextItem()}
   if(e.target.id==='pend')return endSession();
-  if(e.target.id==='prestart'){return renderPractice()}
+  if(['prestart','prev','prev2','pcont'].includes(e.target.id))return pracAct(e.target.id);
+  const rb=e.target.closest('[data-run]');if(rb)return runAct(rb.dataset.rk,rb.dataset.run);
   if(e.target.id==='exagain'){EX=null;return renderExam()}
   const sc=e.target.closest('[data-sc]');if(sc){CV={si:+sc.dataset.sc,step:0,log:[]};return renderConv()}
   if(e.target.id==='csend')return convSend();
