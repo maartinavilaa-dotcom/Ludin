@@ -823,7 +823,7 @@ Autorizadas juntas (2026-12-16) y entregadas como **una sola sub-versión, 1.2.0
 - **Desviación declarada:** las lecciones no se generan desde el catálogo; el catálogo se deriva de los mismos datos (`TOPICS`, `V`) más la tabla de ids. El DOM sigue idéntico al de la 1.1.2 (`d1-golden` GV/GP). La generación desde el catálogo se hará cuando D9 cambie la estructura de las lecciones.
 - **Alias:** inmutables, con versión de creación; nunca encadenados, sin ciclos ni colisiones con ids canónicos (C-10; el verificador se prueba con tablas defectuosas, C-11). Cada alias apunta a la carta con el mismo texto que tenía en la 1.1.2 (C-09, huellas en `ids.lock.json`).
 - **`ids.lock.json`:** las pruebas fallan si un id desaparece, aparece sin registrar, cambia de nivel o cambia de texto (C-03…C-05).
-- **Presupuesto:** código +5,0 % sobre `d788c7d` (orientativo +8 %); datos 98,6 KB sin límite; gzip 87,5 KB ≤ 250 KB; carga ≤ 1 s (`perf-budget`, mediana ~0,2–0,3 s con CPU ×4).
+- **Presupuesto:** código +5,1 % sobre `d788c7d` (orientativo +8 %); datos 98,6 KB sin límite; gzip 87,6 KB ≤ 250 KB; carga ≤ 1 s (`perf-budget`, mediana ~0,2–0,3 s con CPU ×4).
 
 ### 17.2 D5 · Estado v2
 - **Claves:** `monfrancais-v2` (estado), `…-v2-sync`, `…-v2-prerestore` (3 copias), `…-v2-migrating` (diario), `…-v1-premigration` (copia permanente). **`monfrancais-v1` es de solo lectura**: nunca se escribe ni se borra. Las copias automáticas de la 1.1.2 (`…-v1-prerestore*`) se listan y se restauran migradas, nunca se escriben.

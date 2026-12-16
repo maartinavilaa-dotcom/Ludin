@@ -17,7 +17,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 - Nuevas: `d45-catalog-migration` 75/75, `perf-budget` 3/3. Las demás suites, adaptadas a v2, en verde (F1_PLAN §17.5).
 - `run-all.sh`: nuevas suites, verificador sobre 4 ejemplos y regeneración idéntica de los ejemplos 1.1.2 (con la 1.1.2 congelada) y 1.2.0.
 ### Tamaño
-- 258 407 B; gzip 87 486 B (≤ 256 000 B); código 159 778 B (+5,0 % sobre `d788c7d`); datos 98 629 B. Carga: mediana 0,17–0,29 s con CPU ×4 (≤ 1 s).
+- 258 658 B; gzip 87 557 B (≤ 256 000 B); código 160 029 B (+5,1 % sobre `d788c7d`); datos 98 629 B. Carga: mediana 0,17–0,30 s con CPU ×4 (≤ 1 s).
 ### No probado
 - Visor real (AI-01b real), etiqueta remota `v1.1.2`, garantías de D6, R-06 y R-07: pendientes antes de publicar.
 
