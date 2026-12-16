@@ -1,11 +1,13 @@
-# Plan técnico de F1 · Infraestructura · rev. 7
+# Plan técnico de F1 · Infraestructura · rev. 8
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
 - **D-1, D-2 y D-3 confirmadas por el usuario (2026-12-15). Autorizada exclusivamente D1 (1.2.0-a).**
 - **D1: auditoría independiente favorable condicionada** (ChatGPT, rev3). Condiciones atendidas en D2: discrepancia de 40 frente a 19 pulsaciones y fallos de interacción silenciados en `d1-golden` (§4.1).
 - **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
-- **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado; implementada (§5.4).** Auditoría D3: 7 correcciones resueltas en D3 rev2 (§5.5). Auditoría D3 rev2: 6 puntos **resueltos en D3 rev3 (§5.6); presupuesto de tamaño en §5.7. Detenida para auditoría.** D4 no se inicia. El artifact principal no se modifica.
+- **D3 (1.2.0-c) rev3 aprobada con condiciones y cerrada (2026-12-16)** para desarrollo privado, sin otra ronda completa (§16).
+- **Decisiones S-1…S-7 adoptadas con condiciones** (`PROPUESTA_SIMPLIFICACION.md`): pruebas en tres niveles, auditoría proporcional al riesgo, presupuesto de tamaño nuevo (§5.7), hoja de ruta reordenada, tipografía del sistema en F2.
+- **D4 + D5 autorizadas conjuntamente en el entorno privado** (§6, §7, §17). Después: D8 + D9 + D11 y F2 Crystal. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -469,7 +471,13 @@ Referencia: la 1.1.2 congelada, 205 017 B. Límite vigente desde D1: **115 % = 2
 3. Cada entrega declara en su evidencia el tamaño, el incremento y el margen.
 4. Se permite reducir tamaño sin perder nada (minificar o deduplicar código), siempre que `d1-golden` y todas las suites sigan iguales.
 
-**Previsión para D4 y siguientes:**
+**Decisión del usuario (2026-12-16): el límite del 115 % queda sustituido** desde D4 + D5 por:
+1. **Código** (JS, CSS y HTML sin `js/data/*`): **+8 % orientativo** por entrega respecto a la anterior. Si se supera, se declara y se justifica en la evidencia; no bloquea por sí solo.
+2. **Datos pedagógicos** (`js/data/*`): **sin límite porcentual**; solo esquema válido y sin duplicados.
+3. **Rendimiento** (bloqueante): `index.html` comprimido con gzip -9 **≤ 250 KB**, y análisis + primer pintado **≤ 1 s** con CPU ralentizada ×4 en Chromium, mediana de 5 cargas (reproducible). La carga real en iPhone se mide en AI-01b y no se declara sin ejecutarse.
+4. Siguen vigentes las reglas 1, 3 y 4 de arriba: nunca se eliminan contenidos, protecciones ni pruebas para cumplir el presupuesto.
+
+**Previsión registrada antes de la decisión (histórico):**
 - **D4 (catálogo central e ids):**
   - añade datos (catálogo, alias) y código de resolución;
   - con 211 B de margen, **no cabe en el límite actual**;
@@ -712,6 +720,12 @@ Cada entrega incluye:
 
 **Pendiente de validación real (no bloquea F1):** Safari en iPhone, iPad y Mac, y la cuota real. Se entrega una lista de comprobación manual.
 
+**Niveles de prueba (S-1, desde D4 + D5):**
+- **N1 · Núcleo**, en toda entrega: persistencia, cuarentena y reparación, respaldo e importación (compatibilidad 1.1.2), reinicio y deshacer, migración, motor de corrección. Dos ejecuciones cuando cambia el núcleo.
+- **N2 · Regresión completa**: antes de publicar en el principal y al cerrar fase.
+- **N3 · Real**: AI-01b en Safari (iPhone, iPad, Mac) y carga en iPhone; no se declara superada sin ejecutarse.
+- **Retirada de referencias visuales antiguas (S-2):** `d1-golden` y BD-01 se retiran al empezar F2, **conservando sus regresiones funcionales** (interacciones, respuestas, navegación, ids) en una suite sin comparación visual con la 1.1.2.
+
 ## 14. Estrategia de reversión
 | Nivel | Mecanismo |
 |---|---|
@@ -736,11 +750,25 @@ Cada entrega incluye:
 8. Paquete de auditoría por entrega; aprobación de ChatGPT y autorización del usuario antes del slug principal.
 
 ## 16. Estado de autorizaciones
+**Auditoría D3 rev3 (2026-12-16): aprobada con condiciones para desarrollo privado** (SHA-256 coincidente, 87/87 hashes, registros 324/324 revisados, código inspeccionado). **D3 cerrada** sin otra ronda completa.
+
+**Decisiones del usuario (2026-12-16):**
+- **S-1…S-7 adoptados** y **Crystal web** como referencia de F2 (`F2_CRYSTAL_REFERENCIA.md`), con estas condiciones:
+  - conservar las regresiones funcionales al retirar las referencias visuales antiguas;
+  - auditorías proporcionales al riesgo; los paquetes de alto riesgo incluyen el **código fuente inspeccionable**;
+  - registrar los riesgos residuales de sincronización y de confirmación tras fallos de escritura local (BACKLOG R-06, R-07) y **resolverlos antes de publicar**;
+  - presupuesto de tamaño nuevo (§5.7): código +8 % orientativo, datos sin límite porcentual, ≤ 250 KB gzip y ≤ 1 s reproducible;
+  - tipografía del sistema, sin Google Fonts ni el plugin Liquid Glass instalado;
+  - mantener accesibilidad, colores pedagógicos, preferencias y contenido opaco.
+- **D4 + D5 autorizadas conjuntamente en el entorno privado:** catálogo central, ids permanentes, alias, migración v2 reversible, preservación íntegra del progreso y recuperación ante interrupciones (§17).
+- **Después:** D8 + D9 + D11 y F2 Crystal. No se adelantan otras fases.
+- Siguen pendientes antes de publicar en el principal, cuando correspondan: AI-01b real, etiqueta remota `v1.1.2` y garantías de D6.
+
 **Auditoría D2 rev3: aprobada con condiciones** (SHA-256 coincidente, 79/79 hashes, 251/251 pruebas por ejecución).
 - **D3 (1.2.0-c) autorizada exclusivamente en el entorno privado**, con 4 requisitos: cuarentena duradera; documento remoto con estado ausente, nulo o inválido = dañado; reparación mínima, explícita, exportable y no destructiva; bloqueo de sobrescritura ante fallos, incluidos reintentos.
 - **Implementada (§5.4)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3.zip`.
 - **Auditoría D3:** SHA-256 coincidente, 81/81 hashes, compilación verificada, registros A/B idénticos; arquitectura favorable con 7 correcciones. **Resueltas en D3 rev2 (§5.5)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev2.zip`.
-- **Auditoría D3 rev2:** SHA-256 coincidente, 87/87 hashes, registros A/B revisados, código inspeccionado; 6 puntos. **Resueltos en D3 rev3 (§5.6, §5.7)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev3.zip`. **Detenida para auditoría. D4 no se inicia** y requiere antes una decisión sobre el presupuesto de tamaño (§5.7).
+- **Auditoría D3 rev2:** SHA-256 coincidente, 87/87 hashes, registros A/B revisados, código inspeccionado; 6 puntos. **Resueltos en D3 rev3 (§5.6, §5.7)**, con paquete `audit/mon-francais-1.2.0-c-evidencia-D3-rev3.zip`. **Aprobada con condiciones y cerrada (2026-12-16).** Presupuesto de tamaño decidido (§5.7).
 - Reservado: concurrencia → D6; refinamiento visual de los avisos → F2.
 - Pendientes antes de publicar en el principal (no superados): AI-01b real y etiqueta remota `v1.1.2`.
 
