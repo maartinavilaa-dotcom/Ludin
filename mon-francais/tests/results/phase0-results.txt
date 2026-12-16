@@ -1,12 +1,12 @@
 # Mon Français · resultados (F0 + F1·D1–D5) (app 1.2.0)
-commit: 535f132
-index.html sha256: d9da66c77d405074…
+commit: 10d31a5
+index.html sha256: 2e53388edbf4fb21…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
 == build --check (linaje exacto de la 1.1.2, determinismo, presupuesto de tamaño, index.html = dist, sin recursos externos nuevos, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 d9da66c77d405074…)
-PASS BD-03 presupuesto: 258407 B (gzip -9 87486 B ≤ 256000 B); código 159778 B, +5.0 % sobre d788c7d (152220 B; orientativo +8 %); datos 98629 B sin límite
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 2e53388edbf4fb21…)
+PASS BD-03 presupuesto: 258658 B (gzip -9 87557 B ≤ 256000 B); código 160029 B, +5.1 % sobre d788c7d (152220 B; orientativo +8 %); datos 98629 B sin límite
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
 PASS BD-06 cambios respecto a d788c7d (manifest.json, js/core/backup.js, js/data/catalog-ids.js, js/data/catalog.js, js/core/migrate.js, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/lab.js, js/ui/practice.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
@@ -40,7 +40,7 @@ PASS GP-vacio-1280 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-vacio-1280 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 12, opciones 3, comprobar 21, siguiente 12); fallos de interacción 0
 PASS GS-vacio-1280 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-vacio-1280 sin errores de consola 
-INFO reintentos de captura por ruido: 2
+INFO reintentos de captura por ruido: 3
 26/26 PASS
 
 == d2-persistence
@@ -247,6 +247,9 @@ PASS I-06 fallo al abrir el diario: no se escribe v2 (ni al practicar), v1 intac
 PASS I-06b cuando el almacenamiento vuelve: se completa la migración con todo lo practicado
 PASS I-07 diario sin v2 (interrupción antes de escribir): se migra de nuevo desde v1
 PASS I-08 con v2 completo (sin diario) manda v2: el v1 de la 1.1.2 no vuelve a migrarse ni a pisarlo
+PASS I-11 diario que no se pudo cerrar + v2 válido con progreso posterior: manda ese v2 (no se repite desde v1, que lo perdería); se guarda copia y se cierra el diario
+PASS I-12 diario + v2 ilegible: se aparta intacto y se repite desde v1
+PASS I-13 el almacenamiento acepta v2 sin guardarlo (sin excepción): la verificación lo detecta, no se cierra el diario, no se declara guardado y v1 sigue intacto (también al practicar)
 PASS I-09 v1 dañado: original intacto y en cuarentena; reparación propuesta sin guardar nada
 PASS I-10 al aplicar: se guarda la reparación ya migrada (formato 2); el v1 original sigue intacto
 PASS X-01 «Exportar para 1.1.2»: formato 1 válido (verificador Python), con el progreso nuevo en los ids de la 1.1.2 (2 carta(s) nueva(s) o cambiada(s), 5 respuestas nuevas, estado t01, laboratorio falloir)
@@ -261,12 +264,12 @@ PASS B-02 se rechazan versiones futuras (formato 3) y un formato 2 con ids de la
 PASS B-03 verificador Python v2: acepta el respaldo de formato 2 (esquema V2) y rechaza ids de la 1.1.2 y «faut»
 PASS B-04 las copias automáticas de la 1.1.2 se listan y se restauran (migradas, con copia previa v2) sin modificarlas
 PASS B-05 la 1.1.2 congelada rechaza un respaldo de formato 2 sin tocar nada (para volver a ella se usa «Exportar para 1.1.2»)
-72/72 PASS
+75/75 PASS
 
 == perf-budget
-PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 148 ms, app lista 184 ms (límite 1000 ms) · todas: 196, 192, 184, 178, 166 ms
-PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 152 ms, app lista 191 ms (límite 1000 ms) · todas: 191, 182, 189, 208, 199 ms
-PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 244 ms, app lista 301 ms (límite 1000 ms) · todas: 282, 269, 301, 303, 322 ms
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 136 ms, app lista 169 ms (límite 1000 ms) · todas: 206, 163, 161, 183, 169 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 152 ms, app lista 192 ms (límite 1000 ms) · todas: 192, 193, 181, 219, 170 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 212 ms, app lista 265 ms (límite 1000 ms) · todas: 265, 249, 290, 281, 242 ms
 3/3 PASS
 
 == ai01-persistence
