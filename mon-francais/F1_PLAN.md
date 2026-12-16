@@ -925,3 +925,5 @@ Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en
 - **Cambio de criterio declarado:** el desenfoque pasa de 2 a 3 superficies (se suma el control de subsecciones). Los mosaicos del panel son translúcidos y sin desenfoque; el contenido pedagógico sigue opaco.
 - Pruebas actualizadas: C-01 (mosaicos sobre la luz ambiental más intensa; texto activo en `--nav-on`), C-02 (máx. 3; desenfoque permitido solo en `#subnav>.segc` dentro de las subsecciones), C-09 (superficie oscura `#0d1f25`). Las capturas esperan 0,8 s a que termine la entrada.
 - Presupuesto: código +6,7 % sobre `f393117` (orientativo +8 %).
+- La animación de entrada se limitó a la opacidad en las vistas con ejercicios: el desplazamiento hacía fallar `d3` (Q-21, elemento «no estable» con reloj simulado).
+- N1: B OK; A con RF-02c intermitente (R-08, BACKLOG). No se declara superado.

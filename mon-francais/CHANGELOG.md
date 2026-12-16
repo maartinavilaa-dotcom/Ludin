@@ -9,7 +9,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 - Indicador líquido entre secciones, controles con relieve y presión, luz especular con el puntero y transiciones de entrada.
 - Desenfoque solo en la navegación (máx. 3 superficies). Contenido pedagógico opaco. Contraste ≥ 4,5:1 medido en el peor fondo.
 - Sin dependencias nuevas; el motor WebGL del skill no se incorpora. Código +6,7 % sobre 1.3.0-a.
-- Pruebas: `f2-crystal` 37/37 (C-01, C-02 y C-09 actualizados); N1 ×2. Sin cambios de estado, ids ni formato de copia.
+- Pruebas: `f2-crystal` 37/37 (C-01, C-02 y C-09 actualizados). N1: B (clon limpio) OK; A con un fallo intermitente de `r-reset` (RF-02c), registrado como R-08 en el BACKLOG (también ocurre con 1.3.0-a). Sin cambios de estado, ids ni formato de copia.
 
 ## 1.3.0-a · 2026-12-16 · F2 · Crystal (en auditoría; solo en el artifact privado)
 - **Bloque 1.2.0-e cerrado** (D8 + D9 + D11 aprobadas).

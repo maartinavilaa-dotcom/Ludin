@@ -305,6 +305,11 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **R-06 (residual, registrado 2026-12-16; resolver antes de publicar en el principal):** la sincronización sigue siendo «gana el último» con las protecciones de D2/D3 (lectura confirmada por servidor, estado divergente, cuarentena). Dos dispositivos que practican sin sincronizar pueden obligar a elegir una copia y perder la práctica de la otra. Se resuelve con las garantías de D6 (fusión por elemento, sin resurrección, reinicios).
 - **R-07 (residual, registrado 2026-12-16; resolver antes de publicar en el principal):** confirmación tras fallos de escritura local. Si la escritura local falla (cuota, almacenamiento no duradero) y la cuenta confirma el envío, la copia de la cuenta queda más nueva que la local. Hoy se avisa y la reapertura decide con lectura del servidor, pero falta demostrar en Safari real (AI-01b) que ningún aviso de «guardado» aparece sin escritura local verificada, y definir qué copia manda al reabrir sin intervención.
 
+- **R-08 (intermitente, registrado 2026-12-16; investigar antes de publicar en el principal):** en `r-reset` (casos RF-01c…RF-04c, a veces RF-04b o RV-04) y una vez en `d3`, el `localStorage` se lee **vacío justo después de recargar** y más tarde vuelve a aparecer completo. Afecta incluso a la semilla que escribe la propia prueba y a copias que la app nunca borra, y en ningún caso la app sobrescribió el progreso.
+  - Frecuencia: 1/6 ejecuciones con 1.3.0-a (`f393117`); 4/15 y 1/2 ejecuciones de N1 con 1.3.0-b, con la máquina cargada.
+  - No se reproduce con una página vacía (0/120). Esperar 250 ms antes de recargar no lo evita; ese cambio de la prueba se descartó.
+  - Hipótesis por comprobar: carrera del almacenamiento de Chromium sin interfaz con `file://` y contextos que se cierran, o lectura de la app antes de que el almacenamiento esté disponible. **No se declara superado.** Mitigación existente: la app no escribe al abrir sin cambios.
+
 ## Fases siguientes (resumen; detalle en PROJECT_MASTER.md)
 - P1 Fase 1: infraestructura, esquema v2, migración desde la v1 (probada con respaldos sintéticos que cubren todas las formas del estado v1), importación de archivos validada, copia de seguridad previa a la migración.
 - P1 Fase 2: B-01 a B-09 + navegación en 5 grupos + estados declarado/demostrado.
