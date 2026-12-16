@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificador independiente de respaldos de Mon Français (formato 1).
+"""Verificador independiente de respaldos de Mon Français (formatos 1 y 2).
 
 Implementación separada de la app (Python, sin navegador). Sirve para auditar
 un archivo exportado sin confiar en el código que lo generó.
@@ -20,6 +20,8 @@ FORMAT = "mon-francais-backup"
 SCHEMA_VERSION = 1
 STORAGE_KEY = "monfrancais-v1"
 DATA_VERSION = 1
+# D5 · formato 2 (estado v2): misma cabecera con schemaVersion/dataVersion 2 y storageKey monfrancais-v2; esquema BACKUP_SCHEMA_V2.json
+V2 = {"schemaVersion": 2, "storageKey": "monfrancais-v2", "dataVersion": 2}
 
 VECTORS = ["", "a", "foobar", "é", "Elles parlent anglais.", "peux → pourrais", "😀", '{"stats":{"ok":0,"n":0}}']
 
@@ -121,9 +123,11 @@ def main(argv):
         out("FAIL", "la raíz es un objeto")
         return report(res, argv)
 
+    ver = 1
     if j.get("format") != FORMAT:
         if isinstance(j.get("stats"), dict):
-            out("WARN", "formato antiguo (estado v1 sin cabecera, «Copiar copia de seguridad»): solo se valida data")
+            ver = 2 if isinstance(j.get("meta"), dict) and j["meta"].get("schemaVersion") == 2 else 1
+            out("WARN", "estado sin cabecera («Copiar copia de seguridad», v%d): solo se valida data" % ver)
             j = {"data": j}
             raw = True
         else:
@@ -132,7 +136,10 @@ def main(argv):
     else:
         raw = False
         out("PASS", "format = %s" % FORMAT)
-        for k, exp in (("schemaVersion", SCHEMA_VERSION), ("storageKey", STORAGE_KEY), ("dataVersion", DATA_VERSION), ("app", "Mon Français")):
+        ver = 2 if j.get("schemaVersion") == 2 else 1
+        out("INFO", "formato %d" % ver)
+        exps = (("schemaVersion", SCHEMA_VERSION), ("storageKey", STORAGE_KEY), ("dataVersion", DATA_VERSION)) if ver == 1 else tuple(V2.items())
+        for k, exp in exps + (("app", "Mon Français"),):
             out("PASS" if j.get(k) == exp else "FAIL", "%s = %r (esperado %r)" % (k, j.get(k), exp))
         data = j.get("data")
         if not isinstance(data, dict):
@@ -178,7 +185,11 @@ def main(argv):
     except (TypeError, AttributeError):
         incoh.append("no evaluable (tipos incorrectos; ver esquema)")
     out("PASS" if not incoh else "WARN", "coherencia semántica" + ("" if not incoh else ": " + "; ".join(incoh)))
-    _schema_check(j, data, raw, schema_path, out)
+    if ver == 2:
+        _v2_check(data, out)
+        if os.path.basename(schema_path) == "BACKUP_SCHEMA.json":   # el de formato 1 no sirve para el 2
+            schema_path = os.path.join(os.path.dirname(schema_path), "BACKUP_SCHEMA_V2.json")
+    _schema_check(j, data, raw, schema_path, out, ver)
     return report(res, argv)
 
 
@@ -196,7 +207,22 @@ def _semantic(st, data, incoh):
         incoh.append("hist no está en orden descendente")
 
 
-def _schema_check(j, data, raw, schema_path, out):
+def _v2_check(data, out):
+    """Reglas del estado v2 comprobadas sin el esquema (independientes de jsonschema)."""
+    import re
+    m = data.get("meta")
+    ok = isinstance(m, dict) and m.get("schemaVersion") == 2 and isinstance(m.get("migrations"), list) and set(m) <= {"schemaVersion", "migrations", "extra"}
+    out("PASS" if ok else "FAIL", "meta del estado v2 (schemaVersion 2, migrations, extra opcional)")
+    known = {"status", "future", "stats", "hist", "cards", "prefs", "savedAt", "meta"}
+    out("PASS" if set(data) <= known else "FAIL", "sin campos desconocidos en el estado v2" + ("" if set(data) <= known else ": " + ", ".join(sorted(set(data) - known))))
+    cards = data.get("cards") if isinstance(data.get("cards"), dict) else {}
+    bad = [k for k in cards if not re.match(r"^card:[a-z]+:[a-z0-9:-]+$", k)]
+    out("PASS" if not bad else "FAIL", "ids de carta canónicos" + ("" if not bad else ": " + ", ".join(bad[:5])))
+    lab = (data.get("prefs") or {}).get("lab") if isinstance(data.get("prefs"), dict) else None
+    out("PASS" if not (isinstance(lab, dict) and lab.get("modal") == "faut") else "FAIL", "prefs.lab.modal usa el lexema canónico (falloir, no el alias faut)")
+
+
+def _schema_check(j, data, raw, schema_path, out, ver=1):
     try:
         import jsonschema  # type: ignore
     except ImportError:
@@ -205,14 +231,14 @@ def _schema_check(j, data, raw, schema_path, out):
         with open(schema_path, encoding="utf-8") as f:
             schema = json.load(f)
         target = j if not raw else data
-        sch = schema if not raw else dict(schema["$defs"]["stateV1"], **{"$defs": schema["$defs"]})
+        sch = schema if not raw else dict(schema["$defs"]["stateV%d" % ver], **{"$defs": schema["$defs"]})
         v = jsonschema.Draft202012Validator(sch)
         errs = sorted(v.iter_errors(target), key=lambda e: list(e.path))
         if errs:
             for e in errs[:20]:
                 out("FAIL", "esquema: %s → %s" % ("/".join(map(str, e.path)) or "(raíz)", e.message))
         else:
-            out("PASS", "válido contra BACKUP_SCHEMA.json" + (" ($defs/stateV1)" if raw else ""))
+            out("PASS", "válido contra %s" % os.path.basename(schema_path) + (" ($defs/stateV%d)" % ver if raw else ""))
 
 
 def report(res, argv):

@@ -84,19 +84,26 @@ async function qDownload(src,key){let t=null;if(src==='l'){try{t=localStorage.ge
   if(t!==null)saveText(t,'mon-francais-cuarentena-'+localDate(new Date())+'.json');else toast('No se pudo leer esa entrada.')}
 /* recuperar una entrada: si es un progreso válido se restaura; si no, su reparación parcial. Con copia previa (se puede deshacer) */
 async function qRecover(src,key){const e=await qGetEntry(src,key);let j=null;try{j=JSON.parse(e.raw)}catch(x){}
-  let cand=null,n=0;if(isObj(j)&&!validateState(j).length)cand=Object.assign(S0(),j);else{const r=repairMin(isObj(j)?j:undefined,e&&e.raw);cand=r.state;n=r.changes.length}
+  let cand=null,n=0;const v2=isV2(j);   // D5: la entrada puede ser de la 1.1.2 (v1, se migra) o del formato 2
+  if(isObj(j)&&!vState(j,v2?2:1).length)cand=Object.assign(S0(),migrateAny(j));else{const r=repairAny(isObj(j)?j:undefined,e&&e.raw,!v2);cand=r.state;n=r.changes.length}
   if(!cand){toast('Esta entrada no se puede recuperar automáticamente: descárgala.');return false}
   const x=await Promise.resolve(restoreData(cand,'cuarentena'));toast(x.ok?'Recuperado'+(n?' con '+n+' dato(s) reparado(s)':'')+'. Puedes deshacerlo.':x.msg);try{renderProgress()}catch(err){}return x.ok}
 /* reparación mínima: cada entrada se comprueba con la misma regla que validateState; solo se rellena o descarta lo inválido */
-function repairMin(j,rawForMsg){
+/* D5: reparación del formato que corresponda; la de un v1 se migra después (la lista de cambios es la del v1) */
+function repairAny(j,raw,v1){if(!v1)return repairMin(j,raw,validateState);const r=repairMin(j,raw,validateV1);
+  if(r.state){const m=migrateV1(r.state);if(validateState(m).length)return{state:null,changes:r.changes.concat([{path:'(todo)',from:'',to:'—',act:'sin reparación automática (no se pudo migrar)'}])};r.state=m}return r}
+function repairMin(j,rawForMsg,VS){const VAL=VS||validateState,v2=VAL===validateState;
   const C=[],sh=v=>{if(v===undefined)return '(ausente)';try{return String(JSON.stringify(v)).slice(0,80)}catch(e){return String(v).slice(0,80)}};
   const ch=(path,from,to,act)=>C.push({path,from:sh(from),to:to===undefined?'—':sh(to),act});
-  const okIn=o=>!validateState(Object.assign(S0(),o)).length;   // ¿es válida esta pieza dentro de un estado mínimo?
+  const okIn=o=>!VAL(Object.assign(S0(),o)).length;   // ¿es válida esta pieza dentro de un estado mínimo?
   if(!isObj(j)){ch('(todo)',j===undefined?String(rawForMsg).slice(0,80):j,undefined,'sin reparación automática');return{state:null,changes:C}}   // rev2: nunca se propone vaciar
   const d=JSON.parse(JSON.stringify(j)),D=S0(),act=k=>k?'sustituido':'rellenado';
   for(const k of ['status','future','cards','prefs'])if(!isObj(d[k])){ch(k,d[k],D[k],act(k in d));d[k]=D[k]}
   if(!Array.isArray(d.hist)){ch('hist',d.hist,[],act('hist' in d));d.hist=[]}
   if(!isInt(d.savedAt)){ch('savedAt',d.savedAt,0,act('savedAt' in d));d.savedAt=0}
+  if(v2){for(const k of Object.keys(d))if(!V1_FIELDS.includes(k)&&k!=='meta'){ch(k,d[k],undefined,'descartado (campo desconocido)');delete d[k]}
+    if(!isObj(d.meta)||VAL(Object.assign(S0(),{meta:d.meta})).length){ch('meta',d.meta,D.meta,act('meta' in d));d.meta=D.meta}
+    for(const k of Object.keys(d.cards))if(!CARD_ID.test(k)&&legacyCard(k)&&!(legacyCard(k) in d.cards)){const c=legacyCard(k);ch('cards.'+k,k,c,'id convertido (alias)');d.cards[c]=d.cards[k];delete d.cards[k]}}
   if(!isObj(d.stats)){ch('stats',d.stats,D.stats,act('stats' in d));d.stats=D.stats}
   const S=d.stats;
   for(const g of ['topics','verbs','tags'])if(!isObj(S[g])){ch('stats.'+g,S[g],{},act(g in S));S[g]={}}
@@ -116,19 +123,19 @@ function repairMin(j,rawForMsg){
   if('slow' in P&&typeof P.slow!=='boolean'){ch('prefs.slow',P.slow,undefined,'descartado');delete P.slow}
   if('lab' in P){if(!isObj(P.lab)){ch('prefs.lab',P.lab,undefined,'descartado');delete P.lab}
     else for(const[k,v]of Object.entries(P.lab))if(!okIn({prefs:{lab:{[k]:v}}})){ch('prefs.lab.'+k,v,undefined,'descartado');delete P.lab[k]}}
-  if(validateState(d).length){ch('(todo)',j,undefined,'sin reparación automática (no se pudo reparar por partes)');return{state:null,changes:C}}
+  if(VAL(d).length){ch('(todo)',j,undefined,'sin reparación automática (no se pudo reparar por partes)');return{state:null,changes:C}}
   return{state:d,changes:C}}
 /* carga estricta del progreso local: válido → tal cual (como la 1.1.2); dañado → cuarentena + reparación PROPUESTA en memoria */
-function loadStrict(raw){
-  let j,why='';try{j=JSON.parse(raw)}catch(e){why='el progreso guardado no es JSON válido'}
+function loadStrict(raw,why0,ver){
+  let j,why=why0||'';try{j=JSON.parse(raw)}catch(e){why=why||'el progreso guardado no es JSON válido'}
   if(!why&&!isObj(j))why='el progreso guardado no es un objeto';
   if(!why){const E=validateState(j);if(!E.length)return Object.assign(S0(),j);why=E.length+' dato(s) no válido(s): '+E.slice(0,3).join('; ')+(E.length>3?'…':'')}
-  const r=repairMin(isObj(j)?j:undefined,raw),e=qEntry(raw,'local',why);
+  const r=repairAny(isObj(j)?j:undefined,raw,ver===1),e=qEntry(raw,'local',why);   // D5: con ver 1 el original es el progreso de la 1.1.2 (no se toca)
   QS.lock={origin:'local',raw,why,hash:e.hash,entry:e,changes:r.changes,repaired:r.state,localQ:qLocal(e),accountQ:false};
   loadIssue=why;
   return r.state?JSON.parse(JSON.stringify(r.state)):S0()}   // sin reparación: en memoria se empieza vacío, sin guardar nada
 /* el estado en memoria cambia sin escribir nada (reparación propuesta, aún no confirmada) */
-function adoptMem(next){st=next;lab=Object.assign({},LAB0,st.prefs.lab||{});updSpeed();route()}
+function adoptMem(next){st=next;lab=labIn(st.prefs.lab);updSpeed();route()}
 /* aplicar la reparación (o, sin reparación posible, empezar de cero si el usuario lo elige): por qGuarded, como todo lo destructivo */
 async function qApply(fresh){const L=QS.lock;if(!L||!L.repaired===!fresh)return false;
   const x=await qGuarded(()=>{QS.lock=null;QS.remoteAlt=null;QS.open=false;QS.done={why:L.why,n:fresh?0:L.changes.length,accountQ:L.accountQ,fresh:!!fresh};

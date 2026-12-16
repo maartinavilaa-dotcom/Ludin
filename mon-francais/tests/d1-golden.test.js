@@ -13,7 +13,12 @@ const S=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-
 // es el atributo id="bknote", que se retira de la versión nueva antes de comparar y se cuenta en GD (exactamente 1 por vista de Progreso).
 // Fuera de este caso (visor, cuenta, fallos de guardado) el texto difiere a propósito; lo prueban P-35a…d en d2-persistence.
 const INTENDED=/ id="bknote"/g;
-const KEY='monfrancais-v1',T0=new Date('2026-12-01T15:00:00-05:00');
+// DIFERENCIA INTENCIONADA (D5, 1.2.0-d): botón «Exportar para 1.1.2» en Progreso → Copia de seguridad. Se retira antes de comparar y se cuenta (GD).
+// D5: el estado y el respaldo pasan al formato 2. GS compara la 1.1.2 con lo que la versión nueva EXPORTA PARA LA 1.1.2 (toV1 / v1Backup):
+// misma data, mismo resumen y mismo checksum que la 1.1.2 (equivalencia del progreso y de la reversión), salvo appVersion y la nota.
+const INTENDED5=/<button class="btn sm" id="bkv1">Exportar para 1\.1\.2<\/button>/g;
+const KEY='monfrancais-v1',   // las dos versiones arrancan con el MISMO progreso de la 1.1.2 (la nueva lo migra)
+     T0=new Date('2026-12-01T15:00:00-05:00');
 const seed=`(()=>{let a=12345;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`;
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
 const TOPICS=[...Array(27)].map((_,i)=>'tema-t'+String(i+1).padStart(2,'0'));
@@ -29,7 +34,7 @@ async function snapshot(file,state,w){
   const out={dom:{},png:{},errs};
   for(const r of ROUTES){await p.goto(url+'#'+r);await p.reload();await p.waitForTimeout(60);await p.evaluate(()=>document.fonts.ready);
     {const d=await p.evaluate(()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(x=>x.remove());return c.innerHTML.replace(/\s+/g,' ')});
-     out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.dom[r]=d.replace(INTENDED,'')}
+     out.intended=(out.intended||0)+(d.match(INTENDED)||[]).length;out.intended5=(out.intended5||0)+(d.match(INTENDED5)||[]).length;out.dom[r]=d.replace(INTENDED,'').replace(INTENDED5,'')}
     if(SHOTS.includes(r)){await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>document.activeElement&&document.activeElement.blur());  // el foco automático (práctica) hace variar la captura incluso en la 1.1.2
       out.png[r]=(await p.screenshot({fullPage:true,animations:'disabled'})).toString('base64')}}
   // interacción: exactamente 40 pulsaciones en el laboratorio (cada una vuelve a dibujar) y 8 modos de práctica con 3 respuestas cada uno
@@ -50,8 +55,9 @@ async function snapshot(file,state,w){
       await calm();out.prac.push(await view());
       const nx=await p.$('#view button[data-x="next"]:not([disabled])');if(nx&&await tap(nx,m+'#'+k+' siguiente'))out.act.next++;await calm()}
     await p.goto(url+'#practica');await p.waitForTimeout(30)}
-  out.state=await p.evaluate(()=>JSON.stringify(window.__mf.getState()));
-  out.backup=await p.evaluate(()=>{const b=window.__mf.makeBackup();delete b.exportedAt;delete b.exportedAtLocal;return JSON.stringify(b)});
+  out.state=await p.evaluate(()=>{const M=window.__mf,s=M.getState();return JSON.stringify(M.toV1?M.toV1(s).state:s)});
+  out.lost=await p.evaluate(()=>{const M=window.__mf;return M.toV1?M.toV1(M.getState()).lost:0});
+  out.backup=await p.evaluate(()=>{const M=window.__mf,b=M.v1Backup?M.v1Backup(M.getState()).b:M.makeBackup();for(const k of ['exportedAt','exportedAtLocal','appVersion','note'])delete b[k];return JSON.stringify(b)});
   await ctx.close();return out}
 async function shot1(file,state,w,r){const ctx=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});await ctx.clock.setFixedTime(T0);
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,x=>x.abort());const p=await ctx.newPage();await p.addInitScript(seed);const url='file://'+file;
@@ -72,12 +78,12 @@ for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])fo
   const a=await snapshot(OLD,state,w),c=await snapshot(NEW,state,w);
   const dd=ROUTES.filter(r=>a.dom[r]!==c.dom[r]);
   const pv=ROUTES.filter(r=>/<p id="bknote">|Tu progreso se guarda en este navegador/.test(a.dom[r])).length;
-  ok(`GD-${name}-${w}`,(a.intended||0)===0&&c.intended===pv&&pv>0,`diferencia intencionada documentada: id="bknote" en ${c.intended||0} vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)`);
+  ok(`GD-${name}-${w}`,(a.intended||0)===0&&c.intended===pv&&pv>0&&(a.intended5||0)===0&&c.intended5===pv,`diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en ${c.intended||0}/${c.intended5||0} vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)`);
   ok(`GV-${name}-${w}`,dd.length===0,`DOM idéntico en ${ROUTES.length} vistas (${name}, ${w}px)`+(dd.length?' · difieren: '+dd.join(','):''));
   const pd=[];for(const r of Object.keys(a.png))if(!(await sameShot(a,c,state,w,r)))pd.push(r);
   ok(`GP-${name}-${w}`,pd.length===0,`capturas idénticas píxel a píxel en ${Object.keys(a.png).length} vistas`+(pd.length?' · difieren: '+pd.join(','):''));
   ok(`GI-${name}-${w}`,a.act.lab===40&&a.prac.length===24&&a.act.mode===8&&a.clickErr.length===0&&c.clickErr.length===0&&JSON.stringify(a.act)===JSON.stringify(c.act)&&JSON.stringify(a.labo)===JSON.stringify(c.labo)&&JSON.stringify(a.prac)===JSON.stringify(c.prac),`interacción idéntica: laboratorio ${a.act.lab}/40 pulsaciones; práctica ${a.act.mode} modos, ${a.prac.length} pasos (escritas ${a.act.fill}, opciones ${a.act.opt}, comprobar ${a.act.check}, siguiente ${a.act.next}); fallos de interacción ${a.clickErr.length+c.clickErr.length}`+(a.clickErr.length+c.clickErr.length?' · '+[...a.clickErr,...c.clickErr].slice(0,3).join(' | '):'')+firstDiff(a,c));
-  ok(`GS-${name}-${w}`,a.state===c.state&&a.backup===c.backup,'estado resultante y respaldo exportado idénticos (data, checksum, resumen)');
+  ok(`GS-${name}-${w}`,a.state===c.state&&a.backup===c.backup&&c.lost===0,'estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)');
   ok(`GE-${name}-${w}`,a.errs.length===0&&c.errs.length===0,'sin errores de consola '+[...a.errs,...c.errs].join('|'))}
 R.push('INFO reintentos de captura por ruido: '+retries);
 await b.close();

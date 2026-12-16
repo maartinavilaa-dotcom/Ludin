@@ -2,12 +2,13 @@
 // construido con ids reales de la app y exportado con el botón real «Descargar copia (.json)».
 // Determinista: sin Math.random ni Date.now en los datos (fechas fijas ficticias).
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
-const APP='file://'+path.resolve(__dirname,'..','index.html');
+// D5: MF_FILE=<html> elige la app (la 1.1.2 congelada regenera su ejemplo de formato 1; la actual migra el mismo estado y exporta el formato 2)
+const FILE=process.env.MF_FILE||path.resolve(__dirname,'..','index.html'),APP='file://'+FILE;
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({acceptDownloads:true,timezoneId:'America/Toronto',locale:'es-MX'});const p=await ctx.newPage();
 await p.goto(APP);
-const ver=(fs.readFileSync(path.resolve(__dirname,'..','index.html'),'utf8').match(/APP_VERSION=["']([\d.]+)["']/)||[])[1];
+const ver=(fs.readFileSync(FILE,'utf8').match(/APP_VERSION=["']([\d.]+)["']/)||[])[1];
 const OUT=path.resolve(__dirname,'..','samples','backup-sample-anon-v'+ver+'.json');
-const ids=await p.evaluate(()=>{const M=window.__mf;return {topics:M.TOPICS.map(t=>t.id),verbs:Object.keys(M.V),cards:M.deck().map(c=>c.id)}});
+const ids=await p.evaluate(()=>{const M=window.__mf;return {topics:M.TOPICS.map(t=>t.id),verbs:Object.keys(M.V),cards:M.deck().map(c=>M.legacyOf?M.legacyOf(c.id):c.id)}});   // ids de la 1.1.2: el estado sintético es un v1
 const D=(day,h,m)=>Date.UTC(2026,10,day,h,m);              // noviembre 2026, fechas ficticias
 const st={status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n:0},hist:[],cards:{},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'pouvoir',tense:'cond',neg:true,q:false,qt:'ec',ci:1}},savedAt:0};
 const sts=['dom','est','est','apr','apr','apr','pen'];ids.topics.slice(0,14).forEach((t,i)=>st.status[t]=sts[i%sts.length]);

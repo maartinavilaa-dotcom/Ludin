@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "description": "Casos de prueba de Mon Français. kind: technical | linguistic. status: pass (automatizado y en verde), documented_weakness (comportamiento real aceptado hasta F1; la prueba confirma que ocurre), known_bug (error; la suite lo reproduce o está pendiente), manual (requiere una persona o un dispositivo). Los casos lingüísticos los aporta o revisa ChatGPT; cada error que encuentre se añade aquí como regresión.",
   "suites": {
     "phase0-backup-export": {
@@ -23,13 +23,13 @@
     },
     "verify-backup": {
       "file": "tests/verify_backup.py",
-      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.1.2.json",
-      "expect": "sin FAIL, código 0"
+      "run": "python3 -I tests/verify_backup.py samples/backup-sample-anon-v1.2.0.json",
+      "expect": "sin FAIL, código 0 (formato 2 contra BACKUP_SCHEMA_V2.json; formatos 1 contra BACKUP_SCHEMA.json)"
     },
     "all": {
       "file": "tests/run-all.sh",
       "run": "tests/run-all.sh",
-      "expect": "RESULTADO GLOBAL: OK (incluye los 3 ejemplos y la regeneración byte a byte)"
+      "expect": "RESULTADO GLOBAL: OK (incluye los 4 ejemplos y la regeneración byte a byte de 1.1.2 congelada y 1.2.0)"
     },
     "b11-restore": {
       "file": "tests/b11-restore.test.js",
@@ -44,12 +44,12 @@
     "build-check": {
       "file": "build/build.mjs",
       "run": "npm ci && node build/build.mjs --check",
-      "expect": "6/6 PASS (BD-01…BD-06); BD-06 incluye js/core/quarantine.js"
+      "expect": "6/6 PASS (BD-01…BD-06): BD-03 gzip ≤ 256000 B bloqueante y código +8 % orientativo; BD-06 lista declarada 1.2.0-d"
     },
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
-      "expect": "22/22 PASS (G0 ×2 + GV/GP/GI/GS/GE × ejemplo/vacío × 390/1280); GI: 40/40 pulsaciones, 8 modos, 24 pasos, 0 fallos de interacción"
+      "expect": "26/26 PASS (la 1.1.2 congelada frente a la actual; GS compara el formato 1 con «Exportar para 1.1.2»)"
     },
     "ai01-persistence": {
       "file": "tests/ai01-persistence.test.js",
@@ -70,6 +70,16 @@
       "file": "tests/d3-quarantine.test.js",
       "run": "node tests/d3-quarantine.test.js",
       "expect": "68/68 PASS"
+    },
+    "d45-catalog-migration": {
+      "file": "tests/d45-catalog-migration.test.js",
+      "run": "node tests/d45-catalog-migration.test.js",
+      "expect": "72/72 PASS (C-01…C-12 catálogo/ids/alias; M-01…M-05 migración por 9 casos de corpus; I-01…I-10 interrupciones y fallos; X-01/X-02 reversión a la 1.1.2 congelada; A-01…A-05 cuenta; B-01…B-05 respaldos)"
+    },
+    "perf-budget": {
+      "file": "tests/perf-budget.test.js",
+      "run": "node tests/perf-budget.test.js",
+      "expect": "3/3 PASS: mediana de 5 cargas con CPU ×4 ≤ 1000 ms (sin progreso, con progreso v2, primera apertura con migración)"
     }
   },
   "cases": [
@@ -2176,6 +2186,545 @@
       "suite": "manual",
       "status": "pass",
       "then": "visor emulado (no real): cuarentena en la cuenta con lecturas del servidor, listado tras cerrar sin copia local, descarga exacta y recuperación con copia previa; sin errores (scratch d3_viewer.js, incluido en la evidencia)"
+    },
+    {
+      "id": "C-01",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "las 327 cartas actuales tienen id permanente canónico y único"
+    },
+    {
+      "id": "C-02",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "catálogo central en niveles: {\"tema\":27,\"lexema\":15,\"elemento\":255,\"tarjeta\":327}; campos priority/tags/qc/freq preparados; sin estados dentro del catálogo (declarado ≠ dominio)"
+    },
+    {
+      "id": "C-03",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "ids.lock.json: ningún id publicado desaparece y ningún id nuevo queda sin registrar (624 ids)"
+    },
+    {
+      "id": "C-04",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "ningún id cambia de nivel respecto a ids.lock.json"
+    },
+    {
+      "id": "C-05",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "cada carta conserva el texto registrado para su id (un cambio de texto exige actualizar el catálogo y el lock a la vez)"
+    },
+    {
+      "id": "C-06",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "'falloir' tiene id propio; 'faut' es alias permanente de lexema (no de carta)"
+    },
+    {
+      "id": "C-07",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "las 327 cartas de la 1.1.2 congelada se resuelven a su id permanente (= ids.lock.json)"
+    },
+    {
+      "id": "C-08",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "ida y vuelta exacta: id de la 1.1.2 → canónico → el mismo id de la 1.1.2"
+    },
+    {
+      "id": "C-09",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "cada alias apunta a la carta con el MISMO contenido que tenía en la 1.1.2"
+    },
+    {
+      "id": "C-10",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "tabla de alias real: sin colisiones, cadenas, ciclos ni destinos inexistentes"
+    },
+    {
+      "id": "C-11",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "el verificador detecta cadenas, ciclos, colisiones y destinos inexistentes en tablas sintéticas {\"chain\":true,\"cycle\":true,\"coll\":true,\"dang\":true}"
+    },
+    {
+      "id": "C-12",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "no se deduplica por texto: «il faut» de t16 y de t17 siguen siendo elementos distintos; ningún tema repite un id"
+    },
+    {
+      "id": "M-01 ejemplo 1.1.2",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 ejemplo 1.1.2",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 ejemplo 1.1.2",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 ejemplo 1.1.1",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 ejemplo 1.1.1",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 ejemplo 1.1.1",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 ejemplo 1.1.0",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 ejemplo 1.1.0",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 ejemplo 1.1.0",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 vacío",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 vacío",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 vacío",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 máximo (todas las cartas de la 1.1.2, 150 entradas)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 máximo (todas las cartas de la 1.1.2, 150 entradas)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 máximo (todas las cartas de la 1.1.2, 150 entradas)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 faut en el laboratorio",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 faut en el laboratorio",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 faut en el laboratorio",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 estilo 1.0.0 (sin stats.conf)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 estilo 1.0.0 (sin stats.conf)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 estilo 1.0.0 (sin stats.conf)",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-01 carta sin alias y campo desconocido",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado"
+    },
+    {
+      "id": "M-02 carta sin alias y campo desconocido",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente"
+    },
+    {
+      "id": "M-03 carta sin alias y campo desconocido",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada"
+    },
+    {
+      "id": "M-04",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "migración determinista: dos dispositivos y la función de Node dan el mismo v2, byte a byte"
+    },
+    {
+      "id": "M-05",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "validación estricta del formato 2: rechaza ids de carta de la 1.1.2, «faut», campos desconocidos, sin meta y schemaVersion ≠ 2 {\"ok\":0,\"leg\":1,\"faut\":1,\"unk\":1,\"nometa\":1,\"m3\":1,\"v1asv1\":0}"
+    },
+    {
+      "id": "I-01 vistas",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "interrupción en la fase «vistas»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia no, diario no, v2 no"
+    },
+    {
+      "id": "I-02 vistas",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos"
+    },
+    {
+      "id": "I-01 copia",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "interrupción en la fase «copia»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia no, diario no, v2 no"
+    },
+    {
+      "id": "I-02 copia",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos"
+    },
+    {
+      "id": "I-01 diario",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "interrupción en la fase «diario»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia sí, diario no, v2 no"
+    },
+    {
+      "id": "I-02 diario",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos"
+    },
+    {
+      "id": "I-01 escrito",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "interrupción en la fase «escrito»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia sí, diario sí, v2 parcial"
+    },
+    {
+      "id": "I-02 escrito",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al reabrir: lo parcial se aparta y se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos"
+    },
+    {
+      "id": "I-03",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "si la migración falla al abrir y después se puede escribir, la primera escritura completa la migración (copia, diario) con lo practicado"
+    },
+    {
+      "id": "I-04",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "fallo al escribir v2 (almacenamiento lleno): no se escribe v2 (ni al practicar), v1 intacto y aviso visible"
+    },
+    {
+      "id": "I-04b",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "cuando el almacenamiento vuelve: se completa la migración con todo lo practicado"
+    },
+    {
+      "id": "I-05",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "fallo al guardar la copia permanente: no se escribe v2 (ni al practicar), v1 intacto y aviso visible"
+    },
+    {
+      "id": "I-05b",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "cuando el almacenamiento vuelve: se completa la migración con todo lo practicado"
+    },
+    {
+      "id": "I-06",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "fallo al abrir el diario: no se escribe v2 (ni al practicar), v1 intacto y aviso visible"
+    },
+    {
+      "id": "I-06b",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "cuando el almacenamiento vuelve: se completa la migración con todo lo practicado"
+    },
+    {
+      "id": "I-07 diario",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "sin v2 (interrupción antes de escribir): se migra de nuevo desde v1"
+    },
+    {
+      "id": "I-08",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "con v2 completo (sin diario) manda v2: el v1 de la 1.1.2 no vuelve a migrarse ni a pisarlo"
+    },
+    {
+      "id": "I-09",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "v1 dañado: original intacto y en cuarentena; reparación propuesta sin guardar nada"
+    },
+    {
+      "id": "I-10",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al aplicar: se guarda la reparación ya migrada (formato 2); el v1 original sigue intacto"
+    },
+    {
+      "id": "X-01",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "«Exportar para 1.1.2»: formato 1 válido (verificador Python), con el progreso nuevo en los ids de la 1.1.2 (2 carta(s) nueva(s) o cambiada(s), 5 respuestas nuevas, estado t01, laboratorio falloir)"
+    },
+    {
+      "id": "X-02",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "la 1.1.2 congelada restaura ese archivo: el progreso nuevo aparece en los mismos ids de la 1.1.2 y no se pierde nada anterior"
+    },
+    {
+      "id": "A-01",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "visor sin localStorage y cuenta con solo el documento de la 1.1.2: se lee, se migra en memoria y NO se escribe"
+    },
+    {
+      "id": "A-02",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al practicar se escribe solo progress-v2; el documento de la 1.1.2 queda intacto, byte a byte"
+    },
+    {
+      "id": "A-03",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "al reabrir manda progress-v2 (más nuevo), no el documento de la 1.1.2"
+    },
+    {
+      "id": "A-04",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "documento de la 1.1.2 dañado: queda en cuarentena en la cuenta (original exacto) y nunca se sobrescribe"
+    },
+    {
+      "id": "A-05",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (misma versión): sin divergencias ni escrituras"
+    },
+    {
+      "id": "B-01",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "se importan respaldos de formato 1 (migrados) y 2, también como texto copiado"
+    },
+    {
+      "id": "B-02",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "se rechazan versiones futuras (formato 3) y un formato 2 con ids de la 1.1.2"
+    },
+    {
+      "id": "B-03",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "verificador Python v2: acepta el respaldo de formato 2 (esquema V2) y rechaza ids de la 1.1.2 y «faut»"
+    },
+    {
+      "id": "B-04",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "las copias automáticas de la 1.1.2 se listan y se restauran (migradas, con copia previa v2) sin modificarlas"
+    },
+    {
+      "id": "PF sin progreso",
+      "kind": "technical",
+      "suite": "perf-budget",
+      "status": "pass",
+      "then": "mediana de 5 cargas con CPU ×4: primer pintado 128 ms, app lista 158 ms (límite 1000 ms) · todas: 163, 158, 152, 159, 158 ms"
+    },
+    {
+      "id": "PF con progreso (formato 2, 150 entradas de historial)",
+      "kind": "technical",
+      "suite": "perf-budget",
+      "status": "pass",
+      "then": "mediana de 5 cargas con CPU ×4: primer pintado 136 ms, app lista 166 ms (límite 1000 ms) · todas: 171, 166, 165, 169, 164 ms"
+    },
+    {
+      "id": "PF primera apertura tras la 1.1.2 (migración completa a v2)",
+      "kind": "technical",
+      "suite": "perf-budget",
+      "status": "pass",
+      "then": "mediana de 5 cargas con CPU ×4: primer pintado 208 ms, app lista 251 ms (límite 1000 ms) · todas: 244, 253, 251, 251, 242 ms"
+    },
+    {
+      "id": "D45-VISOR",
+      "kind": "technical",
+      "suite": "manual",
+      "status": "known",
+      "then": "visor real (iPhone y escritorio) con la migración v2: no probado; forma parte de AI-01b real, requisito previo a publicar en el principal"
+    },
+    {
+      "id": "KB-LAB-VERB",
+      "kind": "technical",
+      "status": "pass",
+      "suite": "d45-catalog-migration",
+      "then": "defecto latente de la 1.1.2 (verbo modal guardado como verbo del laboratorio hacía fallar el dibujo): en 1.2.0-d labIn lo sustituye solo en ejecución; la migración se completa y el dato guardado no cambia (M-01/M-02 «laboratorio con verbo no elegible»)"
+    },
+    {
+      "id": "B-05",
+      "kind": "technical",
+      "suite": "d45-catalog-migration",
+      "status": "pass",
+      "then": "la 1.1.2 congelada rechaza un respaldo de formato 2 sin tocar nada (para volver a ella se usa «Exportar para 1.1.2»)"
     }
   ]
 }

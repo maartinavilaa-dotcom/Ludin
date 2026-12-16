@@ -1,45 +1,46 @@
-# Mon Français · resultados (F0 + F1·D1–D3) (app 1.1.2)
-commit: 9bb8d72
-index.html sha256: 41d37213c1f0c8fc…
+# Mon Français · resultados (F0 + F1·D1–D5) (app 1.2.0)
+commit: e68aeda (index.html con cambios sin confirmar)
+index.html sha256: d9da66c77d405074…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
-== build --check (D1–D3: linaje exacto de la 1.1.2, determinismo, tamaño, index.html = dist, cambios declarados)
+== build --check (linaje exacto de la 1.1.2, determinismo, presupuesto de tamaño, index.html = dist, sin recursos externos nuevos, cambios declarados)
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 41d37213c1f0c8fc…)
-PASS BD-03 tamaño 235558 B = 114.9 % de la 1.1.2 (límite 115 %)
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 d9da66c77d405074…)
+PASS BD-03 presupuesto: 258407 B (gzip -9 87486 B ≤ 256000 B); código 159778 B, +5.0 % sobre d788c7d (152220 B; orientativo +8 %); datos 98629 B sin límite
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
-PASS BD-06 cambios respecto a D1 solo en los archivos declarados (manifest.json, styles/app.css, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
+PASS BD-06 cambios respecto a d788c7d (manifest.json, js/core/backup.js, js/data/catalog-ids.js, js/data/catalog.js, js/core/migrate.js, js/core/quarantine.js, js/core/state.js, js/core/persist.js, js/ui/lab.js, js/ui/practice.js, js/ui/progress.js, js/ui/nav.js, js/core/remote.js)
 
 6/6 PASS
 
 == d1-golden
 PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
-PASS GD-ejemplo-390 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS GD-ejemplo-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 DOM idéntico en 32 vistas (ejemplo, 390px)
 PASS GP-ejemplo-390 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-ejemplo-390 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 13, opciones 3, comprobar 21, siguiente 13); fallos de interacción 0
-PASS GS-ejemplo-390 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GS-ejemplo-390 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-ejemplo-390 sin errores de consola 
-PASS GD-ejemplo-1280 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
+PASS GD-ejemplo-1280 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-1280 DOM idéntico en 32 vistas (ejemplo, 1280px)
 PASS GP-ejemplo-1280 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-ejemplo-1280 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 13, opciones 3, comprobar 21, siguiente 13); fallos de interacción 0
-PASS GS-ejemplo-1280 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GS-ejemplo-1280 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-ejemplo-1280 sin errores de consola 
-PASS GD-vacio-390 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
+PASS GD-vacio-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-vacio-390 DOM idéntico en 32 vistas (vacio, 390px)
 PASS GP-vacio-390 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-vacio-390 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 12, opciones 3, comprobar 21, siguiente 12); fallos de interacción 0
-PASS GS-vacio-390 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GS-vacio-390 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-vacio-390 sin errores de consola 
-PASS GD-vacio-1280 diferencia intencionada documentada: id="bknote" en 1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); con él retirado el DOM debe ser idéntico (GV)
+PASS GD-vacio-1280 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-vacio-1280 DOM idéntico en 32 vistas (vacio, 1280px)
 PASS GP-vacio-1280 capturas idénticas píxel a píxel en 6 vistas
 PASS GI-vacio-1280 interacción idéntica: laboratorio 40/40 pulsaciones; práctica 8 modos, 24 pasos (escritas 12, opciones 3, comprobar 21, siguiente 12); fallos de interacción 0
-PASS GS-vacio-1280 estado resultante y respaldo exportado idénticos (data, checksum, resumen)
+PASS GS-vacio-1280 estado resultante (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 (data, checksum, resumen; 0 cartas sin equivalente)
 PASS GE-vacio-1280 sin errores de consola 
+INFO reintentos de captura por ruido: 3
 26/26 PASS
 
 == d2-persistence
@@ -70,7 +71,7 @@ PASS P-14b cerrada sin conexión: la marca de pendiente queda guardada
 PASS P-14c al reabrir, los cambios pendientes se envían y confirman (2 ejercicios en la cuenta)
 PASS P-15 se aplica la versión de la cuenta (9) y los cambios locales sin sincronizar (4) quedan en una copia automática válida
 PASS P-16 cuenta al día: confirmado por lectura, sin escrituras
-PASS P-17 estado v1 y respaldo con los mismos campos que la 1.1.2; la marca de sincronización queda fuera
+PASS P-17 D5: estado v2 (campos de la 1.1.2 + meta) y respaldo formato 2 con la misma cabecera; la marca de sincronización queda fuera
 PASS P-18 save() devuelve true si la escritura quedó verificada y false si falló (true/false)
 PASS P-19 contenido distinto con igual savedAt al releer: no se confirma (4 intentos, estado failed)
 PASS P-20 mismo contenido con otro orden de claves: confirmado una sola vez; la marca guarda la huella del contenido
@@ -186,6 +187,87 @@ PASS Q-24c copia dañada de la cuenta con colisión: no se pone en cuarentena en
 PASS Q-24d copia de una versión sustituida con colisión: no hay copia duradera, no se sustituye la cuenta y nada se sobrescribe
 68/68 PASS
 
+== d45-catalog-migration
+PASS C-01 las 327 cartas actuales tienen id permanente canónico y único
+PASS C-02 catálogo central en niveles: {"tema":27,"lexema":15,"elemento":255,"tarjeta":327}; campos priority/tags/qc/freq preparados; sin estados dentro del catálogo (declarado ≠ dominio)
+PASS C-03 ids.lock.json: ningún id publicado desaparece y ningún id nuevo queda sin registrar (624 ids)
+PASS C-04 ningún id cambia de nivel respecto a ids.lock.json
+PASS C-05 cada carta conserva el texto registrado para su id (un cambio de texto exige actualizar el catálogo y el lock a la vez)
+PASS C-06 'falloir' tiene id propio; 'faut' es alias permanente de lexema (no de carta)
+PASS C-07 las 327 cartas de la 1.1.2 congelada se resuelven a su id permanente (= ids.lock.json)
+PASS C-08 ida y vuelta exacta: id de la 1.1.2 → canónico → el mismo id de la 1.1.2
+PASS C-09 cada alias apunta a la carta con el MISMO contenido que tenía en la 1.1.2
+PASS C-10 tabla de alias real: sin colisiones, cadenas, ciclos ni destinos inexistentes
+PASS C-11 el verificador detecta cadenas, ciclos, colisiones y destinos inexistentes en tablas sintéticas {"chain":true,"cycle":true,"coll":true,"dang":true}
+PASS C-12 no se deduplica por texto: «il faut» de t16 y de t17 siguen siendo elementos distintos; ningún tema repite un id
+INFO candidatos a revisión manual (mismo texto en temas distintos; no se fusionan): voc:t16:il-faut / voc:t17:il-faut · rule:t02:je-suis-faim / rule:t21:je-suis-faim · rule:t11:je-ne-peux-parler-pas / rule:t12:je-ne-peux-parler-pas
+PASS M-01 ejemplo 1.1.2 migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 ejemplo 1.1.2 vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 ejemplo 1.1.2 idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 ejemplo 1.1.1 migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 ejemplo 1.1.1 vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 ejemplo 1.1.1 idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 ejemplo 1.1.0 migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 ejemplo 1.1.0 vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 ejemplo 1.1.0 idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 vacío migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 vacío vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 vacío idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 máximo (todas las cartas de la 1.1.2, 150 entradas) migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 máximo (todas las cartas de la 1.1.2, 150 entradas) vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 máximo (todas las cartas de la 1.1.2, 150 entradas) idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 faut en el laboratorio migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 faut en el laboratorio vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 faut en el laboratorio idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo) migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo) vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 laboratorio con verbo no elegible (devoir; la 1.1.2 no podía dibujarlo) idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 estilo 1.0.0 (sin stats.conf) migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 estilo 1.0.0 (sin stats.conf) vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 estilo 1.0.0 (sin stats.conf) idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-01 carta sin alias y campo desconocido migración campo por campo sin pérdida; v1 intacto, copia permanente idéntica, v2 escrito y verificado, diario cerrado
+PASS M-02 carta sin alias y campo desconocido vuelta a v1 (toV1) idéntica al original, campo a campo y en el mismo orden; 0 cartas sin equivalente
+PASS M-03 carta sin alias y campo desconocido idempotente: reabrir no vuelve a migrar ni cambia nada; migrar lo ya migrado no cambia nada
+PASS M-04 migración determinista: dos dispositivos y la función de Node dan el mismo v2, byte a byte
+PASS M-05 validación estricta del formato 2: rechaza ids de carta de la 1.1.2, «faut», campos desconocidos, sin meta y schemaVersion ≠ 2 {"ok":0,"leg":1,"faut":1,"unk":1,"nometa":1,"m3":1,"v1asv1":0}
+PASS I-01 vistas interrupción en la fase «vistas»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia no, diario no, v2 no
+PASS I-02 vistas al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos
+PASS I-01 copia interrupción en la fase «copia»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia no, diario no, v2 no
+PASS I-02 copia al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos
+PASS I-01 diario interrupción en la fase «diario»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia sí, diario no, v2 no
+PASS I-02 diario al reabrir: se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos
+PASS I-01 escrito interrupción en la fase «escrito»: v1 intacto; se avisa (sin «guardado»); la app sigue con el progreso migrado en memoria; en disco: copia sí, diario sí, v2 parcial
+PASS I-02 escrito al reabrir: lo parcial se aparta y se repite desde v1 → v2 correcto y verificado, diario cerrado, v1 y su copia intactos
+PASS I-03 si la migración falla al abrir y después se puede escribir, la primera escritura completa la migración (copia, diario) con lo practicado
+PASS I-04 fallo al escribir v2 (almacenamiento lleno): no se escribe v2 (ni al practicar), v1 intacto y aviso visible
+PASS I-04b cuando el almacenamiento vuelve: se completa la migración con todo lo practicado
+PASS I-05 fallo al guardar la copia permanente: no se escribe v2 (ni al practicar), v1 intacto y aviso visible
+PASS I-05b cuando el almacenamiento vuelve: se completa la migración con todo lo practicado
+PASS I-06 fallo al abrir el diario: no se escribe v2 (ni al practicar), v1 intacto y aviso visible
+PASS I-06b cuando el almacenamiento vuelve: se completa la migración con todo lo practicado
+PASS I-07 diario sin v2 (interrupción antes de escribir): se migra de nuevo desde v1
+PASS I-08 con v2 completo (sin diario) manda v2: el v1 de la 1.1.2 no vuelve a migrarse ni a pisarlo
+PASS I-09 v1 dañado: original intacto y en cuarentena; reparación propuesta sin guardar nada
+PASS I-10 al aplicar: se guarda la reparación ya migrada (formato 2); el v1 original sigue intacto
+PASS X-01 «Exportar para 1.1.2»: formato 1 válido (verificador Python), con el progreso nuevo en los ids de la 1.1.2 (2 carta(s) nueva(s) o cambiada(s), 5 respuestas nuevas, estado t01, laboratorio falloir)
+PASS X-02 la 1.1.2 congelada restaura ese archivo: el progreso nuevo aparece en los mismos ids de la 1.1.2 y no se pierde nada anterior
+PASS A-01 visor sin localStorage y cuenta con solo el documento de la 1.1.2: se lee, se migra en memoria y NO se escribe
+PASS A-02 al practicar se escribe solo progress-v2; el documento de la 1.1.2 queda intacto, byte a byte
+PASS A-03 al reabrir manda progress-v2 (más nuevo), no el documento de la 1.1.2
+PASS A-04 documento de la 1.1.2 dañado: queda en cuarentena en la cuenta (original exacto) y nunca se sobrescribe
+PASS A-05 lo confirmado en la cuenta para el v1 sigue confirmado tras migrar (misma versión): sin divergencias ni escrituras
+PASS B-01 se importan respaldos de formato 1 (migrados) y 2, también como texto copiado
+PASS B-02 se rechazan versiones futuras (formato 3) y un formato 2 con ids de la 1.1.2
+PASS B-03 verificador Python v2: acepta el respaldo de formato 2 (esquema V2) y rechaza ids de la 1.1.2 y «faut»
+PASS B-04 las copias automáticas de la 1.1.2 se listan y se restauran (migradas, con copia previa v2) sin modificarlas
+71/71 PASS
+
+== perf-budget
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 128 ms, app lista 158 ms (límite 1000 ms) · todas: 163, 158, 152, 159, 158 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 136 ms, app lista 166 ms (límite 1000 ms) · todas: 171, 166, 165, 169, 164 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 208 ms, app lista 251 ms (límite 1000 ms) · todas: 244, 253, 251, 251, 242 ms
+3/3 PASS
+
 == ai01-persistence
 PASS AP-A-1.1.2 localStorage persistente: 6 ejercicios → tras reabrir 6
 PASS AP-B-1.1.2 visor sin localStorage persistente y sin capacidades: 6 → 0 (reproduce el síntoma del iPhone)
@@ -207,7 +289,7 @@ PASS RB-01-D1 reabrir con localStorage vacío recupera el documento del servidor
 PASS RB-02-D1 aviso de sincronización visible («Progreso sincronizado con tu cuenta.»)
 PASS RB-03-D1 la vista Progreso muestra el recuento recuperado
 PASS RB-04-D1 practicar, cerrar y reabrir de nuevo: 6 → 6
-PASS RB-05-D1 la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo
+PASS RB-05-D1 D5: lee el documento v1 real (sin tocarlo, byte a byte) y escribe solo su documento data/users/<id>/progress-v2, con el recuento nuevo
 10/10 PASS
 
 == b11-restore
@@ -226,7 +308,7 @@ PASS AT-03 la lectura de verificación no coincide: progreso intacto en almacena
 PASS AT-03b la lectura de verificación no coincide: la copia previa existe y contiene el progreso anterior
 PASS AT-03c la lectura de verificación no coincide: tras recargar sigue el progreso original
 PASS AT-04 si no se puede guardar la copia previa, no se restaura nada
-PASS UN-01 restauración válida: el estado es el del archivo (salvo savedAt)
+PASS UN-01 restauración válida: el estado es el del archivo, migrado al formato 2 (salvo savedAt)
 PASS UN-02 la copia previa es un respaldo válido (checksum incluido) idéntico al progreso anterior
 PASS UN-03 aparece «Deshacer la última restauración»
 PASS UN-04 deshacer recupera el progreso anterior
@@ -294,7 +376,7 @@ PASS RY-02 si el reinicio falla, nunca se sube un estado reiniciado
 
 == phase0-backup-export
 PASS nombre de archivo mon-francais-respaldo-2026-12-16.json
-PASS cabecera del respaldo
+PASS cabecera del respaldo (formato 2)
 PASS data idéntico a localStorage
 PASS campo conservado: status
 PASS campo conservado: future
@@ -303,8 +385,9 @@ PASS campo conservado: hist
 PASS campo conservado: cards
 PASS campo conservado: prefs
 PASS campo conservado: savedAt
-PASS checksum fnv1a32:f74d980f
-PASS resumen {"topicStatuses":3,"futureStatuses":1,"exercises":17,"correct":8,"history":1,"cards":1,"savedAt":1765000000000}
+PASS campo conservado: meta
+PASS checksum fnv1a32:1157ee35
+PASS resumen {"topicStatuses":3,"futureStatuses":1,"exercises":17,"correct":8,"history":1,"cards":0,"savedAt":1765000000000}; la carta sin alias (c-parlerpresils, no existe en la 1.1.2) se conserva en meta.extra.cards
 PASS reinicio borra estadísticas y conserva estados
 PASS restaurar desde archivo exportado
 PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
@@ -314,7 +397,7 @@ PASS sin errores de consola
 PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-16.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
-21/21 PASS
+22/22 PASS
 
 == phase0-compat
 PASS CK-01 vector "": app fnv1a32:811c9dc5 / python fnv1a32:811c9dc5
@@ -328,11 +411,11 @@ PASS CK-01 vector "{\"stats\":{\"ok\":0,\"n\":0}}": app fnv1a32:015ebb3a / pytho
 PASS CK-02 vectores ASCII = FNV-1a 32 estándar ("", "a", "foobar")
 PASS CK-03 checksum del ejemplo recalculado en la app: fnv1a32:e746deb4
 PASS SM-01 verificador independiente: sin FAIL
-PASS SM-02 el ejemplo se restaura en 1.1.0 y queda idéntico (salvo savedAt)
+PASS SM-02 el ejemplo se restaura y queda idéntico, migrado al formato 2 (salvo savedAt)
 PASS SM-03 con el ejemplo cargado: 6 rutas y 50 ejercicios sin errores 
 PASS SM-04 Progreso muestra el historial del ejemplo
-PASS RT-01 re-exportar el ejemplo da data y checksum idénticos
-PASS RT-02 summary idéntico
+PASS RT-01 re-exportar el ejemplo (migrado) da exactamente su formato 2
+PASS RT-02 D5 «Exportar para 1.1.2»: data, checksum y summary idénticos al original (formato 1, verificador Python sin FAIL)
 PASS VR-01 rechazado sin cambios: JSON inválido
 PASS VR-02 rechazado sin cambios: checksum que no coincide
 PASS VR-03 rechazado sin cambios: data modificada con el checksum original
@@ -343,12 +426,12 @@ PASS VR-07 rechazado sin cambios: respaldo sin checksum (1.1.0 lo aceptaba)
 PASS VR-08 rechazado sin cambios: schemaVersion 2 (1.1.0 lo aceptaba)
 PASS VR-09 rechazado sin cambios: tipos incorrectos dentro de data (1.1.0 lo aceptaba)
 PASS B11-01 «Restaurar» con {"stats":{}}: rechazado, progreso intacto y la app funciona tras recargar
-PASS BC-01 1.1.0 restaura el formato antiguo (estado sin cabecera)
+PASS BC-01 la app restaura el formato antiguo (estado sin cabecera) y lo migra
 PASS BC-02 1.0.0 RECHAZA el archivo 1.1.0 completo (no conoce la cabecera)
 PASS BC-03 1.0.0 restaura el campo data del archivo 1.1.0
 PASS BC-04 1.0.0 no tiene el botón de descarga (control)
-PASS BC-05 1.1.0 abre sin cambios el estado guardado por 1.0.0 (misma clave y forma)
-PASS BC-06 y lo exporta byte a byte
+PASS BC-05 D5: la app abre el estado guardado por 1.0.0, lo migra a v2 y deja el v1 intacto (más su copia permanente)
+PASS BC-06 y «Exportar para 1.1.2» lo devuelve byte a byte
 PASS BC-07 1.0.0 abre el estado de 1.1.0 (la 1.1.0 no cambió la forma del estado)
 PASS BC-08 1.1.0 restaura un archivo 1.1.1 (mismo formato 1)
 PASS BC-09 1.1.1 restaura un archivo 1.1.0
@@ -382,9 +465,29 @@ errors []
 bad 0 []
 undef 0 []
 
+== verify_backup.py · samples/backup-sample-anon-v1.2.0.json
+PASS JSON válido
+PASS format = mon-francais-backup
+INFO formato 2
+PASS schemaVersion = 2 (esperado 2)
+PASS storageKey = 'monfrancais-v2' (esperado 'monfrancais-v2')
+PASS dataVersion = 2 (esperado 2)
+PASS app = 'Mon Français' (esperado 'Mon Français')
+PASS data solo contiene enteros (serialización idéntica a JavaScript)
+PASS checksum recalculado fnv1a32:dc63a10f / declarado fnv1a32:dc63a10f
+PASS summary coincide con data
+PASS data.stats existe (regla de la app al restaurar)
+PASS coherencia semántica
+PASS meta del estado v2 (schemaVersion 2, migrations, extra opcional)
+PASS sin campos desconocidos en el estado v2
+PASS ids de carta canónicos
+PASS prefs.lab.modal usa el lexema canónico (falloir, no el alias faut)
+PASS válido contra BACKUP_SCHEMA_V2.json
+
 == verify_backup.py · samples/backup-sample-anon-v1.1.2.json
 PASS JSON válido
 PASS format = mon-francais-backup
+INFO formato 1
 PASS schemaVersion = 1 (esperado 1)
 PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
 PASS dataVersion = 1 (esperado 1)
@@ -399,6 +502,7 @@ PASS válido contra BACKUP_SCHEMA.json
 == verify_backup.py · samples/backup-sample-anon-v1.1.1.json
 PASS JSON válido
 PASS format = mon-francais-backup
+INFO formato 1
 PASS schemaVersion = 1 (esperado 1)
 PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
 PASS dataVersion = 1 (esperado 1)
@@ -413,6 +517,7 @@ PASS válido contra BACKUP_SCHEMA.json
 == verify_backup.py · samples/backup-sample-anon-v1.1.0.json
 PASS JSON válido
 PASS format = mon-francais-backup
+INFO formato 1
 PASS schemaVersion = 1 (esperado 1)
 PASS storageKey = 'monfrancais-v1' (esperado 'monfrancais-v1')
 PASS dataVersion = 1 (esperado 1)
@@ -424,7 +529,8 @@ PASS data.stats existe (regla de la app al restaurar)
 PASS coherencia semántica
 PASS válido contra BACKUP_SCHEMA.json
 
-== regeneración del ejemplo (debe ser idéntica byte a byte)
-PASS regeneración idéntica
+== regeneración de los ejemplos (deben ser idénticos byte a byte)
+PASS regeneración idéntica v1.1.2 (app 1.1.2 congelada, formato 1)
+PASS regeneración idéntica v1.2.0 (app actual, formato 2)
 
 RESULTADO GLOBAL: OK

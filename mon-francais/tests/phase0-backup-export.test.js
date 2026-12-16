@@ -1,5 +1,6 @@
 const __path=require('path');const __APP='file://'+__path.resolve(__dirname,'..','index.html');const __OUT=require('os').tmpdir();
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('playwright');const fs=require('fs');const {toV2}=require('./lib-v2');
+// D5: el progreso se siembra como lo dejó la 1.1.2 (clave v1); la app lo migra a v2 al abrir y exporta en formato 2
 const URL=__APP+'';
 const seed={status:{t01:'est',t02:'apr',t08:'dom'},future:{f1:'conf'},stats:{topics:{t01:{ok:4,n:8}},verbs:{parler:{ok:3,n:5}},tags:{'modal-de':3},conf:{'peux → pourrais':2},ok:8,n:17},hist:[{d:1765000000000,m:'conj',q:'Elles parlent anglais.',ok:true}],cards:{'c-parlerpresils':{b:2,d:1765100000000}},prefs:{slow:true,lab:{pron:'elles',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0}},savedAt:1765000000000};
 const R=[];const ok=(c,m)=>{R.push((c?'PASS ':'FAIL ')+m)};
@@ -12,28 +13,28 @@ const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#bkfile')]);
 const fn=dl.suggestedFilename();const path=__path.join(__OUT,'export.json');await dl.saveAs(path);
 const txt=fs.readFileSync(path,'utf8');const f=JSON.parse(txt);
 ok(/^mon-francais-respaldo-\d{4}-\d{2}-\d{2}\.json$/.test(fn),'nombre de archivo '+fn);
-ok(f.format==='mon-francais-backup'&&f.schemaVersion===1&&/^1\.1\.\d+$/.test(f.appVersion)&&f.storageKey==='monfrancais-v1','cabecera del respaldo');
-const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));
+ok(f.format==='mon-francais-backup'&&f.schemaVersion===2&&f.dataVersion===2&&f.appVersion==='1.2.0'&&f.storageKey==='monfrancais-v2','cabecera del respaldo (formato 2)');
+const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')));
 ok(JSON.stringify(f.data)===JSON.stringify(stored),'data idéntico a localStorage');
-const sd=JSON.parse(JSON.stringify(seed));for(const k of Object.keys(sd))ok(JSON.stringify(f.data[k])===JSON.stringify(sd[k])||k==='savedAt','campo conservado: '+k);
+const sd=toV2(seed);for(const k of Object.keys(sd))ok(JSON.stringify(f.data[k])===JSON.stringify(sd[k])||k==='savedAt','campo conservado: '+k);
 const h=await p.evaluate(d=>window.__mf.bkHash(JSON.stringify(d)),f.data);ok(h===f.checksum,'checksum '+f.checksum);
-ok(f.summary.topicStatuses===3&&f.summary.exercises===17&&f.summary.correct===8&&f.summary.history===1&&f.summary.cards===1,'resumen '+JSON.stringify(f.summary));
+ok(f.summary.topicStatuses===3&&f.summary.exercises===17&&f.summary.correct===8&&f.summary.history===1&&f.summary.cards===0&&JSON.stringify(f.data.meta.extra.cards)===JSON.stringify(seed.cards),'resumen '+JSON.stringify(f.summary)+'; la carta sin alias (c-parlerpresils, no existe en la 1.1.2) se conserva en meta.extra.cards');
 // restaurar: reiniciar y pegar archivo
 await p.click('#rsask');await p.click('#rsyes');if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
-let after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));ok(after.stats.n===0&&after.status.t08==='dom','reinicio borra estadísticas y conserva estados');
+let after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')));ok(after.stats.n===0&&after.status.t08==='dom','reinicio borra estadísticas y conserva estados');
 await p.fill('#bkin',txt);await p.click('#bkload');
-after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.savedAt;return c};
+after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')));const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.savedAt;return c};
 ok(JSON.stringify(strip(after))===JSON.stringify(strip(f.data)),'restaurar desde archivo exportado');
 // checksum alterado
 const bad=JSON.parse(txt);bad.data.stats.n=999;await p.evaluate(()=>{});await p.click('summary:has-text("Copia de seguridad")').catch(()=>{});
 if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
 await p.fill('#bkin',JSON.stringify(bad));await p.click('#bkload');
-const t=await p.textContent('#toast');after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));
+const t=await p.textContent('#toast');after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')));
 ok(after.stats.n===17&&/rechazada/.test(t),'archivo alterado rechazado ("'+t+'")');
 // formato antiguo (Copiar copia de seguridad) sigue funcionando
 if(!(await p.isVisible('#bkin')))await p.click('summary:has-text("Copia de seguridad")');
 const old=JSON.parse(JSON.stringify(seed));old.stats.n=5;await p.fill('#bkin',JSON.stringify(old));await p.click('#bkload');
-after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')));ok(after.stats.n===5,'restaurar formato antiguo (texto copiado)');
+after=await p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')));ok(after.stats.n===5,'restaurar formato antiguo (texto copiado)');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=390,'sin scroll horizontal a 390 px');
 await p.screenshot({path:__path.join(__OUT,'bk-mobile.png'),fullPage:false});
 ok(errs.length===0,'sin errores de consola '+errs.join('|'));

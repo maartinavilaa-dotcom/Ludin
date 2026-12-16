@@ -4,10 +4,12 @@
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),APP='file://'+path.join(ROOT,'index.html');
-const KEY='monfrancais-v1',P1='monfrancais-v1-prerestore',P2=P1+'-2',P3=P1+'-3';
+const {toV2}=require('./lib-v2');
+const KEY='monfrancais-v2',P1='monfrancais-v2-prerestore',   // D5: estado v2
+      P2=P1+'-2',P3=P1+'-3';
 const S=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.1.json'),'utf8'));
 const clone=o=>JSON.parse(JSON.stringify(o));
-const USER=clone(S.data);USER.status={t01:'dom',t02:'est',t13:'apr'};USER.future={f0:'est'};USER.savedAt=1795000000000;
+const USER=toV2(clone(S.data));USER.status={t01:'dom',t02:'est',t13:'apr'};USER.future={f0:'est'};USER.savedAt=1795000000000;
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
 const pyOK=txt=>{const f=path.join(os.tmpdir(),'mf-rs-'+Math.random().toString(36).slice(2)+'.json');fs.writeFileSync(f,txt);const r=cp.spawnSync('python3',['-I',path.join(__dirname,'verify_backup.py'),f],{encoding:'utf8'});fs.unlinkSync(f);return r.status===0};
 
@@ -100,7 +102,7 @@ const qRaw=p=>p.evaluate(()=>{for(let i=0;i<localStorage.length;i++){const k=loc
  const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok('RG-03',w<=390&&errs.length===0,'a 390 px no hay desplazamiento horizontal (ancho '+w+') ni errores');await ctx.close()}
 
 // RY · sincronización: solo se sube el estado reiniciado tras confirmar; si falla, no se sube nada
-const mock=`(()=>{window.__pushed=[];window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db'){const D={};return {doc:p=>({get:async()=>({exists:p in D,metadata:{fromCache:false,hasPendingWrites:false},data:()=>D[p]}),set:async v=>{D[p]=JSON.parse(JSON.stringify(v));if(p.endsWith('/progress'))window.__pushed.push(v)}})}}return null}}})()`;
+const mock=`(()=>{window.__pushed=[];window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db'){const D={};return {doc:p=>({get:async()=>({exists:p in D,metadata:{fromCache:false,hasPendingWrites:false},data:()=>D[p]}),set:async v=>{D[p]=JSON.parse(JSON.stringify(v));if(p.endsWith('/progress-v2'))window.__pushed.push(v)}})}}return null}}})()`;
 {const {p,ctx}=await page(USER,mock);await p.waitForTimeout(500);const n0=await p.evaluate(()=>window.__pushed.length);await reset(p);await p.waitForTimeout(2600);
  const pushed=await p.evaluate(()=>window.__pushed);ok('RY-01',pushed.length>n0&&pushed[pushed.length-1].state.stats.n===0,'tras un reinicio correcto se sincroniza el estado reiniciado');await ctx.close()}
 {const {p,ctx}=await page(USER,mock+';'+writeFail);await p.waitForTimeout(500);const n0=await p.evaluate(()=>window.__pushed.length);await p.evaluate(K=>{window.__prev=localStorage.getItem(K);window.__boom=true},KEY);await reset(p);await p.waitForTimeout(2600);

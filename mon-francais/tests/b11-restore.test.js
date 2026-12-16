@@ -6,7 +6,8 @@
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),APP='file://'+path.join(ROOT,'index.html');
-const KEY='monfrancais-v1',PRE='monfrancais-v1-prerestore',BAD='monfrancais-v1-damaged';
+const {toV2}=require('./lib-v2');
+const KEY='monfrancais-v2',PRE='monfrancais-v2-prerestore',BAD='monfrancais-v1-damaged';   // D5: el progreso vive en v2; los archivos de formato 1 se siguen aceptando (y se migran)
 const S11=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.1.json'),'utf8'));
 const S10=JSON.parse(fs.readFileSync(path.join(ROOT,'samples','backup-sample-anon-v1.1.0.json'),'utf8'));
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
@@ -17,7 +18,7 @@ const summ=d=>({topicStatuses:Object.keys(d.status||{}).length,futureStatuses:Ob
 const reseal=e=>{e.checksum=fnv(JSON.stringify(e.data));try{e.summary=summ(e.data)}catch(x){}return e};
 
 // «Estado del usuario» distinto del ejemplo, para comprobar que nunca se pierde
-const USER=clone(S11.data);USER.status={t01:'dom',t02:'est'};USER.stats.n=77;USER.stats.ok=70;USER.hist=USER.hist.slice(0,3);USER.savedAt=1795000000000;
+const USER=toV2(clone(S11.data));USER.status={t01:'dom',t02:'est'};USER.stats.n=77;USER.stats.ok=70;USER.hist=USER.hist.slice(0,3);USER.savedAt=1795000000000;
 
 // ---------- catálogo de casos: [id, descripción, documento (cadena), aceptar esperado] ----------
 const C=[];const add=(id,d,doc,exp)=>C.push({id,d,doc:typeof doc==='string'?doc:JSON.stringify(doc),exp});
@@ -129,7 +130,7 @@ for(const [id,d,init] of AT){const {p,ctx}=await page(USER,init);const s0=await 
 // ---------- UN: restauración correcta, copia previa y deshacer ----------
 {const {p,ctx,errs}=await page(USER);const s0=await snap(p);
  const x=await restoreUI(p,JSON.stringify(S11));const s1=await snap(p);const st1=JSON.parse(s1.st);
- ok('UN-01',/restaurado/.test(x.res)&&JSON.stringify({...st1,savedAt:0})===JSON.stringify({...S11.data,savedAt:0}),'restauración válida: el estado es el del archivo (salvo savedAt)');
+ ok('UN-01',/restaurado/.test(x.res)&&JSON.stringify({...st1,savedAt:0})===JSON.stringify({...toV2(S11.data),savedAt:0}),'restauración válida: el estado es el del archivo, migrado al formato 2 (salvo savedAt)');
  const pre=JSON.parse(s1.pre);const vr=await p.evaluate(t=>!window.__mf.parseBackup(t).errors,s1.pre);
  ok('UN-02',vr&&JSON.stringify(pre.data)===s0.raw,'la copia previa es un respaldo válido (checksum incluido) idéntico al progreso anterior');
  ok('UN-03',!!(await p.$('#bkundo')),'aparece «Deshacer la última restauración»');
@@ -148,17 +149,17 @@ for(const [id,d,raw] of [['LD-01','estado de B-11 guardado por la 1.1.0',JSON.st
  if(id==='LD-01'){const s=JSON.parse(await p.evaluate(()=>JSON.stringify(window.__mf.getState())));ok('LD-01b',JSON.stringify(s.status)===JSON.stringify(USER.status)&&s.hist.length===USER.hist.length,'los datos válidos que quedaban (estados, historial) se conservan; solo se rellenan los que faltan')}
  if(id==='LD-01'){const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#bkbad')]);ok('LD-01c',JSON.parse(fs.readFileSync(await dl.path(),'utf8')).raw===raw,'«Descargar los datos originales dañados» entrega el original')}
  await ctx.close()}
-for(const [id,seed] of [['LD-05',USER],['LD-06',S10.data]]){const {p,ctx}=await page(seed);const bad=await p.evaluate(B=>localStorage.getItem(B),BAD);
+for(const [id,seed] of [['LD-05',USER],['LD-06',toV2(S10.data)]]){const {p,ctx}=await page(seed);const bad=await p.evaluate(B=>localStorage.getItem(B),BAD);
  ok(id,bad===null&&!(await p.isVisible('#bkbad'))&&(await snap(p)).raw===JSON.stringify(seed),'datos válidos: sin falsos positivos, nada se modifica ('+(id==='LD-05'?'estado de usuario':'ejemplo 1.1.0')+')');await ctx.close()}
 
 // ---------- RM: sincronización con la cuenta (Claude db simulado) ----------
 // D3: el servidor simulado distingue rutas (la cuarentena de la cuenta es otro documento: data/users/u1/quarantine-<huella>)
-const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)},DB={'data/users/u1/progress':JSON.stringify({state:R})};window.__db=DB;window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:p=>({get:async()=>({exists:p in DB,metadata:{fromCache:false,hasPendingWrites:false},data:()=>p in DB?JSON.parse(DB[p]):undefined}),set:async v=>{DB[p]=JSON.stringify(v);if(p.endsWith('/progress'))window.__pushed=v}})};return null}}})()`;
+const mock=remote=>`(()=>{window.__pushed=null;const R=${JSON.stringify(remote)},DB={'data/users/u1/progress-v2':JSON.stringify({state:R})};window.__db=DB;window.claude={use:async n=>{if(n==='user')return {id:async()=>'u1'};if(n==='db')return {doc:p=>({get:async()=>({exists:p in DB,metadata:{fromCache:false,hasPendingWrites:false},data:()=>p in DB?JSON.parse(DB[p]):undefined}),set:async v=>{DB[p]=JSON.stringify(v);if(p.endsWith('/progress-v2'))window.__pushed=v}})};return null}}})()`;
 const qdoc=p=>p.evaluate(()=>{for(const k in window.__db)if(k.includes('/quarantine-'))return JSON.parse(window.__db[k]).q;return null});
 const waitP=async p=>{for(let i=0;i<30;i++){const v=await p.evaluate(()=>window.__pushed);if(v)return v;await p.waitForTimeout(100)}return null};
 {const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(USER,mock(remote));await p.waitForTimeout(400);const pushed=await waitP(p);
  ok('RM-01',(await snap(p)).raw===JSON.stringify(USER)&&pushed&&pushed.state.stats.n===USER.stats.n&&errs.length===0,'copia remota dañada y más reciente: se ignora, se conserva la local y se sube la local');await ctx.close()}
-{const remote=Object.assign(clone(S11.data),{savedAt:1799999999999});const {p,ctx}=await page(USER,mock(remote));await p.waitForTimeout(500);
+{const remote=Object.assign(toV2(S11.data),{savedAt:1799999999999});const {p,ctx}=await page(USER,mock(remote));await p.waitForTimeout(500);
  ok('RM-02',JSON.parse((await snap(p)).st).stats.n===S11.data.stats.n,'copia remota válida y más reciente: se aplica (comportamiento anterior)');await ctx.close()}
 {const remote=Object.assign(clone(USER),{stats:{},savedAt:1799999999999});const {p,ctx,errs}=await page(null,mock(remote));await p.waitForTimeout(500);const s=JSON.parse((await snap(p)).st);const q=await qdoc(p);
  const lock=await p.evaluate(()=>window.__mf.quarantine().lock),pushed0=await p.evaluate(()=>window.__pushed);

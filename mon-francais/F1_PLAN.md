@@ -1,4 +1,4 @@
-# Plan técnico de F1 · Infraestructura · rev. 8
+# Plan técnico de F1 · Infraestructura · rev. 9
 
 Estado:
 - **Arquitectura aprobada conceptualmente** (revisión de ChatGPT, 2026-12-15), condicionada a las precisiones de esta rev. 2.
@@ -7,7 +7,7 @@ Estado:
 - **D2 (1.2.0-b) autorizada exclusivamente en el entorno privado.** Auditoría D2: 7 hallazgos; corregidos en D2 rev2 (§5.2). Auditoría D2 rev2: 5 puntos finales, resueltos en D2 rev3 (§5.3). **D2 rev3 aprobada con condiciones.**
 - **D3 (1.2.0-c) rev3 aprobada con condiciones y cerrada (2026-12-16)** para desarrollo privado, sin otra ronda completa (§16).
 - **Decisiones S-1…S-7 adoptadas con condiciones** (`PROPUESTA_SIMPLIFICACION.md`): pruebas en tres niveles, auditoría proporcional al riesgo, presupuesto de tamaño nuevo (§5.7), hoja de ruta reordenada, tipografía del sistema en F2.
-- **D4 + D5 autorizadas conjuntamente en el entorno privado** (§6, §7, §17). Después: D8 + D9 + D11 y F2 Crystal. El artifact principal no se modifica.
+- **D4 + D5 autorizadas conjuntamente en el entorno privado** (§6, §7, §17). **Implementadas juntas como 1.2.0-d (§17); detenidas para auditoría (alto riesgo: paquete con código fuente inspeccionable).** Después: D8 + D9 + D11 y F2 Crystal. El artifact principal no se modifica.
 - F0 cerrada. **1.1.2 congelada**: código `5de0ba8`, `index.html` sha256 `6ae3d3f2…96db`, artifact `1797270253-3e65`.
 - Versión objetivo: **1.2.0** (estado v2).
 - F1 no adelanta F2 ni crea contenidos nuevos: solo infraestructura, esquemas y datos ya existentes.
@@ -760,7 +760,7 @@ Cada entrega incluye:
   - presupuesto de tamaño nuevo (§5.7): código +8 % orientativo, datos sin límite porcentual, ≤ 250 KB gzip y ≤ 1 s reproducible;
   - tipografía del sistema, sin Google Fonts ni el plugin Liquid Glass instalado;
   - mantener accesibilidad, colores pedagógicos, preferencias y contenido opaco.
-- **D4 + D5 autorizadas conjuntamente en el entorno privado:** catálogo central, ids permanentes, alias, migración v2 reversible, preservación íntegra del progreso y recuperación ante interrupciones (§17).
+- **D4 + D5 autorizadas conjuntamente en el entorno privado:** catálogo central, ids permanentes, alias, migración v2 reversible, preservación íntegra del progreso y recuperación ante interrupciones (§17). **Implementadas como 1.2.0-d; en auditoría** con el paquete `audit/mon-francais-1.2.0-d-evidencia-D4D5.zip`.
 - **Después:** D8 + D9 + D11 y F2 Crystal. No se adelantan otras fases.
 - Siguen pendientes antes de publicar en el principal, cuando correspondan: AI-01b real, etiqueta remota `v1.1.2` y garantías de D6.
 
@@ -809,3 +809,48 @@ Cada entrega incluye:
 - Pendiente del usuario: crear la etiqueta `v1.1.2`.
 - I-01 incorporada al requisito de persistencia de D2 (§5).
 - En paralelo, sin bloquear: ChatGPT revisa las precisiones de D6, D8, D9 y D11.
+
+## 17. D4 + D5 · Implementación conjunta (1.2.0-d)
+Autorizadas juntas (2026-12-16) y entregadas como **una sola sub-versión, 1.2.0-d** (el plan de §3 preveía 1.2.0-d para D4 y 1.2.0-e para D5). `APP_VERSION` pasa a **1.2.0** y el respaldo al **formato 2**. Riesgo alto (datos del usuario): el paquete de auditoría incluye el código fuente completo.
+
+### 17.1 D4 · Catálogo e ids
+- **Generación única desde la 1.1.2 congelada** (`build/gen-catalog-d4.mjs`, ya ejecutado; no forma parte de la compilación): abre `5de0ba8:index.html`, lee su baraja y escribe `ids.lock.json` y `src/js/data/catalog-ids.js`.
+- **Niveles implementados:** `tema` (27, `tNN`), `lexema` (15: los verbos de `V` + `falloir`), `elemento` (255) y `tarjeta` (327). Total 624 ids; 328 alias (327 cartas + `faut`).
+  - Elemento: `voc:tNN:slug`, `rule:tNN:slug`, `conj:verbo:tiempo`. Tarjeta: `card:voc:tNN:slug:fr-es`, `card:rule:tNN:slug`, `card:conj:modal:tiempo:persona`.
+  - El slug sale del texto francés (vocabulario) o de la forma incorrecta (reglas): sin acentos, minúsculas, `œ→oe`, máx. 48 caracteres, único dentro del tema.
+  - **Los ids de elemento llevan el tema**: el mismo texto en dos temas da dos elementos (`voc:t16:il-faut` y `voc:t17:il-faut`). Así no se deduplica por texto; los candidatos a fusión se listan para revisión manual (INFO de `d45`), no se fusionan.
+- **Desviación declarada:** el nivel *significado* (§6) no se puebla: el campo `sense` existe y vale `null` hasta la revisión lingüística (ChatGPT). Tampoco se pueblan `priority`, `tags`, `qc`, `freq` (preparados, `null`/vacío). El catálogo no guarda estados: declarado ≠ dominio.
+- **Desviación declarada:** las lecciones no se generan desde el catálogo; el catálogo se deriva de los mismos datos (`TOPICS`, `V`) más la tabla de ids. El DOM sigue idéntico al de la 1.1.2 (`d1-golden` GV/GP). La generación desde el catálogo se hará cuando D9 cambie la estructura de las lecciones.
+- **Alias:** inmutables, con versión de creación; nunca encadenados, sin ciclos ni colisiones con ids canónicos (C-10; el verificador se prueba con tablas defectuosas, C-11). Cada alias apunta a la carta con el mismo texto que tenía en la 1.1.2 (C-09, huellas en `ids.lock.json`).
+- **`ids.lock.json`:** las pruebas fallan si un id desaparece, aparece sin registrar, cambia de nivel o cambia de texto (C-03…C-05).
+- **Presupuesto:** código +5,0 % sobre `d788c7d` (orientativo +8 %); datos 98,6 KB sin límite; gzip 87,5 KB ≤ 250 KB; carga ≤ 1 s (`perf-budget`, mediana ~0,2–0,3 s con CPU ×4).
+
+### 17.2 D5 · Estado v2
+- **Claves:** `monfrancais-v2` (estado), `…-v2-sync`, `…-v2-prerestore` (3 copias), `…-v2-migrating` (diario), `…-v1-premigration` (copia permanente). **`monfrancais-v1` es de solo lectura**: nunca se escribe ni se borra. Las copias automáticas de la 1.1.2 (`…-v1-prerestore*`) se listan y se restauran migradas, nunca se escriben.
+- **Cuenta:** documento nuevo `data/users/<id>/progress-v2`. El documento `progress` de la 1.1.2 se lee solo si no hay v2 (se migra en memoria) y **nunca se escribe**; si está dañado, va a cuarentena como en D3.
+- **Estado v2 = v1 + `meta`** `{schemaVersion:2, migrations:[{from:1,to:2}], extra?}`:
+  - `cards` con ids canónicos (`/^card:[a-z]+:[a-z0-9:-]+$/`); `prefs.lab.modal` guarda `falloir` (el motor sigue usando `faut` mediante `labIn`/`labOut`);
+  - `status`, `future`, `stats` (temas, verbos, etiquetas, confusiones), `hist` y `savedAt` pasan **tal cual** (sus claves ya eran ids de su nivel);
+  - campos desconocidos de v1 y cartas sin alias → `meta.extra` (y `meta.extra.cards`); `toV1` los devuelve;
+  - la validación v2 es estricta: rechaza ids de carta de la 1.1.2, `faut`, campos desconocidos, falta de `meta` y `schemaVersion ≠ 2`.
+- **Diferido (declarado):** `meta.deviceId` y `resetGen` → D6 (la migración no lleva hora ni id de dispositivo para ser determinista: M-04); `prefs.ui` → D7/F2; campos de fusión → D6.
+
+### 17.3 D5 · Migración y recuperación
+- **Pura, determinista e idempotente:** `migrateV1` (misma entrada → mismos bytes en cualquier dispositivo), `migrateAny` (v2 → sin cambios), `toV1(migrateV1(x)) = x` exacto, incluso el orden de campos (M-02).
+- **Al abrir:** si hay diario y v2, el v2 parcial se aparta (`monfrancais-v2-descartado`) y se repite desde v1; si hay v2 sin diario, manda v2; si solo hay v1 válido, se migra en memoria; si el v1 está dañado, cuarentena del original + reparación propuesta ya migrada (D3).
+- **Transacción (`migCommit`), en este orden:** (1) dibujar todas las vistas con v2; (2) copia permanente del v1, verificada (si ya existe otra distinta, se guarda con sufijo de huella; nunca se sobrescribe); (3) abrir el diario, verificado; (4) escribir v2 y verificarlo; (5) cerrar el diario. Solo entonces v2 cuenta como escrito.
+- **Diferencia con §7 (declarada):** si algo falla, la app sigue con el estado **migrado en memoria** (no con v1), con el aviso «no se pudo completar la actualización del formato; tu progreso de la 1.1.2 sigue intacto» y sin escribir nada; v1 queda intacto en disco. Cada escritura posterior reintenta la transacción completa, con lo practicado mientras tanto (I-03…I-06). Motivo: volver a v1 obligaría a convertir de nuevo cada respuesta.
+- **Sincronización:** si la cuenta tenía confirmado exactamente ese v1, la marca se traslada a v2 (sin divergencias ni escrituras, A-05).
+- **Respaldo:** se importan formato 1 (migrado) y 2, también como texto; se rechazan versiones futuras y formato 2 con ids de la 1.1.2. **«Exportar para 1.1.2»** genera formato 1 con los ids originales; avisa de las cartas sin equivalente (hoy 0). `BACKUP_SCHEMA_V2.json` y `verify_backup.py` validan el formato 2.
+- **Rollback probado con progreso nuevo** (X-01/X-02): migrar → practicar, valorar cartas, cambiar un estado → «Exportar para 1.1.2» → restaurar en la 1.1.2 congelada → el progreso nuevo aparece en los mismos ids y no se pierde nada anterior.
+
+### 17.4 Hallazgo durante las pruebas
+- **Defecto latente de la 1.1.2:** un estado con `prefs.lab.verb` = `pouvoir`/`devoir` (válido para el esquema, imposible desde la interfaz) hace fallar el dibujo del laboratorio (también en la 1.1.2). En la 1.2.0 habría bloqueado la migración (fase «vistas»). **Corrección:** `labIn` sustituye ese verbo por el predeterminado **solo en ejecución**; el dato guardado no cambia hasta que la persona toca el laboratorio. Regresión: caso de corpus «laboratorio con verbo no elegible» (M-01…M-03).
+
+### 17.5 Pruebas
+- Nuevas: `d45-catalog-migration` 72/72 (C-01…C-12, M-01…M-05 sobre 9 casos de corpus, I-01…I-10, X-01/X-02, A-01…A-05, B-01…B-05) y `perf-budget` 3/3.
+- Adaptadas a v2 sin rebajar lo que comprueban: `d1-golden` 26/26, `d2-persistence` 70/70, `d3-quarantine` 68/68, `b11-restore` 33/33, `r-reset` 43/43, `phase0-backup-export` 22/22, `phase0-compat` 39/39, `ai01b-reopen` 10/10, `ai01-persistence` 8/8.
+- Ejemplos: el de la 1.1.2 se regenera con la 1.1.2 congelada (idéntico); nuevo `backup-sample-anon-v1.2.0.json` (formato 2), regenerado idéntico.
+- **Inestabilidad del arnés en `d45` (no de la app), detectada antes de la entrega:** tras añadir B-05, dos ejecuciones dieron 70/72 y 68/72 (M-03 e I-02). La página reabierta con `p.reload()` leía el `localStorage` vacío, la misma causa que en `d3-quarantine` rev3 (§5.6). Se aplicó la misma solución: reabrir con un contexto nuevo que recibe exactamente el `localStorage` anterior. Después: 4 ejecuciones seguidas 72/72 (52 reaperturas). Los registros fallidos se conservan en la evidencia.
+- **No probado (no se declara superado):** visor real (AI-01b real), etiqueta remota `v1.1.2`, garantías de D6, R-06 y R-07.
+

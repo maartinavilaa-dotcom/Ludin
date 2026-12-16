@@ -1,5 +1,6 @@
 // AI-01b · reapertura con el documento REAL devuelto por el servidor del artifact de prueba (datos ficticios, 5 ejercicios).
 // tests/fixtures/ai01b-servidor.json = data de data/users/<id>/progress leída con db_get tras escribirla (versión 1).
+// D5: la versión nueva (etiqueta D1 en los ids, por continuidad) lee ese documento v1, lo migra en memoria y escribe progress-v2.
 // Cada apertura usa un contexto nuevo con localStorage vacío (como el iPhone de I-01); db/user se sustituyen por un almacén
 // que sirve ese documento y guarda lo que la app escriba. Se prueba la 1.1.2 congelada y D1.
 // Ejecuta: node tests/ai01b-reopen.test.js
@@ -31,5 +32,6 @@ for(const [tag,file] of [['1.1.2',OLD],['D1',NEW]]){
   ok(`RB-02-${tag}`,/sincronizado/i.test(sync),`aviso de sincronización visible («${sync}»)`);
   ok(`RB-03-${tag}`,new RegExp('\\b'+N0+'\\b').test(view),'la vista Progreso muestra el recuento recuperado');
   ok(`RB-04-${tag}`,n2===N0+1&&n3===n2&&e3===0,`practicar, cerrar y reabrir de nuevo: ${n2} → ${n3}`);
-  ok(`RB-05-${tag}`,Object.keys(store).length===1&&JSON.parse(store[P]).state.stats.n===n2,'la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo')}
+  if(tag==='1.1.2')ok(`RB-05-${tag}`,Object.keys(store).length===1&&JSON.parse(store[P]).state.stats.n===n2,'la app escribe solo su documento data/users/<id>/progress, con el recuento nuevo');
+  else ok(`RB-05-${tag}`,Object.keys(store).sort().join()===[P,P+'-v2'].join()&&store[P]===DOC&&JSON.parse(store[P+'-v2']).state.stats.n===n2&&JSON.parse(store[P+'-v2']).state.meta.schemaVersion===2,'D5: lee el documento v1 real (sin tocarlo, byte a byte) y escribe solo su documento data/users/<id>/progress-v2, con el recuento nuevo')}
 await b.close();console.log(R.join('\n'));console.log(`\n${R.length-fails}/${R.length} PASS`);process.exit(fails?1:0)})();

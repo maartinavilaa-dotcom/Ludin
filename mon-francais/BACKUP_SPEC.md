@@ -4,6 +4,7 @@ Documento para la auditoría independiente. Describe lo que la app **hace realme
 
 Archivos:
 - `BACKUP_SCHEMA.json`: esquema JSON (draft 2020-12), revisión 3.
+- `samples/backup-sample-anon-v1.2.0.json`: ejemplo de formato 2 (mismo progreso que el de la 1.1.2, migrado).
 - `samples/backup-sample-anon-v1.1.1.json` y `…-v1.1.0.json`: respaldos de ejemplo. Su `data` es idéntico; solo cambia `appVersion`.
 - `tests/verify_backup.py`: verificador independiente.
 - `tests/run-all.sh`: ejecuta todas las pruebas.
@@ -201,6 +202,22 @@ Un progreso válido no produce avisos ni cambios (LD-05, LD-06).
 | Ida y vuelta exportar → restaurar → exportar | ✅ Mismo `data`, checksum y summary | RT-01, RT-02 |
 
 Ni la 1.1.0 ni la 1.1.1 cambiaron la forma del estado ni el formato del archivo (`schemaVersion` 1). La 1.1.1 solo añade dos claves auxiliares de almacenamiento: `monfrancais-v1-prerestore` y `monfrancais-v1-damaged`. La 1.1.2 añade `monfrancais-v1-prerestore-2` y `-3`; la 1.1.1 las ignora. El respaldo puede llevar un campo `note` (ya permitido por el esquema).
+
+## 5.1 Formato 2 (desde 1.2.0-d, solo en el entorno privado)
+Detalle de diseño en `F1_PLAN.md` §17. Resumen para la auditoría:
+- **Cabecera:** igual que el formato 1 salvo `schemaVersion: 2`, `dataVersion: 2`, `storageKey: "monfrancais-v2"`, `appVersion: "1.2.0"`. El checksum y el `summary` se calculan igual (§3).
+- **`data` = estado v2:** el estado v1 (§2) más `meta: {schemaVersion: 2, migrations: [{from: 1, to: 2}], extra?}`. Las cartas usan ids canónicos (`card:…`); `prefs.lab.modal` guarda `falloir`, no `faut`. No se admiten campos desconocidos en la raíz: los de v1 viajan en `meta.extra`.
+- **Esquema:** `BACKUP_SCHEMA_V2.json`. `tests/verify_backup.py` detecta el formato y aplica el esquema y las comprobaciones v2 (meta, campos, ids de carta, `falloir`).
+- **Restaurar en 1.2.0:** acepta formato 1 (se migra) y formato 2, como archivo o como texto; rechaza `schemaVersion` > 2 y un formato 2 con ids de la 1.1.2 (B-01, B-02).
+- **Volver a la 1.1.2:** el botón **«Exportar para 1.1.2»** produce un formato 1 con los ids originales (alias de `ids.lock.json`), idéntico byte a byte en `data`, checksum y summary al que exportaría la 1.1.2 con el mismo progreso (RT-02, BC-06, X-01, X-02). Avisa si alguna carta no tiene equivalente (hoy ninguna).
+
+| Origen → destino | Resultado | Caso |
+|---|---|---|
+| localStorage 1.1.x → abrir 1.2.0 | ✅ Migra a `monfrancais-v2`; `monfrancais-v1` intacto; copia permanente en `monfrancais-v1-premigration` | M-01, BC-05 |
+| Archivo formato 1 → Restaurar 1.2.0 | ✅ Se migra | B-01 |
+| Archivo formato 2 → Restaurar 1.1.2 | ❌ Lo rechaza (versión más nueva): usar «Exportar para 1.1.2» | (comportamiento de la 1.1.2) |
+| «Exportar para 1.1.2» → Restaurar 1.1.2 | ✅ Mismo progreso en los mismos ids | X-01, X-02 |
+| Copias automáticas de la 1.1.2 → 1.2.0 | ✅ Se listan y se restauran migradas; nunca se escriben | B-04 |
 
 ## 6. Respaldo de ejemplo anonimizado
 

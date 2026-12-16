@@ -9,7 +9,7 @@
    y nunca se afirma que hay copia en este navegador si la escritura local no está verificada.
    D2 rev3: «escrito» (escritura local verificada) no es «duradero» (se conserva tras cerrar): en el visor solo lo es lo confirmado en la cuenta.
    PS.hold='damaged': la copia dañada de la cuenta no se pudo apartar (cuarentena) de forma verificada → nada se escribe en la cuenta. */
-const SYNC_KEY='monfrancais-v1-sync';   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
+const SYNC_KEY='monfrancais-v2-sync';   // D5: la marca del v1 ('monfrancais-v1-sync') no se toca; migCommit traslada lo confirmado   // marca: {pending, confirmed} = huellas de contenido (última versión local anotada · última versión confirmada en la cuenta). No forma parte del estado ni del respaldo
 const PS={local:'ok',remote:'off',viewer:!!(window.claude&&typeof window.claude.use==='function'),
   lTries:0,lTimer:null,rTries:0,rTimer:null,rBusy:false,rAgain:false,confirmedHash:'',markOK:true,divCopy:false,divData:null,divNote:'',divEntry:null,qPre:null,hold:'',holdEntry:null,why:'',est:'',open:false};
 const RETRY_MS=[2000,4000,8000];   // 3 reintentos con espera creciente; después se detiene y lo dice
@@ -30,9 +30,11 @@ function setMark(m){const txt=JSON.stringify({pending:m.pending||'',confirmed:m.
   PS.markOK=ok;return ok}
 /* escritura local verificada: devuelve true/false y actualiza PS.local */
 function writeLocal(){
+  if(MIG&&!migCommit()){retryLocal();return false}   // D5: no se escribe v2 hasta completar la migración (copia permanente, diario)
   const txt=JSON.stringify(st);
   try{localStorage.setItem(KEY,txt);if(localStorage.getItem(KEY)!==txt)throw new Error('la escritura no se pudo verificar')}
   catch(e){PS.local=PS.local==='none'?'none':'fail';PS.why=String(e&&e.name==='QuotaExceededError'?'almacenamiento lleno':(e&&e.message)||e).slice(0,80);storageEstimate();return false}
+  try{if(localStorage.getItem(MIG_KEY)!==null)localStorage.removeItem(MIG_KEY)}catch(e){}   // D5: un v2 completo y verificado cierra el diario
   PS.local='ok';PS.lTries=0;clearTimeout(PS.lTimer);PS.lTimer=null;return true}
 function storageEstimate(){try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(x=>{if(x&&x.quota){PS.est='uso '+Math.round((x.usage||0)/1024)+' KB de '+Math.round(x.quota/1048576)+' MB';showPersist()}}).catch(()=>{})}catch(e){}}
 function retryLocal(){
@@ -54,7 +56,7 @@ function safeCopy(data,note){
 async function durableCopy(data,note){const okL=safeCopy(data,note);if(!PS.viewer){PS.divEntry=null;return okL}
   const e=qEntry(JSON.stringify(data),'sustituida',note);const ok=await qAccount(e);PS.divEntry=ok?e:null;return ok}
 /* sustituye el estado en memoria y lo escribe; devuelve true solo si quedó escrito y verificado en este navegador */
-function adoptState(next){st=next;const okL=writeLocal();if(!okL)retryLocal();lab=Object.assign({},LAB0,st.prefs.lab||{});updSpeed();route();return okL}
+function adoptState(next){st=next;const okL=writeLocal();if(!okL)retryLocal();lab=labIn(st.prefs.lab);updSpeed();route();return okL}
 /* hay cambios locales que la cuenta no ha confirmado */
 function localDirty(){return st.savedAt>0&&stHash(st)!==syncMark().confirmed}
 /* anota un cambio local y lo encola para la cuenta. En 'diverged' no se envía nada salvo que el usuario lo elija (force) Y exista copia verificada de la cuenta; con PS.hold, nunca */

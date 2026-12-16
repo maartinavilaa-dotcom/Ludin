@@ -28,7 +28,7 @@ function renderProgress(){
   <details class="card"${BK.open||loadIssue?' open':''}><summary>Copia de seguridad y reinicio</summary><div>
    ${loadIssue?`<p class="chg" role="alert"><b>Al abrir la app se encontraron datos dañados</b> (${esc(loadIssue)}). ${esc(qIssueNote())} Puedes descargarla o restaurar un respaldo.</p><div class="row" style="margin-bottom:10px"><button class="btn sm" id="bkbad">Descargar los datos originales dañados</button></div>`:''}
    <p id="bknote">${esc(persistNote())}</p>
-   <div class="row"><button class="btn sm" id="bkfile">Descargar copia (.json)</button><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button></div>
+   <div class="row"><button class="btn sm" id="bkfile">Descargar copia (.json)</button><button class="btn sm" id="bkcopy">Copiar copia de seguridad</button><button class="btn sm" id="bkv1">Exportar para 1.1.2</button></div>
    <p class="mut" style="font-size:14px;margin:8px 0 0">El archivo incluye los estados de los temas, las estadísticas, el historial, las flashcards y tus preferencias. Guárdalo fuera del navegador (correo, nube o computadora).</p>
    <textarea id="bkin" placeholder="Pega aquí una copia de seguridad para restaurarla" style="margin-top:10px"></textarea>
    ${BK.msg?`<div id="bkres" role="status" style="margin-top:8px"><p class="${BK.ok?'':'chg'}" style="margin:0"><b>${esc(BK.msg)}</b></p>${BK.errs.length?`<ul style="margin:4px 0 0;font-size:14px">${BK.errs.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}${BK.errs.length>8?`<li>… y ${BK.errs.length-8} más</li>`:''}</ul>`:''}</div>`:''}

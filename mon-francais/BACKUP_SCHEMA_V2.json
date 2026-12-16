@@ -1,0 +1,673 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "mon-francais-backup-v2",
+ "title": "Mon Français: archivo de respaldo (formato 2, app 1.2.0 · D5). Revisión 1.",
+ "description": "Archivo que genera «Descargar copia (.json)» desde la 1.2.0. data es el estado v2 tal como está en localStorage['monfrancais-v2']: los campos del estado v1 más meta {schemaVersion:2, migrations, extra}; las cartas usan ids canónicos (card:…); prefs.lab.modal usa el lexema 'falloir'. «Restaurar» acepta además el formato 1 (BACKUP_SCHEMA.json) y lo migra. Reglas que el esquema no expresa: checksum y summary deben coincidir con data. «Exportar para 1.1.2» genera un archivo de formato 1 (BACKUP_SCHEMA.json).",
+ "type": "object",
+ "required": [
+  "format",
+  "schemaVersion",
+  "app",
+  "appVersion",
+  "storageKey",
+  "dataVersion",
+  "exportedAt",
+  "summary",
+  "checksum",
+  "data"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "format": {
+   "const": "mon-francais-backup"
+  },
+  "schemaVersion": {
+   "const": 2,
+   "description": "Versión del formato del archivo."
+  },
+  "app": {
+   "const": "Mon Français"
+  },
+  "appVersion": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "storageKey": {
+   "const": "monfrancais-v2"
+  },
+  "dataVersion": {
+   "const": 2,
+   "description": "Versión del esquema del estado (igual a data.meta.schemaVersion)."
+  },
+  "exportedAt": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+   "description": "UTC, Date.prototype.toISOString()."
+  },
+  "exportedAtLocal": {
+   "type": "string",
+   "description": "toLocaleString('es'). Solo informativo."
+  },
+  "summary": {
+   "type": "object",
+   "description": "Derivado de data en el momento de exportar. Informativo: no se usa al restaurar, pero el verificador comprueba que coincide.",
+   "required": [
+    "topicStatuses",
+    "futureStatuses",
+    "exercises",
+    "correct",
+    "history",
+    "cards",
+    "savedAt"
+   ],
+   "properties": {
+    "topicStatuses": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Número de claves en data.status."
+    },
+    "futureStatuses": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Número de claves en data.future."
+    },
+    "exercises": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "data.stats.n"
+    },
+    "correct": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "data.stats.ok"
+    },
+    "history": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Longitud de data.hist."
+    },
+    "cards": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Número de claves en data.cards."
+    },
+    "savedAt": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "data.savedAt"
+    }
+   }
+  },
+  "checksum": {
+   "type": "string",
+   "pattern": "^fnv1a32:[0-9a-f]{8}$",
+   "description": "FNV-1a 32 bits aplicado a cada unidad de código UTF-16 de JSON.stringify(data) (sin espacios). Ver BACKUP_SPEC.md §3."
+  },
+  "data": {
+   "$ref": "#/$defs/stateV2"
+  }
+ },
+ "$defs": {
+  "okN": {
+   "type": "object",
+   "required": [
+    "ok",
+    "n"
+   ],
+   "properties": {
+    "ok": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  },
+  "stateV1": {
+   "type": "object",
+   "required": [
+    "status",
+    "future",
+    "stats",
+    "hist",
+    "cards",
+    "prefs",
+    "savedAt"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "status": {
+     "type": "object",
+     "description": "Estado declarado por tema. Clave: id de tema t01…t27. Valores: pen = pendiente, apr = en aprendizaje, est = estudiado, dom = dominado.",
+     "propertyNames": {
+      "pattern": "^t\\d{2}$"
+     },
+     "additionalProperties": {
+      "enum": [
+       "pen",
+       "apr",
+       "est",
+       "dom"
+      ]
+     }
+    },
+    "future": {
+     "type": "object",
+     "description": "Estado de los temas de «Más adelante». Clave: f + índice en FUT (f0…f15). Valores: pend = pendiente, conf = por confirmar, ref = reforzar, est = estudiado. Si falta la clave, la app muestra el valor por defecto del tema.",
+     "propertyNames": {
+      "pattern": "^f\\d{1,2}$"
+     },
+     "additionalProperties": {
+      "enum": [
+       "pend",
+       "conf",
+       "ref",
+       "est"
+      ]
+     }
+    },
+    "stats": {
+     "type": "object",
+     "required": [
+      "topics",
+      "verbs",
+      "tags",
+      "ok",
+      "n"
+     ],
+     "additionalProperties": true,
+     "properties": {
+      "topics": {
+       "type": "object",
+       "description": "Aciertos por tema (id t01…).",
+       "additionalProperties": {
+        "$ref": "#/$defs/okN"
+       }
+      },
+      "verbs": {
+       "type": "object",
+       "description": "Aciertos por verbo (clave de V: parler, etre, pouvoir…).",
+       "additionalProperties": {
+        "$ref": "#/$defs/okN"
+       }
+      },
+      "tags": {
+       "type": "object",
+       "description": "Número de ERRORES por etiqueta (modal-de, neg-place, pres-cond…). Entero, no {ok,n}.",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "conf": {
+       "type": "object",
+       "description": "Confusiones de forma: clave «escrito → esperado», valor = veces.",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "ok": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "hist": {
+     "type": "array",
+     "maxItems": 150,
+     "description": "Historial, el más reciente primero; la app lo recorta a 150. q es el enunciado o la respuesta esperada del ejercicio, NUNCA el texto que escribió el usuario.",
+     "items": {
+      "type": "object",
+      "required": [
+       "d",
+       "m",
+       "q",
+       "ok"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "d": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Fecha, ms epoch."
+       },
+       "m": {
+        "enum": [
+         "recog",
+         "conj",
+         "transform",
+         "translate",
+         "fix",
+         "order",
+         "conv",
+         "exam",
+         "cards",
+         "lec"
+        ],
+        "description": "Modo de práctica; lec = mini-quiz de una lección."
+       },
+       "q": {
+        "type": "string",
+        "maxLength": 90
+       },
+       "ok": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "cards": {
+     "type": "object",
+     "description": "Estado Leitner por carta. Clave: id de carta (v-tXX-i vocabulario, r-tXX-i regla, c-<verbo><tiempo><pronombre> conjugación).",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "b",
+       "d"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "b": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "description": "Caja; intervalos 0, 1, 2, 4, 8, 16, 30 días."
+       },
+       "d": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Próximo repaso, ms epoch."
+       }
+      }
+     }
+    },
+    "prefs": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {
+      "slow": {
+       "type": "boolean",
+       "description": "Audio lento."
+      },
+      "lab": {
+       "type": "object",
+       "description": "Última configuración del laboratorio.",
+       "properties": {
+        "pron": {
+         "enum": [
+          "je",
+          "tu",
+          "il",
+          "elle",
+          "on",
+          "nous",
+          "vous",
+          "ils",
+          "elles"
+         ]
+        },
+        "verb": {
+         "enum": [
+          "parler",
+          "manger",
+          "habiter",
+          "commencer",
+          "finir",
+          "etre",
+          "avoir",
+          "aller",
+          "faire",
+          "prendre",
+          "vouloir",
+          "venir",
+          "pouvoir",
+          "devoir"
+         ]
+        },
+        "modal": {
+         "enum": [
+          "",
+          "pouvoir",
+          "vouloir",
+          "devoir",
+          "faut"
+         ]
+        },
+        "tense": {
+         "enum": [
+          "pres",
+          "cond",
+          "imp"
+         ]
+        },
+        "neg": {
+         "type": "boolean"
+        },
+        "q": {
+         "type": "boolean"
+        },
+        "qt": {
+         "enum": [
+          "ec",
+          "int",
+          "inv"
+         ]
+        },
+        "ci": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    },
+    "savedAt": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "ms epoch del último guardado; 0 = nunca."
+    }
+   }
+  },
+  "stateV2": {
+   "type": "object",
+   "required": [
+    "status",
+    "future",
+    "stats",
+    "hist",
+    "cards",
+    "prefs",
+    "savedAt",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "type": "object",
+     "description": "Estado declarado por tema. Clave: id de tema t01…t27. Valores: pen = pendiente, apr = en aprendizaje, est = estudiado, dom = dominado.",
+     "propertyNames": {
+      "pattern": "^t\\d{2}$"
+     },
+     "additionalProperties": {
+      "enum": [
+       "pen",
+       "apr",
+       "est",
+       "dom"
+      ]
+     }
+    },
+    "future": {
+     "type": "object",
+     "description": "Estado de los temas de «Más adelante». Clave: f + índice en FUT (f0…f15). Valores: pend = pendiente, conf = por confirmar, ref = reforzar, est = estudiado. Si falta la clave, la app muestra el valor por defecto del tema.",
+     "propertyNames": {
+      "pattern": "^f\\d{1,2}$"
+     },
+     "additionalProperties": {
+      "enum": [
+       "pend",
+       "conf",
+       "ref",
+       "est"
+      ]
+     }
+    },
+    "stats": {
+     "type": "object",
+     "required": [
+      "topics",
+      "verbs",
+      "tags",
+      "ok",
+      "n"
+     ],
+     "additionalProperties": true,
+     "properties": {
+      "topics": {
+       "type": "object",
+       "description": "Aciertos por tema (id t01…).",
+       "additionalProperties": {
+        "$ref": "#/$defs/okN"
+       }
+      },
+      "verbs": {
+       "type": "object",
+       "description": "Aciertos por verbo (clave de V: parler, etre, pouvoir…).",
+       "additionalProperties": {
+        "$ref": "#/$defs/okN"
+       }
+      },
+      "tags": {
+       "type": "object",
+       "description": "Número de ERRORES por etiqueta (modal-de, neg-place, pres-cond…). Entero, no {ok,n}.",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "conf": {
+       "type": "object",
+       "description": "Confusiones de forma: clave «escrito → esperado», valor = veces.",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "ok": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "hist": {
+     "type": "array",
+     "maxItems": 150,
+     "description": "Historial, el más reciente primero; la app lo recorta a 150. q es el enunciado o la respuesta esperada del ejercicio, NUNCA el texto que escribió el usuario.",
+     "items": {
+      "type": "object",
+      "required": [
+       "d",
+       "m",
+       "q",
+       "ok"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "d": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Fecha, ms epoch."
+       },
+       "m": {
+        "enum": [
+         "recog",
+         "conj",
+         "transform",
+         "translate",
+         "fix",
+         "order",
+         "conv",
+         "exam",
+         "cards",
+         "lec"
+        ],
+        "description": "Modo de práctica; lec = mini-quiz de una lección."
+       },
+       "q": {
+        "type": "string",
+        "maxLength": 90
+       },
+       "ok": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "cards": {
+     "type": "object",
+     "description": "Estado Leitner por carta, con id canónico permanente (ids.lock.json): card:voc:tNN:<id>:fr-es, card:rule:tNN:<id>, card:conj:<verbo>:<tiempo>:<pronombre>.",
+     "propertyNames": {
+      "pattern": "^card:[a-z]+:[a-z0-9:-]+$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "b",
+       "d"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "b": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "description": "Caja; intervalos 0, 1, 2, 4, 8, 16, 30 días."
+       },
+       "d": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Próximo repaso, ms epoch."
+       }
+      }
+     }
+    },
+    "prefs": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {
+      "slow": {
+       "type": "boolean",
+       "description": "Audio lento."
+      },
+      "lab": {
+       "type": "object",
+       "description": "Última configuración del laboratorio.",
+       "properties": {
+        "pron": {
+         "enum": [
+          "je",
+          "tu",
+          "il",
+          "elle",
+          "on",
+          "nous",
+          "vous",
+          "ils",
+          "elles"
+         ]
+        },
+        "verb": {
+         "enum": [
+          "parler",
+          "manger",
+          "habiter",
+          "commencer",
+          "finir",
+          "etre",
+          "avoir",
+          "aller",
+          "faire",
+          "prendre",
+          "vouloir",
+          "venir",
+          "pouvoir",
+          "devoir"
+         ]
+        },
+        "modal": {
+         "enum": [
+          "",
+          "pouvoir",
+          "vouloir",
+          "devoir",
+          "falloir"
+         ]
+        },
+        "tense": {
+         "enum": [
+          "pres",
+          "cond",
+          "imp"
+         ]
+        },
+        "neg": {
+         "type": "boolean"
+        },
+        "q": {
+         "type": "boolean"
+        },
+        "qt": {
+         "enum": [
+          "ec",
+          "int",
+          "inv"
+         ]
+        },
+        "ci": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    },
+    "savedAt": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "ms epoch del último guardado; 0 = nunca."
+    },
+    "meta": {
+     "type": "object",
+     "required": [
+      "schemaVersion",
+      "migrations"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "schemaVersion": {
+       "const": 2
+      },
+      "migrations": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "from",
+         "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "from": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "to": {
+          "type": "integer",
+          "minimum": 0
+         }
+        }
+       },
+       "description": "Migraciones aplicadas (deterministas: sin hora ni dispositivo)."
+      },
+      "extra": {
+       "type": "object",
+       "description": "Datos de la 1.1.2 sin destino en v2, conservados para «Exportar para 1.1.2»: campos desconocidos y cartas sin alias (extra.cards)."
+      }
+     }
+    }
+   }
+  }
+ }
+}

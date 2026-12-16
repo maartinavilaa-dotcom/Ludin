@@ -4,17 +4,17 @@
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
 const FILE=process.env.MF_FILE||path.resolve(__dirname,'..','index.html');   // MF_FILE: ejecutar contra otra compilación (p. ej. la rev1, para mostrar que las regresiones la detectan)
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
-const KEY='monfrancais-v1',SYNC='monfrancais-v1-sync',T0=new Date('2026-12-15T10:00:00-05:00');
+const KEY='monfrancais-v2',SYNC='monfrancais-v2-sync',T0=new Date('2026-12-15T10:00:00-05:00');
 const SYNCED=/sincronizado/i;
 // cfg: viewer (window.claude), db (copia de cuenta), downloads, ls: ok|quota|lie|throw, seed {clave: valor} en localStorage antes de cargar
 function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
   if(C.seed)for(const[k,v]of Object.entries(C.seed))localStorage.setItem(k,v);
   const set0=Storage.prototype.setItem;
-  if(C.ls==='quota')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1'&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
-  if(C.ls==='lie')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1'&&!window.__lsFixed)return;return set0.call(this,k,v)};
-  if(C.ls==='markfail')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1-sync')throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.ls==='quota')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v2'&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.ls==='lie')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v2'&&!window.__lsFixed)return;return set0.call(this,k,v)};
+  if(C.ls==='markfail')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v2-sync')throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.ls==='badfail')Storage.prototype.setItem=function(k,v){if(k==='monfrancais-v1-damaged'&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
-  if(C.ls==='prefail')Storage.prototype.setItem=function(k,v){if(k.startsWith('monfrancais-v1-prerestore')&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
+  if(C.ls==='prefail')Storage.prototype.setItem=function(k,v){if(k.startsWith('monfrancais-v2-prerestore')&&!window.__lsFixed)throw new DOMException('lleno','QuotaExceededError');return set0.call(this,k,v)};
   if(C.ls==='throw')Object.defineProperty(window,'localStorage',{get(){throw new DOMException('denegado','SecurityError')}});
   window.__syncLog=[];new MutationObserver(()=>{const s=document.getElementById('sync');if(s)window.__syncLog.push(s.textContent)}).observe(document,{subtree:true,childList:true,characterData:true});
   if(!C.viewer)return;
@@ -47,8 +47,8 @@ async function settle(p,ms){   // avanza el reloj por tramos y deja terminar las
 async function answer(p,k=1){for(let i=0;i<k;i++){if(!await p.$('#exin')){await p.click('#view button[data-mode="conj"]');await settle(p,10)}
   await p.fill('#exin','ficticio');await p.click('#view button[data-x="check"]');await settle(p,10);const nx=await p.$('#view button[data-x="next"]');if(nx){await nx.click();await settle(p,10)}}}
 const gate=()=>{let r;const g=new Promise(x=>{r=x});g.open=r;return g};
-const DOC='data/users/u-ficticio/progress',T=T0.getTime();
-const mkSt=(n,t,ok=0)=>JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok,n},hist:[],cards:{},prefs:{slow:false},savedAt:t});
+const DOC='data/users/u-ficticio/progress-v2',T=T0.getTime();
+const mkSt=(n,t,ok=0)=>JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok,n},hist:[],cards:{},prefs:{slow:false},savedAt:t,meta:{schemaVersion:2,migrations:[]}});
 const storeN=c=>c.store[DOC]?JSON.parse(c.store[DOC]).state.stats.n:null;
 const PRE=p=>p.evaluate(()=>window.__mf.preList().map(x=>({ok:x.ok,note:x.note,n:x.sum&&x.sum.exercises})));
 const S=p=>p.evaluate(()=>window.__mf.persist());
@@ -68,7 +68,7 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
  const firstSynced=L.findIndex(t=>SYNCED.test(t)),firstPending=L.findIndex(t=>/enviando/.test(t));
  ok('P-03a',/Conectado con tu cuenta/.test(t0),'al conectar sin nada guardado no se afirma «sincronizado» («'+t0+'»)');
  ok('P-03b',a.remote==='pending'&&/enviando a tu cuenta/.test(a.text),'tras practicar: «enviando a tu cuenta…» (pendiente)');
- ok('P-03c',c.remote==='confirmed'&&SYNCED.test(c.text)&&c.mark.confirmed===c.mark.pending&&firstPending>=0&&firstSynced>firstPending&&JSON.parse(s.ctrl.store['data/users/u-ficticio/progress']).state.stats.n===n,'confirmado solo después de escribir y releer; la cuenta guarda el mismo recuento');await s.ctx.close()}
+ ok('P-03c',c.remote==='confirmed'&&SYNCED.test(c.text)&&c.mark.confirmed===c.mark.pending&&firstPending>=0&&firstSynced>firstPending&&JSON.parse(s.ctrl.store['data/users/u-ficticio/progress-v2']).state.stats.n===n,'confirmado solo después de escribir y releer; la cuenta guarda el mismo recuento');await s.ctx.close()}
 // P-04 · la escritura «responde» pero la relectura no coincide: nunca «sincronizado»
 {const ctrl={mismatch:true};const s=await open({viewer:true,db:true},ctrl);await answer(s.p,1);await settle(s.p,2100+2000+4000+8000+500);const st=await S(s.p),bn=await banner(s.p),L=await log(s.p);
  ok('P-04',st.remote==='failed'&&ctrl.setCalls===4&&!L.some(t=>SYNCED.test(t))&&bn&&/bad/.test(bn.cls)&&/Reintentar/.test(bn.txt),`escritura no confirmada al releer: ${ctrl.setCalls} intentos (1 + 3 reintentos), estado fallido visible, ningún «sincronizado»`);await s.ctx.close()}
@@ -88,7 +88,7 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
  ok('P-07a',st.local==='fail'&&/No se pudo guardar tu progreso en este navegador/.test(st.text)&&bn&&/bad/.test(bn.cls)&&/almacenamiento lleno/.test(bn.txt)&&n===2,'cuota llena: aviso con el motivo, el progreso sigue en memoria ('+n+' ejercicios)');
  ok('P-07b',st2.lTries===3&&st2.local==='fail','reintentos locales limitados: '+st2.lTries+' y se detiene');
  await s.p.evaluate(()=>{window.__lsFixed=true});await s.p.click('#persist [data-p="retry"]');await settle(s.p,50);const st3=await S(s.p);
- const saved=await s.p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v1')).stats.n);
+ const saved=await s.p.evaluate(()=>JSON.parse(localStorage.getItem('monfrancais-v2')).stats.n);
  ok('P-07c',st3.local==='ok'&&saved===2&&!(await banner(s.p)),'liberado el espacio, «Reintentar» guarda el progreso completo y retira el aviso');await s.ctx.close()}
 // P-08 · escritura local que no se puede verificar
 {const s=await open({ls:'lie'});await answer(s.p,1);const st=await S(s.p);
@@ -125,21 +125,21 @@ const log=p=>p.evaluate(()=>window.__syncLog.slice());
  await s.ctx.setOffline(true);await answer(s.p,1);await settle(s.p,2100);const n=await N(s.p);const ls=await s.p.evaluate(k=>({[k[0]]:localStorage.getItem(k[0]),[k[1]]:localStorage.getItem(k[1])}),[KEY,SYNC]);await s.ctx.close();
  const mk=JSON.parse(ls[SYNC]);ok('P-14b',typeof mk.pending==='string'&&mk.pending!==''&&mk.pending!==mk.confirmed,'cerrada sin conexión: la marca de pendiente queda guardada');
  const s2=await open({viewer:true,db:true,seed:ls},ctrl);await settle(s2.p,50);const c=await S(s2.p);
- ok('P-14c',c.remote==='confirmed'&&JSON.parse(ctrl.store['data/users/u-ficticio/progress']).state.stats.n===n,'al reabrir, los cambios pendientes se envían y confirman ('+n+' ejercicios en la cuenta)');await s2.ctx.close()}
+ ok('P-14c',c.remote==='confirmed'&&JSON.parse(ctrl.store['data/users/u-ficticio/progress-v2']).state.stats.n===n,'al reabrir, los cambios pendientes se envían y confirman ('+n+' ejercicios en la cuenta)');await s2.ctx.close()}
 // P-15 · reabrir con cambios locales sin sincronizar y una versión más nueva en la cuenta: copia recuperable, nunca se descartan
-{const mk=(n,t)=>JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n},hist:[],cards:{},prefs:{slow:false},savedAt:t});
- const ctrl={store:{'data/users/u-ficticio/progress':JSON.stringify({state:JSON.parse(mk(9,2000))})}};
+{const mk=(n,t)=>JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:0,n},hist:[],cards:{},prefs:{slow:false},savedAt:t,meta:{schemaVersion:2,migrations:[]}});
+ const ctrl={store:{'data/users/u-ficticio/progress-v2':JSON.stringify({state:JSON.parse(mk(9,2000))})}};
  const s=await open({viewer:true,db:true,seed:{[KEY]:mk(4,1500),[SYNC]:JSON.stringify({pending:1500,confirmed:1000})}},ctrl);await settle(s.p,50);
  const n=await N(s.p),pre=await s.p.evaluate(()=>window.__mf.preList().map(x=>({ok:x.ok,note:x.note,n:x.sum&&x.sum.exercises})));
  ok('P-15',n===9&&pre.length>=1&&pre[0].ok&&pre[0].n===4&&/sin sincronizar/.test(pre[0].note),'se aplica la versión de la cuenta (9) y los cambios locales sin sincronizar (4) quedan en una copia automática válida');await s.ctx.close()}
 // P-16 · reabrir con la cuenta ya al día: confirmado sin escribir
-{const st=JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:1,n:3},hist:[],cards:{},prefs:{slow:false},savedAt:1700});
- const ctrl={store:{'data/users/u-ficticio/progress':JSON.stringify({state:JSON.parse(st)})}};const s=await open({viewer:true,db:true,seed:{[KEY]:st}},ctrl);await settle(s.p,2100);const c=await S(s.p);
+{const st=JSON.stringify({status:{},future:{},stats:{topics:{},verbs:{},tags:{},conf:{},ok:1,n:3},hist:[],cards:{},prefs:{slow:false},savedAt:1700,meta:{schemaVersion:2,migrations:[]}});
+ const ctrl={store:{'data/users/u-ficticio/progress-v2':JSON.stringify({state:JSON.parse(st)})}};const s=await open({viewer:true,db:true,seed:{[KEY]:st}},ctrl);await settle(s.p,2100);const c=await S(s.p);
  ok('P-16',c.remote==='confirmed'&&ctrl.setCalls===0,'cuenta al día: confirmado por lectura, sin escrituras');await s.ctx.close()}
 // P-17 · formato conservado: el estado y el respaldo no cambian de forma; la marca de sincronización no entra en el respaldo
 {const s=await open({viewer:true,db:true});await answer(s.p,2);await settle(s.p,2100);
- const r=await s.p.evaluate(()=>{const st=window.__mf.getState(),b=window.__mf.makeBackup();return{keys:Object.keys(st).sort().join(),v:window.__mf.validateState(st).length,bk:Object.keys(b).sort().join(),app:b.appVersion,sync:JSON.stringify(b).includes('pending')}});
- ok('P-17',r.keys==='cards,future,hist,prefs,savedAt,stats,status'&&r.v===0&&r.app==='1.1.2'&&!r.sync&&r.bk==='app,appVersion,checksum,data,dataVersion,exportedAt,exportedAtLocal,format,schemaVersion,storageKey,summary','estado v1 y respaldo con los mismos campos que la 1.1.2; la marca de sincronización queda fuera');await s.ctx.close()}
+ const r=await s.p.evaluate(()=>{const st=window.__mf.getState(),b=window.__mf.makeBackup();return{keys:Object.keys(st).sort().join(),v:window.__mf.validateState(st).length,bk:Object.keys(b).sort().join(),app:b.appVersion,sv:b.schemaVersion+'/'+b.dataVersion+'/'+b.storageKey,sync:JSON.stringify(b).includes('pending')}});
+ ok('P-17',r.keys==='cards,future,hist,meta,prefs,savedAt,stats,status'&&r.v===0&&r.app==='1.2.0'&&r.sv==='2/2/monfrancais-v2'&&!r.sync&&r.bk==='app,appVersion,checksum,data,dataVersion,exportedAt,exportedAtLocal,format,schemaVersion,storageKey,summary','D5: estado v2 (campos de la 1.1.2 + meta) y respaldo formato 2 con la misma cabecera; la marca de sincronización queda fuera');await s.ctx.close()}
 // P-18 · save() devuelve el resultado de la escritura local verificada
 {const s=await open({});const a=await s.p.evaluate(()=>window.__mf.save());await s.ctx.close();
  const s2=await open({ls:'quota'});const b=await s2.p.evaluate(()=>window.__mf.save());await s2.ctx.close();

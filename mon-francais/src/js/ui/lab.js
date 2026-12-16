@@ -1,6 +1,6 @@
 /* ============ laboratorio ============ */
 const PRESETS=[['parler',0,'Je parle français.'],['manger',0,'Je mange une pomme.'],['vouloir',0,'Je veux un café.'],['etre',0,"Je suis à l'école."],['avoir',0,"J'ai un livre."],['aller',0,'Je vais à la bibliothèque.']];
-let lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},st.prefs.lab||{});
+let lab=labIn(st.prefs.lab);   // D5: el estado guarda 'falloir'; el motor usa 'faut'
 const labO=()=>fixO({pron:lab.pron,verb:lab.verb,modal:lab.modal,tense:lab.tense,neg:lab.neg,q:lab.q?lab.qt:null,ci:lab.ci});
 function explain(o,b){
   const L=[],v=V[o.verb],c=b.comp,sp=splitEnd(b.conj,b.ck,o.tense);
@@ -94,4 +94,4 @@ function labClick(e){
   if(g==='pron')lab.pron=val;else if(g==='verb'){lab.verb=val;lab.ci=0;if(val==='vouloir'&&lab.modal!=='faut')lab.modal=''}else if(g==='modal')lab.modal=val;else if(g==='tense')lab.tense=val;else if(g==='neg')lab.neg=val==='1';else if(g==='q')lab.q=val==='1';else if(g==='qt')lab.qt=val;else if(g==='ci')lab.ci=+val;
   labUpd();
 }
-function labUpd(){const y=window.scrollY;st.prefs.lab=lab;save();renderLab();window.scrollTo(0,y)}
+function labUpd(){const y=window.scrollY;st.prefs.lab=labOut(lab);save();renderLab();window.scrollTo(0,y)}

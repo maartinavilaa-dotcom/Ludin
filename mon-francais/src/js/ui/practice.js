@@ -73,12 +73,12 @@ async function micClick(){
   dict.start().catch(e=>{const s=$('#cmicst');if(s)s.textContent=e&&e.code==='not_granted'?'Permiso de micrófono denegado: escribe tu respuesta.':'No se pudo iniciar el dictado.'});
 }
 /* flashcards */
-const RULECARDS=TOPICS.flatMap(t=>t.e.map((e,i)=>({id:'r-'+t.id+'-'+i,k:'rule',f:'¿Qué está mal? «'+e[0]+'»',b:e[1],x:e[2],t:t.id})));
+const RULECARDS=TOPICS.flatMap(t=>t.e.map((e,i)=>({id:ruleCard(t.id,e[0]),k:'rule',f:'¿Qué está mal? «'+e[0]+'»',b:e[1],x:e[2],t:t.id})));
 function deck(){
-  const c=[];TOPICS.forEach(t=>(t.voc||[]).forEach((v,i)=>c.push({id:'v-'+t.id+'-'+i,k:'voc',f:v[0],b:v[1],p:v[2]||'',t:t.id})));
-  ['pouvoir','vouloir','devoir'].forEach(m=>['pres','cond'].forEach(tn=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p];c.push({id:'c-'+m+tn+p,k:'conj',f:p+' · '+m+' · '+TN[tn],b:p+' '+V[m][tn][i],p:PP[p]+' '+V[m][tn==='pres'?'pp':'cp'][i],es:ESPR[p]+' '+V[m][tn==='pres'?'esP':'esCo'][ESI[p]],t:tn==='cond'?'t09':'t11'})})));
-  ['etre','avoir','aller','faire','prendre','venir'].forEach(m=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p],f=V[m].pres[i],j=p==='je'&&/^[aeiouh]/.test(f);c.push({id:'c-'+m+p,k:'conj',f:p+' · '+V[m].inf+' · présent',b:(j?"j'":p+' ')+f,p:(j?'zh':PP[p]+' ')+V[m].pp[i],es:ESPR[p]+' '+V[m].esP[ESI[p]],t:'t08'})}));
-  return c.concat(RULECARDS);
+  const c=[];TOPICS.forEach(t=>(t.voc||[]).forEach((v,i)=>c.push({id:vocCard(t.id,v[0]),k:'voc',f:v[0],b:v[1],p:v[2]||'',t:t.id})));
+  ['pouvoir','vouloir','devoir'].forEach(m=>['pres','cond'].forEach(tn=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p];c.push({id:conjCard(m,tn,p),k:'conj',f:p+' · '+m+' · '+TN[tn],b:p+' '+V[m][tn][i],p:PP[p]+' '+V[m][tn==='pres'?'pp':'cp'][i],es:ESPR[p]+' '+V[m][tn==='pres'?'esP':'esCo'][ESI[p]],t:tn==='cond'?'t09':'t11'})})));
+  ['etre','avoir','aller','faire','prendre','venir'].forEach(m=>PRS.forEach(p=>{if(p==='elle'||p==='elles')return;const i=PI[p],f=V[m].pres[i],j=p==='je'&&/^[aeiouh]/.test(f);c.push({id:conjCard(m,'pres',p),k:'conj',f:p+' · '+V[m].inf+' · présent',b:(j?"j'":p+' ')+f,p:(j?'zh':PP[p]+' ')+V[m].pp[i],es:ESPR[p]+' '+V[m].esP[ESI[p]],t:'t08'})}));
+  return c.concat(RULECARDS).filter(x=>x.id);   // D4: una carta sin id permanente no se muestra (la prueba ids.lock lo impide)
 }
 const INT=[0,1,2,4,8,16,30];
 let CD={filter:'all',dir:'fr',q:[],cur:null,shown:false,done:0};

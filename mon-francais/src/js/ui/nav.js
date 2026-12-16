@@ -16,7 +16,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.lab .ctl,.lab .strip')){if(e.target.id==='lreset'){lab={pron:'je',verb:lab.verb,modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:lab.ci};return labUpd()}if(e.target.id==='lpract'){const o=labO();return goPractice(o.modal==='faut'?'faut':o.tense==='imp'?'imp':o.tense==='cond'?'cond':o.modal?'modal':o.q?'q':o.neg?'neg':o.pron==='on'?'on':'auto','transform')}return labClick(e)}
   const pr=e.target.closest('[data-practice]');if(pr)return goPractice(pr.dataset.practice);
   const gm=e.target.closest('[data-gomode]');if(gm)return goPractice('auto',gm.dataset.gomode);
-  const tl=e.target.closest('[data-tolab]');if(tl){const t=TBY[tl.dataset.tolab];lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},t.lab);if(t.lab.q){lab.q=true;lab.qt=t.lab.q}st.prefs.lab=lab;save();location.hash='labo';return}
+  const tl=e.target.closest('[data-tolab]');if(tl){const t=TBY[tl.dataset.tolab];lab=Object.assign({pron:'je',verb:'parler',modal:'',tense:'pres',neg:false,q:false,qt:'ec',ci:0},t.lab);if(t.lab.q){lab.q=true;lab.qt=t.lab.q}st.prefs.lab=labOut(lab);save();location.hash='labo';return}
   const tf=e.target.closest('[data-tf]');if(tf){tFilter=tf.dataset.tf;return renderTemario()}
   const md=e.target.closest('[data-mode]');if(md){P.mode=md.dataset.mode;P.sess={ok:0,n:0};if(P.mode==='exam')EX=null;return renderPractice()}
   const fc=e.target.closest('[data-focus]');if(fc){P.focus=fc.dataset.focus;$$('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',b===fc));return nextItem()}
@@ -34,11 +34,12 @@ document.addEventListener('click',e=>{
   const cd=e.target.closest('[data-cdir]');if(cd){CD.dir=cd.dataset.cdir;CD.shown=false;return renderCards()}
   if(e.target.id==='copysum'){const t=$('#sumtxt').textContent;navigator.clipboard.writeText(t).then(()=>toast('Resumen copiado.'),()=>{const r=document.createRange();r.selectNodeContents($('#sumtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto seleccionado: cópialo con Ctrl+C / Cmd+C.')});return}
   if(e.target.id==='bkfile'){exportFile();return}
+  if(e.target.id==='bkv1'){exportV1();return}
   if(e.target.id==='bkcopy'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>toast('Copia de seguridad copiada.'),()=>{$('#bkin').value=JSON.stringify(st);$('#bkin').select();toast('Copia el texto seleccionado.')});return}
   if(e.target.id==='bkload'){bkRestore($('#bkin').value);return}
   if(e.target.id==='bkundo'){let t=null;try{t=localStorage.getItem(PRE_KEY)}catch(err){}if(t)bkRestore(t,'deshacer');return}
-  {const pr=e.target.closest('[data-prer]');if(pr){let t=null;try{t=localStorage.getItem(PRE_SLOTS[+pr.dataset.prer])}catch(err){}if(t)bkRestore(t,'copia automática');return}
-   const pd=e.target.closest('[data-pred]');if(pd){let t=null;try{t=localStorage.getItem(PRE_SLOTS[+pd.dataset.pred])}catch(err){}if(t)saveText(t,'mon-francais-copia-automatica-'+localDate(new Date())+'.json');return}}
+  {const pr=e.target.closest('[data-prer]');if(pr){let t=null;try{t=localStorage.getItem(PRE_ALL[+pr.dataset.prer])}catch(err){}if(t)bkRestore(t,'copia automática');return}
+   const pd=e.target.closest('[data-pred]');if(pd){let t=null;try{t=localStorage.getItem(PRE_ALL[+pd.dataset.pred])}catch(err){}if(t)saveText(t,'mon-francais-copia-automatica-'+localDate(new Date())+'.json');return}}
   if(e.target.id==='bkbad'){qDownloadCurrent();return}   // D3: el original en cuarentena (o el más reciente de la lista)
   if(e.target.id==='rsask'){$('#rsconf').classList.remove('hide');return}
   if(e.target.id==='rsno'){$('#rsconf').classList.add('hide');return}

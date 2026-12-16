@@ -1,0 +1,4150 @@
+{
+ "note": "Ids permanentes de Mon Français. Generado una vez desde la 1.1.2 congelada (5de0ba8) por build/gen-catalog-d4.mjs. Nunca se borra ni se cambia un id o un alias; solo se añaden.",
+ "generatedFrom": "5de0ba85c78254e378d41a02f71ed2ce9c7d0d54",
+ "counts": {
+  "ids": 624,
+  "aliases": 328,
+  "cards": 327
+ },
+ "ids": {
+  "t01": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t02": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t03": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t04": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t05": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t06": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t07": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t08": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t09": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t10": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t11": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t12": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t13": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t14": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t15": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t16": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t17": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t18": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t19": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t20": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t21": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t22": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t23": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t24": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t25": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t26": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "t27": {
+   "lvl": "tema",
+   "since": "1.2.0-d"
+  },
+  "parler": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "manger": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "habiter": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "commencer": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "finir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "etre": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "avoir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "aller": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "faire": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "prendre": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "vouloir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "venir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "pouvoir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "devoir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "falloir": {
+   "lvl": "lexema",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:je-j": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:je-j:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:tu": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:tu:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:il-elle": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:il-elle:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:on": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:on:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:nous": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:nous:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:vous": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:vous:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:ils": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:ils:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t01:elles": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t01:elles:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:qui": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:qui:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:quoi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:quoi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:ou": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:ou:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:quand": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:quand:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:comment": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:comment:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:combien": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:combien:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:pourquoi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:pourquoi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t14:quel-quelle": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t14:quel-quelle:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-y-a": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-y-a:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-faut": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-faut:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-fait-froid": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-fait-froid:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-fait-chaud": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-fait-chaud:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-fait-beau": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-fait-beau:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-pleut": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-pleut:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t16:il-neige": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t16:il-neige:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:il-faut": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:il-faut:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:devoir": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:devoir:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:etre-oblige-e-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:etre-oblige-e-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:pouvoir": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:pouvoir:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:avoir-le-droit-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:avoir-le-droit-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:il-est-interdit-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:il-est-interdit-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:il-ne-faut-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:il-ne-faut-pas:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t17:ne-pas-infinitivo": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t17:ne-pas-infinitivo:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:sur": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:sur:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:sous": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:sous:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:dans": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:dans:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:devant": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:devant:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:derriere": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:derriere:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:entre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:entre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:a-cote-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:a-cote-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:en-face-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:en-face-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:pres-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:pres-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:loin-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:loin-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:a-gauche-de-a-droite-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:a-gauche-de-a-droite-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:au-coin-de": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:au-coin-de:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t18:chez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t18:chez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:allez-tout-droit": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:allez-tout-droit:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:tournez-a-gauche-a-droite": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:tournez-a-gauche-a-droite:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:prenez-la-premiere-rue-a-droite": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:prenez-la-premiere-rue-a-droite:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:continuez-jusqu-au-coin": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:continuez-jusqu-au-coin:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:traversez-la-rue": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:traversez-la-rue:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:au-feu-rouge": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:au-feu-rouge:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:au-bout-de-la-rue": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:au-bout-de-la-rue:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:la-station-de-metro": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:la-station-de-metro:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:l-arret-d-autobus": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:l-arret-d-autobus:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t19:c-est-a-cinq-minutes-a-pied": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t19:c-est-a-cinq-minutes-a-pied:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:lundi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:lundi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:mardi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:mardi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:mercredi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:mercredi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:jeudi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:jeudi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:vendredi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:vendredi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:samedi": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:samedi:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:dimanche": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:dimanche:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:janvier": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:janvier:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:fevrier": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:fevrier:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:mars": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:mars:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:avril": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:avril:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:mai": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:mai:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:juin": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:juin:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:juillet": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:juillet:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:aout": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:aout:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:septembre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:septembre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:octobre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:octobre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:novembre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:novembre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:decembre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:decembre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:le-printemps": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:le-printemps:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:l-ete": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:l-ete:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:l-automne": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:l-automne:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:l-hiver": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:l-hiver:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:soixante-dix": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:soixante-dix:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:quatre-vingts": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:quatre-vingts:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t20:quatre-vingt-dix": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t20:quatre-vingt-dix:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:je-suis-content-e": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:je-suis-content-e:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:je-suis-triste": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:je-suis-triste:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:je-suis-fatigue-e": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:je-suis-fatigue-e:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:je-suis-stresse-e": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:je-suis-stresse-e:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:je-suis-malade": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:je-suis-malade:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-faim-soif": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-faim-soif:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-froid-chaud": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-froid-chaud:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-peur": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-peur:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-sommeil": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-sommeil:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-mal-a-la-tete": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-mal-a-la-tete:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t21:j-ai-besoin-d-aide": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t21:j-ai-besoin-d-aide:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-m-appelle-ana": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-m-appelle-ana:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:j-ai-32-ans": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:j-ai-32-ans:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-viens-du-mexique-de-colombie-d-espagne": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-viens-du-mexique-de-colombie-d-espagne:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-suis-mexicaine": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-suis-mexicaine:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:j-habite-a-montreal-dans-le-quartier-rosemont": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:j-habite-a-montreal-dans-le-quartier-rosemont:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-suis-infirmiere": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-suis-infirmiere:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-parle-espagnol-et-un-peu-francais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-parle-espagnol-et-un-peu-francais:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t22:je-suis-au-quebec-depuis-deux-mois": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t22:je-suis-au-quebec-depuis-deux-mois:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:bonjour-bonsoir": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:bonjour-bonsoir:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:salut": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:salut:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:allo": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:allo:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:merci-bienvenue": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:merci-bienvenue:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:excusez-moi-pardon": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:excusez-moi-pardon:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:pouvez-vous-repeter": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:pouvez-vous-repeter:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:je-ne-comprends-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:je-ne-comprends-pas:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:plus-lentement-s-il-vous-plait": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:plus-lentement-s-il-vous-plait:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:comment-ca-va-ca-va-bien": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:comment-ca-va-ca-va-bien:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:bonne-journee-bonne-soiree": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:bonne-journee-bonne-soiree:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t23:bonne-fin-de-semaine": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t23:bonne-fin-de-semaine:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-cahier": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-cahier:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-banque": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-banque:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-crayon": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-crayon:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-pharmacie": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-pharmacie:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-stylo": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-stylo:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:l-epicerie": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:l-epicerie:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:l-efface-quebec": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:l-efface-quebec:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-depanneur": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-depanneur:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-livre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-livre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:l-hopital": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:l-hopital:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-dictionnaire": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-dictionnaire:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-clinique": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-clinique:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-devoir": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-devoir:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-clsc": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-clsc:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:l-examen": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:l-examen:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-bibliotheque": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-bibliotheque:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-pause": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-pause:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-bureau-de-poste": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-bureau-de-poste:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:le-local": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:le-local:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t24:la-caisse-populaire": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t24:la-caisse-populaire:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:la-fin-de-semaine": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:la-fin-de-semaine:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:magasiner": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:magasiner:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-courriel": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-courriel:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-dejeuner": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-dejeuner:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-diner": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-diner:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-souper": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-souper:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-cellulaire": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-cellulaire:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:la-tuque": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:la-tuque:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:les-mitaines": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:les-mitaines:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:le-char-oral": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:le-char-oral:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:bienvenue": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:bienvenue:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t25:presentement": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t25:presentement:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:completez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:completez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:conjuguez-le-verbe": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:conjuguez-le-verbe:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:cochez-la-bonne-reponse": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:cochez-la-bonne-reponse:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:choisissez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:choisissez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:reliez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:reliez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:soulignez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:soulignez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:mettez-au-negatif": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:mettez-au-negatif:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:transformez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:transformez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:mettez-dans-l-ordre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:mettez-dans-l-ordre:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:repondez-aux-questions": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:repondez-aux-questions:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:vrai-ou-faux": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:vrai-ou-faux:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t26:ecoutez-et-repetez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t26:ecoutez-et-repetez:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:et": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:et:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:mais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:mais:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:parce-que": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:parce-que:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:donc": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:donc:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:puis-ensuite": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:puis-ensuite:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "voc:t27:alors": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:voc:t27:alors:fr-es": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:pouvoir:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:pouvoir:cond": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:pouvoir:cond:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:vouloir:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:vouloir:cond": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:vouloir:cond:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:devoir:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:devoir:cond": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:devoir:cond:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:etre:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:etre:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:avoir:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:avoir:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:aller:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:aller:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:faire:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:faire:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:prendre:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:prendre:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "conj:venir:pres": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:je": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:on": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:nous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:vous": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "card:conj:venir:pres:ils": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t01:parle-francais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t01:parle-francais": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t01:on-parlons-francais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t01:on-parlons-francais": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t01:je-ai-un-livre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t01:je-ai-un-livre": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t02:je-suis-25-ans": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t02:je-suis-25-ans": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t02:je-suis-faim": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t02:je-suis-faim": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t02:il-et-content": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t02:il-et-content": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t03:elle-est-content": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t03:elle-est-content": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t03:les-livre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t03:les-livre": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t03:elle-est-mexicain": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t03:elle-est-mexicain": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t04:je-vais-a-le-cinema": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t04:je-vais-a-le-cinema": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t04:j-aime-du-chocolat": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t04:j-aime-du-chocolat": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t04:je-mange-pain": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t04:je-mange-pain": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t05:nous-finons": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t05:nous-finons": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t05:je-vas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t05:je-vas": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t05:je-venis": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t05:je-venis": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t06:ils-pouvent": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t06:ils-pouvent": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t06:nous-peuvons": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t06:nous-peuvons": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t06:je-peut": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t06:je-peut": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t07:nous-mangons": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t07:nous-mangons": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t07:nous-commencons": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t07:nous-commencons": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t08:je-suis-parlant": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t08:je-suis-parlant": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t08:je-parles": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t08:je-parles": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t08:ils-parlont": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t08:ils-parlont": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t09:je-voudrai-un-cafe": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t09:je-voudrai-un-cafe": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t09:je-pouvrais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t09:je-pouvrais": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t09:nous-pourrons": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t09:nous-pourrons": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t10:parles-francais": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t10:parles-francais": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t10:tu-ecoute": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t10:tu-ecoute": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t10:vas-a-droite": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t10:vas-a-droite": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t11:je-peux-de-parler": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t11:je-peux-de-parler": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t11:je-ne-peux-parler-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t11:je-ne-peux-parler-pas": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t11:il-peux": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t11:il-peux": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t11:je-veux-parle": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t11:je-veux-parle": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t12:je-ne-mange-pas-une-pomme": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t12:je-ne-mange-pas-une-pomme": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t12:je-n-ai-pas-des-amis": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t12:je-n-ai-pas-des-amis": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t12:je-ne-peux-parler-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t12:je-ne-peux-parler-pas": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t12:je-parle-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t12:je-parle-pas": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t13:est-ce-que-il-parle": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t13:est-ce-que-il-parle": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t13:est-ce-que-parles-tu": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t13:est-ce-que-parles-tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t13:parle-il": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t13:parle-il": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t14:ou-tu-est-ce-que-habites": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t14:ou-tu-est-ce-que-habites": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t14:quoi-tu-veux": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t14:quoi-tu-veux": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t14:quelle-age-as-tu": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t14:quelle-age-as-tu": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t15:sa-amie": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t15:sa-amie": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t15:son-mere-de-pierre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t15:son-mere-de-pierre": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t15:leurs-livre": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t15:leurs-livre": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t16:il-est-froid-el-clima": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t16:il-est-froid-el-clima": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t16:il-a-des-etudiants-hay": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t16:il-a-des-etudiants-hay": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t16:ils-faut-partir": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t16:ils-faut-partir": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t17:il-ne-faut-pas-no-es-necesario": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t17:il-ne-faut-pas-no-es-necesario": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t17:il-est-interdit-fumer": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t17:il-est-interdit-fumer": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t17:vous-devez-de-payer": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t17:vous-devez-de-payer": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t18:a-cote-de-le-parc": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t18:a-cote-de-le-parc": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t18:le-livre-est-en-la-table": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t18:le-livre-est-en-la-table": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t18:je-vais-au-medecin": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t18:je-vais-au-medecin": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t19:tournez-en-droite": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t19:tournez-en-droite": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t19:allez-tout-direct": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t19:allez-tout-direct": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t19:vous-tournez-a-gauche-como-orden": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t19:vous-tournez-a-gauche-como-orden": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t20:le-lundi-en-janvier": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t20:le-lundi-en-janvier": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t20:le-un-janvier": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t20:le-un-janvier": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t20:il-est-8-heures-y-30": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t20:il-est-8-heures-y-30": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t20:quatre-vingt-80": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t20:quatre-vingt-80": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t21:je-suis-faim": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t21:je-suis-faim": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t21:j-ai-besoin-un-medecin": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t21:j-ai-besoin-un-medecin": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t21:je-suis-mal-a-la-tete": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t21:je-suis-mal-a-la-tete": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t22:je-suis-une-infirmiere": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t22:je-suis-une-infirmiere": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t22:je-suis-de-mexique": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t22:je-suis-de-mexique": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t22:j-ai-trente-annees": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t22:j-ai-trente-annees": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t23:bonne-nuit-al-llegar-de-noche": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t23:bonne-nuit-al-llegar-de-noche": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t23:salut-madame-en-una-oficina": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t23:salut-madame-en-una-oficina": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t23:je-ne-comprende-pas": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t23:je-ne-comprende-pas": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t24:la-livre-el-libro": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t24:la-livre-el-libro": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t24:la-stylo": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t24:la-stylo": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t24:j-ai-pas-de-crayon-escrito": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t24:j-ai-pas-de-crayon-escrito": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t25:je-vais-diner-a-19-h-cena": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t25:je-vais-diner-a-19-h-cena": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t25:merci-de-nada": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t25:merci-de-nada": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t25:le-week-end-no-es-un-error-pero": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t25:le-week-end-no-es-un-error-pero": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t26:responder-sin-leer-la-instruccion": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t26:responder-sin-leer-la-instruccion": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t26:traducir-cada-palabra": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t26:traducir-cada-palabra": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t26:confundir-cochez-y-completez": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t26:confundir-cochez-y-completez": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t27:hola-madame": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t27:hola-madame": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t27:je-suis-absente-porque-je-suis-malade": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t27:je-suis-absente-porque-je-suis-malade": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  },
+  "rule:t27:tu-viens": {
+   "lvl": "elemento",
+   "since": "1.2.0-d"
+  },
+  "card:rule:t27:tu-viens": {
+   "lvl": "tarjeta",
+   "since": "1.2.0-d"
+  }
+ },
+ "aliases": {
+  "faut": {
+   "to": "falloir",
+   "since": "1.2.0-d"
+  },
+  "v-t01-0": {
+   "to": "card:voc:t01:je-j:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-1": {
+   "to": "card:voc:t01:tu:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-2": {
+   "to": "card:voc:t01:il-elle:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-3": {
+   "to": "card:voc:t01:on:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-4": {
+   "to": "card:voc:t01:nous:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-5": {
+   "to": "card:voc:t01:vous:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-6": {
+   "to": "card:voc:t01:ils:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t01-7": {
+   "to": "card:voc:t01:elles:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-0": {
+   "to": "card:voc:t14:qui:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-1": {
+   "to": "card:voc:t14:quoi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-2": {
+   "to": "card:voc:t14:ou:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-3": {
+   "to": "card:voc:t14:quand:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-4": {
+   "to": "card:voc:t14:comment:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-5": {
+   "to": "card:voc:t14:combien:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-6": {
+   "to": "card:voc:t14:pourquoi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t14-7": {
+   "to": "card:voc:t14:quel-quelle:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-0": {
+   "to": "card:voc:t16:il-y-a:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-1": {
+   "to": "card:voc:t16:il-faut:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-2": {
+   "to": "card:voc:t16:il-fait-froid:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-3": {
+   "to": "card:voc:t16:il-fait-chaud:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-4": {
+   "to": "card:voc:t16:il-fait-beau:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-5": {
+   "to": "card:voc:t16:il-pleut:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t16-6": {
+   "to": "card:voc:t16:il-neige:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-0": {
+   "to": "card:voc:t17:il-faut:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-1": {
+   "to": "card:voc:t17:devoir:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-2": {
+   "to": "card:voc:t17:etre-oblige-e-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-3": {
+   "to": "card:voc:t17:pouvoir:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-4": {
+   "to": "card:voc:t17:avoir-le-droit-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-5": {
+   "to": "card:voc:t17:il-est-interdit-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-6": {
+   "to": "card:voc:t17:il-ne-faut-pas:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t17-7": {
+   "to": "card:voc:t17:ne-pas-infinitivo:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-0": {
+   "to": "card:voc:t18:sur:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-1": {
+   "to": "card:voc:t18:sous:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-2": {
+   "to": "card:voc:t18:dans:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-3": {
+   "to": "card:voc:t18:devant:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-4": {
+   "to": "card:voc:t18:derriere:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-5": {
+   "to": "card:voc:t18:entre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-6": {
+   "to": "card:voc:t18:a-cote-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-7": {
+   "to": "card:voc:t18:en-face-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-8": {
+   "to": "card:voc:t18:pres-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-9": {
+   "to": "card:voc:t18:loin-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-10": {
+   "to": "card:voc:t18:a-gauche-de-a-droite-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-11": {
+   "to": "card:voc:t18:au-coin-de:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t18-12": {
+   "to": "card:voc:t18:chez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-0": {
+   "to": "card:voc:t19:allez-tout-droit:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-1": {
+   "to": "card:voc:t19:tournez-a-gauche-a-droite:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-2": {
+   "to": "card:voc:t19:prenez-la-premiere-rue-a-droite:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-3": {
+   "to": "card:voc:t19:continuez-jusqu-au-coin:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-4": {
+   "to": "card:voc:t19:traversez-la-rue:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-5": {
+   "to": "card:voc:t19:au-feu-rouge:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-6": {
+   "to": "card:voc:t19:au-bout-de-la-rue:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-7": {
+   "to": "card:voc:t19:la-station-de-metro:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-8": {
+   "to": "card:voc:t19:l-arret-d-autobus:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t19-9": {
+   "to": "card:voc:t19:c-est-a-cinq-minutes-a-pied:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-0": {
+   "to": "card:voc:t20:lundi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-1": {
+   "to": "card:voc:t20:mardi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-2": {
+   "to": "card:voc:t20:mercredi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-3": {
+   "to": "card:voc:t20:jeudi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-4": {
+   "to": "card:voc:t20:vendredi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-5": {
+   "to": "card:voc:t20:samedi:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-6": {
+   "to": "card:voc:t20:dimanche:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-7": {
+   "to": "card:voc:t20:janvier:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-8": {
+   "to": "card:voc:t20:fevrier:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-9": {
+   "to": "card:voc:t20:mars:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-10": {
+   "to": "card:voc:t20:avril:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-11": {
+   "to": "card:voc:t20:mai:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-12": {
+   "to": "card:voc:t20:juin:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-13": {
+   "to": "card:voc:t20:juillet:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-14": {
+   "to": "card:voc:t20:aout:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-15": {
+   "to": "card:voc:t20:septembre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-16": {
+   "to": "card:voc:t20:octobre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-17": {
+   "to": "card:voc:t20:novembre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-18": {
+   "to": "card:voc:t20:decembre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-19": {
+   "to": "card:voc:t20:le-printemps:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-20": {
+   "to": "card:voc:t20:l-ete:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-21": {
+   "to": "card:voc:t20:l-automne:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-22": {
+   "to": "card:voc:t20:l-hiver:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-23": {
+   "to": "card:voc:t20:soixante-dix:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-24": {
+   "to": "card:voc:t20:quatre-vingts:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t20-25": {
+   "to": "card:voc:t20:quatre-vingt-dix:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-0": {
+   "to": "card:voc:t21:je-suis-content-e:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-1": {
+   "to": "card:voc:t21:je-suis-triste:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-2": {
+   "to": "card:voc:t21:je-suis-fatigue-e:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-3": {
+   "to": "card:voc:t21:je-suis-stresse-e:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-4": {
+   "to": "card:voc:t21:je-suis-malade:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-5": {
+   "to": "card:voc:t21:j-ai-faim-soif:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-6": {
+   "to": "card:voc:t21:j-ai-froid-chaud:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-7": {
+   "to": "card:voc:t21:j-ai-peur:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-8": {
+   "to": "card:voc:t21:j-ai-sommeil:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-9": {
+   "to": "card:voc:t21:j-ai-mal-a-la-tete:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t21-10": {
+   "to": "card:voc:t21:j-ai-besoin-d-aide:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-0": {
+   "to": "card:voc:t22:je-m-appelle-ana:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-1": {
+   "to": "card:voc:t22:j-ai-32-ans:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-2": {
+   "to": "card:voc:t22:je-viens-du-mexique-de-colombie-d-espagne:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-3": {
+   "to": "card:voc:t22:je-suis-mexicaine:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-4": {
+   "to": "card:voc:t22:j-habite-a-montreal-dans-le-quartier-rosemont:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-5": {
+   "to": "card:voc:t22:je-suis-infirmiere:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-6": {
+   "to": "card:voc:t22:je-parle-espagnol-et-un-peu-francais:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t22-7": {
+   "to": "card:voc:t22:je-suis-au-quebec-depuis-deux-mois:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-0": {
+   "to": "card:voc:t23:bonjour-bonsoir:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-1": {
+   "to": "card:voc:t23:salut:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-2": {
+   "to": "card:voc:t23:allo:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-3": {
+   "to": "card:voc:t23:merci-bienvenue:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-4": {
+   "to": "card:voc:t23:excusez-moi-pardon:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-5": {
+   "to": "card:voc:t23:pouvez-vous-repeter:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-6": {
+   "to": "card:voc:t23:je-ne-comprends-pas:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-7": {
+   "to": "card:voc:t23:plus-lentement-s-il-vous-plait:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-8": {
+   "to": "card:voc:t23:comment-ca-va-ca-va-bien:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-9": {
+   "to": "card:voc:t23:bonne-journee-bonne-soiree:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t23-10": {
+   "to": "card:voc:t23:bonne-fin-de-semaine:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-0": {
+   "to": "card:voc:t24:le-cahier:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-1": {
+   "to": "card:voc:t24:la-banque:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-2": {
+   "to": "card:voc:t24:le-crayon:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-3": {
+   "to": "card:voc:t24:la-pharmacie:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-4": {
+   "to": "card:voc:t24:le-stylo:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-5": {
+   "to": "card:voc:t24:l-epicerie:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-6": {
+   "to": "card:voc:t24:l-efface-quebec:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-7": {
+   "to": "card:voc:t24:le-depanneur:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-8": {
+   "to": "card:voc:t24:le-livre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-9": {
+   "to": "card:voc:t24:l-hopital:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-10": {
+   "to": "card:voc:t24:le-dictionnaire:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-11": {
+   "to": "card:voc:t24:la-clinique:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-12": {
+   "to": "card:voc:t24:le-devoir:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-13": {
+   "to": "card:voc:t24:le-clsc:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-14": {
+   "to": "card:voc:t24:l-examen:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-15": {
+   "to": "card:voc:t24:la-bibliotheque:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-16": {
+   "to": "card:voc:t24:la-pause:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-17": {
+   "to": "card:voc:t24:le-bureau-de-poste:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-18": {
+   "to": "card:voc:t24:le-local:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t24-19": {
+   "to": "card:voc:t24:la-caisse-populaire:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-0": {
+   "to": "card:voc:t25:la-fin-de-semaine:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-1": {
+   "to": "card:voc:t25:magasiner:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-2": {
+   "to": "card:voc:t25:le-courriel:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-3": {
+   "to": "card:voc:t25:le-dejeuner:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-4": {
+   "to": "card:voc:t25:le-diner:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-5": {
+   "to": "card:voc:t25:le-souper:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-6": {
+   "to": "card:voc:t25:le-cellulaire:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-7": {
+   "to": "card:voc:t25:la-tuque:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-8": {
+   "to": "card:voc:t25:les-mitaines:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-9": {
+   "to": "card:voc:t25:le-char-oral:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-10": {
+   "to": "card:voc:t25:bienvenue:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t25-11": {
+   "to": "card:voc:t25:presentement:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-0": {
+   "to": "card:voc:t26:completez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-1": {
+   "to": "card:voc:t26:conjuguez-le-verbe:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-2": {
+   "to": "card:voc:t26:cochez-la-bonne-reponse:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-3": {
+   "to": "card:voc:t26:choisissez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-4": {
+   "to": "card:voc:t26:reliez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-5": {
+   "to": "card:voc:t26:soulignez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-6": {
+   "to": "card:voc:t26:mettez-au-negatif:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-7": {
+   "to": "card:voc:t26:transformez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-8": {
+   "to": "card:voc:t26:mettez-dans-l-ordre:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-9": {
+   "to": "card:voc:t26:repondez-aux-questions:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-10": {
+   "to": "card:voc:t26:vrai-ou-faux:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t26-11": {
+   "to": "card:voc:t26:ecoutez-et-repetez:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-0": {
+   "to": "card:voc:t27:et:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-1": {
+   "to": "card:voc:t27:mais:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-2": {
+   "to": "card:voc:t27:parce-que:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-3": {
+   "to": "card:voc:t27:donc:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-4": {
+   "to": "card:voc:t27:puis-ensuite:fr-es",
+   "since": "1.2.0-d"
+  },
+  "v-t27-5": {
+   "to": "card:voc:t27:alors:fr-es",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpresje": {
+   "to": "card:conj:pouvoir:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirprestu": {
+   "to": "card:conj:pouvoir:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpresil": {
+   "to": "card:conj:pouvoir:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpreson": {
+   "to": "card:conj:pouvoir:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpresnous": {
+   "to": "card:conj:pouvoir:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpresvous": {
+   "to": "card:conj:pouvoir:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoirpresils": {
+   "to": "card:conj:pouvoir:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondje": {
+   "to": "card:conj:pouvoir:cond:je",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondtu": {
+   "to": "card:conj:pouvoir:cond:tu",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondil": {
+   "to": "card:conj:pouvoir:cond:il",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondon": {
+   "to": "card:conj:pouvoir:cond:on",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondnous": {
+   "to": "card:conj:pouvoir:cond:nous",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondvous": {
+   "to": "card:conj:pouvoir:cond:vous",
+   "since": "1.2.0-d"
+  },
+  "c-pouvoircondils": {
+   "to": "card:conj:pouvoir:cond:ils",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpresje": {
+   "to": "card:conj:vouloir:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirprestu": {
+   "to": "card:conj:vouloir:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpresil": {
+   "to": "card:conj:vouloir:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpreson": {
+   "to": "card:conj:vouloir:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpresnous": {
+   "to": "card:conj:vouloir:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpresvous": {
+   "to": "card:conj:vouloir:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-vouloirpresils": {
+   "to": "card:conj:vouloir:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondje": {
+   "to": "card:conj:vouloir:cond:je",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondtu": {
+   "to": "card:conj:vouloir:cond:tu",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondil": {
+   "to": "card:conj:vouloir:cond:il",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondon": {
+   "to": "card:conj:vouloir:cond:on",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondnous": {
+   "to": "card:conj:vouloir:cond:nous",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondvous": {
+   "to": "card:conj:vouloir:cond:vous",
+   "since": "1.2.0-d"
+  },
+  "c-vouloircondils": {
+   "to": "card:conj:vouloir:cond:ils",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpresje": {
+   "to": "card:conj:devoir:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-devoirprestu": {
+   "to": "card:conj:devoir:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpresil": {
+   "to": "card:conj:devoir:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpreson": {
+   "to": "card:conj:devoir:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpresnous": {
+   "to": "card:conj:devoir:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpresvous": {
+   "to": "card:conj:devoir:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-devoirpresils": {
+   "to": "card:conj:devoir:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondje": {
+   "to": "card:conj:devoir:cond:je",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondtu": {
+   "to": "card:conj:devoir:cond:tu",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondil": {
+   "to": "card:conj:devoir:cond:il",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondon": {
+   "to": "card:conj:devoir:cond:on",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondnous": {
+   "to": "card:conj:devoir:cond:nous",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondvous": {
+   "to": "card:conj:devoir:cond:vous",
+   "since": "1.2.0-d"
+  },
+  "c-devoircondils": {
+   "to": "card:conj:devoir:cond:ils",
+   "since": "1.2.0-d"
+  },
+  "c-etreje": {
+   "to": "card:conj:etre:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-etretu": {
+   "to": "card:conj:etre:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-etreil": {
+   "to": "card:conj:etre:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-etreon": {
+   "to": "card:conj:etre:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-etrenous": {
+   "to": "card:conj:etre:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-etrevous": {
+   "to": "card:conj:etre:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-etreils": {
+   "to": "card:conj:etre:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-avoirje": {
+   "to": "card:conj:avoir:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-avoirtu": {
+   "to": "card:conj:avoir:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-avoiril": {
+   "to": "card:conj:avoir:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-avoiron": {
+   "to": "card:conj:avoir:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-avoirnous": {
+   "to": "card:conj:avoir:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-avoirvous": {
+   "to": "card:conj:avoir:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-avoirils": {
+   "to": "card:conj:avoir:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-allerje": {
+   "to": "card:conj:aller:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-allertu": {
+   "to": "card:conj:aller:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-alleril": {
+   "to": "card:conj:aller:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-alleron": {
+   "to": "card:conj:aller:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-allernous": {
+   "to": "card:conj:aller:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-allervous": {
+   "to": "card:conj:aller:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-allerils": {
+   "to": "card:conj:aller:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-faireje": {
+   "to": "card:conj:faire:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-fairetu": {
+   "to": "card:conj:faire:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-faireil": {
+   "to": "card:conj:faire:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-faireon": {
+   "to": "card:conj:faire:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-fairenous": {
+   "to": "card:conj:faire:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-fairevous": {
+   "to": "card:conj:faire:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-faireils": {
+   "to": "card:conj:faire:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-prendreje": {
+   "to": "card:conj:prendre:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-prendretu": {
+   "to": "card:conj:prendre:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-prendreil": {
+   "to": "card:conj:prendre:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-prendreon": {
+   "to": "card:conj:prendre:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-prendrenous": {
+   "to": "card:conj:prendre:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-prendrevous": {
+   "to": "card:conj:prendre:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-prendreils": {
+   "to": "card:conj:prendre:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "c-venirje": {
+   "to": "card:conj:venir:pres:je",
+   "since": "1.2.0-d"
+  },
+  "c-venirtu": {
+   "to": "card:conj:venir:pres:tu",
+   "since": "1.2.0-d"
+  },
+  "c-veniril": {
+   "to": "card:conj:venir:pres:il",
+   "since": "1.2.0-d"
+  },
+  "c-veniron": {
+   "to": "card:conj:venir:pres:on",
+   "since": "1.2.0-d"
+  },
+  "c-venirnous": {
+   "to": "card:conj:venir:pres:nous",
+   "since": "1.2.0-d"
+  },
+  "c-venirvous": {
+   "to": "card:conj:venir:pres:vous",
+   "since": "1.2.0-d"
+  },
+  "c-venirils": {
+   "to": "card:conj:venir:pres:ils",
+   "since": "1.2.0-d"
+  },
+  "r-t01-0": {
+   "to": "card:rule:t01:parle-francais",
+   "since": "1.2.0-d"
+  },
+  "r-t01-1": {
+   "to": "card:rule:t01:on-parlons-francais",
+   "since": "1.2.0-d"
+  },
+  "r-t01-2": {
+   "to": "card:rule:t01:je-ai-un-livre",
+   "since": "1.2.0-d"
+  },
+  "r-t02-0": {
+   "to": "card:rule:t02:je-suis-25-ans",
+   "since": "1.2.0-d"
+  },
+  "r-t02-1": {
+   "to": "card:rule:t02:je-suis-faim",
+   "since": "1.2.0-d"
+  },
+  "r-t02-2": {
+   "to": "card:rule:t02:il-et-content",
+   "since": "1.2.0-d"
+  },
+  "r-t03-0": {
+   "to": "card:rule:t03:elle-est-content",
+   "since": "1.2.0-d"
+  },
+  "r-t03-1": {
+   "to": "card:rule:t03:les-livre",
+   "since": "1.2.0-d"
+  },
+  "r-t03-2": {
+   "to": "card:rule:t03:elle-est-mexicain",
+   "since": "1.2.0-d"
+  },
+  "r-t04-0": {
+   "to": "card:rule:t04:je-vais-a-le-cinema",
+   "since": "1.2.0-d"
+  },
+  "r-t04-1": {
+   "to": "card:rule:t04:j-aime-du-chocolat",
+   "since": "1.2.0-d"
+  },
+  "r-t04-2": {
+   "to": "card:rule:t04:je-mange-pain",
+   "since": "1.2.0-d"
+  },
+  "r-t05-0": {
+   "to": "card:rule:t05:nous-finons",
+   "since": "1.2.0-d"
+  },
+  "r-t05-1": {
+   "to": "card:rule:t05:je-vas",
+   "since": "1.2.0-d"
+  },
+  "r-t05-2": {
+   "to": "card:rule:t05:je-venis",
+   "since": "1.2.0-d"
+  },
+  "r-t06-0": {
+   "to": "card:rule:t06:ils-pouvent",
+   "since": "1.2.0-d"
+  },
+  "r-t06-1": {
+   "to": "card:rule:t06:nous-peuvons",
+   "since": "1.2.0-d"
+  },
+  "r-t06-2": {
+   "to": "card:rule:t06:je-peut",
+   "since": "1.2.0-d"
+  },
+  "r-t07-0": {
+   "to": "card:rule:t07:nous-mangons",
+   "since": "1.2.0-d"
+  },
+  "r-t07-1": {
+   "to": "card:rule:t07:nous-commencons",
+   "since": "1.2.0-d"
+  },
+  "r-t08-0": {
+   "to": "card:rule:t08:je-suis-parlant",
+   "since": "1.2.0-d"
+  },
+  "r-t08-1": {
+   "to": "card:rule:t08:je-parles",
+   "since": "1.2.0-d"
+  },
+  "r-t08-2": {
+   "to": "card:rule:t08:ils-parlont",
+   "since": "1.2.0-d"
+  },
+  "r-t09-0": {
+   "to": "card:rule:t09:je-voudrai-un-cafe",
+   "since": "1.2.0-d"
+  },
+  "r-t09-1": {
+   "to": "card:rule:t09:je-pouvrais",
+   "since": "1.2.0-d"
+  },
+  "r-t09-2": {
+   "to": "card:rule:t09:nous-pourrons",
+   "since": "1.2.0-d"
+  },
+  "r-t10-0": {
+   "to": "card:rule:t10:parles-francais",
+   "since": "1.2.0-d"
+  },
+  "r-t10-1": {
+   "to": "card:rule:t10:tu-ecoute",
+   "since": "1.2.0-d"
+  },
+  "r-t10-2": {
+   "to": "card:rule:t10:vas-a-droite",
+   "since": "1.2.0-d"
+  },
+  "r-t11-0": {
+   "to": "card:rule:t11:je-peux-de-parler",
+   "since": "1.2.0-d"
+  },
+  "r-t11-1": {
+   "to": "card:rule:t11:je-ne-peux-parler-pas",
+   "since": "1.2.0-d"
+  },
+  "r-t11-2": {
+   "to": "card:rule:t11:il-peux",
+   "since": "1.2.0-d"
+  },
+  "r-t11-3": {
+   "to": "card:rule:t11:je-veux-parle",
+   "since": "1.2.0-d"
+  },
+  "r-t12-0": {
+   "to": "card:rule:t12:je-ne-mange-pas-une-pomme",
+   "since": "1.2.0-d"
+  },
+  "r-t12-1": {
+   "to": "card:rule:t12:je-n-ai-pas-des-amis",
+   "since": "1.2.0-d"
+  },
+  "r-t12-2": {
+   "to": "card:rule:t12:je-ne-peux-parler-pas",
+   "since": "1.2.0-d"
+  },
+  "r-t12-3": {
+   "to": "card:rule:t12:je-parle-pas",
+   "since": "1.2.0-d"
+  },
+  "r-t13-0": {
+   "to": "card:rule:t13:est-ce-que-il-parle",
+   "since": "1.2.0-d"
+  },
+  "r-t13-1": {
+   "to": "card:rule:t13:est-ce-que-parles-tu",
+   "since": "1.2.0-d"
+  },
+  "r-t13-2": {
+   "to": "card:rule:t13:parle-il",
+   "since": "1.2.0-d"
+  },
+  "r-t14-0": {
+   "to": "card:rule:t14:ou-tu-est-ce-que-habites",
+   "since": "1.2.0-d"
+  },
+  "r-t14-1": {
+   "to": "card:rule:t14:quoi-tu-veux",
+   "since": "1.2.0-d"
+  },
+  "r-t14-2": {
+   "to": "card:rule:t14:quelle-age-as-tu",
+   "since": "1.2.0-d"
+  },
+  "r-t15-0": {
+   "to": "card:rule:t15:sa-amie",
+   "since": "1.2.0-d"
+  },
+  "r-t15-1": {
+   "to": "card:rule:t15:son-mere-de-pierre",
+   "since": "1.2.0-d"
+  },
+  "r-t15-2": {
+   "to": "card:rule:t15:leurs-livre",
+   "since": "1.2.0-d"
+  },
+  "r-t16-0": {
+   "to": "card:rule:t16:il-est-froid-el-clima",
+   "since": "1.2.0-d"
+  },
+  "r-t16-1": {
+   "to": "card:rule:t16:il-a-des-etudiants-hay",
+   "since": "1.2.0-d"
+  },
+  "r-t16-2": {
+   "to": "card:rule:t16:ils-faut-partir",
+   "since": "1.2.0-d"
+  },
+  "r-t17-0": {
+   "to": "card:rule:t17:il-ne-faut-pas-no-es-necesario",
+   "since": "1.2.0-d"
+  },
+  "r-t17-1": {
+   "to": "card:rule:t17:il-est-interdit-fumer",
+   "since": "1.2.0-d"
+  },
+  "r-t17-2": {
+   "to": "card:rule:t17:vous-devez-de-payer",
+   "since": "1.2.0-d"
+  },
+  "r-t18-0": {
+   "to": "card:rule:t18:a-cote-de-le-parc",
+   "since": "1.2.0-d"
+  },
+  "r-t18-1": {
+   "to": "card:rule:t18:le-livre-est-en-la-table",
+   "since": "1.2.0-d"
+  },
+  "r-t18-2": {
+   "to": "card:rule:t18:je-vais-au-medecin",
+   "since": "1.2.0-d"
+  },
+  "r-t19-0": {
+   "to": "card:rule:t19:tournez-en-droite",
+   "since": "1.2.0-d"
+  },
+  "r-t19-1": {
+   "to": "card:rule:t19:allez-tout-direct",
+   "since": "1.2.0-d"
+  },
+  "r-t19-2": {
+   "to": "card:rule:t19:vous-tournez-a-gauche-como-orden",
+   "since": "1.2.0-d"
+  },
+  "r-t20-0": {
+   "to": "card:rule:t20:le-lundi-en-janvier",
+   "since": "1.2.0-d"
+  },
+  "r-t20-1": {
+   "to": "card:rule:t20:le-un-janvier",
+   "since": "1.2.0-d"
+  },
+  "r-t20-2": {
+   "to": "card:rule:t20:il-est-8-heures-y-30",
+   "since": "1.2.0-d"
+  },
+  "r-t20-3": {
+   "to": "card:rule:t20:quatre-vingt-80",
+   "since": "1.2.0-d"
+  },
+  "r-t21-0": {
+   "to": "card:rule:t21:je-suis-faim",
+   "since": "1.2.0-d"
+  },
+  "r-t21-1": {
+   "to": "card:rule:t21:j-ai-besoin-un-medecin",
+   "since": "1.2.0-d"
+  },
+  "r-t21-2": {
+   "to": "card:rule:t21:je-suis-mal-a-la-tete",
+   "since": "1.2.0-d"
+  },
+  "r-t22-0": {
+   "to": "card:rule:t22:je-suis-une-infirmiere",
+   "since": "1.2.0-d"
+  },
+  "r-t22-1": {
+   "to": "card:rule:t22:je-suis-de-mexique",
+   "since": "1.2.0-d"
+  },
+  "r-t22-2": {
+   "to": "card:rule:t22:j-ai-trente-annees",
+   "since": "1.2.0-d"
+  },
+  "r-t23-0": {
+   "to": "card:rule:t23:bonne-nuit-al-llegar-de-noche",
+   "since": "1.2.0-d"
+  },
+  "r-t23-1": {
+   "to": "card:rule:t23:salut-madame-en-una-oficina",
+   "since": "1.2.0-d"
+  },
+  "r-t23-2": {
+   "to": "card:rule:t23:je-ne-comprende-pas",
+   "since": "1.2.0-d"
+  },
+  "r-t24-0": {
+   "to": "card:rule:t24:la-livre-el-libro",
+   "since": "1.2.0-d"
+  },
+  "r-t24-1": {
+   "to": "card:rule:t24:la-stylo",
+   "since": "1.2.0-d"
+  },
+  "r-t24-2": {
+   "to": "card:rule:t24:j-ai-pas-de-crayon-escrito",
+   "since": "1.2.0-d"
+  },
+  "r-t25-0": {
+   "to": "card:rule:t25:je-vais-diner-a-19-h-cena",
+   "since": "1.2.0-d"
+  },
+  "r-t25-1": {
+   "to": "card:rule:t25:merci-de-nada",
+   "since": "1.2.0-d"
+  },
+  "r-t25-2": {
+   "to": "card:rule:t25:le-week-end-no-es-un-error-pero",
+   "since": "1.2.0-d"
+  },
+  "r-t26-0": {
+   "to": "card:rule:t26:responder-sin-leer-la-instruccion",
+   "since": "1.2.0-d"
+  },
+  "r-t26-1": {
+   "to": "card:rule:t26:traducir-cada-palabra",
+   "since": "1.2.0-d"
+  },
+  "r-t26-2": {
+   "to": "card:rule:t26:confundir-cochez-y-completez",
+   "since": "1.2.0-d"
+  },
+  "r-t27-0": {
+   "to": "card:rule:t27:hola-madame",
+   "since": "1.2.0-d"
+  },
+  "r-t27-1": {
+   "to": "card:rule:t27:je-suis-absente-porque-je-suis-malade",
+   "since": "1.2.0-d"
+  },
+  "r-t27-2": {
+   "to": "card:rule:t27:tu-viens",
+   "since": "1.2.0-d"
+  }
+ },
+ "fingerprints": {
+  "card:voc:t01:je-j:fr-es": "je (j')",
+  "card:voc:t01:tu:fr-es": "tu",
+  "card:voc:t01:il-elle:fr-es": "il / elle",
+  "card:voc:t01:on:fr-es": "on",
+  "card:voc:t01:nous:fr-es": "nous",
+  "card:voc:t01:vous:fr-es": "vous",
+  "card:voc:t01:ils:fr-es": "ils",
+  "card:voc:t01:elles:fr-es": "elles",
+  "card:voc:t14:qui:fr-es": "qui",
+  "card:voc:t14:quoi:fr-es": "quoi",
+  "card:voc:t14:ou:fr-es": "où",
+  "card:voc:t14:quand:fr-es": "quand",
+  "card:voc:t14:comment:fr-es": "comment",
+  "card:voc:t14:combien:fr-es": "combien",
+  "card:voc:t14:pourquoi:fr-es": "pourquoi",
+  "card:voc:t14:quel-quelle:fr-es": "quel / quelle",
+  "card:voc:t16:il-y-a:fr-es": "il y a",
+  "card:voc:t16:il-faut:fr-es": "il faut",
+  "card:voc:t16:il-fait-froid:fr-es": "il fait froid",
+  "card:voc:t16:il-fait-chaud:fr-es": "il fait chaud",
+  "card:voc:t16:il-fait-beau:fr-es": "il fait beau",
+  "card:voc:t16:il-pleut:fr-es": "il pleut",
+  "card:voc:t16:il-neige:fr-es": "il neige",
+  "card:voc:t17:il-faut:fr-es": "il faut",
+  "card:voc:t17:devoir:fr-es": "devoir",
+  "card:voc:t17:etre-oblige-e-de:fr-es": "être obligé(e) de",
+  "card:voc:t17:pouvoir:fr-es": "pouvoir",
+  "card:voc:t17:avoir-le-droit-de:fr-es": "avoir le droit de",
+  "card:voc:t17:il-est-interdit-de:fr-es": "il est interdit de",
+  "card:voc:t17:il-ne-faut-pas:fr-es": "il ne faut pas",
+  "card:voc:t17:ne-pas-infinitivo:fr-es": "ne pas + infinitivo",
+  "card:voc:t18:sur:fr-es": "sur",
+  "card:voc:t18:sous:fr-es": "sous",
+  "card:voc:t18:dans:fr-es": "dans",
+  "card:voc:t18:devant:fr-es": "devant",
+  "card:voc:t18:derriere:fr-es": "derrière",
+  "card:voc:t18:entre:fr-es": "entre",
+  "card:voc:t18:a-cote-de:fr-es": "à côté de",
+  "card:voc:t18:en-face-de:fr-es": "en face de",
+  "card:voc:t18:pres-de:fr-es": "près de",
+  "card:voc:t18:loin-de:fr-es": "loin de",
+  "card:voc:t18:a-gauche-de-a-droite-de:fr-es": "à gauche de / à droite de",
+  "card:voc:t18:au-coin-de:fr-es": "au coin de",
+  "card:voc:t18:chez:fr-es": "chez",
+  "card:voc:t19:allez-tout-droit:fr-es": "Allez tout droit.",
+  "card:voc:t19:tournez-a-gauche-a-droite:fr-es": "Tournez à gauche / à droite.",
+  "card:voc:t19:prenez-la-premiere-rue-a-droite:fr-es": "Prenez la première rue à droite.",
+  "card:voc:t19:continuez-jusqu-au-coin:fr-es": "Continuez jusqu'au coin.",
+  "card:voc:t19:traversez-la-rue:fr-es": "Traversez la rue.",
+  "card:voc:t19:au-feu-rouge:fr-es": "au feu (rouge)",
+  "card:voc:t19:au-bout-de-la-rue:fr-es": "au bout de la rue",
+  "card:voc:t19:la-station-de-metro:fr-es": "la station de métro",
+  "card:voc:t19:l-arret-d-autobus:fr-es": "l'arrêt d'autobus",
+  "card:voc:t19:c-est-a-cinq-minutes-a-pied:fr-es": "C'est à cinq minutes à pied.",
+  "card:voc:t20:lundi:fr-es": "lundi",
+  "card:voc:t20:mardi:fr-es": "mardi",
+  "card:voc:t20:mercredi:fr-es": "mercredi",
+  "card:voc:t20:jeudi:fr-es": "jeudi",
+  "card:voc:t20:vendredi:fr-es": "vendredi",
+  "card:voc:t20:samedi:fr-es": "samedi",
+  "card:voc:t20:dimanche:fr-es": "dimanche",
+  "card:voc:t20:janvier:fr-es": "janvier",
+  "card:voc:t20:fevrier:fr-es": "février",
+  "card:voc:t20:mars:fr-es": "mars",
+  "card:voc:t20:avril:fr-es": "avril",
+  "card:voc:t20:mai:fr-es": "mai",
+  "card:voc:t20:juin:fr-es": "juin",
+  "card:voc:t20:juillet:fr-es": "juillet",
+  "card:voc:t20:aout:fr-es": "août",
+  "card:voc:t20:septembre:fr-es": "septembre",
+  "card:voc:t20:octobre:fr-es": "octobre",
+  "card:voc:t20:novembre:fr-es": "novembre",
+  "card:voc:t20:decembre:fr-es": "décembre",
+  "card:voc:t20:le-printemps:fr-es": "le printemps",
+  "card:voc:t20:l-ete:fr-es": "l'été",
+  "card:voc:t20:l-automne:fr-es": "l'automne",
+  "card:voc:t20:l-hiver:fr-es": "l'hiver",
+  "card:voc:t20:soixante-dix:fr-es": "soixante-dix",
+  "card:voc:t20:quatre-vingts:fr-es": "quatre-vingts",
+  "card:voc:t20:quatre-vingt-dix:fr-es": "quatre-vingt-dix",
+  "card:voc:t21:je-suis-content-e:fr-es": "Je suis content(e).",
+  "card:voc:t21:je-suis-triste:fr-es": "Je suis triste.",
+  "card:voc:t21:je-suis-fatigue-e:fr-es": "Je suis fatigué(e).",
+  "card:voc:t21:je-suis-stresse-e:fr-es": "Je suis stressé(e).",
+  "card:voc:t21:je-suis-malade:fr-es": "Je suis malade.",
+  "card:voc:t21:j-ai-faim-soif:fr-es": "J'ai faim / soif.",
+  "card:voc:t21:j-ai-froid-chaud:fr-es": "J'ai froid / chaud.",
+  "card:voc:t21:j-ai-peur:fr-es": "J'ai peur.",
+  "card:voc:t21:j-ai-sommeil:fr-es": "J'ai sommeil.",
+  "card:voc:t21:j-ai-mal-a-la-tete:fr-es": "J'ai mal à la tête.",
+  "card:voc:t21:j-ai-besoin-d-aide:fr-es": "J'ai besoin d'aide.",
+  "card:voc:t22:je-m-appelle-ana:fr-es": "Je m'appelle Ana.",
+  "card:voc:t22:j-ai-32-ans:fr-es": "J'ai 32 ans.",
+  "card:voc:t22:je-viens-du-mexique-de-colombie-d-espagne:fr-es": "Je viens du Mexique / de Colombie / d'Espagne.",
+  "card:voc:t22:je-suis-mexicaine:fr-es": "Je suis mexicaine.",
+  "card:voc:t22:j-habite-a-montreal-dans-le-quartier-rosemont:fr-es": "J'habite à Montréal, dans le quartier Rosemont.",
+  "card:voc:t22:je-suis-infirmiere:fr-es": "Je suis infirmière.",
+  "card:voc:t22:je-parle-espagnol-et-un-peu-francais:fr-es": "Je parle espagnol et un peu français.",
+  "card:voc:t22:je-suis-au-quebec-depuis-deux-mois:fr-es": "Je suis au Québec depuis deux mois.",
+  "card:voc:t23:bonjour-bonsoir:fr-es": "Bonjour / Bonsoir",
+  "card:voc:t23:salut:fr-es": "Salut",
+  "card:voc:t23:allo:fr-es": "Allô !",
+  "card:voc:t23:merci-bienvenue:fr-es": "Merci. — Bienvenue !",
+  "card:voc:t23:excusez-moi-pardon:fr-es": "Excusez-moi / Pardon",
+  "card:voc:t23:pouvez-vous-repeter:fr-es": "Pouvez-vous répéter ?",
+  "card:voc:t23:je-ne-comprends-pas:fr-es": "Je ne comprends pas.",
+  "card:voc:t23:plus-lentement-s-il-vous-plait:fr-es": "Plus lentement, s'il vous plaît.",
+  "card:voc:t23:comment-ca-va-ca-va-bien:fr-es": "Comment ça va ? — Ça va bien.",
+  "card:voc:t23:bonne-journee-bonne-soiree:fr-es": "Bonne journée ! / Bonne soirée !",
+  "card:voc:t23:bonne-fin-de-semaine:fr-es": "Bonne fin de semaine !",
+  "card:voc:t24:le-cahier:fr-es": "le cahier",
+  "card:voc:t24:la-banque:fr-es": "la banque",
+  "card:voc:t24:le-crayon:fr-es": "le crayon",
+  "card:voc:t24:la-pharmacie:fr-es": "la pharmacie",
+  "card:voc:t24:le-stylo:fr-es": "le stylo",
+  "card:voc:t24:l-epicerie:fr-es": "l'épicerie",
+  "card:voc:t24:l-efface-quebec:fr-es": "l'efface (Québec)",
+  "card:voc:t24:le-depanneur:fr-es": "le dépanneur",
+  "card:voc:t24:le-livre:fr-es": "le livre",
+  "card:voc:t24:l-hopital:fr-es": "l'hôpital",
+  "card:voc:t24:le-dictionnaire:fr-es": "le dictionnaire",
+  "card:voc:t24:la-clinique:fr-es": "la clinique",
+  "card:voc:t24:le-devoir:fr-es": "le devoir",
+  "card:voc:t24:le-clsc:fr-es": "le CLSC",
+  "card:voc:t24:l-examen:fr-es": "l'examen",
+  "card:voc:t24:la-bibliotheque:fr-es": "la bibliothèque",
+  "card:voc:t24:la-pause:fr-es": "la pause",
+  "card:voc:t24:le-bureau-de-poste:fr-es": "le bureau de poste",
+  "card:voc:t24:le-local:fr-es": "le local",
+  "card:voc:t24:la-caisse-populaire:fr-es": "la caisse populaire",
+  "card:voc:t25:la-fin-de-semaine:fr-es": "la fin de semaine",
+  "card:voc:t25:magasiner:fr-es": "magasiner",
+  "card:voc:t25:le-courriel:fr-es": "le courriel",
+  "card:voc:t25:le-dejeuner:fr-es": "le déjeuner",
+  "card:voc:t25:le-diner:fr-es": "le dîner",
+  "card:voc:t25:le-souper:fr-es": "le souper",
+  "card:voc:t25:le-cellulaire:fr-es": "le cellulaire",
+  "card:voc:t25:la-tuque:fr-es": "la tuque",
+  "card:voc:t25:les-mitaines:fr-es": "les mitaines",
+  "card:voc:t25:le-char-oral:fr-es": "le char (oral)",
+  "card:voc:t25:bienvenue:fr-es": "Bienvenue !",
+  "card:voc:t25:presentement:fr-es": "présentement",
+  "card:voc:t26:completez:fr-es": "Complétez.",
+  "card:voc:t26:conjuguez-le-verbe:fr-es": "Conjuguez le verbe.",
+  "card:voc:t26:cochez-la-bonne-reponse:fr-es": "Cochez la bonne réponse.",
+  "card:voc:t26:choisissez:fr-es": "Choisissez.",
+  "card:voc:t26:reliez:fr-es": "Reliez.",
+  "card:voc:t26:soulignez:fr-es": "Soulignez.",
+  "card:voc:t26:mettez-au-negatif:fr-es": "Mettez au négatif.",
+  "card:voc:t26:transformez:fr-es": "Transformez.",
+  "card:voc:t26:mettez-dans-l-ordre:fr-es": "Mettez dans l'ordre.",
+  "card:voc:t26:repondez-aux-questions:fr-es": "Répondez aux questions.",
+  "card:voc:t26:vrai-ou-faux:fr-es": "Vrai ou faux ?",
+  "card:voc:t26:ecoutez-et-repetez:fr-es": "Écoutez et répétez.",
+  "card:voc:t27:et:fr-es": "et",
+  "card:voc:t27:mais:fr-es": "mais",
+  "card:voc:t27:parce-que:fr-es": "parce que",
+  "card:voc:t27:donc:fr-es": "donc",
+  "card:voc:t27:puis-ensuite:fr-es": "puis / ensuite",
+  "card:voc:t27:alors:fr-es": "alors",
+  "card:conj:pouvoir:pres:je": "je · pouvoir · présent",
+  "card:conj:pouvoir:pres:tu": "tu · pouvoir · présent",
+  "card:conj:pouvoir:pres:il": "il · pouvoir · présent",
+  "card:conj:pouvoir:pres:on": "on · pouvoir · présent",
+  "card:conj:pouvoir:pres:nous": "nous · pouvoir · présent",
+  "card:conj:pouvoir:pres:vous": "vous · pouvoir · présent",
+  "card:conj:pouvoir:pres:ils": "ils · pouvoir · présent",
+  "card:conj:pouvoir:cond:je": "je · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:tu": "tu · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:il": "il · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:on": "on · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:nous": "nous · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:vous": "vous · pouvoir · conditionnel",
+  "card:conj:pouvoir:cond:ils": "ils · pouvoir · conditionnel",
+  "card:conj:vouloir:pres:je": "je · vouloir · présent",
+  "card:conj:vouloir:pres:tu": "tu · vouloir · présent",
+  "card:conj:vouloir:pres:il": "il · vouloir · présent",
+  "card:conj:vouloir:pres:on": "on · vouloir · présent",
+  "card:conj:vouloir:pres:nous": "nous · vouloir · présent",
+  "card:conj:vouloir:pres:vous": "vous · vouloir · présent",
+  "card:conj:vouloir:pres:ils": "ils · vouloir · présent",
+  "card:conj:vouloir:cond:je": "je · vouloir · conditionnel",
+  "card:conj:vouloir:cond:tu": "tu · vouloir · conditionnel",
+  "card:conj:vouloir:cond:il": "il · vouloir · conditionnel",
+  "card:conj:vouloir:cond:on": "on · vouloir · conditionnel",
+  "card:conj:vouloir:cond:nous": "nous · vouloir · conditionnel",
+  "card:conj:vouloir:cond:vous": "vous · vouloir · conditionnel",
+  "card:conj:vouloir:cond:ils": "ils · vouloir · conditionnel",
+  "card:conj:devoir:pres:je": "je · devoir · présent",
+  "card:conj:devoir:pres:tu": "tu · devoir · présent",
+  "card:conj:devoir:pres:il": "il · devoir · présent",
+  "card:conj:devoir:pres:on": "on · devoir · présent",
+  "card:conj:devoir:pres:nous": "nous · devoir · présent",
+  "card:conj:devoir:pres:vous": "vous · devoir · présent",
+  "card:conj:devoir:pres:ils": "ils · devoir · présent",
+  "card:conj:devoir:cond:je": "je · devoir · conditionnel",
+  "card:conj:devoir:cond:tu": "tu · devoir · conditionnel",
+  "card:conj:devoir:cond:il": "il · devoir · conditionnel",
+  "card:conj:devoir:cond:on": "on · devoir · conditionnel",
+  "card:conj:devoir:cond:nous": "nous · devoir · conditionnel",
+  "card:conj:devoir:cond:vous": "vous · devoir · conditionnel",
+  "card:conj:devoir:cond:ils": "ils · devoir · conditionnel",
+  "card:conj:etre:pres:je": "je · être · présent",
+  "card:conj:etre:pres:tu": "tu · être · présent",
+  "card:conj:etre:pres:il": "il · être · présent",
+  "card:conj:etre:pres:on": "on · être · présent",
+  "card:conj:etre:pres:nous": "nous · être · présent",
+  "card:conj:etre:pres:vous": "vous · être · présent",
+  "card:conj:etre:pres:ils": "ils · être · présent",
+  "card:conj:avoir:pres:je": "je · avoir · présent",
+  "card:conj:avoir:pres:tu": "tu · avoir · présent",
+  "card:conj:avoir:pres:il": "il · avoir · présent",
+  "card:conj:avoir:pres:on": "on · avoir · présent",
+  "card:conj:avoir:pres:nous": "nous · avoir · présent",
+  "card:conj:avoir:pres:vous": "vous · avoir · présent",
+  "card:conj:avoir:pres:ils": "ils · avoir · présent",
+  "card:conj:aller:pres:je": "je · aller · présent",
+  "card:conj:aller:pres:tu": "tu · aller · présent",
+  "card:conj:aller:pres:il": "il · aller · présent",
+  "card:conj:aller:pres:on": "on · aller · présent",
+  "card:conj:aller:pres:nous": "nous · aller · présent",
+  "card:conj:aller:pres:vous": "vous · aller · présent",
+  "card:conj:aller:pres:ils": "ils · aller · présent",
+  "card:conj:faire:pres:je": "je · faire · présent",
+  "card:conj:faire:pres:tu": "tu · faire · présent",
+  "card:conj:faire:pres:il": "il · faire · présent",
+  "card:conj:faire:pres:on": "on · faire · présent",
+  "card:conj:faire:pres:nous": "nous · faire · présent",
+  "card:conj:faire:pres:vous": "vous · faire · présent",
+  "card:conj:faire:pres:ils": "ils · faire · présent",
+  "card:conj:prendre:pres:je": "je · prendre · présent",
+  "card:conj:prendre:pres:tu": "tu · prendre · présent",
+  "card:conj:prendre:pres:il": "il · prendre · présent",
+  "card:conj:prendre:pres:on": "on · prendre · présent",
+  "card:conj:prendre:pres:nous": "nous · prendre · présent",
+  "card:conj:prendre:pres:vous": "vous · prendre · présent",
+  "card:conj:prendre:pres:ils": "ils · prendre · présent",
+  "card:conj:venir:pres:je": "je · venir · présent",
+  "card:conj:venir:pres:tu": "tu · venir · présent",
+  "card:conj:venir:pres:il": "il · venir · présent",
+  "card:conj:venir:pres:on": "on · venir · présent",
+  "card:conj:venir:pres:nous": "nous · venir · présent",
+  "card:conj:venir:pres:vous": "vous · venir · présent",
+  "card:conj:venir:pres:ils": "ils · venir · présent",
+  "card:rule:t01:parle-francais": "¿Qué está mal? «Parle français.»",
+  "card:rule:t01:on-parlons-francais": "¿Qué está mal? «On parlons français.»",
+  "card:rule:t01:je-ai-un-livre": "¿Qué está mal? «Je ai un livre.»",
+  "card:rule:t02:je-suis-25-ans": "¿Qué está mal? «Je suis 25 ans.»",
+  "card:rule:t02:je-suis-faim": "¿Qué está mal? «Je suis faim.»",
+  "card:rule:t02:il-et-content": "¿Qué está mal? «Il et content.»",
+  "card:rule:t03:elle-est-content": "¿Qué está mal? «Elle est content.»",
+  "card:rule:t03:les-livre": "¿Qué está mal? «Les livre»",
+  "card:rule:t03:elle-est-mexicain": "¿Qué está mal? «Elle est mexicain.»",
+  "card:rule:t04:je-vais-a-le-cinema": "¿Qué está mal? «Je vais à le cinéma.»",
+  "card:rule:t04:j-aime-du-chocolat": "¿Qué está mal? «J'aime du chocolat.»",
+  "card:rule:t04:je-mange-pain": "¿Qué está mal? «Je mange pain.»",
+  "card:rule:t05:nous-finons": "¿Qué está mal? «Nous finons.»",
+  "card:rule:t05:je-vas": "¿Qué está mal? «Je vas.»",
+  "card:rule:t05:je-venis": "¿Qué está mal? «Je venis.»",
+  "card:rule:t06:ils-pouvent": "¿Qué está mal? «Ils pouvent.»",
+  "card:rule:t06:nous-peuvons": "¿Qué está mal? «Nous peuvons.»",
+  "card:rule:t06:je-peut": "¿Qué está mal? «Je peut.»",
+  "card:rule:t07:nous-mangons": "¿Qué está mal? «Nous mangons.»",
+  "card:rule:t07:nous-commencons": "¿Qué está mal? «Nous commencons.»",
+  "card:rule:t08:je-suis-parlant": "¿Qué está mal? «Je suis parlant.»",
+  "card:rule:t08:je-parles": "¿Qué está mal? «Je parles.»",
+  "card:rule:t08:ils-parlont": "¿Qué está mal? «Ils parlont.»",
+  "card:rule:t09:je-voudrai-un-cafe": "¿Qué está mal? «Je voudrai un café.»",
+  "card:rule:t09:je-pouvrais": "¿Qué está mal? «Je pouvrais.»",
+  "card:rule:t09:nous-pourrons": "¿Qué está mal? «Nous pourrons.»",
+  "card:rule:t10:parles-francais": "¿Qué está mal? «Parles français !»",
+  "card:rule:t10:tu-ecoute": "¿Qué está mal? «Tu écoute !»",
+  "card:rule:t10:vas-a-droite": "¿Qué está mal? «Vas à droite !»",
+  "card:rule:t11:je-peux-de-parler": "¿Qué está mal? «Je peux de parler.»",
+  "card:rule:t11:je-ne-peux-parler-pas": "¿Qué está mal? «Je ne peux parler pas.»",
+  "card:rule:t11:il-peux": "¿Qué está mal? «Il peux.»",
+  "card:rule:t11:je-veux-parle": "¿Qué está mal? «Je veux parle.»",
+  "card:rule:t12:je-ne-mange-pas-une-pomme": "¿Qué está mal? «Je ne mange pas une pomme.»",
+  "card:rule:t12:je-n-ai-pas-des-amis": "¿Qué está mal? «Je n'ai pas des amis.»",
+  "card:rule:t12:je-ne-peux-parler-pas": "¿Qué está mal? «Je ne peux parler pas.»",
+  "card:rule:t12:je-parle-pas": "¿Qué está mal? «Je parle pas.»",
+  "card:rule:t13:est-ce-que-il-parle": "¿Qué está mal? «Est-ce que il parle ?»",
+  "card:rule:t13:est-ce-que-parles-tu": "¿Qué está mal? «Est-ce que parles-tu ?»",
+  "card:rule:t13:parle-il": "¿Qué está mal? «Parle-il ?»",
+  "card:rule:t14:ou-tu-est-ce-que-habites": "¿Qué está mal? «Où tu est-ce que habites ?»",
+  "card:rule:t14:quoi-tu-veux": "¿Qué está mal? «Quoi tu veux ?»",
+  "card:rule:t14:quelle-age-as-tu": "¿Qué está mal? «Quelle âge as-tu ?»",
+  "card:rule:t15:sa-amie": "¿Qué está mal? «sa amie»",
+  "card:rule:t15:son-mere-de-pierre": "¿Qué está mal? «son mère (de Pierre)»",
+  "card:rule:t15:leurs-livre": "¿Qué está mal? «leurs livre»",
+  "card:rule:t16:il-est-froid-el-clima": "¿Qué está mal? «Il est froid. (el clima)»",
+  "card:rule:t16:il-a-des-etudiants-hay": "¿Qué está mal? «Il a des étudiants. (= hay)»",
+  "card:rule:t16:ils-faut-partir": "¿Qué está mal? «Ils faut partir.»",
+  "card:rule:t17:il-ne-faut-pas-no-es-necesario": "¿Qué está mal? «Il ne faut pas = no es necesario»",
+  "card:rule:t17:il-est-interdit-fumer": "¿Qué está mal? «Il est interdit fumer.»",
+  "card:rule:t17:vous-devez-de-payer": "¿Qué está mal? «Vous devez de payer.»",
+  "card:rule:t18:a-cote-de-le-parc": "¿Qué está mal? «à côté de le parc»",
+  "card:rule:t18:le-livre-est-en-la-table": "¿Qué está mal? «Le livre est en la table.»",
+  "card:rule:t18:je-vais-au-medecin": "¿Qué está mal? «Je vais au médecin.»",
+  "card:rule:t19:tournez-en-droite": "¿Qué está mal? «Tournez en droite.»",
+  "card:rule:t19:allez-tout-direct": "¿Qué está mal? «Allez tout direct.»",
+  "card:rule:t19:vous-tournez-a-gauche-como-orden": "¿Qué está mal? «Vous tournez à gauche ! (como orden)»",
+  "card:rule:t20:le-lundi-en-janvier": "¿Qué está mal? «Le Lundi, en Janvier»",
+  "card:rule:t20:le-un-janvier": "¿Qué está mal? «Le un janvier»",
+  "card:rule:t20:il-est-8-heures-y-30": "¿Qué está mal? «Il est 8 heures y 30.»",
+  "card:rule:t20:quatre-vingt-80": "¿Qué está mal? «quatre-vingt (80)»",
+  "card:rule:t21:je-suis-faim": "¿Qué está mal? «Je suis faim.»",
+  "card:rule:t21:j-ai-besoin-un-medecin": "¿Qué está mal? «J'ai besoin un médecin.»",
+  "card:rule:t21:je-suis-mal-a-la-tete": "¿Qué está mal? «Je suis mal à la tête.»",
+  "card:rule:t22:je-suis-une-infirmiere": "¿Qué está mal? «Je suis une infirmière.»",
+  "card:rule:t22:je-suis-de-mexique": "¿Qué está mal? «Je suis de Mexique.»",
+  "card:rule:t22:j-ai-trente-annees": "¿Qué está mal? «J'ai trente années.»",
+  "card:rule:t23:bonne-nuit-al-llegar-de-noche": "¿Qué está mal? «Bonne nuit (al llegar de noche)»",
+  "card:rule:t23:salut-madame-en-una-oficina": "¿Qué está mal? «Salut, madame. (en una oficina)»",
+  "card:rule:t23:je-ne-comprende-pas": "¿Qué está mal? «Je ne comprende pas.»",
+  "card:rule:t24:la-livre-el-libro": "¿Qué está mal? «la livre (el libro)»",
+  "card:rule:t24:la-stylo": "¿Qué está mal? «la stylo»",
+  "card:rule:t24:j-ai-pas-de-crayon-escrito": "¿Qué está mal? «J'ai pas de crayon. (escrito)»",
+  "card:rule:t25:je-vais-diner-a-19-h-cena": "¿Qué está mal? «Je vais dîner à 19 h. (cena)»",
+  "card:rule:t25:merci-de-nada": "¿Qué está mal? «Merci ! — De nada !»",
+  "card:rule:t25:le-week-end-no-es-un-error-pero": "¿Qué está mal? «le week-end (no es un error, pero…)»",
+  "card:rule:t26:responder-sin-leer-la-instruccion": "¿Qué está mal? «Responder sin leer la instrucción»",
+  "card:rule:t26:traducir-cada-palabra": "¿Qué está mal? «Traducir cada palabra»",
+  "card:rule:t26:confundir-cochez-y-completez": "¿Qué está mal? «Confundir « Cochez » y « Complétez »»",
+  "card:rule:t27:hola-madame": "¿Qué está mal? «Hola Madame»",
+  "card:rule:t27:je-suis-absente-porque-je-suis-malade": "¿Qué está mal? «Je suis absente porque je suis malade.»",
+  "card:rule:t27:tu-viens": "¿Qué está mal? «Tu viens?»"
+ }
+}

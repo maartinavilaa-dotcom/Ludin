@@ -13,11 +13,15 @@
 async function reconcile(ref){
   const snap=await serverGet(ref);rdoc=ref;rState='done';   // D3 rev3: solo se decide con una lectura del servidor (también «no existe»)
   if(QS.lock&&!QS.lock.accountQ)QS.lock.accountQ=await qAccount(QS.lock.entry);   // original local dañado: cuarentena duradera en la cuenta
-  const exists=!!(snap&&snap.exists),d=exists?snap.data():null;
-  if(!snap){   // sin lectura confirmada (caché, escritura pendiente o sin metadatos): desconocido, no se decide ni se escribe
+  let exists=!!(snap&&snap.exists),d=exists?snap.data():null,fromV1=false;
+  const unread=()=>{   // sin lectura confirmada (caché, escritura pendiente o sin metadatos): desconocido, no se decide ni se escribe
     PS.hold='unread';PS.remote='failed';PS.why='no se pudo leer la copia de tu cuenta';
     if((PS.uTries||0)<RETRY_MS.length){const ms=RETRY_MS[PS.uTries||0];PS.uTries=(PS.uTries||0)+1;setTimeout(()=>{if(PS.hold==='unread')reconcile(ref).then(showPersist,()=>{})},ms)}
-    showPersist();return}
+    showPersist()};
+  if(!snap)return unread();
+  if(!exists&&QS.v1doc){   // D5: sin documento v2 en la cuenta se lee el de la 1.1.2 (solo lectura: nunca se escribe) y se migra en memoria
+    const s1=await serverGet(QS.v1doc);if(!s1)return unread();
+    if(s1.exists){const d1=s1.data(),r1=isObj(d1)?d1.state:undefined;exists=true;fromV1=true;d=isObj(r1)&&!validateV1(r1).length?{state:migrateV1(r1)}:d1}}
   PS.uTries=0;
   const rs=isObj(d)?d.state:undefined;
   const damaged=exists&&(!isObj(d)||!isObj(rs)||validateState(rs).length>0);
@@ -34,7 +38,7 @@ async function reconcile(ref){
     PS.hold='';PS.why='';
     if(QS.lock){PS.remote='pending';showPersist();return}   // el progreso local también está dañado: primero se decide la reparación local
     if(st.savedAt){PS.qPre=e;push()}   // se envía la versión local (válida); la dañada queda en cuarentena en tu cuenta
-    else{const r=repairMin(isObj(rs)?rs:undefined,raw);   // nada local que proteger: reparación PROPUESTA, sin guardar hasta confirmar
+    else{const r=repairAny(isObj(rs)?rs:undefined,raw,fromV1);   // nada local que proteger: reparación PROPUESTA, sin guardar hasta confirmar
       QS.lock={origin:'remote',raw,why,hash:e.hash,entry:e,changes:r.changes,repaired:r.state,localQ,accountQ:true};loadIssue=why;
       adoptMem(r.state?JSON.parse(JSON.stringify(r.state)):S0());PS.remote='pending'}
     showPersist();return}
@@ -64,6 +68,7 @@ QS.useRemote=async()=>{if(!QS.lock||!QS.remoteAlt)return false;const L=QS.lock,n
   const x=await qGuarded(()=>{QS.done={why:L.why,n:0,accountQ:L.accountQ};QS.lock=null;QS.remoteAlt=null;QS.open=false;
     adoptState(next);const h=stHash(st);PS.remote='confirmed';PS.confirmedHash=h;setMark({pending:h,confirmed:h});return{ok:true}},'cambió');
   showPersist();toast(x.ok?'Se usa la copia de tu cuenta. El original dañado sigue en cuarentena.':x.msg);return x.ok};
+if(MIG&&!migCommit())showPersist();   // D5: la migración se escribe cuando ya se pueden dibujar todas las vistas
 if(QS.lock)showPersist();   // D3: el aviso de datos dañados aparece desde el inicio, también sin cuenta
 (async()=>{
   try{
@@ -75,10 +80,11 @@ if(QS.lock)showPersist();   // D3: el aviso de datos dañados aparece desde el i
     if(!db||!user){rState='done';PS.remote='off';showPersist();return}
     const id=await user.id();if(!id){rState='done';PS.remote='off';showPersist();return}
     QS.acct=q=>db.doc('data/users/'+id+'/quarantine-'+q);QS.acctCol=()=>db.collection('data/users/'+id);
-    await reconcile(db.doc('data/users/'+id+'/progress'));qAcctList();
+    QS.v1doc=db.doc('data/users/'+id+'/progress');   // D5: documento de la 1.1.2, solo lectura
+    await reconcile(db.doc('data/users/'+id+'/progress-v2'));qAcctList();
   }catch(e){rState='done';PS.why=String(e&&(e.code||e.message)||e).slice(0,80);PS.remote=rdoc?'failed':'off';showPersist()}
 })();
-window.__mf={preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairMin,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
+window.__mf={catalog,migrateV1,migrateAny,toV1,legacyCard,legacyOf,validateV1,exportV1:()=>exportV1(),v1Backup,keys:{KEY,KEY1,MIG_KEY,PREMIG_KEY,PRE_KEY},preList,resetStats,getState:()=>JSON.parse(JSON.stringify(st)),parseBackup,validateState,repairMin,makeBackup,bkHash,exportFile,fixO,build,esOf,frAlts,genItem,GENS,checkText,checkConj,checkEs,diagFr,V,TOPICS,deck,randO,save:()=>save(),
   persist:()=>({local:PS.local,remote:PS.remote,viewer:PS.viewer,rTries:PS.rTries,lTries:PS.lTries,why:PS.why,markOK:PS.markOK,divCopy:PS.divCopy,hold:PS.hold,written:PS.local==='ok',durable:persistDurable(),note:persistNote(),hash:stHash(st),mark:syncMark(),alert:persistAlert(),text:persistText()}),
   quarantine:()=>({lock:QS.lock&&{origin:QS.lock.origin,why:QS.lock.why,hash:QS.lock.hash,changes:QS.lock.changes,localQ:QS.lock.localQ,accountQ:QS.lock.accountQ,durable:qDurable(),repaired:!!QS.lock.repaired},remoteAlt:!!QS.remoteAlt,done:QS.done,list:qList(),acct:QS.acctList,issue:loadIssue}),
   _q:{apply:qApply,fresh:()=>qApply(true),useRemote:()=>QS.useRemote&&QS.useRemote(),retry:()=>retryAll(),acctList:qAcctList,recover:qRecover,entry:qGetEntry},

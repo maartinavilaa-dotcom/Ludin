@@ -4,10 +4,11 @@
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
 const FILE=process.env.MF_FILE||path.resolve(__dirname,'..','index.html');
 const R=[];let fails=0;const ok=(id,c,m)=>{R.push((c?'PASS ':'FAIL ')+id+' '+m);if(!c)fails++};
-const KEY='monfrancais-v1',QP='monfrancais-v1-quarantine-',BAD='monfrancais-v1-damaged',PRE='monfrancais-v1-prerestore',DOC='data/users/u-ficticio/progress';
+const KEY='monfrancais-v2',QP='monfrancais-v1-quarantine-',BAD='monfrancais-v1-damaged',PRE='monfrancais-v2-prerestore',DOC='data/users/u-ficticio/progress-v2';   // D5: estado v2 (la cuarentena y la ranura de la 1.1.x conservan su prefijo)
 const T0=new Date('2026-12-16T10:00:00-05:00');
 const clone=o=>JSON.parse(JSON.stringify(o));
-const SAMPLE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','samples','backup-sample-anon-v1.1.2.json'),'utf8')).data;
+const {toV2}=require('./lib-v2');
+const SAMPLE=toV2(JSON.parse(fs.readFileSync(path.join(__dirname,'..','samples','backup-sample-anon-v1.1.2.json'),'utf8')).data);   // D5: el ejemplo de la 1.1.2 migrado al formato 2
 const USER=clone(SAMPLE);USER.status={t01:'dom',t02:'est',t13:'apr'};USER.future={f0:'est'};USER.savedAt=1795000000000;
 // cfg: viewer, db, seed {k:v}, lsFail: prefijos de clave cuya escritura falla (hasta window.__lsFixed)
 function init(cfg){return `(()=>{const C=${JSON.stringify(cfg)};
@@ -221,7 +222,7 @@ try{{const ctrl={};const x=await open({viewer:true,db:true,seed:{[KEY]:JSON.stri
  const pv=qAcct(ctrl).filter(e=>e.origin==='previa');let pn=-1;try{pn=JSON.parse(pv[0].raw).stats.n}catch(e){}
  ok('Q-21a',r&&r.ok===true&&pv.length===1&&pn===USER.stats.n&&JSON.parse(await LS(x.p,KEY)).stats.n===0,'con cuenta: antes de reiniciar se guarda en la cuenta (servidor) una copia previa del progreso actual; después se reinicia');
  const k0=await LS(x.p,KEY);ctrl.failQ=true;const r2=await x.p.evaluate(()=>window.__mf.resetStats());
- await x.p.evaluate(()=>{const t=localStorage.getItem('monfrancais-v1-prerestore');location.hash='#progreso';return new Promise(r=>setTimeout(()=>{const b=document.getElementById('bkundo');if(b)b.click();r()},30))});await settle(x.p,500);
+ await x.p.evaluate(()=>{const t=localStorage.getItem('monfrancais-v2-prerestore');location.hash='#progreso';return new Promise(r=>setTimeout(()=>{const b=document.getElementById('bkundo');if(b)b.click();r()},30))});await settle(x.p,500);
  ok('Q-21b',r2&&r2.ok===false&&/copia previa duradera/.test(r2.msg)&&(await LS(x.p,KEY))===k0,'sin poder guardar la copia previa en la cuenta: no se reinicia ni se deshace; el progreso no cambia');await x.ctx.close()}
  {const ctrl={};const x=await open({viewer:true,db:false,seed:{[KEY]:JSON.stringify(USER)}},ctrl);await settle(x.p,300);const r=await x.p.evaluate(()=>window.__mf.resetStats());let d=null;try{d=JSON.parse(ctrl.dl[0].d)}catch(e){}
  ok('Q-21c',r&&r.ok===true&&d&&d.data&&d.data.stats.n===USER.stats.n,'visor sin cuenta: la copia previa se descarga (descarga completada) y entonces se reinicia');await x.ctx.close()}

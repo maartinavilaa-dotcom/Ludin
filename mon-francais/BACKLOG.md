@@ -28,7 +28,7 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 | B-02 | BUG/LING | *Être* se traduce siempre como «estar» (tablas y cartas: *je suis* = «estoy»). | `V.etre.es/esP` |
 | B-03 | BUG/PED | Las conversaciones se validan por palabra clave (regex). El paso de deletrear acepta cualquier letra. | `CONV[].s[i][2]` |
 | B-04 | LING | La negación con artículo se traduce mal: *Il n'a pas de livre* → «no tiene un libro». Debe ser «no tiene libro» o «ningún libro». | `esOf` |
-| B-05 | BUG (parcial) | El estado no tiene número de versión y `load()` hace una fusión superficial. La validación de Restaurar ya está resuelta (1.1.1); la versión y la migración quedan para F1. | `load` (fase 1) |
+| B-05 | BUG (resuelto en 1.2.0-d, en auditoría) | ~~El estado no tiene número de versión y `load()` hace una fusión superficial.~~ 1.2.0-d: estado v2 con `meta.schemaVersion`, validación estricta, migración reversible con diario y copia permanente (F1_PLAN §17). Pendiente de auditoría; no publicado en el principal. | `load` (fase 1) |
 | B-06 | PED | El quiz del tema 1 pide conjugar *parlent* sin haberlo enseñado. Falta un grafo de prerrequisitos. | `TOPICS.t01.q` |
 | B-07 | PED | `fixO` corrige en silencio las combinaciones inválidas del laboratorio. | `fixO` |
 | B-08 | LING | La notación aproximada de pronunciación (ë, ö, ü, õ, ã, ẽ, zh) no tiene leyenda. No hay IPA. | global |
@@ -262,6 +262,12 @@ Requisitos obligatorios: **A-02, A-03 y A-05/R-02**. Decisiones **confirmadas po
 - **Etiqueta remota `v1.1.2`: pendiente.** Commit congelado `5de0ba8…d0d54`, `index.html` sha256 `6ae3d3f2…96db`.
 - **D1:** auditoría favorable condicionada; la condición de `d1-golden` (40 frente a 19 pulsaciones, fallos silenciados) se atendió en D2.
 - **D2 (1.2.0-b):** A-02 e I-01 resueltos en el código; solo en el artifact privado. Auditoría D2: 7 hallazgos, corregidos en **D2 rev2** (`F1_PLAN.md` §5.2); puntos finales de la auditoría rev2 resueltos en **D2 rev3** (§5.3). **En auditoría. D3 no empieza sin nueva autorización.**
+
+**D4 + D5 (1.2.0-d, 2026-12-16):** implementadas juntas en el entorno privado (`F1_PLAN.md` §17); detenidas para auditoría.
+- Catálogo central (624 ids en 4 niveles), 328 alias, `ids.lock.json`; migración v2 pura, determinista, idempotente y reversible; diario y copia permanente; «Exportar para 1.1.2».
+- Desviaciones declaradas: nivel *significado* sin poblar (revisión lingüística); lecciones no generadas aún desde el catálogo (DOM idéntico); `deviceId`/`resetGen` → D6; `prefs.ui` → D7/F2; si la migración no puede escribirse, la app sigue con el estado migrado en memoria (v1 intacto) y reintenta.
+- **Revisión lingüística pendiente (ChatGPT):** candidatos con el mismo texto en temas distintos, no fusionados: `il faut` (t16/t17), `je suis faim` (t02/t21), `je ne peux parler pas` (t11/t12).
+- Hallazgo: defecto latente de la 1.1.2 con un verbo modal guardado como verbo del laboratorio; corregido solo en ejecución (§17.4).
 
 ## Pendiente menor
 - ✅ **R-RESET** (1.1.2). Ver CHANGELOG.
