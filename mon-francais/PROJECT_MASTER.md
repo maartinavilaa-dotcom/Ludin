@@ -98,7 +98,7 @@ Desde F3, todo módulo nuevo usa los componentes y tokens de F-16.
 Orden de prioridades: proteger el progreso → infraestructura → corregir A1 (+ Crystal) → verbos → artículos y repaso (FSRS) → vocabulario y memorización → A2 progresivo.
 
 ## 9. Archivos del proyecto
-- `index.html`: compilación de la rama de desarrollo (1.3.0-b, solo en el artifact privado). La versión publicada en el principal es la 1.1.2 congelada (`5de0ba8`).
+- `index.html`: compilación de la rama de desarrollo (1.3.0-c: Crystal Lagune + R-08, solo en el artifact privado). La versión publicada en el principal es la 1.1.2 congelada (`5de0ba8`).
 - `F1_PLAN.md`: plan técnico de F1, rev. 10.
 - `F2_CRYSTAL_REFERENCIA.md`, `PROPUESTA_SIMPLIFICACION.md`: referencia visual de F2 y metodología adoptada (2026-12-16).
 - `BACKUP_SCHEMA.json` (formato 1) y `BACKUP_SCHEMA_V2.json` (formato 2, desde 1.2.0-d): esquemas del archivo de respaldo.

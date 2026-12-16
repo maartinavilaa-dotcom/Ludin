@@ -927,3 +927,25 @@ Autorización: «D8+D9+D11 aprobadas. Cerrar este bloque e iniciar F2 Crystal en
 - Presupuesto: código +6,7 % sobre `f393117` (orientativo +8 %).
 - La animación de entrada se limitó a la opacidad en las vistas con ejercicios: el desplazamiento hacía fallar `d3` (Q-21, elemento «no estable» con reloj simulado).
 - N1: B OK; A con RF-02c intermitente (R-08, BACKLOG). No se declara superado.
+
+### 19.5 R-08 · Testigo y compuerta de almacenamiento · 1.3.0-c (2026-12-16)
+- Autorización: «Auditoría preliminar de Crystal Lagune 1.3.0-b… Priorizar R-08». Dirección visual aceptada de forma provisional; F2 no aprobada.
+- Archivos: `js/core/guard.js` (nuevo), y cambios en `persist.js`, `state.js`, `migrate.js` y `remote.js` (llamadas a la compuerta y al testigo, y regla de arranque vacío en el visor). `manifest.json`: entrega `1.3.0-c`, base `caae730`, todos los archivos del núcleo declarados.
+- Diagnóstico: `tests/r08-diagnosis.js`. Matriz `file://`/HTTP × incógnito/perfil persistente × carga 0/6. Por documento registra origen, clave de almacenamiento, lo que ven la página y el navegador, eventos, escrituras y controles. Resultado en `tests/results/r08-diagnostico.json`.
+- Comportamiento:
+
+  | Situación | Qué hace la app |
+  |---|---|
+  | Sin testigo | Primer uso: normal. |
+  | Progreso ausente y testigo con hora | Estado `empty`. |
+  | Progreso más antiguo, o misma hora con otra huella | Estado `stale`. |
+  | `empty` o `stale` | Nada se escribe; los reinicios y restauraciones se rechazan con un motivo. |
+  | «Volver a comprobar» | Carga el progreso si vuelve a verse, sin reescribirlo. |
+  | «Seguir con lo que muestra esta pestaña» | Pide confirmación en dos pasos. |
+  | `checking` | Las escrituras se aplazan. |
+  | Sin IndexedDB | `ok` no verificado. |
+  | Datos dañados (D3) | Los gestiona la cuarentena. |
+
+- Cambio de criterio declarado: `d2` P-24. Lo practicado sobre un arranque vacío ya no sustituye una versión más antigua de la cuenta.
+- N1 en `e8ae103`: A OK y B (clon limpio) OK. `perf-budget` 3/3 y `diagnosis-ui` sin errores (sueltas). N2 completa no ejecutada.
+- Pruebas: todas sobre HTTP local (`lib-http.js`). `f2-crystal` C-06 no cuenta el servidor local como externo. Nueva `r08-storage` (50/50), en N1 y N2. No se añadieron esperas fijas, reintentos ni exclusiones. R8-10 repite la preparación hasta que un documento vea la semilla: es la condición de partida en `file://`, con límite.

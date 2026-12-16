@@ -84,7 +84,7 @@
     "n1": {
       "file": "tests/run-n1.sh",
       "run": "tests/run-n1.sh",
-      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal"
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal · desde 1.3.0-c incluye r08-storage y todas las suites usan HTTP local (tests/lib-http.js)"
     },
     "d8911-pedagogy": {
       "file": "tests/d8911-pedagogy.test.js",
@@ -94,7 +94,17 @@
     "f2-crystal": {
       "file": "tests/f2-crystal.test.js",
       "run": "node tests/f2-crystal.test.js (SHOTS=<dir> genera además las capturas)",
-      "expect": "37/37 PASS (C-01…C-25; C-02…C-06 a 390, 820 y 1280 px) · desde 1.3.0-b: C-01 mide los mosaicos sobre la luz ambiental más intensa, C-02 admite 3 superficies con desenfoque (subsecciones incluidas), C-09 superficie oscura #0d1f25"
+      "expect": "37/37 PASS (C-01…C-25; C-02…C-06 a 390, 820 y 1280 px) · desde 1.3.0-b: C-01 mide los mosaicos sobre la luz ambiental más intensa, C-02 admite 3 superficies con desenfoque (subsecciones incluidas), C-09 superficie oscura #0d1f25 · C-06 (1.3.0-c): el servidor local de las pruebas no cuenta como petición externa"
+    },
+    "r08-storage": {
+      "file": "tests/r08-storage.test.js",
+      "run": "node tests/r08-storage.test.js",
+      "expect": "50/50 PASS (R8-D diagnóstico mínimo file:// frente a HTTP; R8-01…R8-09 estados ambiguos deterministas; R8-10 la app frente al fenómeno real en file://; R8-11 visor). Las líneas INFO cuentan las lecturas vacías observadas en file:// (varían entre ejecuciones)"
+    },
+    "r08-diagnosis": {
+      "file": "tests/r08-diagnosis.js",
+      "run": "node tests/r08-diagnosis.js 40",
+      "expect": "0 lecturas vacías con HTTP local en las 4 combinaciones; en file:// se informan (varían). Escribe tests/results/r08-diagnostico.json"
     }
   },
   "cases": [
@@ -1465,7 +1475,7 @@
       "kind": "technical",
       "suite": "d2-persistence",
       "status": "pass",
-      "then": "edición durante la conexión inicial con cuenta más antigua: copia verificada de la cuenta antes de enviar"
+      "then": "R-08 (1.3.0-c): arranque sin progreso local y práctica antes de leer la cuenta (más antigua): lo practicado queda en copia verificada, se adopta la cuenta y no se escribe en ella (antes: copia de la cuenta y envío de la local)"
     },
     {
       "id": "P-25a",
@@ -3244,6 +3254,90 @@
       "suite": "f2-crystal",
       "status": "pass",
       "then": "la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y sin perder datos (la reversión sigue siendo posible)"
+    },
+    {
+      "id": "R8-D",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "con HTTP local el valor guardado se lee en todas las recargas de una página en blanco (file:// se informa)"
+    },
+    {
+      "id": "R8-01",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "el testigo {savedAt, h, at} se escribe tras cada escritura verificada, sin datos del progreso; se pone al día al abrir progreso de una versión anterior"
+    },
+    {
+      "id": "R8-02",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "lectura vacía con testigo previo: estado «empty»; no se inicializa, escribe, reinicia ni restaura nada; aviso con Recargar, Volver a comprobar y Seguir"
+    },
+    {
+      "id": "R8-03",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "progreso más antiguo que el testigo, o misma hora con otra huella: estado «stale» y ninguna clave cambia"
+    },
+    {
+      "id": "R8-04",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "Volver a comprobar: sin cambios sigue bloqueado; si el progreso vuelve a verse se carga sin reescribirlo"
+    },
+    {
+      "id": "R8-05",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "seguir con lo que muestra la pestaña exige confirmación en dos pasos; cancelar no escribe"
+    },
+    {
+      "id": "R8-06",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "progreso, copias previas y cuarentena idénticos byte a byte antes, durante y después del fallo"
+    },
+    {
+      "id": "R8-07",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "primer uso sin testigo: funcionamiento normal"
+    },
+    {
+      "id": "R8-08",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "IndexedDB inaccesible: se guarda como antes, marcado como no verificado"
+    },
+    {
+      "id": "R8-09",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "guardar durante la comprobación: se aplaza y se escribe al abrirse la compuerta"
+    },
+    {
+      "id": "R8-10",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "la app frente al fenómeno real en file://: ninguna vista ambigua escribe; toda vista normal coincide con el testigo; el progreso final íntegro"
+    },
+    {
+      "id": "R8-11",
+      "kind": "technical",
+      "suite": "r08-storage",
+      "status": "pass",
+      "then": "visor: lo practicado sobre un arranque vacío no sustituye la cuenta (0 escrituras), queda en copia verificada en la cuenta y se adopta la cuenta"
     }
   ]
 }

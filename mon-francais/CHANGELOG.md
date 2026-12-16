@@ -2,6 +2,14 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-c · 2026-12-16 · R-08 · Lecturas vacías del almacenamiento (en auditoría; solo en el artifact privado)
+- Diagnóstico reproducible (`tests/r08-diagnosis.js` → `tests/results/r08-diagnostico.json`): en este Chromium, un documento abierto desde `file://` puede quedar ligado a un área de `localStorage` **vacía** aunque el progreso exista. Ocurre también con una página en blanco, sin la app; el navegador tampoco ve elementos para esa clave. No es transitorio dentro del documento (0 casos) ni depende de esperar antes de recargar. Con HTTP local: 0 casos. IndexedDB no se ve afectado.
+- Nuevo `src/js/core/guard.js`: **testigo** en IndexedDB (solo hora de guardado y huella, sin datos del progreso) tras cada escritura verificada, y **compuerta** al arrancar. Si la pestaña lee el progreso vacío o más antiguo que el testigo, el estado es ambiguo: no se escribe, inicializa, migra, reinicia ni restaura nada. Aviso con «Recargar», «Volver a comprobar» y «Seguir con lo que muestra esta pestaña» (con confirmación). Lo guardado mientras se comprueba se aplaza y no se pierde. Sin IndexedDB, la app funciona como antes (sin verificar).
+- Visor: si la pestaña arrancó sin progreso local y se practicó antes de leer la cuenta, la cuenta **no** se sobrescribe. Lo practicado queda en una copia verificada y se adopta la versión de la cuenta. Cambia lo esperado en `d2` P-24.
+- Pruebas: todas las suites usan un servidor HTTP local (`tests/lib-http.js`) en lugar de `file://`, sin esperas añadidas, reintentos ni exclusiones. Nueva suite `r08-storage` (50 casos), en N1 y en la regresión completa.
+- Crystal Lagune, ids, catálogo, formato de copia (APP_VERSION 1.2.0) y funciones sin cambios. Código +3,5 % sobre 1.3.0-b.
+- N1 en `e8ae103`: A (repo) OK y B (clon limpio) OK, sin fallos intermitentes. `r08-storage` 50/50 en ambas, con 4 y 2 lecturas vacías reales en `file://` contenidas. Regresión completa (N2): no ejecutada en esta entrega.
+
 ## 1.3.0-b · 2026-12-16 · F2 · Crystal Lagune (en auditoría; solo en el artifact privado)
 - Segunda referencia visual: vídeo «Admin Dashboard V2». Fusión de mosaico Bento, vidrio esmerilado con fondo ambiental y Liquid Glass en la navegación y los controles (`F2_CRYSTAL_REFERENCIA.md` §10).
 - Paleta nueva «Lagune»: petróleo y aguamarina con luces pervinca y lila, en claro y oscuro. Se mantienen los colores pedagógicos.

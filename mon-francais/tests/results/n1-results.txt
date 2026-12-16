@@ -1,14 +1,14 @@
 # Mon Français · N1 núcleo (app 1.2.0)
-commit: 9e6bbf0
-index.html sha256: 2b3e5d68b1a0dcd2…
+commit: e8ae103
+index.html sha256: 329d14fe3e8f3b3c…
 
 == build --check
 PASS BD-01 las fuentes de D1 (db225a8) unidas en bruto reconstruyen la 1.1.2 byte a byte (sha256 6ae3d3f21c7f3288… = 6ae3d3f21c7f3288…)
-PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 2b3e5d68b1a0dcd2…)
-PASS BD-03 presupuesto: 335006 B (gzip -9 112211 B ≤ 256000 B); código 212061 B, +6.7 % sobre f393117 (198771 B; orientativo +8 %); datos 122945 B sin límite
+PASS BD-02 compilación determinista (dos compilaciones idénticas, sha256 329d14fe3e8f3b3c…)
+PASS BD-03 presupuesto: 342627 B (gzip -9 114812 B ≤ 256000 B); código 219682 B, +3.6 % sobre caae730 (212061 B; orientativo +8 %); datos 122945 B sin límite
 PASS BD-04 index.html publicado = dist/index.html
 PASS BD-05 sin recursos externos nuevos (solo las fuentes de Google de la 1.1.2)
-PASS BD-06 cambios respecto a f393117 (manifest.json, html/body.html, styles/app.css, js/ui/crystal.js, js/ui/nav.js)
+PASS BD-06 cambios respecto a caae730 (manifest.json, js/core/migrate.js, js/core/state.js, js/core/guard.js, js/core/persist.js, js/core/remote.js)
 
 6/6 PASS
 
@@ -46,8 +46,12 @@ INFO reintentos de captura por ruido: 0
 33/33 PASS
 
 == r-reset
-FAIL RF-02c falla la escritura del progreso: tras recargar sigue el progreso original
-42/43 PASS
+43/43 PASS
+
+== r08-storage
+INFO R8-D página en blanco, 40 recargas: file:// lecturas vacías 6 · HTTP local 0
+INFO R8-10 file:// con la app, 30 ciclos: 26 normales · 4 lecturas vacías · 0 atrasadas
+50/50 PASS
 
 == phase0-backup-export
 22/22 PASS
@@ -66,4 +70,4 @@ PASS válido contra BACKUP_SCHEMA_V2.json
 == verify_backup.py · samples/backup-sample-anon-v1.1.2.json
 PASS válido contra BACKUP_SCHEMA.json
 
-RESULTADO N1: FALLOS
+RESULTADO N1: OK
