@@ -1,5 +1,5 @@
 # Mon Français · N1 núcleo (app 1.2.0)
-commit: f549771 (con cambios sin confirmar)
+commit: df2ed37
 index.html sha256: 827c271f1bcfe398…
 
 == build --check
@@ -21,6 +21,12 @@ INFO candidatos a revisión manual (mismo texto en temas distintos; no se fusion
 
 == d3-quarantine
 68/68 PASS
+
+== ai01-persistence
+8/8 PASS
+
+== ai01b-reopen
+10/10 PASS
 
 == b11-restore
 33/33 PASS
