@@ -27,6 +27,14 @@ npm run build      # genera dist/ (rutas relativas: sirve desde cualquier subcar
 npm run preview    # http://localhost:4173
 ```
 
+## Publicación en GitHub Pages
+
+La app publicada vive en `reset/app/` de la rama `main` y se sirve en
+**https://maartinavilaa-dotcom.github.io/Ludin/reset/app/**.
+
+Para actualizarla: `npm run build:pages`, confirmar la carpeta `app/` y subirla a `main`.
+(La página `/Ludin/reset/` muestra el código fuente sin compilar y no funciona; usa `/reset/app/`.)
+
 ## Pruebas
 
 ```bash
