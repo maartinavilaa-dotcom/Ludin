@@ -111,6 +111,16 @@
       "run": "node tests/b12-continuity.test.js",
       "expect": "66/66 PASS desde 1.3.0-e (B12-01…16 de 1.3.0-d con las métricas separadas: primer intento, resueltos tras un error, pendientes; B12-17…23 nuevos: un solo «Passer», ejercicio mostrado conservado sin contar, reinicio de estadísticas con secuencias, validación estricta y versiones futuras, cuarentena, copias y restauración, visor sin resurrección) · en 1.3.0-d: 43/43 (B12-01…16: errores consecutivos, Réessayer, Passer, navegación, recarga, cierre y reapertura, fin y repaso de errores, reinicio solo voluntario, conservación del progreso, exactitud de estadísticas, lección de clase, práctica, causa raíz en el visor, saneamiento de ejercicios guardados, sin efectos de probeViews, examen sin cambios)"
     },
+    "b12-draft-audit": {
+      "file": "tests/b12-draft-audit.js",
+      "run": "node tests/b12-draft-audit.js",
+      "expect": "auditoría (fuera de N1/N2; sale con 1 mientras haya hallazgos): en 1.3.0-e 9/13 · D-01…D-03, D-07, D-09 y V-01…V-04 PASS; D-04, D-05, D-06 y D-08 FAIL = hallazgos abiertos de B-12 (no se declaran superados) → tests/results/b12-draft-auditoria.json"
+    },
+    "catalog-separation-audit": {
+      "file": "tests/catalog-separation-audit.js",
+      "run": "node tests/catalog-separation-audit.js",
+      "expect": "auditoría de F-18 (solo lectura, heurística por palabras clave) → tests/results/catalog-separacion.json"
+    },
     "f01-audit": {
       "file": "tests/f01-audit.js",
       "run": "node tests/f01-audit.js",

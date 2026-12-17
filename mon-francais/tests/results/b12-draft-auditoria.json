@@ -1,0 +1,121 @@
+{
+ "fecha": "2026-12-17",
+ "casos": {
+  "D-01": {
+   "pass": true,
+   "m": "reinicio: el borrador se borra y la práctica muestra otro ejercicio (sin sesión previa)",
+   "obs": {
+    "borradorAntes": true,
+    "borradorDespues": false,
+    "mismoEjercicio": false
+   }
+  },
+  "D-02": {
+   "pass": true,
+   "m": "restaurar una copia: el borrador se borra y no vuelve el ejercicio anterior",
+   "obs": {
+    "borradorDespues": false,
+    "mismoEjercicio": false
+   }
+  },
+  "D-03": {
+   "pass": true,
+   "m": "«Deshacer»: tampoco devuelve el ejercicio mostrado antes (el borrador no forma parte de la copia)",
+   "obs": {
+    "mismoEjercicio": false
+   }
+  },
+  "D-04": {
+   "pass": false,
+   "m": "visor: al adoptar otra versión de la cuenta no vuelve el ejercicio mostrado sobre la versión anterior",
+   "obs": {
+    "adoptada": true,
+    "mismoEjercicio": true
+   }
+  },
+  "D-05": {
+   "pass": false,
+   "m": "visor: con otra cuenta en el mismo navegador no aparece el ejercicio mostrado a la cuenta anterior",
+   "obs": {
+    "sincronizado": true,
+    "mismoEjercicio": true
+   }
+  },
+  "D-06": {
+   "pass": false,
+   "m": "cuarentena: con el progreso en cuarentena no se recupera el ejercicio mostrado antes",
+   "obs": {
+    "cuarentena": true,
+    "mismoEjercicio": true
+   }
+  },
+  "D-07": {
+   "pass": true,
+   "m": "borrador sin espacio: sin errores de página; el ejercicio no se conserva y la vista no promete conservarlo",
+   "obs": {
+    "mismoEjercicioTrasRecargar": false,
+    "promesa": false
+   }
+  },
+  "D-08": {
+   "pass": false,
+   "m": "con el guardado local fallido la explicación no debe afirmar «Tu avance se conserva»",
+   "obs": {
+    "promete": true,
+    "avisoDeFallo": true,
+    "errores": 0
+   }
+  },
+  "D-09": {
+   "pass": true,
+   "m": "visor volátil: al reabrir sin almacenamiento local el ejercicio mostrado no se conserva (el borrador no se sincroniza) y la vista no lo promete",
+   "obs": {
+    "mismoEjercicio": false,
+    "promesa": false
+   }
+  },
+  "V-01": {
+   "pass": true,
+   "m": "versión futura: tras usarla y guardar otras cosas, el original queda byte a byte en el almacenamiento",
+   "obs": {
+    "igual": true
+   }
+  },
+  "V-02": {
+   "pass": true,
+   "m": "cuarentena: la reparación conserva intacta la secuencia futura y descarta solo la dañada",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  },
+  "V-03": {
+   "pass": true,
+   "m": "una secuencia futura demasiado grande no debe arrastrar al descarte a las demás secuencias válidas",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  },
+  "V-04": {
+   "pass": true,
+   "m": "una versión no entera (v=2.5) se rechaza: no se trata como futura",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  }
+ }
+}

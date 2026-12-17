@@ -985,4 +985,5 @@ Condiciones de la auditoría de 1.3.0-d (B-12 aprobado condicionalmente):
 | 6. d1-golden | semilla por acción; comparación paso a paso con reglas declaradas P0–P8 y S1; contador de aplicaciones por regla; GN con 7 mutaciones | d1-golden 26/26 |
 
 - Limitaciones declaradas: el borrador es solo local (no se sincroniza ni va en las copias); la conversación ya no suma a la sesión de Práctica; una secuencia de versión futura se usa sin guardar la posición; si cambia el número de preguntas de un tema, su secuencia empieza de nuevo.
+- **Auditoría preliminar (2026-12-17):** `tests/b12-draft-audit.js` 9/13. Hallazgos abiertos D-04 (adoptar la cuenta), D-05 (otra cuenta), D-06 (cuarentena): el borrador sin sesión se liga a la huella «sin sesión», igual en cualquier estado; D-08: «Tu avance se conserva» sin escritura verificada. Corrección propuesta en BACKLOG (B-12), no implementada. Versiones futuras: V-01…V-04 PASS; límite de 64 KB registrado.
 - Pendiente (no superado): D6 (fusión por secuencia, generación de reinicio), N3 en dispositivos reales, AI-01b real, etiqueta remota v1.1.2, R-06, R-07, R-08 (abierto).

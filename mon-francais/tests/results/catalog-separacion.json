@@ -1,0 +1,286 @@
+{
+ "fecha": "2026-12-17",
+ "temas": 27,
+ "contenidos": {
+  "cardinales": {
+   "temas": [
+    {
+     "tema": "t02",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t16",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t19",
+     "vocabulario": 1,
+     "soloMencion": false
+    },
+    {
+     "tema": "t20",
+     "vocabulario": 3,
+     "soloMencion": false
+    },
+    {
+     "tema": "t22",
+     "vocabulario": 1,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t02",
+    "t16",
+    "t19",
+    "t20",
+    "t22"
+   ],
+   "fichaPropia": false
+  },
+  "ordinales": {
+   "temas": [
+    {
+     "tema": "t10",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t19",
+     "vocabulario": 1,
+     "soloMencion": false
+    },
+    {
+     "tema": "t20",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t26",
+     "vocabulario": 0,
+     "soloMencion": true
+    }
+   ],
+   "principal": [
+    "t10",
+    "t19",
+    "t20"
+   ],
+   "fichaPropia": false
+  },
+  "días": {
+   "temas": [
+    {
+     "tema": "t20",
+     "vocabulario": 7,
+     "soloMencion": false
+    },
+    {
+     "tema": "t26",
+     "vocabulario": 0,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t20",
+    "t26"
+   ],
+   "fichaPropia": false
+  },
+  "meses": {
+   "temas": [
+    {
+     "tema": "t16",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t20",
+     "vocabulario": 12,
+     "soloMencion": false
+    },
+    {
+     "tema": "t25",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t26",
+     "vocabulario": 0,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t16",
+    "t20",
+    "t25",
+    "t26"
+   ],
+   "fichaPropia": false
+  },
+  "estaciones": {
+   "temas": [
+    {
+     "tema": "t20",
+     "vocabulario": 3,
+     "soloMencion": false
+    },
+    {
+     "tema": "t25",
+     "vocabulario": 0,
+     "soloMencion": true
+    }
+   ],
+   "principal": [
+    "t20"
+   ],
+   "fichaPropia": false
+  },
+  "colores": {
+   "temas": [
+    {
+     "tema": "t19",
+     "vocabulario": 1,
+     "soloMencion": false
+    },
+    {
+     "tema": "t24",
+     "vocabulario": 0,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t19",
+    "t24"
+   ],
+   "fichaPropia": false
+  },
+  "hora": {
+   "temas": [
+    {
+     "tema": "t05",
+     "vocabulario": 0,
+     "soloMencion": true
+    },
+    {
+     "tema": "t07",
+     "vocabulario": 0,
+     "soloMencion": true
+    },
+    {
+     "tema": "t14",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t16",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t17",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t20",
+     "vocabulario": 0,
+     "soloMencion": true
+    },
+    {
+     "tema": "t26",
+     "vocabulario": 0,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t14",
+    "t16",
+    "t17",
+    "t26"
+   ],
+   "fichaPropia": false
+  },
+  "fecha": {
+   "temas": [
+    {
+     "tema": "t20",
+     "vocabulario": 0,
+     "soloMencion": false
+    },
+    {
+     "tema": "t25",
+     "vocabulario": 0,
+     "soloMencion": false
+    }
+   ],
+   "principal": [
+    "t20",
+    "t25"
+   ],
+   "fichaPropia": false
+  },
+  "abecedario": {
+   "temas": [],
+   "principal": [],
+   "fichaPropia": false
+  }
+ },
+ "temasCombinados": [
+  {
+   "tema": "t16",
+   "fr": "Les formes impersonnelles",
+   "contenidos": [
+    "cardinales",
+    "meses",
+    "hora"
+   ]
+  },
+  {
+   "tema": "t19",
+   "fr": "Indiquer un itinéraire",
+   "contenidos": [
+    "cardinales",
+    "ordinales",
+    "colores"
+   ]
+  },
+  {
+   "tema": "t20",
+   "fr": "Les nombres, les dates, les jours, les mois, les saisons et l'heure",
+   "contenidos": [
+    "cardinales",
+    "ordinales",
+    "días",
+    "meses",
+    "estaciones",
+    "fecha"
+   ]
+  },
+  {
+   "tema": "t25",
+   "fr": "La culture et la vie quotidienne au Québec",
+   "contenidos": [
+    "meses",
+    "fecha"
+   ]
+  },
+  {
+   "tema": "t26",
+   "fr": "La compréhension orale et écrite",
+   "contenidos": [
+    "días",
+    "meses",
+    "hora"
+   ]
+  }
+ ],
+ "idsBloqueados": {
+  "t16": 31,
+  "t19": 40,
+  "t20": 91,
+  "t25": 46,
+  "t26": 46
+ }
+}

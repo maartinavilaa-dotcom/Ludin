@@ -2,6 +2,12 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## Auditoría preliminar de 1.3.0-e · 2026-12-17 (solo documentación y pruebas de auditoría; la app no cambia: index.html idéntico)
+- **F-18 (nuevo):** separación temática, una ficha por contenido (cardinales, ordinales, días, meses, estaciones, colores, hora, fecha, abecedario), en todo el catálogo; auditoría automática (`tests/catalog-separation-audit.js`): t20 reúne siete de esos contenidos; ids y progreso se conservan (D4). Fase F2.
+- **B-12:** auditoría del borrador (`tests/b12-draft-audit.js`, 9/13): reinicio, restauración y «Deshacer» correctos; **4 hallazgos abiertos** (el borrador vuelve tras adoptar la cuenta, con otra cuenta y tras la cuarentena; «Tu avance se conserva» con el guardado fallido). Corrección propuesta, no implementada. Versiones futuras: original preservado y sin escrituras incompatibles; límite registrado (descarte propuesto si superan 64 KB).
+- **D6:** continuidad de sesiones entre dispositivos, conflictos por secuencia, generaciones de reinicio y sin resurrección.
+- Fases de F-01, F-10, F-15, F-17, FIA-1, F-05/F-06 y pronunciación verificadas sin adelantar. R-06, R-07 y R-08 siguen abiertos.
+
 ## 1.3.0-e · 2026-12-16 · B-12 rev2 · Condiciones de la auditoría de 1.3.0-d (en auditoría; solo en el artifact privado)
 - Un solo «Passer» visible: al mostrar la explicación de un error se retira el de la fila principal.
 - El ejercicio mostrado y aún sin responder se conserva al navegar, recargar, cerrar y reabrir (borrador local `monfrancais-v2-draft`, ligado a la secuencia). Mostrarlo no escribe progreso ni cuenta intentos.
