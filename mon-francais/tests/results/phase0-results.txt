@@ -1,5 +1,5 @@
 # Mon Français · resultados (F0 + F1·D1–D5, D8, D9, D11 + F2 Crystal) (app 1.2.0)
-commit: 79c7e48 (index.html con cambios sin confirmar)
+commit: 8d0bdf5
 index.html sha256: 36d9fbd5de51f79f…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -14,8 +14,8 @@ PASS BD-06 cambios respecto a a9bc782 (manifest.json, js/core/runs.js, js/core/q
 6/6 PASS
 
 == d1-golden
-PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
-PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
+PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: progreso
 PASS GD-ejemplo-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (ejemplo, 390px) · reestructuradas a propósito (F2): 29
 INFO GP-ejemplo-390 comparación píxel a píxel retirada en F2 (rediseño Crystal intencionado); la sustituyen las capturas y comprobaciones de f2-crystal
@@ -347,9 +347,9 @@ PASS C-25 la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y s
 37/37 PASS
 
 == perf-budget
-PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 232 ms, app lista 267 ms (límite 1000 ms) · todas: 275, 265, 249, 267, 271 ms
-PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 232 ms, app lista 278 ms (límite 1000 ms) · todas: 293, 278, 278, 256, 257 ms
-PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 248 ms, app lista 396 ms (límite 1000 ms) · todas: 381, 401, 396, 398, 370 ms
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 248 ms, app lista 292 ms (límite 1000 ms) · todas: 301, 303, 285, 292, 289 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 252 ms, app lista 298 ms (límite 1000 ms) · todas: 301, 299, 298, 290, 294 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 256 ms, app lista 416 ms (límite 1000 ms) · todas: 426, 406, 415, 416, 429 ms
 3/3 PASS
 
 == ai01-persistence
@@ -510,7 +510,7 @@ PASS R8-11c se adopta el progreso de la cuenta
 PASS R8-11d lo practicado antes de cargar queda en una copia verificada en la cuenta (recuperable)
 PASS R8-11e sin errores de página
 INFO R8-D página en blanco, 40 recargas: file:// lecturas vacías 40 · HTTP local 0
-INFO R8-10 file:// con la app, 30 ciclos: 24 normales · 6 lecturas vacías · 0 atrasadas
+INFO R8-10 file:// con la app, 30 ciclos: 30 normales · 0 lecturas vacías · 0 atrasadas
 50/50 PASS
 
 == b12-continuity
@@ -583,7 +583,7 @@ PASS B12-23b sin errores de página
 66/66 PASS
 
 == phase0-backup-export
-PASS nombre de archivo mon-francais-respaldo-2026-12-16.json
+PASS nombre de archivo mon-francais-respaldo-2026-12-17.json
 PASS cabecera del respaldo (formato 2)
 PASS data idéntico a localStorage
 PASS campo conservado: status
@@ -602,7 +602,7 @@ PASS archivo alterado rechazado ("Copia rechazada: tu progreso no cambió.")
 PASS restaurar formato antiguo (texto copiado)
 PASS sin scroll horizontal a 390 px
 PASS sin errores de consola 
-PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-16.json
+PASS Claude: downloads.save recibe mon-francais-respaldo-2026-12-17.json
 PASS Claude: descarga rechazada → aviso
 PASS Claude sin downloads → JSON en el cuadro de texto
 22/22 PASS
