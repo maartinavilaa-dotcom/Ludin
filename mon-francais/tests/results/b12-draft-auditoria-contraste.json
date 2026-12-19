@@ -1,0 +1,163 @@
+{
+ "fecha": "2026-12-19",
+ "app": "v130e/index.html",
+ "casos": {
+  "D-01": {
+   "pass": true,
+   "m": "reinicio: el borrador se borra y la práctica muestra otro ejercicio (sin sesión previa)",
+   "obs": {
+    "borradorAntes": true,
+    "borradorDespues": false,
+    "mismoEjercicio": false
+   }
+  },
+  "D-02": {
+   "pass": true,
+   "m": "restaurar una copia: el borrador se borra y no vuelve el ejercicio anterior",
+   "obs": {
+    "borradorDespues": false,
+    "mismoEjercicio": false
+   }
+  },
+  "D-03": {
+   "pass": true,
+   "m": "«Deshacer»: tampoco devuelve el ejercicio mostrado antes (el borrador no forma parte de la copia)",
+   "obs": {
+    "mismoEjercicio": false
+   }
+  },
+  "D-04": {
+   "pass": false,
+   "m": "visor: al adoptar otra versión de la cuenta no vuelve el ejercicio mostrado sobre la versión anterior",
+   "obs": {
+    "adoptada": true,
+    "mismoEjercicio": true,
+    "sincronizado": true,
+    "errores": []
+   }
+  },
+  "D-05": {
+   "pass": false,
+   "m": "visor: con otra cuenta en el mismo navegador no aparece el ejercicio mostrado a la cuenta anterior",
+   "obs": {
+    "sincronizado": true,
+    "mismoEjercicio": true,
+    "errores": []
+   }
+  },
+  "D-06": {
+   "pass": false,
+   "m": "cuarentena: con el progreso en cuarentena no se recupera el ejercicio mostrado antes",
+   "obs": {
+    "cuarentena": true,
+    "mismoEjercicio": true
+   }
+  },
+  "D-07": {
+   "pass": true,
+   "m": "borrador sin espacio: sin errores de página; el ejercicio no se conserva y la vista no promete conservarlo",
+   "obs": {
+    "mismoEjercicioTrasRecargar": false,
+    "promesa": false
+   }
+  },
+  "D-08": {
+   "pass": false,
+   "m": "con el guardado local fallido la explicación no debe afirmar «Tu avance se conserva»",
+   "obs": {
+    "promete": true,
+    "veraz": false,
+    "avisoDeFallo": true,
+    "errores": 0
+   }
+  },
+  "D-09": {
+   "pass": true,
+   "m": "visor volátil: al reabrir sin almacenamiento local el ejercicio mostrado no se conserva (el borrador no se sincroniza) y la vista no lo promete",
+   "obs": {
+    "mismoEjercicio": false,
+    "promesa": false
+   }
+  },
+  "V-01": {
+   "pass": true,
+   "m": "versión futura: tras usarla y guardar otras cosas, el original queda byte a byte en el almacenamiento",
+   "obs": {
+    "igual": true
+   }
+  },
+  "V-02": {
+   "pass": true,
+   "m": "cuarentena: la reparación conserva intacta la secuencia futura y descarta solo la dañada",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  },
+  "V-03": {
+   "pass": true,
+   "m": "una secuencia futura demasiado grande no debe arrastrar al descarte a las demás secuencias válidas",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  },
+  "V-04": {
+   "pass": true,
+   "m": "una versión no entera (v=2.5) se rechaza: no se trata como futura",
+   "obs": {
+    "keep": true,
+    "drop9": true,
+    "bigErr": true,
+    "bigKeptFixed": true,
+    "bigKeptFut": false,
+    "badV": true
+   }
+  },
+  "D-10": {
+   "pass": false,
+   "m": "visor: la cuenta nueva no hereda la posición de una secuencia de la cuenta anterior",
+   "obs": {
+    "adoptada": false,
+    "secuencia": true,
+    "cabecera": "Pregunta 2 de 3 · 0 resueltas · 1 pendie"
+   }
+  },
+  "D-12": {
+   "pass": false,
+   "m": "cuenta nueva con copia dañada: no recibe el progreso de la cuenta anterior (la dañada va a cuarentena; el progreso anterior queda en copia verificada)",
+   "obs": {
+    "enviado": true,
+    "copiasEnCuarentena": 1
+   }
+  },
+  "D-11": {
+   "pass": false,
+   "m": "lectura lenta: tras adoptar la versión de la cuenta, el ejercicio mostrado antes no sigue en pantalla ni en el borrador",
+   "obs": {
+    "adoptada": true,
+    "mismoEjercicio": true,
+    "borradorAntes": true,
+    "borradorDespuesEsElNuevo": true
+   }
+  },
+  "V-05": {
+   "pass": false,
+   "m": "más de 1 MB de secuencias futuras: cuarentena sin reparación automática (no se descartan en silencio); el original queda intacto y no se escribe",
+   "obs": {
+    "cuarentena": true,
+    "reparacionPropuesta": true,
+    "originalIntacto": true,
+    "cambios": "[{\"path\":\"prefs.runs.tema:t08\",\"from\":\"{\\\"v\\\":2,\\\"blob\\\":\\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"to\":\"—\",\"act\":\"descartado\"}]"
+   }
+  }
+ }
+}

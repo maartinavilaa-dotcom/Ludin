@@ -126,8 +126,10 @@ function repairMin(j,rawForMsg,VS){const VAL=VS||validateState,v2=VAL===validate
   if('ui' in P){if(!isObj(P.ui)){ch('prefs.ui',P.ui,undefined,'descartado');delete P.ui}
     else for(const[k,v]of Object.entries(P.ui))if(!okIn({prefs:{ui:{[k]:v}}})){ch('prefs.ui.'+k,v,undefined,'descartado');delete P.ui[k]}}
   if('runs' in P){if(!isObj(P.runs)){ch('prefs.runs',P.runs,undefined,'descartado');delete P.runs}   // B-12: una secuencia dañada se descarta sola; el resto del progreso se conserva
-    else{for(const[k,v]of Object.entries(P.runs))if(!okIn({prefs:{runs:{[k]:v}}})){ch('prefs.runs.'+k,v,undefined,'descartado');delete P.runs[k]}
-      if(runsErrors(P.runs).length){ch('prefs.runs',P.runs,undefined,'descartado (tamaño)');delete P.runs}}}
+    else{for(const[k,v]of Object.entries(P.runs))if(!runForeign(k,v)&&!okIn({prefs:{runs:{[k]:v}}})){ch('prefs.runs.'+k,v,undefined,'descartado');delete P.runs[k]}
+      if(runsErrors(P.runs).length){   // 1.3.0-f: por tamaño se descartan solo las secuencias que esta versión interpreta; las de otra versión nunca
+        for(const k of Object.keys(P.runs))if(!runForeign(k,P.runs[k])){ch('prefs.runs.'+k,P.runs[k],undefined,'descartado (tamaño)');delete P.runs[k]}
+        if(runsErrors(P.runs).length){ch('prefs.runs','(secuencias de una versión más nueva)',undefined,'sin reparación automática: hay secuencias de una versión más nueva que esta versión no puede conservar íntegras. Descarga el original y ábrelo con la versión más nueva');return{state:null,changes:C}}}}}
   if(VAL(d).length){ch('(todo)',j,undefined,'sin reparación automática (no se pudo reparar por partes)');return{state:null,changes:C}}
   return{state:d,changes:C}}
 /* carga estricta del progreso local: válido → tal cual (como la 1.1.2); dañado → cuarentena + reparación PROPUESTA en memoria */
@@ -143,7 +145,7 @@ function loadStrict(raw,why0,ver){
 function adoptMem(next){st=next;lab=labIn(st.prefs.lab);updSpeed();route()}
 /* aplicar la reparación (o, sin reparación posible, empezar de cero si el usuario lo elige): por qGuarded, como todo lo destructivo */
 async function qApply(fresh){const L=QS.lock;if(!L||!L.repaired===!fresh)return false;
-  const x=await qGuarded(()=>{QS.lock=null;QS.remoteAlt=null;QS.open=false;QS.done={why:L.why,n:fresh?0:L.changes.length,accountQ:L.accountQ,fresh:!!fresh};
+  const x=await qGuarded(()=>{QS.lock=null;QS.remoteAlt=null;QS.open=false;QS.done={why:L.why,n:fresh?0:L.changes.length,accountQ:L.accountQ,fresh:!!fresh};runReset();   // 1.3.0-f: nueva generación
     st.savedAt=Date.now();const okL=writeLocal();if(!okL)retryLocal();noteChange(true,0);route();return{ok:true}},'aplicó');
   showPersist();toast(x.ok?(fresh?'Empiezas de cero.':'Reparación aplicada.')+' El original sigue en cuarentena.':x.msg);return x.ok}
 function qIssueNote(){const L=QS.lock;

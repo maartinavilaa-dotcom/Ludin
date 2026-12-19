@@ -49,7 +49,7 @@
     "d1-golden": {
       "file": "tests/d1-golden.test.js",
       "run": "node tests/d1-golden.test.js",
-      "expect": "22/22 PASS desde 1.3.0-a (F2): G0, GD, GI y GS se mantienen; GV compara solo #view en labo, practica y progreso (vistas sin rediseño de contenido); GP (DOM completo) retirado por el rediseño Crystal y listado como INFO · desde 1.3.0-d: el botón «Passer» se retira antes de comparar y nunca se pulsa; GI exige la misma mecánica (40 pulsaciones, 8 modos, 24 pasos, sin fallos) y GS el estado tras recorrer las vistas; la secuencia y el estado tras practicar difieren a propósito (B-12) y se informan (INFO GI-B12 / GS-B12) · desde 1.3.0-e: 26/26; semilla aleatoria reiniciada antes de cada acción; comparación paso a paso que solo admite las diferencias declaradas de B-12 (P0 fila sin «Passer», P1 «Passer» antes de «Comprobar», P2 «Réessayer/Passer» en lugar de «Siguiente», P3 explicación, P4 formato del contador, P5 mismo ejercicio conservado, P6 aviso de reinicio, P7 «Seguir practicando», P8 contador = suma de segmentos) y S1 (estado final igual salvo prefs.runs); GN: 7 mutaciones que deben detectarse"
+      "expect": "22/22 PASS desde 1.3.0-a (F2): G0, GD, GI y GS se mantienen; GV compara solo #view en labo, practica y progreso (vistas sin rediseño de contenido); GP (DOM completo) retirado por el rediseño Crystal y listado como INFO · desde 1.3.0-d: el botón «Passer» se retira antes de comparar y nunca se pulsa; GI exige la misma mecánica (40 pulsaciones, 8 modos, 24 pasos, sin fallos) y GS el estado tras recorrer las vistas; la secuencia y el estado tras practicar difieren a propósito (B-12) y se informan (INFO GI-B12 / GS-B12) · desde 1.3.0-f: regla P9 (frase veraz de guardado) y GN con 9 mutaciones (incluye «Tu avance se conserva» y una frase inventada) · desde 1.3.0-e: 26/26; semilla aleatoria reiniciada antes de cada acción; comparación paso a paso que solo admite las diferencias declaradas de B-12 (P0 fila sin «Passer», P1 «Passer» antes de «Comprobar», P2 «Réessayer/Passer» en lugar de «Siguiente», P3 explicación, P4 formato del contador, P5 mismo ejercicio conservado, P6 aviso de reinicio, P7 «Seguir practicando», P8 contador = suma de segmentos) y S1 (estado final igual salvo prefs.runs); GN: 7 mutaciones que deben detectarse"
     },
     "ai01-persistence": {
       "file": "tests/ai01-persistence.test.js",
@@ -84,7 +84,7 @@
     "n1": {
       "file": "tests/run-n1.sh",
       "run": "tests/run-n1.sh",
-      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal · desde 1.3.0-c incluye r08-storage y todas las suites usan HTTP local (tests/lib-http.js) · desde 1.3.0-d incluye b12-continuity (66 casos desde 1.3.0-e)"
+      "expect": "RESULTADO N1: OK (núcleo: build, d45, d2, d3, ai01, ai01b, b11, r-reset, respaldo, compatibilidad, motor, verificador) · desde 1.2.0-e incluye d8911-pedagogy y d1-golden · desde 1.3.0-a incluye f2-crystal · desde 1.3.0-c incluye r08-storage y todas las suites usan HTTP local (tests/lib-http.js) · desde 1.3.0-d incluye b12-continuity (66 casos desde 1.3.0-e) · desde 1.3.0-f incluye b12-draft"
     },
     "d8911-pedagogy": {
       "file": "tests/d8911-pedagogy.test.js",
@@ -109,12 +109,12 @@
     "b12-continuity": {
       "file": "tests/b12-continuity.test.js",
       "run": "node tests/b12-continuity.test.js",
-      "expect": "66/66 PASS desde 1.3.0-e (B12-01…16 de 1.3.0-d con las métricas separadas: primer intento, resueltos tras un error, pendientes; B12-17…23 nuevos: un solo «Passer», ejercicio mostrado conservado sin contar, reinicio de estadísticas con secuencias, validación estricta y versiones futuras, cuarentena, copias y restauración, visor sin resurrección) · en 1.3.0-d: 43/43 (B12-01…16: errores consecutivos, Réessayer, Passer, navegación, recarga, cierre y reapertura, fin y repaso de errores, reinicio solo voluntario, conservación del progreso, exactitud de estadísticas, lección de clase, práctica, causa raíz en el visor, saneamiento de ejercicios guardados, sin efectos de probeViews, examen sin cambios)"
+      "expect": "66/66 PASS desde 1.3.0-e; en 1.3.0-f B12-01b exige la frase veraz «Tu avance está guardado.» (B12-01…16 de 1.3.0-d con las métricas separadas: primer intento, resueltos tras un error, pendientes; B12-17…23 nuevos: un solo «Passer», ejercicio mostrado conservado sin contar, reinicio de estadísticas con secuencias, validación estricta y versiones futuras, cuarentena, copias y restauración, visor sin resurrección) · en 1.3.0-d: 43/43 (B12-01…16: errores consecutivos, Réessayer, Passer, navegación, recarga, cierre y reapertura, fin y repaso de errores, reinicio solo voluntario, conservación del progreso, exactitud de estadísticas, lección de clase, práctica, causa raíz en el visor, saneamiento de ejercicios guardados, sin efectos de probeViews, examen sin cambios)"
     },
-    "b12-draft-audit": {
-      "file": "tests/b12-draft-audit.js",
-      "run": "node tests/b12-draft-audit.js",
-      "expect": "auditoría (fuera de N1/N2; sale con 1 mientras haya hallazgos): en 1.3.0-e 9/13 · D-01…D-03, D-07, D-09 y V-01…V-04 PASS; D-04, D-05, D-06 y D-08 FAIL = hallazgos abiertos de B-12 (no se declaran superados) → tests/results/b12-draft-auditoria.json"
+    "b12-draft": {
+      "file": "tests/b12-draft.test.js",
+      "run": "node tests/b12-draft.test.js",
+      "expect": "17/17 PASS desde 1.3.0-f (en N1 y N2): D-01…D-12 (borrador del ejercicio mostrado: reinicio, restauración, deshacer, adoptar la cuenta, otra cuenta, cuarentena, sin espacio, guardado veraz, visor volátil, posiciones y progreso de otra cuenta, lectura lenta) y V-01…V-05 (secuencias de versiones futuras) · contraste con 1.3.0-e (MF_APP): 9/17, falla D-04, D-05, D-06, D-08, D-10, D-11, D-12 y V-05 → tests/results/b12-draft-auditoria-contraste.json · antes b12-draft-audit.js (1.3.0-e: 9/13, auditoría)"
     },
     "catalog-separation-audit": {
       "file": "tests/catalog-separation-audit.js",
@@ -3820,6 +3820,125 @@
       "suite": "b12-continuity",
       "status": "pass",
       "then": "sin errores de página"
+    },
+    {
+      "id": "D-01",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "reinicio: el borrador se borra y la práctica muestra otro ejercicio (sin sesión previa)"
+    },
+    {
+      "id": "D-02",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "restaurar una copia: el borrador se borra y no vuelve el ejercicio anterior"
+    },
+    {
+      "id": "D-03",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "«Deshacer»: tampoco devuelve el ejercicio mostrado antes (el borrador no forma parte de la copia)"
+    },
+    {
+      "id": "D-04",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "visor: al adoptar otra versión de la cuenta no vuelve el ejercicio mostrado sobre la versión anterior"
+    },
+    {
+      "id": "D-05",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "visor: con otra cuenta en el mismo navegador no aparece el ejercicio mostrado a la cuenta anterior"
+    },
+    {
+      "id": "D-06",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "cuarentena: con el progreso en cuarentena no se recupera el ejercicio mostrado antes"
+    },
+    {
+      "id": "D-07",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "borrador sin espacio: sin errores de página; el ejercicio no se conserva y la vista no promete conservarlo"
+    },
+    {
+      "id": "D-08",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "con el guardado local fallido la explicación no debe afirmar «Tu avance se conserva»"
+    },
+    {
+      "id": "D-09",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "visor volátil: al reabrir sin almacenamiento local el ejercicio mostrado no se conserva (el borrador no se sincroniza) y la vista no lo promete"
+    },
+    {
+      "id": "V-01",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "versión futura: tras usarla y guardar otras cosas, el original queda byte a byte en el almacenamiento"
+    },
+    {
+      "id": "V-02",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "cuarentena: la reparación conserva intacta la secuencia futura y descarta solo la dañada"
+    },
+    {
+      "id": "V-03",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "más de 64 KB en total por una secuencia futura: no arrastra al descarte a las válidas y la futura no se elimina ni se modifica"
+    },
+    {
+      "id": "V-04",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "una versión no entera (v=2.5) se rechaza: no se trata como futura"
+    },
+    {
+      "id": "D-10",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "visor: la cuenta nueva no hereda la posición de una secuencia de la cuenta anterior"
+    },
+    {
+      "id": "D-12",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "cuenta nueva con copia dañada: no recibe el progreso de la cuenta anterior (la dañada va a cuarentena; el progreso anterior queda en copia verificada)"
+    },
+    {
+      "id": "D-11",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "lectura lenta: tras adoptar la versión de la cuenta, el ejercicio mostrado antes no sigue en pantalla ni en el borrador"
+    },
+    {
+      "id": "V-05",
+      "kind": "technical",
+      "suite": "b12-draft",
+      "status": "pass",
+      "then": "más de 1 MB de secuencias futuras: cuarentena sin reparación automática (no se descartan en silencio); el original queda intacto y no se escribe"
     }
   ]
 }

@@ -44,12 +44,15 @@ const SAME=['labo','practica','progreso'];
 const PASSB=/<button class="btn sm passm"[^>]*>Passer<\/button>/g;
 //  DOM   · P6: el aviso de «Reiniciar estadísticas» nombra también las secuencias en curso y la copia previa (B-12 rev2: el reinicio las borra)
 const RESET_NEW='Se borran ejercicios, errores, historial, flashcards y las secuencias de ejercicios en curso (los estados de los temas se conservan; antes se guarda una copia y puedes deshacerlo).',RESET_OLD='Se borran ejercicios, errores, historial y flashcards (los estados de los temas se conservan).';
-const B12={P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,P8:0};
-const P3MSG='Lee la explicación y vuelve a intentarlo, o pulsa «Passer» para seguir. Tu avance se conserva.';
+const B12={P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,P8:0,P9:0};
+const P3MSG='Lee la explicación y vuelve a intentarlo, o pulsa «Passer» para seguir.';
+//        · P9 (1.3.0-f): tras un error, una de las tres frases VERACES sobre el guardado (sustituye a «Tu avance se conserva», que no estaba confirmado)
+const P9=/ (Tu avance está guardado\.|Tu avance está guardado en esta sesión; falta confirmarlo en tu cuenta\.|No se pudo guardar tu avance en este navegador: mira el aviso de guardado\.)(?=\n|$)/g;   // en el mismo párrafo que el aviso (donde estaba «Tu avance se conserva.»)
 function nzNew(t){let x=t;
   x=x.replace(/\nPasser(?=\nComprobar)/g,()=>{B12.P1++;return''});
   x=x.replace(/\nSeguir practicando(?=\nVer mi progreso)/g,()=>{B12.P7++;return''});
   x=x.replace(/\nRéessayer\nPasser(?=\n|$)/g,()=>{B12.P2++;return'\nSiguiente'});
+  x=x.replace(P9,()=>{B12.P9++;return''});
   let p3=false;x=x.replace('\n'+P3MSG,()=>{B12.P3++;p3=true;return''});
   x=x.replace(/Primer intento: (\d+) \/ (\d+) correctas(?: · \d+ resueltas? tras un error)?(?: · \d+ pendientes?)?/g,(m,a,b)=>{B12.P4++;return'Sesión: '+a+' / '+b+' correctas'});
   return{x,p3}}
@@ -147,10 +150,12 @@ for(const [name,state] of [['ejemplo',JSON.stringify(S.data)],['vacio',null]])fo
      ['laboratorio',cc=>{cc.labo[0]=cc.labo[0].replace(/\n[^\n]+$/,'')}],
      ['explicación del error',cc=>{const i=cc.prac.findIndex(t=>/Lo que debes revisar\n\n[^\n]+/.test(t));cc.prac[i]=cc.prac[i].replace(/(Lo que debes revisar\n\n)[^\n]+/,'$1otra cosa')}],
      ['«Passer» duplicado',cc=>{const i=cc.prac.findIndex(t=>/\nRéessayer\nPasser\n/.test(t));cc.prac[i]=cc.prac[i].replace('\nRéessayer\nPasser\n','\nPasser\nRéessayer\nPasser\n')}],
-     ['falta «Réessayer»',cc=>{const i=cc.prac.findIndex(t=>/\nRéessayer\nPasser\n/.test(t));cc.prac[i]=cc.prac[i].replace('\nRéessayer\nPasser\n','\nPasser\n')}]];
+     ['falta «Réessayer»',cc=>{const i=cc.prac.findIndex(t=>/\nRéessayer\nPasser\n/.test(t));cc.prac[i]=cc.prac[i].replace('\nRéessayer\nPasser\n','\nPasser\n')}],
+     ['promesa de guardado no confirmada (1.3.0-e)',cc=>{const i=cc.prac.findIndex(t=>/ Tu avance está guardado\./.test(t));cc.prac[i]=cc.prac[i].replace(' Tu avance está guardado.',' Tu avance se conserva.')}],
+     ['frase de guardado inventada',cc=>{const i=cc.prac.findIndex(t=>/ Tu avance está guardado\./.test(t));cc.prac[i]=cc.prac[i].replace(' Tu avance está guardado.',' Tu avance está guardado para siempre.')}]];
    const det=M.map(([l,f])=>{const cc=JSON.parse(JSON.stringify({labo:c.labo,prac:c.prac,pracView:c.pracView}));try{f(cc)}catch(e){return l+':no aplicable'}if(JSON.stringify(cc.labo)===JSON.stringify(c.labo)&&JSON.stringify(cc.prac)===JSON.stringify(c.prac))return l+':no aplicable';return compareB12(a,cc)!==''?'':l});
    Object.assign(B12,JSON.parse(saved));
-   ok(`GN-${name}-${w}`,det.every(x=>x===''),`control negativo: ${M.length} cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer») se detectan`+(det.some(Boolean)?' · NO detectados: '+det.filter(Boolean).join(', '):''))}
+   ok(`GN-${name}-${w}`,det.every(x=>x===''),`control negativo: ${M.length} cambios ajenos a B-12 (texto, contador, botón, laboratorio, explicación, «Passer» duplicado, falta «Réessayer», promesa de guardado no confirmada, frase de guardado inventada) se detectan`+(det.some(Boolean)?' · NO detectados: '+det.filter(Boolean).join(', '):''))}
   const sN=JSON.parse(c.state),bN=JSON.parse(c.backup),bO=JSON.parse(a.backup),hadRuns=!!(sN.prefs&&sN.prefs.runs);
   if(sN.prefs)delete sN.prefs.runs;if(bN.data&&bN.data.prefs)delete bN.data.prefs.runs;delete bN.checksum;delete bO.checksum;
   ok(`GS-${name}-${w}`,a.s0.state===c.s0.state&&a.s0.backup===c.s0.backup&&c.s0.lost===0&&c.lost===0&&JSON.stringify(sN)===a.state&&JSON.stringify(bN)===JSON.stringify(bO),`[${[a.s0.state===c.s0.state,a.s0.backup===c.s0.backup,JSON.stringify(sN)===a.state,JSON.stringify(bN)===JSON.stringify(bO)].map(Number).join('')}] estado (exportado para la 1.1.2) y respaldo para la 1.1.2 idénticos a la 1.1.2 tras recorrer las vistas (byte a byte) y tras practicar (S1: la única diferencia admitida es prefs.runs, ${hadRuns?'presente':'ausente'} en la nueva; 0 cartas sin equivalente)`);

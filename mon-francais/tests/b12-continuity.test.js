@@ -44,7 +44,7 @@ const T='#tquiz';
 {const {ctx,p,errs}=await open(USER,'#tema-t08');await p.waitForSelector(T+' .runpos');const s0=await ST(p);
   await wrongQ(p,T);const h1=await head(p,T),b1=await btns(p,T),fb1=await p.textContent(T+' .fb');
   ok('B12-01a',/Pregunta 1 de/.test(h1)&&b1.join()==='Réessayer,Passer','tras un error se queda en el ejercicio 1, con «Réessayer» y «Passer» (sin «Siguiente»)');
-  ok('B12-01b',/Lo que debes revisar|Tu respuesta/.test(fb1)&&!/Respuesta correcta/.test(fb1)&&/Tu avance se conserva/.test(fb1),'explica el error sin dar aún la respuesta (primer intento) y dice que el avance se conserva');
+  ok('B12-01b',/Lo que debes revisar|Tu respuesta/.test(fb1)&&!/Respuesta correcta/.test(fb1)&&/Tu avance está guardado\./.test(fb1),'explica el error sin dar aún la respuesta (primer intento) y dice, solo tras comprobar la escritura, que el avance está guardado');
   await p.click(T+' .fb [data-x=retry]');await wrongQ(p,T);const fb2=await p.textContent(T+' .fb');
   await p.click(T+' .fb [data-x=retry]');await wrongQ(p,T);
   ok('B12-01c',/Respuesta correcta/.test(fb2)&&/intento 2/.test(fb2),'desde el segundo intento fallido se muestra la respuesta correcta');

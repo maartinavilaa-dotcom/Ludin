@@ -986,4 +986,10 @@ Condiciones de la auditoría de 1.3.0-d (B-12 aprobado condicionalmente):
 
 - Limitaciones declaradas: el borrador es solo local (no se sincroniza ni va en las copias); la conversación ya no suma a la sesión de Práctica; una secuencia de versión futura se usa sin guardar la posición; si cambia el número de preguntas de un tema, su secuencia empieza de nuevo.
 - **Auditoría preliminar (2026-12-17):** `tests/b12-draft-audit.js` 9/13. Hallazgos abiertos D-04 (adoptar la cuenta), D-05 (otra cuenta), D-06 (cuarentena): el borrador sin sesión se liga a la huella «sin sesión», igual en cualquier estado; D-08: «Tu avance se conserva» sin escritura verificada. Corrección propuesta en BACKLOG (B-12), no implementada. Versiones futuras: V-01…V-04 PASS; límite de 64 KB registrado.
+### 19.8 B-12 rev3 · 1.3.0-f (2026-12-19)
+- Borrador formato 2 `{v:2,a,g,b,cm,it}`: cuenta (huella; `ACCT`), generación (`monfrancais-v2-gen`, `draftNewGen` en `runReset`), sesión (`draftBind`), secuencia (`cm`). `runReset` se llama en `applyAtomic`, `adoptState` y al resolver la cuarentena (`qApply`). `draftFlush` anota el ejercicio mostrado cuando el almacenamiento queda comprobado y tras leer la cuenta.
+- Marca de sincronización con la huella de la cuenta (`a`, `markSameAcct`); `reconcile` → `reconcile0` con `PS.deciding` (sin envíos mientras se decide); progreso de otra cuenta: copia verificada y nunca se envía (`PS.hold='foreign'` si no hay copia).
+- `runsErrors`: 64 KB solo para lo interpretado (`runForeign` aparte, 1 MB); `repairMin` nunca descarta secuencias de otra versión; si no caben, sin reparación automática.
+- `savedLine()` en la explicación de los ejercicios (regla P9 en d1-golden).
+- Pruebas: `b12-draft` 17/17 (contraste 1.3.0-e 9/17), `b12-continuity` 66/66, `d1-golden` 26/26 (GN 9 mutaciones).
 - Pendiente (no superado): D6 (fusión por secuencia, generación de reinicio), N3 en dispositivos reales, AI-01b real, etiqueta remota v1.1.2, R-06, R-07, R-08 (abierto).

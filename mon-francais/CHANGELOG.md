@@ -2,6 +2,15 @@
 
 Formato: versión · fecha · cambios · probado · no probado.
 
+## 1.3.0-f · 2026-12-19 · B-12 rev3 · Correcciones autorizadas (en auditoría; solo en el artifact privado)
+- Borrador del ejercicio mostrado ligado a cuenta, generación del progreso, sesión y secuencia: no reaparece tras adoptar la cuenta (D-04), con otra cuenta (D-05) ni tras la cuarentena (D-06); lo mostrado antes de leer la cuenta no sobrevive a la adopción (D-11).
+- Guardado veraz tras un error (D-08): «Tu avance está guardado.» solo con escritura verificada; si no, se dice.
+- Cambio de cuenta en el mismo navegador: el progreso y las posiciones de la cuenta anterior nunca se envían ni se mezclan con la nueva (D-10, D-12); quedan en copia verificada. Ningún envío sale mientras se decide con la cuenta.
+- Secuencias de versiones futuras: fuera del límite de 64 KB (límite propio de 1 MB); una reparación nunca las descarta; si no caben, cuarentena sin reparación automática (V-03, V-05).
+- Pruebas: `b12-draft` 17/17 (nueva en N1/N2; contra 1.3.0-e: 9/17), `b12-continuity` 66/66, `d1-golden` 26/26 con regla declarada P9 (frase de guardado) y control negativo de 9 mutaciones.
+- F-18 aprobado dentro de F2 con las reglas de conservación de t20 (sin herencia automática de estados). Se implementa tras cerrar B-12.
+- Crystal Lagune, ids, catálogo, APP_VERSION 1.2.0 y progreso sin cambios.
+
 ## Auditoría preliminar de 1.3.0-e · 2026-12-17 (solo documentación y pruebas de auditoría; la app no cambia: index.html idéntico)
 - **F-18 (nuevo):** separación temática, una ficha por contenido (cardinales, ordinales, días, meses, estaciones, colores, hora, fecha, abecedario), en todo el catálogo; auditoría automática (`tests/catalog-separation-audit.js`): t20 reúne siete de esos contenidos; ids y progreso se conservan (D4). Fase F2.
 - **B-12:** auditoría del borrador (`tests/b12-draft-audit.js`, 9/13): reinicio, restauración y «Deshacer» correctos; **4 hallazgos abiertos** (el borrador vuelve tras adoptar la cuenta, con otra cuenta y tras la cuarentena; «Tu avance se conserva» con el guardado fallido). Corrección propuesta, no implementada. Versiones futuras: original preservado y sin escrituras incompatibles; límite registrado (descarte propuesto si superan 64 KB).

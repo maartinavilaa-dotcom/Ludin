@@ -1,5 +1,6 @@
 {
- "fecha": "2026-12-17",
+ "fecha": "2026-12-19",
+ "app": "index.html",
  "casos": {
   "D-01": {
    "pass": true,
@@ -26,27 +27,30 @@
    }
   },
   "D-04": {
-   "pass": false,
+   "pass": true,
    "m": "visor: al adoptar otra versión de la cuenta no vuelve el ejercicio mostrado sobre la versión anterior",
    "obs": {
     "adoptada": true,
-    "mismoEjercicio": true
+    "mismoEjercicio": false,
+    "sincronizado": true,
+    "errores": []
    }
   },
   "D-05": {
-   "pass": false,
+   "pass": true,
    "m": "visor: con otra cuenta en el mismo navegador no aparece el ejercicio mostrado a la cuenta anterior",
    "obs": {
     "sincronizado": true,
-    "mismoEjercicio": true
+    "mismoEjercicio": false,
+    "errores": []
    }
   },
   "D-06": {
-   "pass": false,
+   "pass": true,
    "m": "cuarentena: con el progreso en cuarentena no se recupera el ejercicio mostrado antes",
    "obs": {
     "cuarentena": true,
-    "mismoEjercicio": true
+    "mismoEjercicio": false
    }
   },
   "D-07": {
@@ -58,10 +62,11 @@
    }
   },
   "D-08": {
-   "pass": false,
+   "pass": true,
    "m": "con el guardado local fallido la explicación no debe afirmar «Tu avance se conserva»",
    "obs": {
-    "promete": true,
+    "promete": false,
+    "veraz": true,
     "avisoDeFallo": true,
     "errores": 0
    }
@@ -87,21 +92,21 @@
    "obs": {
     "keep": true,
     "drop9": true,
-    "bigErr": true,
+    "bigErr": false,
     "bigKeptFixed": true,
-    "bigKeptFut": false,
+    "bigKeptFut": true,
     "badV": true
    }
   },
   "V-03": {
    "pass": true,
-   "m": "una secuencia futura demasiado grande no debe arrastrar al descarte a las demás secuencias válidas",
+   "m": "más de 64 KB en total por una secuencia futura: no arrastra al descarte a las válidas y la futura no se elimina ni se modifica",
    "obs": {
     "keep": true,
     "drop9": true,
-    "bigErr": true,
+    "bigErr": false,
     "bigKeptFixed": true,
-    "bigKeptFut": false,
+    "bigKeptFut": true,
     "badV": true
    }
   },
@@ -111,10 +116,47 @@
    "obs": {
     "keep": true,
     "drop9": true,
-    "bigErr": true,
+    "bigErr": false,
     "bigKeptFixed": true,
-    "bigKeptFut": false,
+    "bigKeptFut": true,
     "badV": true
+   }
+  },
+  "D-10": {
+   "pass": true,
+   "m": "visor: la cuenta nueva no hereda la posición de una secuencia de la cuenta anterior",
+   "obs": {
+    "adoptada": true,
+    "secuencia": false,
+    "cabecera": "Pregunta 1 de 3 · 0 resueltas"
+   }
+  },
+  "D-12": {
+   "pass": true,
+   "m": "cuenta nueva con copia dañada: no recibe el progreso de la cuenta anterior (la dañada va a cuarentena; el progreso anterior queda en copia verificada)",
+   "obs": {
+    "enviado": false,
+    "copiasEnCuarentena": 2
+   }
+  },
+  "D-11": {
+   "pass": true,
+   "m": "lectura lenta: tras adoptar la versión de la cuenta, el ejercicio mostrado antes no sigue en pantalla ni en el borrador",
+   "obs": {
+    "adoptada": true,
+    "mismoEjercicio": false,
+    "borradorAntes": false,
+    "borradorDespuesEsElNuevo": true
+   }
+  },
+  "V-05": {
+   "pass": true,
+   "m": "más de 1 MB de secuencias futuras: cuarentena sin reparación automática (no se descartan en silencio); el original queda intacto y no se escribe",
+   "obs": {
+    "cuarentena": true,
+    "reparacionPropuesta": false,
+    "originalIntacto": true,
+    "cambios": "[{\"path\":\"prefs.runs.lec:fppc\",\"from\":\"{\\\"v\\\":1,\\\"t\\\":1,\\\"n\\\":2,\\\"i\\\":0,\\\"done\\\":[],\\\"att\\\":{},\\\"pass\\\":[],\\\"rev\\\":null}\",\"to\":\"—\",\"act\":\"descartado (tamaño)\"},"
    }
   }
  }

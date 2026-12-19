@@ -77,8 +77,12 @@ function runAct(k,a){const g=RUNREG[k];if(!g)return;const r=runGet(k,g.cfg.n);
 /* al adoptar la versión de la cuenta (visor), se conservan en memoria las posiciones de esta pestaña que la cuenta no tiene, SOLO si se
    tocaron después de la versión de la cuenta (t > savedAt): una secuencia anterior a un reinicio hecho en otro dispositivo no vuelve.
    Se guardan con la siguiente respuesta como un cambio normal (adoptar la cuenta no escribe nada). Conflictos entre dispositivos: D6. */
-function runCarry(a,since){if(!isObj(a))return false;const b=runs(),nb=Object.assign({},b);let add=false;
+function runCarry(a,since){if(!isObj(a)||!markSameAcct())return false;   // 1.3.0-f: nunca se traen posiciones de otra cuenta
+ const b=runs(),nb=Object.assign({},b);let add=false;
   for(const k of Object.keys(a))if(!(k in nb)&&isObj(a[k])&&Number.isInteger(a[k].t)&&a[k].t>(since||0)&&!runsErrors({[k]:a[k]}).length){nb[k]=a[k];add=true}
   if(add){st.prefs.runs=nb;route()}return add}
 /* reiniciar, restaurar o deshacer (applyAtomic): nada de la sesión anterior queda en memoria ni en el borrador */
-function runReset(){P.cur=null;P.cont=false;draftClear();for(const k of Object.keys(RUNMEM))delete RUNMEM[k];for(const k of Object.keys(RUNREG))RUNREG[k].ask=false}
+/* 1.3.0-f: el ejercicio mostrado antes de poder usar el borrador (almacenamiento en comprobación, cuenta aún sin leer) se anota cuando ya se puede */
+function draftFlush(){if(!RUN_PROBE&&P.cur&&!draftGet(P.cur.key))draftPut(P.cur.key,P.cur.it)}
+sgWhenOk(()=>draftFlush());
+function runReset(){P.cur=null;P.cont=false;draftNewGen();for(const k of Object.keys(RUNMEM))delete RUNMEM[k];for(const k of Object.keys(RUNREG))RUNREG[k].ask=false}
