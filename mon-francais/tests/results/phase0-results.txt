@@ -1,5 +1,5 @@
 # Mon Français · resultados (F0 + F1·D1–D5, D8, D9, D11 + F2 Crystal) (app 1.2.0)
-commit: 7b134f3 (index.html con cambios sin confirmar)
+commit: f444bfa
 index.html sha256: ad8582d04e15d8f6…
 node v22.23.5 · playwright 1.63.0 · chromium 158.0.8127.88 · Python 3.13.18 · jsonschema 4.26.0
 
@@ -14,7 +14,7 @@ PASS BD-06 cambios respecto a 8d0bdf5 (manifest.json, js/core/runs.js, js/core/q
 6/6 PASS
 
 == d1-golden
-PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas con ruido de renderizado en esta ejecución: tema-t04
+PASS G0-ejemplo control (ejemplo): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS G0-vacio control (vacio): la 1.1.2 consigo misma da el mismo DOM e interacción (deterministas) · capturas sin ruido en esta ejecución
 PASS GD-ejemplo-390 diferencias intencionadas documentadas: id="bknote" (D2) y botón «Exportar para 1.1.2» (D5) en 1/1 vista(s) de Progreso de la versión nueva (0 en la 1.1.2); retiradas, el DOM debe ser idéntico (GV)
 PASS GV-ejemplo-390 contenido (#view) idéntico en las 3 vistas que F2 no reestructura: labo, practica, progreso (ejemplo, 390px) · reestructuradas a propósito (F2): 29
@@ -347,9 +347,9 @@ PASS C-25 la 1.1.2 congelada abre un progreso que lleva prefs.ui sin errores y s
 37/37 PASS
 
 == perf-budget
-PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 300 ms, app lista 342 ms (límite 1000 ms) · todas: 342, 349, 333, 325, 353 ms
-PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 260 ms, app lista 305 ms (límite 1000 ms) · todas: 331, 304, 288, 305, 308 ms
-PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 272 ms, app lista 444 ms (límite 1000 ms) · todas: 449, 444, 419, 450, 434 ms
+PASS PF sin progreso mediana de 5 cargas con CPU ×4: primer pintado 252 ms, app lista 295 ms (límite 1000 ms) · todas: 300, 289, 301, 295, 291 ms
+PASS PF con progreso (formato 2, 150 entradas de historial) mediana de 5 cargas con CPU ×4: primer pintado 256 ms, app lista 310 ms (límite 1000 ms) · todas: 314, 321, 306, 309, 310 ms
+PASS PF primera apertura tras la 1.1.2 (migración completa a v2) mediana de 5 cargas con CPU ×4: primer pintado 260 ms, app lista 421 ms (límite 1000 ms) · todas: 422, 421, 418, 414, 427 ms
 3/3 PASS
 
 == ai01-persistence
@@ -459,7 +459,7 @@ PASS RY-02 si el reinicio falla, nunca se sube un estado reiniciado
 43/43 PASS
 
 == r08-storage
-PASS R8-D HTTP local: el valor guardado se lee en las 40 recargas (file:// en esta ejecución: 7 lecturas vacías; informativo)
+PASS R8-D HTTP local: el valor guardado se lee en las 40 recargas (file:// en esta ejecución: 4 lecturas vacías; informativo)
 PASS R8-01a primera apertura con progreso de una versión anterior: compuerta abierta y testigo puesto al día (hora + huella)
 PASS R8-01b tras practicar: el testigo anota la nueva hora de guardado
 PASS R8-01c el testigo solo guarda {savedAt, h, at}: ningún dato del progreso
@@ -509,8 +509,8 @@ PASS R8-11b el documento de progreso de la cuenta queda byte a byte igual (0 esc
 PASS R8-11c se adopta el progreso de la cuenta
 PASS R8-11d lo practicado antes de cargar queda en una copia verificada en la cuenta (recuperable)
 PASS R8-11e sin errores de página
-INFO R8-D página en blanco, 40 recargas: file:// lecturas vacías 7 · HTTP local 0
-INFO R8-10 file:// con la app, 30 ciclos: 28 normales · 2 lecturas vacías · 0 atrasadas
+INFO R8-D página en blanco, 40 recargas: file:// lecturas vacías 4 · HTTP local 0
+INFO R8-10 file:// con la app, 30 ciclos: 26 normales · 4 lecturas vacías · 0 atrasadas
 50/50 PASS
 
 == b12-continuity

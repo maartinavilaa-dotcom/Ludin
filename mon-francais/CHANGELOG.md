@@ -7,7 +7,7 @@ Formato: versión · fecha · cambios · probado · no probado.
 - Guardado veraz tras un error (D-08): «Tu avance está guardado.» solo con escritura verificada; si no, se dice.
 - Cambio de cuenta en el mismo navegador: el progreso y las posiciones de la cuenta anterior nunca se envían ni se mezclan con la nueva (D-10, D-12); quedan en copia verificada. Ningún envío sale mientras se decide con la cuenta.
 - Secuencias de versiones futuras: fuera del límite de 64 KB (límite propio de 1 MB); una reparación nunca las descarta; si no caben, cuarentena sin reparación automática (V-03, V-05).
-- Pruebas: `b12-draft` 17/17 (nueva en N1/N2; contra 1.3.0-e: 9/17), `b12-continuity` 66/66, `d1-golden` 26/26 con regla declarada P9 (frase de guardado) y control negativo de 9 mutaciones.
+- Pruebas: `b12-draft` 17/17 (nueva en N1/N2; contra 1.3.0-e: 8/17), `b12-continuity` 66/66, `d1-golden` 26/26 con regla declarada P9 (frase de guardado) y control negativo de 9 mutaciones.
 - F-18 aprobado dentro de F2 con las reglas de conservación de t20 (sin herencia automática de estados). Se implementa tras cerrar B-12.
 - Crystal Lagune, ids, catálogo, APP_VERSION 1.2.0 y progreso sin cambios.
 

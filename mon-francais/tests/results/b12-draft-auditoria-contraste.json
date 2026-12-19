@@ -99,8 +99,8 @@
    }
   },
   "V-03": {
-   "pass": true,
-   "m": "una secuencia futura demasiado grande no debe arrastrar al descarte a las demás secuencias válidas",
+   "pass": false,
+   "m": "más de 64 KB en total por una secuencia futura: no arrastra al descarte a las válidas y la futura no se elimina ni se modifica",
    "obs": {
     "keep": true,
     "drop9": true,

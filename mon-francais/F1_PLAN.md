@@ -991,5 +991,5 @@ Condiciones de la auditoría de 1.3.0-d (B-12 aprobado condicionalmente):
 - Marca de sincronización con la huella de la cuenta (`a`, `markSameAcct`); `reconcile` → `reconcile0` con `PS.deciding` (sin envíos mientras se decide); progreso de otra cuenta: copia verificada y nunca se envía (`PS.hold='foreign'` si no hay copia).
 - `runsErrors`: 64 KB solo para lo interpretado (`runForeign` aparte, 1 MB); `repairMin` nunca descarta secuencias de otra versión; si no caben, sin reparación automática.
 - `savedLine()` en la explicación de los ejercicios (regla P9 en d1-golden).
-- Pruebas: `b12-draft` 17/17 (contraste 1.3.0-e 9/17), `b12-continuity` 66/66, `d1-golden` 26/26 (GN 9 mutaciones).
+- Pruebas: `b12-draft` 17/17 (contraste 1.3.0-e 8/17), `b12-continuity` 66/66, `d1-golden` 26/26 (GN 9 mutaciones).
 - Pendiente (no superado): D6 (fusión por secuencia, generación de reinicio), N3 en dispositivos reales, AI-01b real, etiqueta remota v1.1.2, R-06, R-07, R-08 (abierto).

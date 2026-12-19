@@ -114,7 +114,7 @@
     "b12-draft": {
       "file": "tests/b12-draft.test.js",
       "run": "node tests/b12-draft.test.js",
-      "expect": "17/17 PASS desde 1.3.0-f (en N1 y N2): D-01…D-12 (borrador del ejercicio mostrado: reinicio, restauración, deshacer, adoptar la cuenta, otra cuenta, cuarentena, sin espacio, guardado veraz, visor volátil, posiciones y progreso de otra cuenta, lectura lenta) y V-01…V-05 (secuencias de versiones futuras) · contraste con 1.3.0-e (MF_APP): 9/17, falla D-04, D-05, D-06, D-08, D-10, D-11, D-12 y V-05 → tests/results/b12-draft-auditoria-contraste.json · antes b12-draft-audit.js (1.3.0-e: 9/13, auditoría)"
+      "expect": "17/17 PASS desde 1.3.0-f (en N1 y N2): D-01…D-12 (borrador del ejercicio mostrado: reinicio, restauración, deshacer, adoptar la cuenta, otra cuenta, cuarentena, sin espacio, guardado veraz, visor volátil, posiciones y progreso de otra cuenta, lectura lenta) y V-01…V-05 (secuencias de versiones futuras) · contraste con 1.3.0-e (MF_APP): 8/17, falla D-04, D-05, D-06, D-08, D-10, D-11, D-12, V-03 y V-05 → tests/results/b12-draft-auditoria-contraste.json · antes b12-draft-audit.js (1.3.0-e: 9/13, auditoría)"
     },
     "catalog-separation-audit": {
       "file": "tests/catalog-separation-audit.js",

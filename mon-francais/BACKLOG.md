@@ -62,7 +62,7 @@ Tipo: BUG confirmado · RIESGO · FEAT · PED (pedagógico) · LING (lingüísti
 - «Reiniciar estadísticas» también las borra (acción voluntaria, confirmada, con copia previa y «Deshacer»).
 
 #### B-12 rev3 · 1.3.0-f (2026-12-19; autorizada por el usuario) · hallazgos de 1.3.0-e corregidos
-Suite `tests/b12-draft.test.js` (antes `b12-draft-audit.js`; ahora en N1 y N2) → `tests/results/b12-draft-auditoria.json`: **17/17** en 1.3.0-f. La misma suite contra el `index.html` de 1.3.0-e (`MF_APP=…`) → `tests/results/b12-draft-auditoria-contraste.json`: **9/17**. Detecta D-04, D-05, D-06, D-08, D-10, D-11, D-12 y V-05.
+Suite `tests/b12-draft.test.js` (antes `b12-draft-audit.js`; ahora en N1 y N2) → `tests/results/b12-draft-auditoria.json`: **17/17** en 1.3.0-f. La misma suite contra el `index.html` de 1.3.0-e (`MF_APP=…`) → `tests/results/b12-draft-auditoria-contraste.json`: **8/17**. Detecta D-04, D-05, D-06, D-08, D-10, D-11, D-12, V-03 y V-05.
 
 | Caso | 1.3.0-e | 1.3.0-f | Corrección |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Suite `tests/b12-draft.test.js` (antes `b12-draft-audit.js`; ahora en N1 y N2) �
 | D-11 lectura lenta de la cuenta | ❌ | ✅ | lo mostrado antes de leerla vive en memoria; al adoptar otra versión se descarta |
 | D-12 cuenta nueva con copia dañada | ❌ | ✅ | el progreso de otra cuenta nunca se envía: copia verificada y se usa la versión (o reparación) de esta cuenta; sin copia, nada se envía (`PS.hold='foreign'`) |
 | Operaciones pendientes | — | ✅ | mientras se decide con la cuenta (`reconcile`) no sale ningún envío (`PS.deciding`), programado antes o durante |
-| V-03 / V-05 secuencias futuras | ❌ (V-05) | ✅ | límite de 64 KB solo para lo que esta versión interpreta; las de otra versión tienen su límite (1 MB) y una reparación **nunca** las descarta: si no caben, cuarentena **sin reparación automática** (escritura bloqueada; descargar el original y abrirlo con la versión más nueva). |
+| V-03 / V-05 secuencias futuras | ❌ | ✅ | límite de 64 KB solo para lo que esta versión interpreta; las de otra versión tienen su límite (1 MB) y una reparación **nunca** las descarta: si no caben, cuarentena **sin reparación automática** (escritura bloqueada; descargar el original y abrirlo con la versión más nueva). |
 
 - **Borrador (formato 2):** `{v:2, a: cuenta, g: generación, b: sesión de práctica, cm: secuencia, it}`. La generación (`monfrancais-v2-gen`) cambia al reiniciar, restaurar, deshacer, adoptar otra versión de la cuenta y resolver una cuarentena; no usa `Math.random` (no altera la secuencia de ejercicios). Con el almacenamiento en comprobación (R-08) se puede leer pero no escribir. Los borradores del formato 1 se ignoran.
 - **Comportamiento pedagógico sin cambios** (b12-continuity 66/66): fallar el 3.º conserva el 1.º y el 2.º; «Réessayer» solo el 3.º; «Passer» lo deja pendiente; los reintentos no inflan las estadísticas; navegar y recargar no reinician; reinicio solo voluntario y confirmado.
